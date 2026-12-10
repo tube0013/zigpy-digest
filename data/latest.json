@@ -1,71 +1,463 @@
 {
-  "id": "2026-12-10T00-47-15-622Z",
-  "generatedAt": "2026-12-10T00:47:15.617Z",
-  "bundleHash": "84d729c7c186206652c4b8af9d65d1dd377cf7305a5acf438bfca021079807aa",
-  "throughSequence": 2865,
-  "overview": "A user reports getting calibration working in ZHA with a revised custom quirk for the MOES TS0601 curtain switch.",
+  "id": "2026-12-10T06-44-05-515Z",
+  "generatedAt": "2026-12-10T06:44:05.510Z",
+  "bundleHash": "b1db4fb9b9950e4bee00087cb4f001b427331a21cbcfabfface49c387482d994",
+  "throughSequence": 2925,
+  "overview": "A ZHA pull request proposes preserving the cached lock state when Home Assistant restores an unavailable entity. A draft quirk extends Innr reporting changes to the SP 244 and OSP 240, with hardware testing still requested.",
   "summaries": [
     {
       "itemIds": [
-        "I_kwDOCWxUHM6vQ30w"
+        "PR_kwDOLeEdzc8AAAABVoZrrw",
+        "I_kwDOLeEdzc8AAAABm-38QQ"
       ],
+      "audience": "discover",
       "context": {
-        "text": "The open issue reports missing open, stop and close controls in ZHA for the MOES TS0601 curtain switch variant _TZE204_5slehgeo.",
+        "text": "A ZHA issue reports that Home Assistant can display a locked device as unlocked after a restart.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871"
+          "932748c0b29556796f621f7ca42d5b488db9cb46c389cbc57705e03ecadc4c57",
+          "item:PR_kwDOLeEdzc8AAAABVoZrrw:3a38e95e0d9d09cf057320d601cf07eaf895ceb09f3e6a2fd7668aa8446f5ccb"
         ]
       },
       "changed": {
-        "text": "A commenter shared a revision of an earlier custom quirk and reported working calibration and clearer device information.",
+        "text": "The linked PR proposes keeping the cached state unless Home Assistant restores an explicit locked or unlocked value.",
         "evidenceIds": [
-          "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15"
+          "22d7842d44a06f14fbb546c15bba6ab97b1b0008868f65019c0b0ee091774d4d",
+          "4b0540349e7f9981204fb5684b62508ee36b259e35553bbf4f402bc9794ea79c"
         ]
       },
       "why": {
-        "text": "The report identifies a custom quirk with a documented calibration procedure for this variant. Support for the originally requested controls remains unconfirmed in this update.",
+        "text": "The change would keep an unavailable restore value from replacing the last known lock state.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871",
-          "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15"
+          "4b0540349e7f9981204fb5684b62508ee36b259e35553bbf4f402bc9794ea79c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABVp3ATw",
+        "I_kwDOCWxUHM8AAAABnAjmUA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new issue reports that simulated Innr SP 244 and OSP 240 plugs run out of reporting slots before current and voltage can be configured.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnAjmUA:70ca8e9ccde24560fcacab4907ec9f431a30b0b992d0f3f600231203692e09e5"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft PR extends both firmware variants of the SP 240 quirk to those models.",
+        "evidenceIds": [
+          "0048550fb28639b546c134024e4969ac4d642ecca1210c8c1456849f18e4f5a8",
+          "0faf9b3576519892a9d72abbc4bd85dcdd86b506c11b519869a50d4c8b5196b3",
+          "9a781d377a634876a75786deaa624d92738b30faacaeb0c3d649f13d7ae29026"
+        ]
+      },
+      "why": {
+        "text": "The quirk would free reporting slots by omitting Level Control and AC scaling attributes. Both models still need hardware confirmation.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABVp3ATw:88b3fd343e61e039c3aaf824939c160c67cac3dfdbcbf5852e5a3edb8cd357c4"
+        ]
+      },
+      "request": {
+        "text": "The issue asks SP 244 or OSP 240 owners to test the quirk and share diagnostics or debug logs.",
+        "quote": "Please report back whether that works, with the diagnostics, or post debug logs if it doesn't.",
+        "evidenceId": "c396e68926c1e888a6b28ef9f7bf878e5b6acea5e503e6bdfca0427023db2974"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABafbG0Q"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This ZHA proposal would let quirks specify which clusters or attributes to skip during binding or reporting setup.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABafbG0Q:e46e7d703f2025138588a61d9c5a5e6ff73b5f204269e50a49091ed53f158f69"
+        ]
+      },
+      "changed": {
+        "text": "The issue now cites the SP 244 and OSP 240 and their draft fix as further examples of plugs that need device-specific reporting settings.",
+        "evidenceIds": [
+          "06aec5f1badb08106ea6fa7ce9cdfa41aacb263d44945826c14f8d1a56779dc9"
+        ]
+      },
+      "why": {
+        "text": "A quirk could reserve scarce reporting slots for useful readings without overriding zigpy cluster methods.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABafbG0Q:e46e7d703f2025138588a61d9c5a5e6ff73b5f204269e50a49091ed53f158f69"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7JDk2b"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes a v2 quirk for two variants of the Zemismart ZM25EL cover motor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7JDk2b:04d4d8960ac14ed13f7898f87d0135a16ea9bc919562c04e27b6a187b3f60c0b"
+        ]
+      },
+      "changed": {
+        "text": "A tester posted corrected diagnostics for the _TZE200_68nvbio9 variant. A reply reports that the diagnostics match this PR and that the tester exercised the cover and buttons on hardware.",
+        "evidenceIds": [
+          "3783ea75eb2ad6d801a55025ccdb0af18f138cb938c72731d125493c317d9271",
+          "57f6992ef2f8d76b17b51468729d0fcf8f679ebae1768a43d3178a9bb9ee5e2f"
+        ]
+      },
+      "why": {
+        "text": "The hardware result gives maintainers evidence to weigh as they choose among open PRs that match the same device.",
+        "evidenceIds": [
+          "57f6992ef2f8d76b17b51468729d0fcf8f679ebae1768a43d3178a9bb9ee5e2f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABRWBujw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This Ziggurat PR adds support for a primary 802.15.4 radio and secondary PHYs.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABRWBujw:636303ed65931a96e174919b798143f14e054cafc0eeff6815bb92ce87f71402"
+        ]
+      },
+      "changed": {
+        "text": "The updated branch waits for link-status batches from each PHY.",
+        "evidenceIds": [
+          "a2669e7288de29c301a8268d42659f00044d961f192b183e895cdab5c0c6e655"
+        ]
+      },
+      "why": {
+        "text": "Each PHY’s link-status batch now counts toward when the stack can proceed.",
+        "evidenceIds": [
+          "a2669e7288de29c301a8268d42659f00044d961f192b183e895cdab5c0c6e655"
         ]
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871": {
-      "itemId": "I_kwDOCWxUHM6vQ30w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
-      "text": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo\n### Problem description\n\nI added the curtain switch (MOES Zigbee model: ZTS-EUR-C / TS0601 _TZE204_5slehgeo) with ZHA. It doens't show any configuration (like opening, closing, stop), only shows the firmware cxonfiguration.\n\nI tried adding this quirk and included my model numbers:\nhttps://github.com/zigpy/zha-device-handlers/commit/0b97948867e623078ab306d919af48d97994e901\n\nI see the quirk in the device info. But it didn't give any configurations. Can anyone help me solve this?\n\n### Solution description\n\nI would like to see the open,. stop, close buttons (and bakclight) in Home Assistant.\n\n### Screenshots/Video\n\n![Image](https://github.com/user-attachments/assets/2aff894f-2907-4ba0-a5c4-515d28e6edeb)\n\n![Image](https://github.com/user-attachments/assets/399bf7c7-1fb1-4fa7-8e20-7d0a2e2f9714)\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\nTS0601 _TZE204_5slehgeo\n\n```\n\n</details>\n\n\n### Diagnostic information\n\n<details><summary>Diagnostic information</summary>\n\n```json\n\n[Paste the diagnostic information here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Custom quirk\n\n<details><summary>Custom quirk</summary>\n\n```python\n\n[Paste your custom quirk here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\ndevice support request\nstale",
-      "at": "2026-12-10T00:21:46Z",
+    "932748c0b29556796f621f7ca42d5b488db9cb46c389cbc57705e03ecadc4c57": {
+      "itemId": "I_kwDOLeEdzc8AAAABm-38QQ",
+      "url": "https://github.com/zigpy/zha/issues/1139",
+      "text": "A lock that was unavailable before a Home Assistant restart comes back unlocked",
+      "at": "2026-12-10T03:02:38Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOLeEdzc8AAAABVoZrrw:3a38e95e0d9d09cf057320d601cf07eaf895ceb09f3e6a2fd7668aa8446f5ccb": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVoZrrw",
+      "url": "https://github.com/zigpy/zha/pull/1140",
+      "text": "Keep the cached lock state when Home Assistant restores \"unavailable\"\n### Summary\n\nSeverity: low (the audit's estimate)\n\nHome Assistant restores the last state it saved for the ZHA lock entity, and that state is `unavailable` when the lock was unavailable at the time (Home Assistant fixed the same problem for the ZHA select entities in home-assistant/core#121646). `DoorLock.restore_external_state_attributes` took any restored string as the lock's state, so a lock whose cached `lock_state` is locked showed as unlocked after a restart, until it reported its state again. Only a `locked` or `unlocked` state replaces the cached one now.\n\n### Changes\n\n- `DoorLock.restore_external_state_attributes` sets the state only for `locked` and `unlocked`; any other value (`unavailable`, `unknown`, `None`) keeps the state the entity read from the attribute cache. Its `state` parameter is typed `str | None`, which is what Home Assistant passes.\n- `tests/test_lock.py`: a new test sets up a lock with `lock_state` locked in its attribute cache and checks that restoring `unavailable`, `unknown` or `None` keeps it locked, and, after restoring `unlocked`, keeps it unlocked.\n\n### Testing\n\n- The new test fails at cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79 (`is_locked` is `False` after restoring `unavailable`) and passes with the fix.\n- Full test suite: 1902 passed. Pre-commit (codespell, ruff, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha#1139\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-10T03:06:49Z",
       "kind": "snapshot",
       "excerpted": false
     },
-    "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15": {
-      "itemId": "I_kwDOCWxUHM6vQ30w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973#issuecomment-7570399768",
-      "text": "> I installed the version that marcin478 uploaded above on may 30. I also made a lot of alternatives with Chatgpt, which should all work according to ChatGPT, but nonen of them did. Haven't tried the new upload from Thefreaker86 onjuly 18th yet.\n> \nI started with TheFreaker86's Jul 18, 2025 version and edited it with the help of Claude. I was able to get calibration working (procedure is described in the quirk) and Device info is friendlier:\n\n<img width=\"793\" height=\"544\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0bbbb1e0-702c-456e-a5a7-738771259761\" />\n\nI have attached this version to this post, feel free to try and provide feedback if useful.\n\n[moes_curtain_5slehgeo.py](https://github.com/user-attachments/files/36130246/moes_curtain_5slehgeo.py)",
-      "at": "2026-12-10T00:21:46Z",
+    "22d7842d44a06f14fbb546c15bba6ab97b1b0008868f65019c0b0ee091774d4d": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVoZrrw",
+      "url": "https://github.com/zigpy/zha/pull/1140",
+      "text": "Keep the cached lock state when Home Assistant restores \"unavailable\"",
+      "at": "2026-12-10T03:02:53Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "4b0540349e7f9981204fb5684b62508ee36b259e35553bbf4f402bc9794ea79c": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVoZrrw",
+      "url": "https://github.com/zigpy/zha/commit/0e2a2bddc5ff65d32362c1a167c80bd2bc06a45a",
+      "text": "Keep the cached lock state when Home Assistant restores \"unavailable\"\n\nHome Assistant restores the last state it stored for the lock entity,\nand that is \"unavailable\" when the lock was unavailable at the time.\nThe lock took any restored string as its state, so a lock whose cached\nlock_state is locked showed as unlocked after the restart, until it\nreported its state again.\n\nOnly a locked or unlocked state replaces the cached one now.",
+      "at": "2026-12-10T03:02:48Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABnAjmUA:70ca8e9ccde24560fcacab4907ec9f431a30b0b992d0f3f600231203692e09e5": {
+      "itemId": "I_kwDOCWxUHM8AAAABnAjmUA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5963",
+      "text": "Innr SP 244 and OSP 240: apply the SP 240 quirk so ZHA stays within their eight reporting slots\n### Problem\n\nInnr says all their plugs (and lights) have only **eight attribute reporting slots** (zigpy/zigpy-ota#329, answer from Innr on 2026-12-09). For the SP 240 and SP 242, the quirk from zigpy/zha-device-handlers#5452 keeps ZHA within that budget, so energy, current and voltage all get a slot. The **SP 244** (US plug) and the **OSP 240** (outdoor plug) are the same family but have no quirk, so ZHA configures them like any other plug.\n\nA simulation of an un-quirked SP 244 / OSP 240 (the SP 240's diagnostics renamed so no quirk matches, against an 8-slot table that accepts the 13 attributes a real SP 240 accepted in zigpy/zha-device-handlers#5280) gives:\n\n- ZHA sends 41 reporting records. The eight slots go to `on_off`, `current_level`, `current_summ_delivered`, `status`, `ac_power_multiplier`, `ac_power_divisor`, `active_power` and `ac_current_multiplier`.\n- `ac_current_divisor`, `rms_current`, `ac_voltage_multiplier`, `ac_voltage_divisor` and `rms_voltage` fail with `INSUFFICIENT_SPACE`. This matches the table measured on a real SP 240 with quirks disabled in zigpy/zha-device-handlers#5280.\n- Five of the eight slots go to `current_level` (the plug can't dim) and four constant AC scaling attributes.\n\n**How sure this is:** the eight-slot limit comes from Innr and was measured on real SP 240 plugs in zigpy/zha-device-handlers#5280. Nothing here was tested on an actual SP 244 or OSP 240: the results above are a simulation that assumes they behave like the SP 240 (same cluster",
+      "at": "2026-12-10T05:36:23Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "0048550fb28639b546c134024e4969ac4d642ecca1210c8c1456849f18e4f5a8": {
+      "itemId": "I_kwDOCWxUHM8AAAABnAjmUA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5963",
+      "text": "Innr SP 244 and OSP 240: apply the SP 240 quirk so ZHA stays within their eight reporting slots",
+      "at": "2026-12-10T05:17:08Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "0faf9b3576519892a9d72abbc4bd85dcdd86b506c11b519869a50d4c8b5196b3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVp3ATw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5964",
+      "text": "Apply the Innr SP 240 quirk to the SP 244 and OSP 240",
+      "at": "2026-12-10T05:22:57Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "9a781d377a634876a75786deaa624d92738b30faacaeb0c3d649f13d7ae29026": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVp3ATw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/47bd7dea9810b4a5877275a1440a8ee29dae16d9",
+      "text": "Apply the Innr SP 240 quirk to the SP 244 and OSP 240\n\nInnr's plugs have only eight attribute reporting slots. The SP 240 quirk keeps\nZHA within that budget (LevelControl removed, the AC scaling constants not\nreported, the Metering divisor pinned by firmware version). The SP 244 (US) and\nthe OSP 240 (outdoor) are from the same family, so apply both variants of the\nquirk to them as well, as was done for the SP 242.\n\nFixes zigpy/zha-device-handlers#5963",
+      "at": "2026-12-10T05:22:14Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABVp3ATw:88b3fd343e61e039c3aaf824939c160c67cac3dfdbcbf5852e5a3edb8cd357c4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVp3ATw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5964",
+      "text": "Apply the Innr SP 240 quirk to the SP 244 and OSP 240\n### Summary\n\nInnr's plugs have only eight attribute reporting slots (Innr's answer in zigpy/zigpy-ota#329). The SP 240 quirk from zigpy/zha-device-handlers#5452 keeps ZHA within that budget for the SP 240 and SP 242, but the **SP 244** (US) and the **OSP 240** (outdoor) have no quirk, so ZHA spends five of their eight slots on `current_level` and constant AC scaling attributes, and current and voltage reporting fails with `INSUFFICIENT_SPACE`. This PR applies the SP 240 quirk to both, the same way the SP 242 was added in zigpy/zha-device-handlers#3896.\n\nFixes zigpy/zha-device-handlers#5963\n\n### Changes\n\n- `zhaquirks/innr/innr_sp240_plug.py`: `.applies_to(manufacturer=\"innr\", model=\"SP 244\")` and `model=\"OSP 240\"` on both firmware variants of the quirk (old firmware: Metering divisor 100, new firmware or none reported: divisor 1000). Both variants remove LevelControl and keep the six AC multiplier/divisor attributes out of reporting. Module docstring updated.\n- `tests/test_innr.py`: the existing SP 240 tests (cluster order, firmware variant and Metering divisor, skipped reporting of the AC scaling constants) now also run for the SP 244 and OSP 240.\n\n### Testing\n\n- `pytest tests/`: 5458 passed, 2 xfailed. `tests/test_innr.py`: 30 passed.\n- `pre-commit run` on the changed files: passed.\n- No ZHA diagnostics snapshot exists for the SP 244 or OSP 240, so no snapshot changes; the SP 240 and SP 242 snapshots are unaffected.\n\n### Needs a device test\n\nThis is a draft because it was not tested on an SP 244 or OSP 240, and no signa",
+      "at": "2026-12-10T05:32:23Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c396e68926c1e888a6b28ef9f7bf878e5b6acea5e503e6bdfca0427023db2974": {
+      "itemId": "I_kwDOCWxUHM8AAAABnAjmUA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5963#issuecomment-7576048274",
+      "text": "eps the reporting slots it already handed out until a factory reset, so to see whether energy, current and voltage all report, factory reset the plug and pair it again with the custom quirk in place. Please report back whether that works, with the diagnostics, or post debug logs if it doesn't.\n\n<details><summary>Verified (3 checks)</summary>\n\n- The quirk file at 47bd7dea9810b4a5877275a1440a8ee29dae16d9 loads as a custom quirk on Home Assistant 2026.12.1's pins (zha 2.5.2, zha-quirks 2.5.1; HA dev has the same pins). There, an SP 244 or OSP 240 with the SP 240's cluster list resolves to it: firmware before 0x191B3685 gets the divisor-100 Metering cluster, that firmware, newer or none reported gets divisor 1000, and Level Control is removed in every case.\n- The full quirks test suite passes on the branch, with the existing SP 240 tests also running for the SP 244 and OSP 240.\n- No open or merged PR, and no other issue, covers the SP 244 or OSP 240.\n\n</details>\n",
+      "at": "2026-12-10T05:24:26Z",
       "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABafbG0Q:e46e7d703f2025138588a61d9c5a5e6ff73b5f204269e50a49091ed53f158f69": {
+      "itemId": "I_kwDOLeEdzc8AAAABafbG0Q",
+      "url": "https://github.com/zigpy/zha/issues/986",
+      "text": "Let quirks opt clusters and attributes out of binding and reporting configuration\n### Problem\n\nQuirks have no supported way to tell ZHA which attributes (or whole clusters) it should not configure reporting for or bind. Where a device needs that, the quirk overrides low-level zigpy methods instead.\n\nThe case that prompted this is the Innr SP 240, which has only eight attribute reporting slots. ZHA's generic reporting configuration fills them with things the plug does not need, and energy (`current_summ_delivered`) can end up without a slot. zigpy/zha-device-handlers#5452 works around it in the quirk:\n\n- A custom `ElectricalMeasurementClusterSP240` overrides `configure_reporting_multiple` to drop the six AC multiplier/divisor constants (0x0600–0x0605) from the request and answer them locally with `UNREPORTABLE_ATTRIBUTE`.\n- The LevelControl cluster is removed with `.removes(...)`, because `.prevent_default_entity_creation(...)` only hides the entities: ZHA still binds the cluster and configures its reporting (zigpy/zha#781, zigpy/zha#783).\n\nNeither is a good long-term shape. The override sits in zigpy's cluster API, and the quirk has to fake a response status so ZHA's reconfigure dialog stays consistent.\n\n### Expected\n\nA quirk can declare declaratively, through ZHA-aware metadata, things like:\n\n- this cluster should not be bound,\n- these attributes should not get reporting configured (or only these should),\n- optionally a per-device reporting-slot budget.\n\nZHA applies it when it builds its reporting configuration, so no low-level override is needed.\n\n### Context\n\n- zigpy/zha",
+      "at": "2026-12-10T05:53:05Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "06aec5f1badb08106ea6fa7ce9cdfa41aacb263d44945826c14f8d1a56779dc9": {
+      "itemId": "I_kwDOLeEdzc8AAAABafbG0Q",
+      "url": "https://github.com/zigpy/zha/issues/986",
+      "text": "### Problem\n\nQuirks have no supported way to tell ZHA which attributes (or whole clusters) it should not configure reporting for or bind. Where a device needs that, the quirk overrides low-level zigpy methods instead.\n\nThe case that prompted this is the Innr SP 240, which has only eight attribute reporting slots. ZHA's generic reporting configuration fills them with things the plug does not need, and energy (`current_summ_delivered`) can end up without a slot. zigpy/zha-device-handlers#5452 works around it in the quirk:\n\n- A custom `ElectricalMeasurementClusterSP240` overrides `configure_reporting_multiple` to drop the six AC multiplier/divisor constants (0x0600–0x0605) from the request and answer them locally with `UNREPORTABLE_ATTRIBUTE`.\n- The LevelControl cluster is removed with `.removes(...)`, because `.prevent_default_entity_creation(...)` only hides the entities: ZHA still binds the cluster and configures its reporting (zigpy/zha#781, zigpy/zha#783).\n\nNeither is a good long-term shape. The override sits in zigpy's cluster API, and the quirk has to fake a response status so ZHA's reconfigure dialog stays consistent.\n\n### Expected\n\nA quirk can declare declaratively, through ZHA-aware metadata, things like:\n\n- this cluster should not be bound,\n- these attributes should not get reporting configured (or only these should),\n- optionally a per-device reporting-slot budget.\n\nZHA applies it when it builds its reporting configuration, so no low-level override is needed.\n\n### Context\n\n- zigpy/zha#348 added reporting for the Electrical Measurement scaling constants on purpose, ",
+      "at": "2026-12-10T05:53:05Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM7JDk2b:04d4d8960ac14ed13f7898f87d0135a16ea9bc919562c04e27b6a187b3f60c0b": {
+      "itemId": "PR_kwDOCWxUHM7JDk2b",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4817",
+      "text": "Add Zemismart ZM25EL cover motor (_TZE200_68nvbio9, _TZE200_pw7mji0l)\n## Proposed change\n\nAdds a v2 `TuyaQuirkBuilder` quirk for the Zemismart ZM25EL battery blind motor (TS0601), using the `.tuya_cover()` pattern from #4779. The DP mapping follows the Zigbee2MQTT converter for this device.\n\nMatches:\n- `_TZE200_68nvbio9` (previously matched by the v1 `TuyaMoesCover0601`; sold to me as a ZM25EL, though Z2M lists it as the ZM16EL-03/33)\n- `_TZE200_pw7mji0l` (previously matched by the v1 `TuyaZemismartSmartCover0601_3`; tested by @odoricof in this thread)\n\nEntities:\n- Cover: open / close / stop and lift position\n- Config: motor direction select (DP5); click up / click down buttons (DP20); set upper / lower limit, delete upper / lower limit and delete all limits buttons (DP16)\n- Diagnostic: battery (DP13, built-in battery) and fault alarm binary sensor (DP12)\n\n| DP | Purpose | Values |\n|:--|:--|:--|\n| 1 | Control | 0=open, 1=stop, 2=close |\n| 2 | Target position | 0–100 (0=closed, 100=open, inverted) |\n| 3 | Reported position | 0–100 (same inversion) |\n| 5 | Motor direction | 0=forward, 1=back |\n| 12 | Motor fault | bool |\n| 13 | Battery | 0–100 |\n| 16 | Limits | up, down, up_delete, down_delete, remove_top_bottom |\n| 20 | Click control | up, down |\n\n## Additional information\n\nCloses #3118\n\nBoth models are removed from their v1 quirks, so existing users move to the v2 quirk and gain the battery, direction, fault, click and limit entities.\n\nAll translation keys are existing ones except `click_up` and `click_down`, which are new and will need adding to Home Assistant's ZHA string",
+      "at": "2026-12-10T04:03:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "3783ea75eb2ad6d801a55025ccdb0af18f138cb938c72731d125493c317d9271": {
+      "itemId": "PR_kwDOCWxUHM7JDk2b",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4817#issuecomment-7574511546",
+      "text": "Apologies, I tested a wrong version, here's the actual diagnostics. [zha-4d6b488d3d0c48c453c6b4b2c7ce8f9c-_TZE200_68nvbio9 TS0601-b1b4c46b9408a40408401aceb029dc9b(1).json](https://github.com/user-attachments/files/36136568/zha-4d6b488d3d0c48c453c6b4b2c7ce8f9c-_TZE200_68nvbio9.TS0601-b1b4c46b9408a40408401aceb029dc9b.1.json)\r\n\r\nWhat is outstanding now?",
+      "at": "2026-12-10T03:59:27Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "57f6992ef2f8d76b17b51468729d0fcf8f679ebae1768a43d3178a9bb9ee5e2f": {
+      "itemId": "PR_kwDOCWxUHM7JDk2b",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4817#issuecomment-7574586820",
+      "text": "Thanks, this dump is from this PR's quirk and matches the branch at a4ad53def2506af7a884ba36a40667dfd7fc5ab2: the `click_up` / `click_down` buttons, the diagnostic \"Fault alarm\" binary sensor on DP12 (reading no fault), and the battery as 1 × built-in. Together with your test of the cover and buttons on the hardware, that covers this PR's file on a real `_TZE200_68nvbio9` (firmware 72).\n\nNothing on the code side is outstanding: tests and CI pass, and the review found nothing that has to change. What's left is a maintainer decision. Three other open PRs also register `_TZE200_68nvbio9` (zigpy/zha-device-handlers#5176, zigpy/zha-device-handlers#3114 and zigpy/zha-device-handlers#2404, which also covers `_TZE200_pw7mji0l`), and a maintainer has to pick which one lands before this can be approved and merged. Your hardware result is useful input for that decision.\n\n<details><summary>Verified (3 checks)</summary>\n\n- The dump's quirk is the v2 `TuyaQuirkBuilder` quirk for `_TZE200_68nvbio9 / TS0601`. Its entities are the cover, the motor-direction select, seven config buttons (five limit buttons plus click up/down), the fault-alarm binary sensor, battery, LQI/RSSI and the firmware update entity, which is exactly what `zhaquirks/tuya/ts0601_cover.py` at the PR head defines. The power cluster reports `battery_size` 1 (built-in) and `battery_quantity` 1.\n- Its `original_signature` is the same as in the earlier dump, which matches ZHA's existing [tze200-68nvbio9-ts0601-0x00000048.json](https://github.com/zigpy/zha/blob/dev/tests/data/devices/tze200-68nvbio9-ts0601-0x00000048.json) sna",
+      "at": "2026-12-10T04:03:20Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABRWBujw:636303ed65931a96e174919b798143f14e054cafc0eeff6815bb92ce87f71402": {
+      "itemId": "PR_kwDOOG-yEs8AAAABRWBujw",
+      "url": "https://github.com/zigpy/ziggurat/pull/155",
+      "text": "Support multiple PHYs\nThis PR aims to provide a base for https://github.com/zigpy/ziggurat/pull/91 and gives Ziggurat the ability to use multiple PHYs. For now, there will still be one primary PHY (the 802.15.4 radio) and any number of secondary PHYs. In this implementation secondary PHYs pass around NWK frames the same way the 802.15.4 radio PHY does, post-encryption. An earlier implementation (aa26369b474b1b8e9a08705a1a33e2051ec5f33d) passed NWK frames around pre-encryption to but this would require the secondary PHY to deal with frame counters.\n\nUnicasts go out on the best available PHY per retry attempt. Broadcasts are emitted on all PHYs concurrently.\nnew feature",
+      "at": "2026-12-10T01:39:37Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "a2669e7288de29c301a8268d42659f00044d961f192b183e895cdab5c0c6e655": {
+      "itemId": "PR_kwDOOG-yEs8AAAABRWBujw",
+      "url": "https://github.com/zigpy/ziggurat/commit/014a4c9ab328380630c57eb4e7489d866a89b974",
+      "text": "\"014a4c9ab328380630c57eb4e7489d866a89b974\"",
+      "at": "2026-12-10T01:39:37Z",
+      "kind": "head_changed",
       "excerpted": false
     }
   },
   "items": {
-    "I_kwDOCWxUHM6vQ30w": {
-      "id": "I_kwDOCWxUHM6vQ30w",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 3973,
-      "type": "issue",
-      "title": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
+    "PR_kwDOLeEdzc8AAAABVoZrrw": {
+      "id": "PR_kwDOLeEdzc8AAAABVoZrrw",
+      "repo": "zigpy/zha",
+      "number": 1140,
+      "type": "pr",
+      "title": "Keep the cached lock state when Home Assistant restores \"unavailable\"",
+      "url": "https://github.com/zigpy/zha/pull/1140",
       "status": "open",
-      "createdAt": "2025-03-22T15:02:22Z",
-      "updatedAt": "2026-12-10T00:21:46Z",
+      "createdAt": "2026-12-10T03:02:53Z",
+      "updatedAt": "2026-12-10T03:06:49Z",
       "labels": [
-        "device support request",
-        "stale"
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
       ],
-      "author": "jsnieuwenhuis",
+      "author": "zigpy-review-bot",
       "bot": false,
-      "links": []
+      "links": [
+        "https://github.com/home-assistant/core/issues/121646",
+        "https://github.com/zigpy/zha/issues/1139"
+      ],
+      "head": "0e2a2bddc5ff65d32362c1a167c80bd2bc06a45a",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABm-38QQ": {
+      "id": "I_kwDOLeEdzc8AAAABm-38QQ",
+      "repo": "zigpy/zha",
+      "number": 1139,
+      "type": "issue",
+      "title": "A lock that was unavailable before a Home Assistant restart comes back unlocked",
+      "url": "https://github.com/zigpy/zha/issues/1139",
+      "status": "open",
+      "createdAt": "2026-12-10T03:02:38Z",
+      "updatedAt": "2026-12-10T03:02:55Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/121646"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABVp3ATw": {
+      "id": "PR_kwDOCWxUHM8AAAABVp3ATw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5964,
+      "type": "pr",
+      "title": "Apply the Innr SP 240 quirk to the SP 244 and OSP 240",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5964",
+      "status": "open",
+      "createdAt": "2026-12-10T05:22:57Z",
+      "updatedAt": "2026-12-10T05:32:23Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: new variant",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-ota/issues/329",
+        "https://github.com/zigpy/zha-device-handlers/issues/5452",
+        "https://github.com/zigpy/zha-device-handlers/issues/3896",
+        "https://github.com/zigpy/zha-device-handlers/issues/5963",
+        "https://github.com/zigpy/zigpy-ota/issues/305",
+        "https://github.com/zigpy/zigpy-ota/issues/312",
+        "https://github.com/zigpy/zigpy-ota/issues/356",
+        "https://github.com/zigpy/zigpy-ota/issues/358",
+        "https://github.com/zigpy/zigpy-ota/issues/313",
+        "https://github.com/zigpy/zigpy-ota/issues/360"
+      ],
+      "head": "47bd7dea9810b4a5877275a1440a8ee29dae16d9",
+      "draft": true
+    },
+    "I_kwDOCWxUHM8AAAABnAjmUA": {
+      "id": "I_kwDOCWxUHM8AAAABnAjmUA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5963,
+      "type": "issue",
+      "title": "Innr SP 244 and OSP 240: apply the SP 240 quirk so ZHA stays within their eight reporting slots",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5963",
+      "status": "open",
+      "createdAt": "2026-12-10T05:17:08Z",
+      "updatedAt": "2026-12-10T05:36:23Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: PR open"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-ota/issues/329",
+        "https://github.com/zigpy/zha-device-handlers/issues/5452",
+        "https://github.com/zigpy/zha-device-handlers/issues/5280",
+        "https://github.com/zigpy/zha/issues/1015",
+        "https://github.com/zigpy/zha/issues/986",
+        "https://github.com/zigpy/zha-device-handlers/issues/5128",
+        "https://github.com/zigpy/zha-device-handlers/issues/5171",
+        "https://github.com/zigpy/zha/issues/1031",
+        "https://github.com/zigpy/zigpy/issues/1974",
+        "https://github.com/zigpy/backlog/issues/89",
+        "https://github.com/zigpy/zha/issues/941",
+        "https://github.com/zigpy/zha/issues/113",
+        "https://github.com/zigpy/zha-device-handlers/issues/5697"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABafbG0Q": {
+      "id": "I_kwDOLeEdzc8AAAABafbG0Q",
+      "repo": "zigpy/zha",
+      "number": 986,
+      "type": "issue",
+      "title": "Let quirks opt clusters and attributes out of binding and reporting configuration",
+      "url": "https://github.com/zigpy/zha/issues/986",
+      "status": "open",
+      "createdAt": "2026-10-28T04:41:29Z",
+      "updatedAt": "2026-12-10T05:53:05Z",
+      "labels": [
+        "quirks"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5452",
+        "https://github.com/zigpy/zha/issues/781",
+        "https://github.com/zigpy/zha/issues/783",
+        "https://github.com/zigpy/zha/issues/348",
+        "https://github.com/zigpy/zha-device-handlers/issues/5280",
+        "https://github.com/zigpy/zigpy-ota/issues/329",
+        "https://github.com/zigpy/zha-device-handlers/issues/5963",
+        "https://github.com/zigpy/zha-device-handlers/issues/5964"
+      ]
+    },
+    "PR_kwDOCWxUHM7JDk2b": {
+      "id": "PR_kwDOCWxUHM7JDk2b",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4817,
+      "type": "pr",
+      "title": "Add Zemismart ZM25EL cover motor (_TZE200_68nvbio9, _TZE200_pw7mji0l)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4817",
+      "status": "open",
+      "createdAt": "2026-03-09T12:15:52Z",
+      "updatedAt": "2026-12-10T04:03:20Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk",
+        "smash"
+      ],
+      "author": "petruknw",
+      "bot": false,
+      "links": [],
+      "head": "a4ad53def2506af7a884ba36a40667dfd7fc5ab2",
+      "draft": false
+    },
+    "PR_kwDOOG-yEs8AAAABRWBujw": {
+      "id": "PR_kwDOOG-yEs8AAAABRWBujw",
+      "repo": "zigpy/ziggurat",
+      "number": 155,
+      "type": "pr",
+      "title": "Support multiple PHYs",
+      "url": "https://github.com/zigpy/ziggurat/pull/155",
+      "status": "open",
+      "createdAt": "2026-11-23T18:29:41Z",
+      "updatedAt": "2026-12-10T01:39:37Z",
+      "labels": [
+        "new feature"
+      ],
+      "author": "puddly",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/pull/91"
+      ],
+      "head": "014a4c9ab328380630c57eb4e7489d866a89b974",
+      "draft": false
     }
   }
 }
