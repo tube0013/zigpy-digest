@@ -34,6 +34,13 @@ are disabled. If enabling HA core, collection is restricted to labeled ZHA items
 it does not enumerate all comments or PRs across core. The configured ZHA paths
 identify relevant context but are not an independent path-only discovery source.
 
+Discover shows new PRs, merges, new issues and releases. Intermediate item changes
+are shown in browser-local Following; explicit requests have their own queue.
+
+Raw history uses a configurable 30-day retention policy; terminal items keep compact
+identity records and published summaries/citations stay in archives. See
+[retention](docs/retention.md).
+
 Following, read state and saved filters use browser storage. Export/import moves
 preferences manually. Preferences never enter this repository and do not sync.
 

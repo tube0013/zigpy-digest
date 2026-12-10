@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { lock, readState, saveState, stateDir, atomic } from "../lib/state.js";
 import { validateAcknowledgment } from "../lib/publication.js";
+import { compactState, retentionSchema } from "../lib/retention.js";
 const unlock = lock();
 try {
   const runId = process.argv[2];
@@ -48,13 +49,19 @@ try {
       edition: staged.edition,
       commit: sha,
     };
-    saveState(s);
   }
+  const policy = retentionSchema.parse(
+    JSON.parse(readFileSync("config/retention.json", "utf8")),
+  );
+  const retention = compactState(s, policy);
+  saveState(s);
+  atomic(`${stateDir}/last-retention.json`, retention);
   atomic(`${stateDir}/last-deployment.json`, {
+    ...staged,
+    publicationGeneratedAt: staged.at,
     at: new Date().toISOString(),
     sha,
     runId,
-    ...staged,
   });
   console.log("Successful deployment acknowledged.");
 } finally {

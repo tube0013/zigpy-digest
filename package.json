@@ -16,7 +16,8 @@
     "publish:data": "node --import tsx scripts/publish.ts",
     "ack:publication": "node --import tsx scripts/ack.ts",
     "preview": "astro preview",
-    "workflow": "node --import tsx scripts/workflow.ts"
+    "workflow": "node --import tsx scripts/workflow.ts",
+    "retention": "node --import tsx scripts/retention.ts"
   },
   "dependencies": {
     "astro": "^7.2.9",

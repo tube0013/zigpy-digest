@@ -1,3 +1,4 @@
+import { isDiscoverSummary } from "../../lib/discovery";
 import { readFileSync, readdirSync } from "node:fs";
 const escape = (s: string) =>
   s.replace(
@@ -17,12 +18,19 @@ export function GET() {
     .sort()
     .reverse()
     .slice(0, 100)
-    .map((f) => JSON.parse(readFileSync(`data/editions/${f}`, "utf8")));
+    .map((f) => JSON.parse(readFileSync(`data/editions/${f}`, "utf8")))
+    .map((e) => ({
+      ...e,
+      summaries: e.summaries.filter((s: any) =>
+        isDiscoverSummary(s, e.items || {}, e.evidence),
+      ),
+    }))
+    .filter((e) => e.summaries.length > 0);
   const origin = "https://tube0013.github.io/zigpy-digest";
   const entries = editions
     .map(
       (e) =>
-        `<entry><id>${origin}/archive/${e.id}/</id><title>Zigpy Digest · ${e.generatedAt}</title><updated>${e.generatedAt}</updated><link href="${origin}/archive/${e.id}/"/><summary>${escape(e.overview)}</summary><content type="text">${escape(e.summaries.map((s: any) => [s.context.text, s.changed.text, s.why.text, ...[...s.context.evidenceIds, ...s.changed.evidenceIds, ...s.why.evidenceIds].map((id) => e.evidence[id].url)].join("\n")).join("\n\n"))}</content></entry>`,
+        `<entry><id>${origin}/archive/${e.id}/</id><title>Zigpy Digest · ${e.generatedAt}</title><updated>${e.generatedAt}</updated><link href="${origin}/archive/${e.id}/"/><summary>${escape(e.summaries.map((s: any) => s.context.text).join(" "))}</summary><content type="text">${escape(e.summaries.map((s: any) => [s.context.text, s.changed.text, s.why.text, ...[...s.context.evidenceIds, ...s.changed.evidenceIds, ...s.why.evidenceIds].map((id) => e.evidence[id].url)].join("\n")).join("\n\n"))}</content></entry>`,
     )
     .join("");
   return new Response(

@@ -87,5 +87,6 @@ Discussion answer edits are detected on discussion scan; inactive replies can la
 until weekly reconciliation. Full historical backfill and path-only HA discovery
 are outside this initial implementation. The initial full discussion scan may
 exceed normal six-hour-run duration; steady runs only scan recent threads plus
-weekly reconciliation. JSON state grows over time: monitor disk usage and archive
-only with a schema-aware migration; do not discard unpublished observations.
+weekly reconciliation. Raw history is pruned through the configured retention policy only after deployment
+acknowledgment. Identity/dedup metadata and editions remain; monitor their smaller
+long-term growth. Do not discard unpublished observations. See retention.md.

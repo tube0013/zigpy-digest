@@ -1,16 +1,14 @@
 ---
+import Discover from "../components/Discover.astro";
 import rawActivity from "../../data/activity.json";
 import type { publicData } from "../../lib/publication";
 const activity = rawActivity as unknown as ReturnType<typeof publicData>;
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import "../styles/site.css";
 const latest = existsSync("data/latest.json")
   ? JSON.parse(readFileSync("data/latest.json", "utf8"))
   : null;
-const editions = readdirSync("data/editions")
-  .filter((f) => f.endsWith(".json"))
-  .sort()
-  .reverse();
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const repos = activity.items
   .map((i) => i.repo)
@@ -70,25 +68,18 @@ const lastSuccess = missing.length
           </span>
         </a>
         <nav aria-label="Main">
-          <a href="#briefing">Briefing</a>
-          <a href="#activity">Activity</a>
+          <a href="#briefing">Discover</a>
+          <a href="#activity">All activity</a>
           <a href={`${base}/archive/`}>Archive</a>
           <a href={`${base}/feed.xml`}>Feed</a>
         </nav>
       </header>
       <main>
-        <section class="intro">
+        <section class="intro digest-intro">
           <div>
             <p class="eyebrow">THE ZIGPY ECOSYSTEM · EVERY SIX HOURS</p>
-            <h1>
-              Keep up.
-              <br />
-              <span>Find your next contribution.</span>
-            </h1>
-            <p class="lede">
-              Meaningful developments, open questions, and the evidence behind
-              them.
-            </p>
+            <h1>Zigpy activity</h1>
+            <p class="lede">Discover new work. Track what you follow.</p>
           </div>
           <aside class="update">
             <span class="eyebrow">COLLECTION STATUS</span>
@@ -155,125 +146,63 @@ const lastSuccess = missing.length
             contains a particular merge.
           </p>
         </details>
+        <div
+          class="experience-switch"
+          role="group"
+          aria-label="Digest experience"
+        >
+          <button data-experience="discover" aria-pressed="true">
+            Discover
+          </button>
+          <button data-experience="following" aria-pressed="false">
+            Following <span id="following-count"></span>
+          </button>
+          <button data-experience="input" aria-pressed="false">
+            Input requested
+          </button>
+          <button data-experience="all" aria-pressed="false">
+            All activity
+          </button>
+        </div>
         <section id="briefing">
           <div class="section-head">
             <div>
-              <p class="eyebrow">THE BRIEFING</p>
-              <h2>What matters now</h2>
+              <p class="eyebrow">THE LAST 24 HOURS</p>
+              <h2>Discover</h2>
             </div>
-            <a href={`${base}/archive/`}>{editions.length} editions</a>
+            <a href={`${base}/archive/`}>Briefing archive</a>
           </div>
-          {latest ? (
-            <>
-              <p class="edition-meta">
-                AI-written ·{" "}
-                <time datetime={latest.generatedAt}>{latest.generatedAt}</time>{" "}
-                ·{" "}
-                <a href={`${base}/archive/${latest.id}/`}>Permanent edition</a>
-              </p>
-              <p class="overview">{latest.overview}</p>
-              {activity.throughSequence > latest.throughSequence && (
-                <p class="notice">
-                  Newer factual activity has been collected since this AI
-                  briefing. It has not yet been reviewed for the briefing.
-                </p>
-              )}
-              <div class="brief-grid">
-                {latest.summaries.map((s: any) => (
-                  <article class="brief-card">
-                    <p class="eyebrow">
-                      {s.itemIds
-                        .map((id: string) => {
-                          const i = activity.items.find((i) => i.id === id);
-                          return i ? `${i.repo} #${i.number}` : id;
-                        })
-                        .join(" · ")}
-                    </p>
-                    <h3>
-                      {s.itemIds
-                        .map(
-                          (id: string) =>
-                            activity.items.find((i) => i.id === id)?.title,
-                        )
-                        .join(" / ")}
-                    </h3>
-                    {s.itemIds.map((id: string) => {
-                      const i = activity.items.find((i) => i.id === id);
-                      return (
-                        i && (
-                          <p class="edition-meta">
-                            {i.type} · {i.status}
-                            {i.draft ? " · draft" : ""} · Updated{" "}
-                            <time datetime={i.updatedAt}>{i.updatedAt}</time>
-                          </p>
-                        )
-                      );
-                    })}
-                    {["context", "changed", "why"].map((field) => (
-                      <p>
-                        <strong>
-                          {field === "context"
-                            ? "Context"
-                            : field === "changed"
-                              ? "What changed"
-                              : "Why it matters"}
-                          .
-                        </strong>{" "}
-                        {s[field].text}{" "}
-                        <span class="citations">
-                          {s[field].evidenceIds.map((id: string, n: number) => (
-                            <a
-                              href={latest.evidence[id].url}
-                              aria-label={`Source ${n + 1} for ${field}`}
-                            >
-                              [{n + 1}]
-                            </a>
-                          ))}
-                        </span>
-                      </p>
-                    ))}
-                    {s.request && (
-                      <div class="request">
-                        <strong>Input requested</strong>
-                        <p>
-                          {s.request.text}{" "}
-                          <a href={latest.evidence[s.request.evidenceId].url}>
-                            Read the request
-                          </a>
-                        </p>
-                        <blockquote>{s.request.quote}</blockquote>
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-              {latest.summaries.length === 0 && (
-                <p class="empty">
-                  No material changes selected for this edition. All collected
-                  activity remains below.
-                </p>
-              )}
-            </>
-          ) : (
-            <p class="empty">
-              The first AI briefing is being prepared. The activity list below
-              is factual collector output.
-            </p>
-          )}
+          <p class="muted">
+            New pull requests, merges, releases and issue reports. Follow
+            anything interesting to see its ongoing change summaries.
+          </p>
+          <div id="discover-results">
+            <Discover activity={activity} />
+          </div>
+          <noscript>
+            Enable JavaScript to follow items and view personal change
+            summaries.
+          </noscript>
         </section>
-        <section id="activity">
+        <section id="activity" hidden>
           <div class="section-head">
             <div>
               <p class="eyebrow">THE COMPLETE RECORD</p>
-              <h2>Activity explorer</h2>
+              <h2 id="activity-heading">Activity explorer</h2>
             </div>
             <span id="count" role="status" aria-live="polite"></span>
           </div>
           <p class="muted">
             Factual activity, including bot updates. Older open work forms a
-            baseline and is not announced as new.
+            baseline and is not announced as new. Raw activity is retained for
+            30 days; published summaries and source links remain in the archive.
           </p>
-          <div class="views" role="group" aria-label="Activity views">
+          <div
+            class="views"
+            role="group"
+            aria-label="Activity views"
+            id="activity-views"
+          >
             {[
               ["all", "All activity"],
               ["24h", "Last 24 hours"],

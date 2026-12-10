@@ -1,15 +1,20 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { lock, readState, atomic, stateDir } from "../lib/state.js";
 import {
   publicData,
   validatePlan,
   selectedEvidence,
 } from "../lib/publication.js";
+import { summaryHistory } from "../lib/discovery.js";
+import { retentionSchema } from "../lib/retention.js";
 const unlock = lock();
 try {
   const s = readState();
   const factual = process.argv.includes("--factual");
-  const data: any = publicData(s);
+  const policy = retentionSchema.parse(
+    JSON.parse(readFileSync("config/retention.json", "utf8")),
+  );
+  const data: any = publicData(s, policy);
   const index: Record<string, any> = existsSync("data/summaries.json")
     ? JSON.parse(readFileSync("data/summaries.json", "utf8"))
     : {};
@@ -37,7 +42,14 @@ try {
       for (const id of entry.itemIds)
         index[id] = {
           summary: entry,
-          evidence,
+          evidence: Object.fromEntries(
+            [
+              ...entry.context.evidenceIds,
+              ...entry.changed.evidenceIds,
+              ...entry.why.evidenceIds,
+              ...(entry.request ? [entry.request.evidenceId] : []),
+            ].map((ref) => [ref, evidence[ref]]),
+          ),
           generatedAt: data.generatedAt,
           throughSequence: s.sequence,
         };
@@ -46,6 +58,13 @@ try {
     atomic("data/latest.json", result);
   }
   data.summaries = index;
+  data.summaryHistory = summaryHistory(
+    readdirSync("data/editions")
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(`data/editions/${f}`, "utf8"))),
+    Date.parse(data.generatedAt),
+    policy.liveActivityDays,
+  );
   atomic("data/activity.json", data);
   atomic(`${stateDir}/staged-publication.json`, {
     throughSequence: s.sequence,

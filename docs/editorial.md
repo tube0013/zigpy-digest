@@ -73,3 +73,35 @@ When an item has newer activity, a prior request is labeled as a previous explic
 request requiring a current-source check. Review any affected prior requests so
 resolved requests are removed in a replacement summary. Evidence excerpts, not
 full raw issue bodies, are included in archives.
+
+## Discovery and Following policy (current)
+
+The homepage and Atom feed are **Discover**: new PRs, PR merges, new issues and
+releases. Do not put intermediate changes to existing PRs/issues in Discover.
+Keep new-issue reports short and qualified. Device-support requests are grouped by
+repository in a collapsed list. Discussions remain collectible and followable but
+are not part of default discovery. Dependency churn remains in All activity.
+
+Every new plan summary has `audience`: `discover`, `following`, or `input`.
+Discover summaries must cite an actual pending opening/merge/release event in
+`changed.evidenceIds`; the validator rejects intermediate-only discovery claims.
+An `input` summary requires an exact, unresolved source request in `request`.
+Use `following` for substantive updates to existing work. Generate these per-item
+updates even though browser bookmarks are unknown to the Mini; each browser shows
+only the updates for its own followed items. Do not infer or upload preferences.
+A fresh comment reporting test results can merit a Following update without being
+news for everyone. Skip routine bot chatter and unchanged content. Read prior
+summaries for context and replace summaries only for material new evidence.
+
+Keep each field to one or two short sentences. The overview must describe only
+Discover developments; if there are only Following updates, say that briefly
+without turning those updates into general news. A Following-only edition remains
+in the archive, but is excluded from the public discovery feed. The homepage
+surfaces new-work milestones across the last 24 hours, so a quiet six-hour edition
+does not erase earlier discovery items. The complete retained activity is one tab
+away. Archived editions retain their original claims and timestamps.
+
+Cover each non-routine new-PR, merge, and release candidate with concise context;
+existing-work updates belong in Following even if they are technically interesting.
+Following shows all unread item summaries within the live retention window, not
+only the latest six-hour update. Older summaries remain in the archive.

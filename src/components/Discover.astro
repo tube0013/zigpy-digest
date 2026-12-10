@@ -1,0 +1,108 @@
+---
+import {
+  discoveryEntries,
+  discoveryLabels,
+  type DiscoveryKind,
+} from "../../lib/discovery";
+const { activity } = Astro.props;
+const entries = discoveryEntries(activity);
+const kinds: DiscoveryKind[] = [
+  "pr-new",
+  "pr-merged",
+  "release",
+  "issue",
+  "device",
+];
+---
+
+{entries.length === 0 && (
+  <p class="empty">
+    No new work, merges or releases collected in the last 24 hours. Use All
+    activity to explore older work.
+  </p>
+)}
+{kinds.map((kind) => {
+  const rows = entries.filter((e) => e.kind === kind);
+  return (
+    rows.length > 0 &&
+    (kind === "device" ? (
+      <details class="discovery-group">
+        <summary>
+          {discoveryLabels[kind]} · {rows.length}
+        </summary>
+        {[...new Set(rows.map((r) => r.item.repo))].map((repo) => (
+          <div>
+            <h3>{repo}</h3>
+            <ul>
+              {rows
+                .filter((r) => r.item.repo === repo)
+                .map(({ item, event }) => (
+                  <li>
+                    <a href={item.url}>
+                      #{item.number} {item.title}
+                    </a>{" "}
+                    · <time datetime={event.at}>{event.at}</time>{" "}
+                    <button data-follow={item.id} aria-pressed="false">
+                      Follow
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </details>
+    ) : (
+      <div class="discovery-group">
+        <h3>
+          {discoveryLabels[kind]} <span class="muted">{rows.length}</span>
+        </h3>
+        {rows.map(({ item, event }) => {
+          const summary = activity.summaries?.[item.id];
+          return (
+            <article class="discovery-card">
+              <div>
+                <p class="eyebrow">
+                  {item.repo} #{item.number} · {item.status}
+                  {item.draft ? " · draft" : ""}
+                </p>
+                <h3>
+                  <a href={item.url}>{item.title}</a>
+                </h3>
+                {summary && (
+                  <p>
+                    {summary.summary.context.text}{" "}
+                    {summary.summary.context.evidenceIds.map(
+                      (id: string, n: number) => (
+                        <a
+                          href={summary.evidence[id].url}
+                          aria-label={`Context source ${n + 1}`}
+                        >
+                          [{n + 1}]
+                        </a>
+                      ),
+                    )}
+                  </p>
+                )}
+                <p class="muted">
+                  <time datetime={event.at}>{event.at}</time> ·{" "}
+                  <a href={event.url}>
+                    {kind === "pr-merged"
+                      ? "Merge evidence"
+                      : kind === "pr-new"
+                        ? "Opened"
+                        : kind === "release"
+                          ? "Release"
+                          : "Issue report"}
+                  </a>
+                </p>
+              </div>
+              <button data-follow={item.id} aria-pressed="false">
+                Follow
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    ))
+  );
+})}

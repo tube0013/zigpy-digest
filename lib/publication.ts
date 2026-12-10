@@ -1,4 +1,6 @@
+import { isDiscoverSummary } from "./discovery.js";
 import { z } from "zod";
+import { defaultRetention, type Retention } from "./retention.js";
 import { hash, type State } from "./state.js";
 const claim = z
   .object({
@@ -16,6 +18,9 @@ export const planSchema = z
         z
           .object({
             itemIds: z.array(z.string()).min(1),
+            audience: z
+              .enum(["discover", "following", "input"])
+              .default("discover"),
             context: claim,
             changed: claim,
             why: claim,
@@ -30,7 +35,7 @@ export const planSchema = z
           })
           .strict(),
       )
-      .max(30),
+      .max(200),
   })
   .strict();
 export type Plan = z.infer<typeof planSchema>;
@@ -109,6 +114,15 @@ export function validatePlan(raw: unknown, s: State) {
       )
         throw new Error("Request needs explicit wording or label");
     }
+    if (
+      entry.audience === "discover" &&
+      !isDiscoverSummary(entry, s.items, b.evidence)
+    )
+      throw new Error(
+        "Discovery summaries must cite an opening, merge, or release; intermediate changes belong in Following",
+      );
+    if (entry.audience === "input" && !entry.request)
+      throw new Error("Input queue summaries need a grounded explicit request");
     if (entry.itemIds.length > 1) {
       for (const id of entry.itemIds) {
         const item = s.items[id];
@@ -126,14 +140,29 @@ export function validatePlan(raw: unknown, s: State) {
   }
   return { plan, b };
 }
-export function publicData(s: State) {
+export function publicData(
+  s: State,
+  policy: Retention = defaultRetention,
+  now = new Date().toISOString(),
+) {
+  const retainedFrom = new Date(
+    Date.parse(now) - policy.liveActivityDays * 86400000,
+  ).toISOString();
   return {
     version: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    retainedFrom,
+    retention: policy,
     throughSequence: s.sequence,
     coverage: s.coverage,
-    items: Object.values(s.items).map(({ body, ...i }) => i),
+    items: Object.values(s.items).map(({ body, bodyHash, ...i }) => i),
     events: Object.values(s.events)
+      .filter(
+        (e) =>
+          e.sequence > s.publication.sequence ||
+          e.at >= retainedFrom ||
+          e.observedAt >= retainedFrom,
+      )
       .map(({ previous, ...e }) => ({ ...e, text: e.text.slice(0, 1600) }))
       .sort((a, b) => b.sequence - a.sequence),
   };

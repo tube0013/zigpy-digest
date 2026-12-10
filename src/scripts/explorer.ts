@@ -1,3 +1,11 @@
+import {
+  discoveryEntries,
+  inputRequestLabels,
+  unreadSummaries,
+  itemReadSequence,
+  discoveryLabels,
+  type DiscoveryKind,
+} from "../../lib/discovery";
 const { activity } = JSON.parse(
   document.getElementById("digest-data")!.textContent!,
 );
@@ -47,6 +55,7 @@ function save() {
   }
 }
 const fields = ["search", "repo", "type", "status"];
+let experience = prefs.filters.experience || "discover";
 let view = prefs.filters.view || "all",
   limit = 60;
 for (const id of fields)
@@ -76,7 +85,140 @@ for (const [id, v] of Object.entries(activity.summaries || {}) as [
       throughSequence: v.throughSequence,
     });
 }
+function toggleFollow(id: string) {
+  prefs.following = prefs.following.includes(id)
+    ? prefs.following.filter((x) => x !== id)
+    : [...prefs.following, id];
+  save();
+  render();
+}
+function followButton(id: string) {
+  const b = el(
+    "button",
+    prefs.following.includes(id) ? "Following" : "Follow",
+  ) as HTMLButtonElement;
+  b.setAttribute("aria-pressed", String(prefs.following.includes(id)));
+  b.onclick = () => toggleFollow(id);
+  return b;
+}
+function renderDiscover() {
+  const root = document.getElementById("discover-results")!;
+  root.replaceChildren();
+  const entries = discoveryEntries(activity);
+  const kinds: DiscoveryKind[] = [
+    "pr-new",
+    "pr-merged",
+    "release",
+    "issue",
+    "device",
+  ];
+  if (!entries.length)
+    root.append(
+      el(
+        "p",
+        "No new work, merges or releases collected in the last 24 hours. Use All activity to explore older work.",
+        "empty",
+      ),
+    );
+  for (const kind of kinds) {
+    const rows = entries.filter((r) => r.kind === kind);
+    if (!rows.length) continue;
+    const group = el(
+      kind === "device" ? "details" : "div",
+      undefined,
+      "discovery-group",
+    );
+    group.append(
+      el(
+        kind === "device" ? "summary" : "h3",
+        `${discoveryLabels[kind]} · ${rows.length}`,
+      ),
+    );
+    if (kind === "device")
+      rows.sort(
+        (a, b) =>
+          a.item.repo.localeCompare(b.item.repo) ||
+          b.event.at.localeCompare(a.event.at),
+      );
+    let lastRepo = "";
+    for (const { item, event } of rows) {
+      if (kind === "device" && lastRepo !== item.repo) {
+        group.append(el("h4", item.repo));
+        lastRepo = item.repo;
+      }
+      const card = el("article", undefined, "discovery-card");
+      const body = el("div");
+      body.append(
+        el(
+          "p",
+          `${item.repo} #${item.number} · ${item.status}${item.draft ? " · draft" : ""}`,
+          "eyebrow",
+        ),
+      );
+      const h = el("h3");
+      h.append(link(item.title, item.url));
+      body.append(h);
+      const prior = activity.summaries?.[item.id];
+      if (prior) {
+        const p = el("p", prior.summary.context.text + " ");
+        for (const [n, id] of prior.summary.context.evidenceIds.entries())
+          p.append(
+            link(`[${n + 1}]`, prior.evidence[id].url),
+            document.createTextNode(" "),
+          );
+        body.append(p);
+      }
+      const meta = el(
+        "p",
+        `${new Date(event.at).toLocaleString()} · `,
+        "muted",
+      );
+      meta.append(
+        link(
+          kind === "pr-merged"
+            ? "Merge evidence"
+            : kind === "pr-new"
+              ? "Opened"
+              : kind === "release"
+                ? "Release"
+                : "Issue report",
+          event.url,
+        ),
+      );
+      body.append(meta);
+      card.append(body, followButton(item.id));
+      group.append(card);
+    }
+    root.append(group);
+  }
+}
 function render() {
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-experience]")
+    .forEach((b) =>
+      b.setAttribute(
+        "aria-pressed",
+        String(b.dataset.experience === experience),
+      ),
+    );
+  document.getElementById("briefing")!.hidden = experience !== "discover";
+  document.getElementById("activity")!.hidden = experience === "discover";
+  document.getElementById("following-count")!.textContent = String(
+    prefs.following.length,
+  );
+  document.getElementById("activity-views")!.hidden = experience !== "all";
+  document.getElementById("activity-heading")!.textContent =
+    experience === "following"
+      ? "Following"
+      : experience === "input"
+        ? "Input requested"
+        : "Activity explorer";
+  if (experience === "discover") {
+    renderDiscover();
+    return;
+  }
+  if (experience === "following") view = "following";
+  if (experience === "input") view = "input";
   const values = Object.fromEntries(
     fields.map((id) => [
       id,
@@ -105,7 +247,7 @@ function render() {
       (values.status && i.status !== values.status)
     )
       return false;
-    const max = Math.max(0, ...events.map((e: any) => e.sequence));
+    const max = itemReadSequence(events, activity.summaries?.[i.id]);
     if (
       search &&
       ![i.title, i.repo, String(i.number), ...events.map((e: any) => e.text)]
@@ -126,14 +268,7 @@ function render() {
           (e: any) => e.kind !== "new" && e.kind !== "release",
         );
       case "input":
-        return (
-          requests.has(i.id) ||
-          i.labels.some((l: string) =>
-            /^(help wanted|needs testing|needs information|needs logs|review requested)$/i.test(
-              l,
-            ),
-          )
-        );
+        return requests.has(i.id) || inputRequestLabels(i).length > 0;
       case "merged":
         return i.type === "pr" && i.status === "merged";
       case "release":
@@ -175,7 +310,7 @@ function render() {
             (e: any) => Date.parse(e.at) > Date.now() - 86400000,
           )
         : row.events;
-    const max = Math.max(0, ...events.map((e: any) => e.sequence));
+    const max = itemReadSequence(events, activity.summaries?.[i.id]);
     const card = el("article", undefined, "activity-card");
     const top = el("div", undefined, "item-top");
     top.append(
@@ -226,28 +361,65 @@ function render() {
       );
       card.append(r);
     }
+    if (!request && inputRequestLabels(i).length) {
+      const p = el(
+        "p",
+        "Request label: " + inputRequestLabels(i).join(", ") + " ",
+        "request",
+      );
+      p.append(link("Source label", i.url));
+      card.append(p);
+    }
     const prior = activity.summaries?.[i.id];
-    if (prior) {
+    if (prior && experience === "following") {
+      const history = activity.summaryHistory?.[i.id] || [prior];
+      const updates = unreadSummaries(history, prefs.read[i.id] || 0);
       card.append(
         el(
           "p",
-          `Last AI summary (${new Date(prior.generatedAt).toLocaleString()}): ${prior.summary.changed.text}`,
+          updates.some((u: any) => u.throughSequence > (prefs.read[i.id] || 0))
+            ? "Changes since you last read"
+            : "Latest change summary",
+          "eyebrow",
         ),
       );
+      const older = el("details");
+      older.append(
+        el(
+          "summary",
+          `Earlier unread summaries (${Math.max(0, updates.length - 3)})`,
+        ),
+      );
+      updates.forEach((update: any, n: number) => {
+        const block = el("div", undefined, "following-update");
+        block.append(
+          el("p", new Date(update.generatedAt).toLocaleString(), "muted"),
+        );
+        for (const name of ["changed", "why"]) {
+          const claim = update.summary[name];
+          const p = el("p", claim.text + " ");
+          for (const [num, id] of claim.evidenceIds.entries())
+            p.append(
+              link(`[${num + 1}]`, update.evidence[id].url),
+              document.createTextNode(" "),
+            );
+          block.append(p);
+        }
+        if (n < 3) card.append(block);
+        else older.append(block);
+      });
+      if (updates.length > 3) card.append(older);
+      if (events.some((e: any) => e.sequence > prior.throughSequence))
+        card.append(
+          el(
+            "p",
+            "There is newer collected activity after this summary.",
+            "muted",
+          ),
+        );
     }
     const controls = el("div", undefined, "item-actions");
-    const follow = el(
-      "button",
-      prefs.following.includes(i.id) ? "Following" : "Follow",
-    ) as HTMLButtonElement;
-    follow.setAttribute("aria-pressed", String(prefs.following.includes(i.id)));
-    follow.onclick = () => {
-      prefs.following = prefs.following.includes(i.id)
-        ? prefs.following.filter((x) => x !== i.id)
-        : [...prefs.following, i.id];
-      save();
-      render();
-    };
+    const follow = followButton(i.id);
     const read = el(
       "button",
       max > (prefs.read[i.id] || 0) ? "Mark read" : "Mark unread",
@@ -285,12 +457,26 @@ function render() {
       card.append(details);
     } else
       card.append(
-        el("p", "Initial baseline · no recent activity collected.", "muted"),
+        el(
+          "p",
+          i.historyPrunedAt || i.compactedAt
+            ? "Older raw activity has been pruned. Published summaries remain in the briefing archive."
+            : "Initial baseline · no recent activity collected.",
+          "muted",
+        ),
       );
     root.append(card);
   }
   if (!rows.length)
-    root.append(el("p", "No items match these filters.", "empty"));
+    root.append(
+      el(
+        "p",
+        experience === "following" && prefs.following.length === 0
+          ? "Nothing followed in this browser yet. Choose Follow on Discover or All activity."
+          : "No items match these filters.",
+        "empty",
+      ),
+    );
   (document.getElementById("more") as HTMLButtonElement).hidden =
     rows.length <= limit;
 }
@@ -321,6 +507,7 @@ document.getElementById("save-filter")!.onclick = () => {
       (document.getElementById(id) as HTMLInputElement).value,
     ]),
     ["view", view],
+    ["experience", experience],
   ]);
   save();
   message("Filters saved in this browser.");
@@ -328,7 +515,12 @@ document.getElementById("save-filter")!.onclick = () => {
 document.getElementById("reset-filter")!.onclick = () => {
   for (const id of fields)
     (document.getElementById(id) as HTMLInputElement).value = "";
-  view = "all";
+  view =
+    experience === "following"
+      ? "following"
+      : experience === "input"
+        ? "input"
+        : "all";
   limit = 60;
   render();
 };
@@ -353,6 +545,7 @@ document.getElementById("import")!.addEventListener("change", async (e) => {
       (document.getElementById(id) as HTMLInputElement).value =
         prefs.filters[id] || "";
     view = prefs.filters.view || "all";
+    experience = prefs.filters.experience || "discover";
     render();
     message("Preferences imported.");
   } catch {
@@ -370,3 +563,32 @@ if (
 )
   document.getElementById("stale")!.hidden = false;
 render();
+
+document.querySelectorAll<HTMLButtonElement>("[data-experience]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      experience = b.dataset.experience!;
+      view =
+        experience === "following"
+          ? "following"
+          : experience === "input"
+            ? "input"
+            : "all";
+      limit = 60;
+      render();
+    }),
+);
+
+for (const [hash, mode] of [
+  ["#activity", "all"],
+  ["#briefing", "discover"],
+])
+  document
+    .querySelectorAll<HTMLAnchorElement>(`nav a[href$="${hash}"]`)
+    .forEach((a) =>
+      a.addEventListener("click", () => {
+        experience = mode;
+        view = "all";
+        render();
+      }),
+    );

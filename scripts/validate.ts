@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { z } from "zod";
+import { retentionSchema } from "../lib/retention.js";
 import { hash } from "../lib/state.js";
 import { planSchema } from "../lib/publication.js";
 const gh = z.string().regex(/^https:\/\/github\.com\//);
@@ -33,6 +34,8 @@ const data = z
     version: z.literal(1),
     generatedAt: z.iso.datetime(),
     throughSequence: z.number().int().nonnegative(),
+    retainedFrom: z.iso.datetime().optional(),
+    retention: retentionSchema.optional(),
     items: z.array(item),
     events: z.array(event),
     coverage: z.record(
@@ -94,5 +97,30 @@ if (existsSync("data/summaries.json")) {
       for (const ref of claim.evidenceIds)
         if (!v.evidence[ref] || !gh.safeParse(v.evidence[ref].url).success)
           throw new Error("Missing summary evidence");
+  }
+}
+
+const publicHistory = (data as any).summaryHistory || {};
+for (const [id, rows] of Object.entries(publicHistory) as [string, any[]][]) {
+  if (!ids.has(id) || !Array.isArray(rows))
+    throw new Error("Unknown Following history item");
+  for (const row of rows) {
+    planSchema.parse({
+      bundleHash: "history",
+      throughSequence: row.throughSequence,
+      overview: "",
+      summaries: [row.summary],
+    });
+    z.iso.datetime().parse(row.generatedAt);
+    if (!row.summary.itemIds.includes(id))
+      throw new Error("Following history item mismatch");
+    for (const claim of [
+      row.summary.context,
+      row.summary.changed,
+      row.summary.why,
+    ])
+      for (const ref of claim.evidenceIds)
+        if (!row.evidence[ref] || !gh.safeParse(row.evidence[ref].url).success)
+          throw new Error("Missing Following history evidence");
   }
 }

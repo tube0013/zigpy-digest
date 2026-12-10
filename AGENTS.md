@@ -25,7 +25,7 @@ branches from monitored repositories. Do not send messages to source authors.
    source checkpoints must remain unchanged. Surface any incomplete coverage.
 4. Run `npm run prepare:editorial`. Read `.local/state/editorial-bundle.json`
    as evidence, plus `data/latest.json`, relevant archived editions, and prior
-   summaries supplied by the preparation command. Read docs/editorial.md. Use
+   summaries supplied by the preparation command. Read docs/editorial.md, including the Discover/Following policy. Use
    Codex directly to write `.local/plan.json`; never call a separate model API.
 5. If the bundle has no unpublished events, preserve the latest briefing and use
    `npm run publish:data -- --factual` to refresh collection status without an empty
@@ -50,3 +50,8 @@ all collected evidence recoverable. Never invent a contribution opportunity.
 
 Do not change collection code or dependencies during a routine reporting run
 unless repairing a concrete failure; test such changes before publication.
+
+Retention is configured in `config/retention.json` and documented in
+`docs/retention.md`. Acknowledgment prunes only old acknowledged raw evidence and
+compacts cold terminal bodies. Keep identities, checkpoints, unpublished evidence,
+and published archives. Do not manually delete merged items or rewrite Git history.

@@ -79,3 +79,20 @@ and host paths live in `.local/host.json`. The app's saved notification policy i
 failure-only. No system-wide sandbox relaxation or permanent command allow rules
 were needed; temporary rule experiments were removed. A restart/login still
 requires verifying that Codex, the checkout, networking and keychain are available.
+
+## Quieter discovery and retention update
+
+- Default Discover now lists only 24-hour opening/merge/release/new-issue
+  milestones. Existing-work changes are absent from the default view and Atom
+  feed; browser-local Following displays them with citations. Device support
+  requests are collapsed. The full retained activity is available separately.
+- Browser check: followed old issue #3973 through All activity, saw its calibration
+  change summary only in Following, and verified the selected view survived reload.
+  The Input requested queue showed exact quoted requests or actual source labels.
+  Mobile document width matched the 390px viewport.
+- Added regression coverage for post-publication pruning, pending-evidence
+  protection, replay deduplication after pruning, compact-body rehydration,
+  reopenings, discovery classification and all unread Following summaries.
+- Configured 30-day raw history, terminal-body and live activity windows. Preview
+  found 828 cold bodies eligible for compaction, with no recent events eligible.
+  Archives, source citations, identities and checkpoints remain preserved.

@@ -104,3 +104,7 @@ Its receipt is `.local/state/scheduled-run.json`. This is evidence of local
 execution and successful publication, not a guarantee against future outages or
 authentication changes. Routine successful runs are muted with the app's
 failure-only notification policy.
+
+Current retention and data-size controls are described in retention.md. Preview
+with `npm run retention`; successful deployment acknowledgment performs compaction.
+Do not run broad cleanup against `.local` or delete identity/checkpoint records.

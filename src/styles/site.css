@@ -478,3 +478,86 @@ a,
 .activity-card {
   min-width: 0;
 }
+[hidden] {
+  display: none !important;
+}
+.experience-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+.discovery-group {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.discovery-group > h3,
+.discovery-group > summary {
+  color: var(--accent);
+  font-size: 1rem;
+  margin: 0 0 14px;
+}
+.discovery-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.discovery-card > div {
+  min-width: 0;
+}
+.discovery-card h3 {
+  margin: 6px 0;
+  font-size: 1.05rem;
+}
+.discovery-card p {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+.discovery-card .eyebrow {
+  font-size: 0.8rem;
+}
+.discovery-card > button {
+  flex-shrink: 0;
+}
+.discovery-group li {
+  margin: 12px 0;
+}
+@media (max-width: 600px) {
+  .discovery-card {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .discovery-card > button {
+    font-size: 0.875rem;
+  }
+}
+.digest-intro {
+  padding: 26px 0;
+  gap: 30px;
+}
+.digest-intro h1 {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+.digest-intro .lede {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+@media (max-width: 760px) {
+  .digest-intro {
+    gap: 10px;
+    padding: 20px 0;
+  }
+  .digest-intro .update {
+    padding-top: 12px;
+  }
+  .digest-intro .update .eyebrow {
+    display: none;
+  }
+  .digest-intro .update p {
+    margin: 6px 0;
+  }
+}

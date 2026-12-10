@@ -28,6 +28,9 @@ export type Item = {
   createdAt: string;
   updatedAt: string;
   body: string;
+  bodyHash?: string;
+  compactedAt?: string;
+  historyPrunedAt?: string;
   labels: string[];
   author: string;
   bot: boolean;
@@ -57,6 +60,7 @@ export type State = {
   version: 1;
   items: Record<string, Item>;
   events: Record<string, Event>;
+  seenEvents?: Record<string, number>;
   checkpoints: Record<string, string>;
   coverage: Record<string, Coverage>;
   reconciled: Record<string, string>;
@@ -120,7 +124,7 @@ export function record(
 ) {
   const digest = hash({ kind: e.kind, text: e.text, at: e.at, url: e.url });
   const id = hash([identity, digest]);
-  if (s.events[id]) return;
+  if (s.events[id] || s.seenEvents?.[id] !== undefined) return;
   s.events[id] = { ...e, id, hash: digest, sequence: ++s.sequence };
 }
 export function snapshot(
@@ -131,6 +135,7 @@ export function snapshot(
   baseline: boolean,
 ) {
   const prev = s.items[item.id];
+  if (prev?.historyPrunedAt) item.historyPrunedAt = prev.historyPrunedAt;
   s.items[item.id] = item;
   if (!prev) {
     if (item.createdAt >= since)
@@ -163,7 +168,10 @@ export function snapshot(
     "prerelease",
   ] as const;
   for (const key of keys)
-    if (hash(prev[key]) !== hash(item[key]))
+    if (
+      (key === "body" && prev.bodyHash ? prev.bodyHash : hash(prev[key])) !==
+      hash(item[key])
+    )
       record(
         s,
         {
@@ -190,9 +198,12 @@ export function snapshot(
           text: key === "body" ? item.body : JSON.stringify(item[key]),
           author: item.author,
           bot: item.bot,
-          previous: prev[key] ?? null,
+          previous:
+            key === "body" && prev.bodyHash
+              ? { hash: prev.bodyHash, compacted: true }
+              : (prev[key] ?? null),
         },
-        `${item.id}:${key}:${hash(prev[key])}`,
+        `${item.id}:${key}:${key === "body" && prev.bodyHash ? prev.bodyHash : hash(prev[key])}`,
       );
 }
 export async function source(
