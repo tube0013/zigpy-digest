@@ -1,0 +1,105 @@
+---
+import { readFileSync, readdirSync } from "node:fs";
+import "../../styles/site.css";
+export function getStaticPaths() {
+  return readdirSync("data/editions")
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => ({
+      params: { id: f.slice(0, -5) },
+      props: {
+        edition: JSON.parse(readFileSync(`data/editions/${f}`, "utf8")),
+      },
+    }));
+}
+const { edition: e } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{e.generatedAt} · Zigpy Digest</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a class="brand" href={`${base}/`}>
+          Zigpy Digest
+        </a>
+        <a href={`${base}/archive/`}>All editions</a>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ARCHIVED AI BRIEFING</p>
+          <h1>{e.generatedAt}</h1>
+          <p>{e.overview}</p>
+          <p class="muted">
+            Status and claims reflect the evidence at publication time.
+          </p>
+        </div>
+      </section>
+      <div class="brief-grid">
+        {e.summaries.map((s: any) => (
+          <article class="brief-card">
+            <p class="eyebrow">
+              {s.itemIds
+                .map((id: string) => {
+                  const ev = Object.values(e.evidence).find(
+                    (v: any) => v.itemId === id,
+                  ) as any;
+                  return ev?.url.replace("https://github.com/", "");
+                })
+                .join(" · ")}
+            </p>
+            <h3>
+              {s.itemIds
+                .map((id: string) => e.items?.[id]?.title || id)
+                .join(" / ")}
+            </h3>
+            {s.itemIds.map((id: string) => {
+              const i = e.items?.[id];
+              return (
+                i && (
+                  <p class="edition-meta">
+                    <a href={i.url}>
+                      {i.repo} #{i.number}
+                    </a>{" "}
+                    · {i.type} · {i.status} · Updated {i.updatedAt}
+                  </p>
+                )
+              );
+            })}
+            {["context", "changed", "why"].map((k) => (
+              <p>
+                <strong>
+                  {k === "changed"
+                    ? "What changed"
+                    : k === "why"
+                      ? "Why it matters"
+                      : "Context"}
+                  .
+                </strong>{" "}
+                {s[k].text}{" "}
+                {s[k].evidenceIds.map((id: string, n: number) => (
+                  <a href={e.evidence[id].url}>[{n + 1}] </a>
+                ))}
+              </p>
+            ))}
+            {s.request && (
+              <div class="request">
+                <strong>Input requested</strong>
+                <p>
+                  {s.request.text}{" "}
+                  <a href={e.evidence[s.request.evidenceId].url}>Source</a>
+                </p>
+                <blockquote>{s.request.quote}</blockquote>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

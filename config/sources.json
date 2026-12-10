@@ -1,0 +1,25 @@
+{
+  "bootstrapDays": 7,
+  "overlapMinutes": 60,
+  "reconcileHours": 168,
+  "repositories": [
+    { "name": "zigpy/zigpy", "enabled": true },
+    { "name": "zigpy/zha", "enabled": true },
+    { "name": "zigpy/zha-device-handlers", "enabled": true },
+    { "name": "zigpy/bellows", "enabled": true },
+    { "name": "zigpy/zigpy-znp", "enabled": true },
+    { "name": "zigpy/zigpy-deconz", "enabled": true },
+    { "name": "zigpy/zigpy-zigate", "enabled": true },
+    { "name": "zigpy/zigpy-xbee", "enabled": true },
+    { "name": "zigpy/ziggurat", "enabled": true },
+    { "name": "zigpy/zigpy-ziggurat", "enabled": true },
+    { "name": "zigpy/zigpy-ota", "enabled": false },
+    { "name": "zigpy/addons", "enabled": false },
+    {
+      "name": "home-assistant/core",
+      "enabled": false,
+      "label": "integration: zha",
+      "paths": ["homeassistant/components/zha/", "tests/components/zha/"]
+    }
+  ]
+}

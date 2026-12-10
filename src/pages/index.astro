@@ -1,0 +1,393 @@
+---
+import rawActivity from "../../data/activity.json";
+import type { publicData } from "../../lib/publication";
+const activity = rawActivity as unknown as ReturnType<typeof publicData>;
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import "../styles/site.css";
+const latest = existsSync("data/latest.json")
+  ? JSON.parse(readFileSync("data/latest.json", "utf8"))
+  : null;
+const editions = readdirSync("data/editions")
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .reverse();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const repos = activity.items
+  .map((i) => i.repo)
+  .filter((v, i, a) => a.indexOf(v) === i)
+  .sort();
+const configured = JSON.parse(readFileSync("config/sources.json", "utf8"))
+  .repositories.filter((r: any) => r.enabled)
+  .map((r: any) => r.name);
+const sources = [
+  "availability",
+  "issues",
+  "comments",
+  "inline-comments",
+  "pulls",
+  "events",
+  "releases",
+  "discussions",
+];
+const coverage = activity.coverage as Record<
+  string,
+  { at: string; ok: boolean; detail: string }
+>;
+const missing = configured.flatMap((r: string) =>
+  sources.filter((k) => !coverage[`${r}:${k}`]?.ok).map((k) => `${r}: ${k}`),
+);
+const lastSuccess = missing.length
+  ? null
+  : Object.values(coverage)
+      .map((v) => v.at)
+      .sort()[0];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A source-linked briefing and activity tracker across the Zigpy ecosystem."
+    />
+    <title>Zigpy Digest · Work worth following</title>
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="Zigpy Digest"
+      href={`${base}/feed.xml`}
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href={`${base}/`}>
+          <span class="mark">Z</span>
+          <span>
+            Zigpy <strong>Digest</strong>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#briefing">Briefing</a>
+          <a href="#activity">Activity</a>
+          <a href={`${base}/archive/`}>Archive</a>
+          <a href={`${base}/feed.xml`}>Feed</a>
+        </nav>
+      </header>
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">THE ZIGPY ECOSYSTEM · EVERY SIX HOURS</p>
+            <h1>
+              Keep up.
+              <br />
+              <span>Find your next contribution.</span>
+            </h1>
+            <p class="lede">
+              Meaningful developments, open questions, and the evidence behind
+              them.
+            </p>
+          </div>
+          <aside class="update">
+            <span class="eyebrow">COLLECTION STATUS</span>
+            <strong>
+              {missing.length ? "Incomplete coverage" : "All sources collected"}
+            </strong>
+            <p>
+              Last successful full update
+              <br />
+              <time id="last-success" datetime={lastSuccess || ""}>
+                {lastSuccess
+                  ? new Date(lastSuccess).toLocaleString("en-US", {
+                      timeZone: "UTC",
+                    }) + " UTC"
+                  : "Not yet completed"}
+              </time>
+            </p>
+            <p>
+              Activity generated{" "}
+              <time datetime={activity.generatedAt}>
+                {activity.generatedAt}
+              </time>
+            </p>
+            <span id="stale" class="warning" hidden>
+              Publication is over 12 hours old. Check Mini and scheduled task.
+            </span>
+          </aside>
+        </section>
+        {missing.length > 0 && (
+          <details class="notice">
+            <summary>
+              Coverage needs attention · {missing.length} sources
+            </summary>
+            <ul>
+              {missing.map((s: string) => (
+                <li>
+                  {s} —{" "}
+                  {coverage[s.replace(": ", ":")]?.detail || "Not collected"}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <details class="coverage">
+          <summary>Repository coverage and collection details</summary>
+          <div class="coverage-grid">
+            {configured.map((r: string) => (
+              <div>
+                <strong>{r}</strong>
+                <ul>
+                  {sources.map((k) => (
+                    <li>
+                      {k}: {coverage[`${r}:${k}`]?.detail || "Pending"}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p>
+            Discussion replies on inactive threads are reconciled weekly. Merged
+            means integrated into a branch; only release entries establish a
+            published release. This tracker does not establish which release
+            contains a particular merge.
+          </p>
+        </details>
+        <section id="briefing">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">THE BRIEFING</p>
+              <h2>What matters now</h2>
+            </div>
+            <a href={`${base}/archive/`}>{editions.length} editions</a>
+          </div>
+          {latest ? (
+            <>
+              <p class="edition-meta">
+                AI-written ·{" "}
+                <time datetime={latest.generatedAt}>{latest.generatedAt}</time>{" "}
+                ·{" "}
+                <a href={`${base}/archive/${latest.id}/`}>Permanent edition</a>
+              </p>
+              <p class="overview">{latest.overview}</p>
+              {activity.throughSequence > latest.throughSequence && (
+                <p class="notice">
+                  Newer factual activity has been collected since this AI
+                  briefing. It has not yet been reviewed for the briefing.
+                </p>
+              )}
+              <div class="brief-grid">
+                {latest.summaries.map((s: any) => (
+                  <article class="brief-card">
+                    <p class="eyebrow">
+                      {s.itemIds
+                        .map((id: string) => {
+                          const i = activity.items.find((i) => i.id === id);
+                          return i ? `${i.repo} #${i.number}` : id;
+                        })
+                        .join(" · ")}
+                    </p>
+                    <h3>
+                      {s.itemIds
+                        .map(
+                          (id: string) =>
+                            activity.items.find((i) => i.id === id)?.title,
+                        )
+                        .join(" / ")}
+                    </h3>
+                    {s.itemIds.map((id: string) => {
+                      const i = activity.items.find((i) => i.id === id);
+                      return (
+                        i && (
+                          <p class="edition-meta">
+                            {i.type} · {i.status}
+                            {i.draft ? " · draft" : ""} · Updated{" "}
+                            <time datetime={i.updatedAt}>{i.updatedAt}</time>
+                          </p>
+                        )
+                      );
+                    })}
+                    {["context", "changed", "why"].map((field) => (
+                      <p>
+                        <strong>
+                          {field === "context"
+                            ? "Context"
+                            : field === "changed"
+                              ? "What changed"
+                              : "Why it matters"}
+                          .
+                        </strong>{" "}
+                        {s[field].text}{" "}
+                        <span class="citations">
+                          {s[field].evidenceIds.map((id: string, n: number) => (
+                            <a
+                              href={latest.evidence[id].url}
+                              aria-label={`Source ${n + 1} for ${field}`}
+                            >
+                              [{n + 1}]
+                            </a>
+                          ))}
+                        </span>
+                      </p>
+                    ))}
+                    {s.request && (
+                      <div class="request">
+                        <strong>Input requested</strong>
+                        <p>
+                          {s.request.text}{" "}
+                          <a href={latest.evidence[s.request.evidenceId].url}>
+                            Read the request
+                          </a>
+                        </p>
+                        <blockquote>{s.request.quote}</blockquote>
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+              {latest.summaries.length === 0 && (
+                <p class="empty">
+                  No material changes selected for this edition. All collected
+                  activity remains below.
+                </p>
+              )}
+            </>
+          ) : (
+            <p class="empty">
+              The first AI briefing is being prepared. The activity list below
+              is factual collector output.
+            </p>
+          )}
+        </section>
+        <section id="activity">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">THE COMPLETE RECORD</p>
+              <h2>Activity explorer</h2>
+            </div>
+            <span id="count" role="status" aria-live="polite"></span>
+          </div>
+          <p class="muted">
+            Factual activity, including bot updates. Older open work forms a
+            baseline and is not announced as new.
+          </p>
+          <div class="views" role="group" aria-label="Activity views">
+            {[
+              ["all", "All activity"],
+              ["24h", "Last 24 hours"],
+              ["new", "New work"],
+              ["active", "Active work"],
+              ["input", "Input requested"],
+              ["merged", "Merged PRs"],
+              ["release", "Releases"],
+              ["following", "Following"],
+              ["unread", "Unread"],
+              ["baseline", "Open baseline"],
+            ].map(([v, l]) => (
+              <button
+                data-view={v}
+                aria-pressed={v === "all" ? "true" : "false"}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+          <form id="filters" class="filters">
+            <label class="search">
+              Search
+              <input
+                type="search"
+                id="search"
+                placeholder="Device, title, repository, or change…"
+              />
+            </label>
+            <label>
+              Repository
+              <select id="repo">
+                <option value="">All repositories</option>
+                {repos.map((r) => (
+                  <option>{r}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="type">
+                <option value="">All types</option>
+                <option value="issue">Issues</option>
+                <option value="pr">Pull requests</option>
+                <option value="discussion">Discussions</option>
+                <option value="release">Releases</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="status">
+                <option value="">Any status</option>
+                {[
+                  "open",
+                  "closed",
+                  "merged",
+                  "answered",
+                  "released",
+                  "prerelease",
+                ].map((s) => (
+                  <option>{s}</option>
+                ))}
+              </select>
+            </label>
+            <button type="button" id="save-filter">
+              Save filters
+            </button>
+            <button type="button" id="reset-filter">
+              Reset
+            </button>
+          </form>
+          <div class="local-tools">
+            <p>
+              Following, read state, and saved filters stay in this browser.
+              They do not sync across devices.
+            </p>
+            <div>
+              <button id="export">Export preferences</button>
+              <label class="import-label">
+                Import preferences
+                <input type="file" id="import" accept="application/json" />
+              </label>
+            </div>
+            <p id="storage-status" role="status"></p>
+          </div>
+          <div id="results"></div>
+          <button id="more" hidden>
+            Show more
+          </button>
+          <noscript>
+            Enable JavaScript for the filterable activity list. Briefings,
+            archives, and the Atom feed work without JavaScript.
+          </noscript>
+        </section>
+      </main>
+      <footer>
+        <p>
+          Independent, source-linked coverage of public Zigpy development. AI
+          summaries can be wrong; follow the evidence.
+        </p>
+        <p>
+          Keep immediate GitHub notifications for mentions, assignments, and
+          review requests.{" "}
+          <a href="https://github.com/tube0013/zigpy-digest">
+            Source & operations
+          </a>
+        </p>
+      </footer>
+    </div>
+    <script
+      type="application/json"
+      id="digest-data"
+      set:html={JSON.stringify({ activity, latest }).replace(/</g, "\\u003c")}
+    ></script>
+    <script src="../scripts/explorer.ts"></script>
+  </body>
+</html>

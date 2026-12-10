@@ -1,0 +1,47 @@
+# Validation record
+
+Setup and implementation started on 2026-12-09 (America/New_York).
+
+## Automated checks
+
+`npm test` exercises representative public-shaped fixtures for baseline/new items,
+comments on old work, submitted reviews, inline comments, commits/head SHA changes,
+draft/ready transitions, labels, closure/reopening, answer changes, discussion
+replies (including weekly catch-up independent of parent timestamps), REST
+pagination, deduplication/edits, source rollback and checkpoint preservation,
+overlap after missed runs, publisher locks, editorial failure/restart recovery,
+release publication timing, HA label scope, rate budgets/bounded retries, and
+commit-bound deployment acknowledgment. No test code from monitored PRs executes.
+
+`npm run check` checks TypeScript. `npm run build` validates public JSON/evidence,
+runs Astro diagnostics and builds, checks internal links/fragments, and parses the
+Atom feed. CI repeats tests, type checks and build before deploying Pages.
+
+## Live checks
+
+- GitHub authentication verified as tube0013 using the installed CLI/keychain.
+- All ten source repositories available. Discussions enabled on zigpy, zha,
+  zha-device-handlers, zigpy-znp, zigpy-xbee and ziggurat; disabled on the other four.
+- First zigpy-ziggurat bootstrap: 14 snapshots, zero activity events, no failures;
+  old baseline work did not become a list of false new items.
+- Public destination tube0013/zigpy-digest created; Pages configured for Actions.
+
+The remaining live execution results are recorded here after the complete manual
+run and actual scheduled-run verification. Do not treat task creation as proof a
+scheduled run executed.
+
+- Complete initial inventory: 3,002 items and 2,863 activity observations across all
+  ten repositories. All configured source capabilities successful after retry.
+  Bootstrap exposed an undefined-value hashing bug in the earlier running process;
+  fixed and regression-tested before publication. Failed-source checkpoints held.
+- Live zigpy-ziggurat retry and subsequent repeat each retained 2,863 events and
+  3,002 items; the unchanged repeat issued 13 requests and produced no duplicates.
+- Fifteen fixture tests pass. Astro diagnostics and TypeScript report no errors.
+- First populated build validates 3,002 items, 2,863 events, 17 internal links,
+  three pages and one Atom entry. Public index omits full snapshot bodies.
+- Browser search, following, mark-read and saved-filter restoration verified across
+  reload. Mobile check found a long technical identifier overflowing at 390px;
+  wrapping was corrected before deployment.
+- Rechecked mobile width: document scroll width equals the 390px viewport.
+  Exported preferences, changed search, and imported the export; saved filters and
+  the expected item count were restored. Test follows/read markers were reset.

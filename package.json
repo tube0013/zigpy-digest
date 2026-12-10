@@ -1,0 +1,33 @@
+{
+  "name": "zigpy-digest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "node --import tsx scripts/validate.ts && ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build && python3 scripts/check-dist.py",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "collect": "node --import tsx scripts/collect.ts",
+    "prepare:editorial": "node --import tsx scripts/prepare.ts",
+    "publish:data": "node --import tsx scripts/publish.ts",
+    "ack:publication": "node --import tsx scripts/ack.ts",
+    "preview": "astro preview",
+    "workflow": "node --import tsx scripts/workflow.ts"
+  },
+  "dependencies": {
+    "astro": "^7.2.9",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^26.4.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3"
+  }
+}
