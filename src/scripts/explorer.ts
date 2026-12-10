@@ -50,8 +50,10 @@ try {
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(prefs));
+    return true;
   } catch {
     message("Could not save preferences. Export them before leaving.");
+    return false;
   }
 }
 const fields = ["search", "repo", "type", "status"];
@@ -592,3 +594,16 @@ for (const [hash, mode] of [
         render();
       }),
     );
+
+document.getElementById("mark-all-read")!.onclick = () => {
+  for (const item of activity.items)
+    prefs.read[item.id] = Math.max(
+      prefs.read[item.id] || 0,
+      activity.throughSequence,
+    );
+  const saved = save();
+  render();
+  document.getElementById("read-status")!.textContent = saved
+    ? "All collected items marked read in this browser."
+    : "All collected items marked read for this visit; browser storage could not be saved.";
+};

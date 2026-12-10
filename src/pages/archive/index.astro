@@ -22,7 +22,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <a class="brand" href={`${base}/`}>
           Zigpy Digest
         </a>
-        <a href={`${base}/feed.xml`}>Atom feed</a>
+        <nav aria-label="Archive navigation">
+          <a class="home-link" href={`${base}/`}>
+            Home
+          </a>
+          <a href={`${base}/feed.xml`}>Atom feed</a>
+        </nav>
       </header>
       <section class="intro">
         <div>
@@ -43,6 +48,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </li>
         ))}
       </ul>
+      <footer>
+        <a class="home-link" href={`${base}/`}>
+          Back to main feed
+        </a>
+      </footer>
     </main>
   </body>
 </html>

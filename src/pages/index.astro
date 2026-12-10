@@ -146,24 +146,34 @@ const lastSuccess = missing.length
             contains a particular merge.
           </p>
         </details>
-        <div
-          class="experience-switch"
-          role="group"
-          aria-label="Digest experience"
-        >
-          <button data-experience="discover" aria-pressed="true">
-            Discover
-          </button>
-          <button data-experience="following" aria-pressed="false">
-            Following <span id="following-count"></span>
-          </button>
-          <button data-experience="input" aria-pressed="false">
-            Input requested
-          </button>
-          <button data-experience="all" aria-pressed="false">
-            All activity
+        <div class="digest-toolbar">
+          <div
+            class="experience-switch"
+            role="group"
+            aria-label="Digest experience"
+          >
+            <button data-experience="discover" aria-pressed="true">
+              Discover
+            </button>
+            <button data-experience="following" aria-pressed="false">
+              Following <span id="following-count"></span>
+            </button>
+            <button data-experience="input" aria-pressed="false">
+              Input requested
+            </button>
+            <button data-experience="all" aria-pressed="false">
+              All activity
+            </button>
+          </div>
+          <button
+            id="mark-all-read"
+            type="button"
+            title="Mark all collected items read in this browser, across all filters"
+          >
+            Mark all read
           </button>
         </div>
+        <p id="read-status" class="muted" role="status" aria-live="polite"></p>
         <section id="briefing">
           <div class="section-head">
             <div>

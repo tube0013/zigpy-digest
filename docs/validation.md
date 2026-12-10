@@ -96,3 +96,13 @@ requires verifying that Codex, the checkout, networking and keychain are availab
 - Configured 30-day raw history, terminal-body and live activity windows. Preview
   found 828 cold bodies eligible for compaction, with no recent events eligible.
   Archives, source citations, identities and checkpoints remain preserved.
+
+## Mobile archive navigation and bulk read control
+
+Archive index and edition pages now have an explicit Home control at the top and
+Back to main feed at the bottom. At a 390px viewport, both archive routes returned
+to the feed successfully. Mark all read marked all currently collected items in
+the test browser, across filters: the Unread view went from 291 items to zero and
+remained at zero after reload. Mobile width stayed at 390px without overflow.
+Read preferences remain local to the browser; future collection sequences remain
+unread. This test used the localhost preview, not the user's live read state.
