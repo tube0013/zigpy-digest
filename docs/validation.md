@@ -51,3 +51,31 @@ scheduled run executed.
   deployment acknowledgment advanced the editorial checkpoint to sequence 2,863.
 - Upgraded official Actions to current stable releases after GitHub's first build
   reported deprecated Node 20 runtime annotations. Actions remain build/publish only.
+
+## Actual scheduled execution
+
+The supported Codex task **Publish Zigpy Digest** is active in local execution
+mode against the permanent checkout. Nominal times are 01:41, 07:41, 13:41 and
+19:41 America/New_York. The app adds scheduling jitter; the first 19:41 nominal
+run launched at 19:43:38 on 2026-12-09.
+
+The first run acquired its workflow lease at 19:43:48 and completed publication
+by 19:49:13 Eastern. The initial sandboxed network attempt failed; the run retried
+through the app's approved-access flow without interactive user input. The full
+collector then completed in about 165 seconds with 1,014 requests, all ten
+repositories and all 80 source/capability checks passing.
+
+It found two new observations: substantive feedback on old MOES curtain-switch
+work and routine Codecov activity. Codex selected the calibration report for the
+briefing and retained both observations in the list. The run passed tests, type
+checks and build, committed and pushed 7d727e370c792a09fc695587bdac0b73d2bedb7c,
+verified successful Pages workflow **48442903241**, checked the live site and feed,
+and acknowledged publication through sequence **2,865**. The final inventory was
+3,002 items. Both publisher locks were released.
+
+An ignored `.local/state/scheduled-run.json` receipt preserves start/finish times,
+hostname, outcome, commit, edition, Actions run ID and coverage count. Task identity
+and host paths live in `.local/host.json`. The app's saved notification policy is
+failure-only. No system-wide sandbox relaxation or permanent command allow rules
+were needed; temporary rule experiments were removed. A restart/login still
+requires verifying that Codex, the checkout, networking and keychain are available.
