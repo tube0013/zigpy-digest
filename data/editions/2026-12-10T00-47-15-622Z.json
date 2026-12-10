@@ -1,0 +1,71 @@
+{
+  "id": "2026-12-10T00-47-15-622Z",
+  "generatedAt": "2026-12-10T00:47:15.617Z",
+  "bundleHash": "84d729c7c186206652c4b8af9d65d1dd377cf7305a5acf438bfca021079807aa",
+  "throughSequence": 2865,
+  "overview": "A user reports getting calibration working in ZHA with a revised custom quirk for the MOES TS0601 curtain switch.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM6vQ30w"
+      ],
+      "context": {
+        "text": "The open issue reports missing open, stop and close controls in ZHA for the MOES TS0601 curtain switch variant _TZE204_5slehgeo.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871"
+        ]
+      },
+      "changed": {
+        "text": "A commenter shared a revision of an earlier custom quirk and reported working calibration and clearer device information.",
+        "evidenceIds": [
+          "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15"
+        ]
+      },
+      "why": {
+        "text": "The report identifies a custom quirk with a documented calibration procedure for this variant. Support for the originally requested controls remains unconfirmed in this update.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871",
+          "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOCWxUHM6vQ30w:61b5e2c2de84ef2bcda0eedb55bad407caa910c4092b3683843ac2898e269871": {
+      "itemId": "I_kwDOCWxUHM6vQ30w",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
+      "text": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo\n### Problem description\n\nI added the curtain switch (MOES Zigbee model: ZTS-EUR-C / TS0601 _TZE204_5slehgeo) with ZHA. It doens't show any configuration (like opening, closing, stop), only shows the firmware cxonfiguration.\n\nI tried adding this quirk and included my model numbers:\nhttps://github.com/zigpy/zha-device-handlers/commit/0b97948867e623078ab306d919af48d97994e901\n\nI see the quirk in the device info. But it didn't give any configurations. Can anyone help me solve this?\n\n### Solution description\n\nI would like to see the open,. stop, close buttons (and bakclight) in Home Assistant.\n\n### Screenshots/Video\n\n![Image](https://github.com/user-attachments/assets/2aff894f-2907-4ba0-a5c4-515d28e6edeb)\n\n![Image](https://github.com/user-attachments/assets/399bf7c7-1fb1-4fa7-8e20-7d0a2e2f9714)\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\nTS0601 _TZE204_5slehgeo\n\n```\n\n</details>\n\n\n### Diagnostic information\n\n<details><summary>Diagnostic information</summary>\n\n```json\n\n[Paste the diagnostic information here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Custom quirk\n\n<details><summary>Custom quirk</summary>\n\n```python\n\n[Paste your custom quirk here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\ndevice support request\nstale",
+      "at": "2026-12-10T00:21:46Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "fcfa3fbf7458a8bf5a01edbbef793ac321ae776abdeafb63c0a50054ccef4f15": {
+      "itemId": "I_kwDOCWxUHM6vQ30w",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973#issuecomment-7570399768",
+      "text": "> I installed the version that marcin478 uploaded above on may 30. I also made a lot of alternatives with Chatgpt, which should all work according to ChatGPT, but nonen of them did. Haven't tried the new upload from Thefreaker86 onjuly 18th yet.\n> \nI started with TheFreaker86's Jul 18, 2025 version and edited it with the help of Claude. I was able to get calibration working (procedure is described in the quirk) and Device info is friendlier:\n\n<img width=\"793\" height=\"544\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0bbbb1e0-702c-456e-a5a7-738771259761\" />\n\nI have attached this version to this post, feel free to try and provide feedback if useful.\n\n[moes_curtain_5slehgeo.py](https://github.com/user-attachments/files/36130246/moes_curtain_5slehgeo.py)",
+      "at": "2026-12-10T00:21:46Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOCWxUHM6vQ30w": {
+      "id": "I_kwDOCWxUHM6vQ30w",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 3973,
+      "type": "issue",
+      "title": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
+      "status": "open",
+      "createdAt": "2025-03-22T15:02:22Z",
+      "updatedAt": "2026-12-10T00:21:46Z",
+      "labels": [
+        "device support request",
+        "stale"
+      ],
+      "author": "jsnieuwenhuis",
+      "bot": false,
+      "links": []
+    }
+  }
+}
