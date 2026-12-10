@@ -709,179 +709,72 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABVaEUEw"
       ],
+      "audience": "following",
       "context": {
-        "text": "The SONOFF SNZB-02M proposal adds environmental sensors while retaining temperature, humidity and pressure compensation controls.",
+        "text": "This PR proposes a SONOFF SNZB-02M quirk with temperature, humidity and pressure offset controls.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABVaEUEw:8e559dc073e40e059adf9879e4906cfe9e8df9bc7a0e5e902a3fb6ebc48c6a71"
+          "item:PR_kwDOCWxUHM8AAAABVaEUEw:2ad7e2df2110987ea162969de39497ed2f820c731de05d7f94a4a13e9e1880e8"
         ]
       },
       "changed": {
-        "text": "The author now reports passing CI and asks maintainers to review the PR, while reporting a protected-ref message blocking the merge.",
+        "text": "The author removed calculated sensors and reports that pressure-offset writes worked after removing the manufacturer-specific property.",
         "evidenceIds": [
-          "e2cddd4de49e94503010bd51d51b02fdf4cd6ea05fa592ffd0be3ed2f0bfb7fb"
+          "99e91f31b4b06e5ab79f2fc8029a980999a6f3ae8b2007e566da651360e0306b",
+          "4b6392c32b21ec2ad99ee74b869c1ffed7982ac5eccbc0f5c9b7a42d9828f923"
         ]
       },
       "why": {
-        "text": "The requested next step is review of an open device-support PR. The report of CI success is the author’s statement; this collector does not independently run the patch or certify its hardware behavior.",
+        "text": "Two open PRs propose the same quirk file. The author asks maintainers which approach they prefer and offers to add calculated values in a follow-up.",
         "evidenceIds": [
-          "e2cddd4de49e94503010bd51d51b02fdf4cd6ea05fa592ffd0be3ed2f0bfb7fb",
-          "item:PR_kwDOCWxUHM8AAAABVaEUEw:8e559dc073e40e059adf9879e4906cfe9e8df9bc7a0e5e902a3fb6ebc48c6a71"
+          "14dae232c3537bc8a3fdafd8f7c02d0464149e4c0e57c4fa406be9d73b11a609",
+          "4857e762eee491b3ac5c04caabf77c97be93799fbb87cd9ad9226db6d2cb5e42"
         ]
-      },
-      "request": {
-        "text": "The author asks maintainers for review and feedback on any remaining changes.",
-        "quote": "Could you please review the PR and let me know if any further changes are required?",
-        "evidenceId": "e2cddd4de49e94503010bd51d51b02fdf4cd6ea05fa592ffd0be3ed2f0bfb7fb"
       }
     },
     "evidence": {
-      "item:PR_kwDOOG-yEs8AAAABVPE-NA:ef81a5e1627e43279531b21b86f173924ccca8157a6989c52161ac71440df5bc": {
-        "itemId": "PR_kwDOOG-yEs8AAAABVPE-NA",
-        "url": "https://github.com/zigpy/ziggurat/pull/172",
-        "text": "In-process Ziggurat simulator with a virtual clock\nReplaces https://github.com/zigpy/ziggurat/pull/106.\r\n\r\nSince Ziggurat now supports router mode with persistent state, we can simulate entire (homogeneous!) networks entirely in process. The earlier PR created virtual OpenThread RCP adapters to allow Ziggurat (and other tools communicating over OpenThread RCP) to attach to a simulated physical medium. While simple, the approach is flawed: performance is limited to real time and it's inherently nondeterministic as the OS scheduler dictates how the various RCP adapters interact with the simulation server.\r\n\r\nA better approach is to run _everything_ inside of a single simulation server. This gives us the ability to detach the simulator clock from the system clock and basically skip every `sleep` while maintaining 100% determinism: this implementation simulates an entire ~50 node network at 1200x speed on a single thread (15 minutes in 0.6s), with somewhat-plausible CCA. I'm sure this could be optimized further with ease.\r\n\r\nI've added a bunch of random tests from when I was working on coordinator + router interaction:\r\n1. A complex situation with a coordinator, a bunch of existing routers, and a bunch of new routers joining over time. It goes through a few phases, with routers settling after startup, a bunch being disconnected, re-connected, huge topology issues, and so on. Delivery and latency for each phase is tracked.\r\n2. Repeated router joins across the network.\r\n3. A long line of routers where no routers can hear anything but their immediate neighbors.\r\n4. Router joins in",
-        "at": "2026-12-09T17:24:50Z",
-        "kind": "snapshot",
-        "excerpted": true
-      },
-      "b0623a1cff857d82d3a61dd951779444bd69e7805c6e5301ace2ff55d4feb3fd": {
-        "itemId": "PR_kwDOOG-yEs8AAAABVPE-NA",
-        "url": "https://github.com/zigpy/ziggurat/pull/172#event-38786403600",
-        "text": "{\"event\":\"merged\",\"commit_id\":\"b846c8e7092d3a545561f5bf79f7d50784f28cda\"}",
-        "at": "2026-12-09T17:24:49Z",
-        "kind": "merged",
-        "excerpted": false
-      },
-      "ebe644149ba0c2d84c238808f15e2b9511868d402b3caa693f2c1a3f1b8c281d": {
-        "itemId": "PR_kwDOOG-yEs8AAAABVPE-NA",
-        "url": "https://github.com/zigpy/ziggurat/commit/c48777c4cd9a5ba934dca884c6055b2df3d74e5e",
-        "text": "Split the sim medium into a sans-io core and a driver task",
-        "at": "2026-12-09T16:54:38Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "05f0a9d38117347bd0fe21d31e88df467c24ce97a6cda7d1bb69935793dd05d1": {
-        "itemId": "PR_kwDOOG-yEs8AAAABVPE-NA",
-        "url": "https://github.com/zigpy/ziggurat/commit/ba978f47775b682980fb81396db544aaef36eca2",
-        "text": "Seed the sim NVRAM frame counter once instead of on every steer",
-        "at": "2026-12-09T17:08:37Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "item:PR_kwDOByrqxs8AAAABUwqMrg:47a7702de35956ab6b88e13232b70b27f2ff913f7108e841f60aeb15baac76a2": {
-        "itemId": "PR_kwDOByrqxs8AAAABUwqMrg",
-        "url": "https://github.com/zigpy/zigpy/pull/2031",
-        "text": "Count request delivery per device\nToday a request that ends in \"did not respond\" is logged and then forgotten. Nothing tells a user that one device keeps failing, or that it only gets through after retries, which is usually the first sign of a weak or flaky route.\n\nThis counts the outcome of every unicast request per device, once per request rather than once per attempt:\n\n- `delivered`: reached the device on the first attempt\n- `delivered_after_retry`: reached it only after a retry\n- `failed`: all attempts failed\n\nRequests that never left the queue (for example cancelled because the device re-joined) are not counted, as they say nothing about the link. The counters live in a `CounterGroup` on the device and reset on restart.\n\nThe idea is to let ZHA surface this per device, for example on its network health page, together with `relays`: when several devices behind the same router start needing retries, that router is the likely culprit.\n\nI put the counters on `Device` rather than in `state.device_counters`, because ZHA turns every counter in `device_counters` into a sensor on the coordinator, which would add a few sensors per device there. Happy to move them if you prefer another place or shape. Opening as a draft to check the direction before building on it in ZHA.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nbot-watch: review\nnew feature",
-        "at": "2026-12-09T15:50:29Z",
-        "kind": "snapshot",
-        "excerpted": false
-      },
-      "item:PR_kwDOLeEdzc8AAAABVcv0Sw:c321e85a682ae847ff1cde55a8557419fcc0e6c1fe96321467b9e99165ccc13a": {
-        "itemId": "PR_kwDOLeEdzc8AAAABVcv0Sw",
-        "url": "https://github.com/zigpy/zha/pull/1138",
-        "text": "Add delivery counters to device info\n## Proposed change\n\nAdds a `delivery` entry to `ExtendedDeviceInfo` with the per-device request delivery counters zigpy keeps (`delivered`, `delivered_after_retry`, `failed`), so the frontend can show which devices miss requests.\n\nDepends on zigpy/zigpy#2031. With a zigpy release that has no counters, `delivery` is `None` and nothing changes.\n\nThis is step 2 of 4: zigpy counts (#2031), ZHA exposes the counts (this PR), the websocket API passes them on, the network health page in the frontend shows them.\n\n## Additional information\n\nRunning #2031 on my own network for a day: requests to sleepy end devices behind a misbehaving router failed every time, while those behind healthy routers arrived. That pattern is what the counters make visible.\n\n## Checklist\n\n- [x] Test added (`test_delivery_info`)\n- [ ] Tests pass in CI (local test runs hang on Windows, also for unchanged tests)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nbot-watch: review\nnew feature",
-        "at": "2026-12-09T15:34:12Z",
-        "kind": "snapshot",
-        "excerpted": false
-      },
-      "7f00012c3196a26110f3d25d4e86bd2bca944e3284b76d6a87b964416519884d": {
-        "itemId": "PR_kwDOByrqxs8AAAABUwqMrg",
-        "url": "https://github.com/zigpy/zigpy/pull/2031#issuecomment-7555906547",
-        "text": "Thanks again. Pushed 44b6fc1:\n\n- `_finalize_device` hands the counter group over when the resolver returns a new device object, so quirked devices keep their counts after a re-interview and after a new join. No zha-device-handlers follow-up needed.\n- A failed re-interview adds the shadow's counts to the restored device.\n- The re-interview carry-over now happens right before `_finalize_device`, after the DB await.\n- Cancelling the task after an attempt went out and failed (during `retry_delay` or while waiting for the slot) counts a `failed`. A cancel during the first attempt counts nothing, since its outcome is unknown.\n\nEach case has a test that fails without the change. Enqueue errors stay open until #2023, and I'll keep #1968 in mind for whichever lands second.\n",
-        "at": "2026-12-09T15:20:09Z",
-        "kind": "comment",
-        "excerpted": false
-      },
-      "5a795a181c7195aa854a4f3f8dca47ae6bf6462e895c74988f0cdab832117957": {
-        "itemId": "PR_kwDOLeEdzc8AAAABVcv0Sw",
-        "url": "https://github.com/zigpy/zha/pull/1138",
-        "text": "Add delivery counters to device info",
-        "at": "2026-12-09T13:35:56Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "ebb8e415569e146d057adfcd44deb915f053151f6cc565ec119a701d4b16e7ff": {
-        "itemId": "PR_kwDOByrqxs8AAAABUwqMrg",
-        "url": "https://github.com/zigpy/zigpy/pull/2031#issuecomment-7554379417",
-        "text": "Thanks for the thorough review. Pushed 8434d58:\n\n- The three counters are created in `__init__`, so the group has a fixed shape and reading it no longer adds keys.\n- A reply that fails to parse counts as `delivered`, since it did reach the device.\n- A retry cancelled in the queue after an attempt went out counts as `failed`.\n- `_device_reinterviewed` adds the old device's counts to the shadow's own. The zha-device-handlers side (`BaseCustomDevice.__init__`) I'll do as a small follow-up once the shape here is settled.\n\nLeft open for now:\n\n- Enqueue errors: I'd rather count only `DeliveryFailedError` and timeouts once #2023 is in, than guess at the bellows message text now. Happy to rebase onto it.\n- Counters vs. events (#1653): that's the maintainers' call. If events are the direction, I can emit a delivery event per request instead and let ZHA keep the tally.\n- For sleepy end devices that poll rarely, `failed` can't tell a missed poll from a broken route. I'll show end devices separately in ZHA and the frontend with that caveat.\n",
-        "at": "2026-12-09T14:32:07Z",
-        "kind": "comment",
-        "excerpted": false
-      },
-      "item:PR_kwDOCWxUHM8AAAABL_bMNw:8f556c047b06f36d2a4790f9153f8b8afbbe8c7ef578094bb0baf961b7645c56": {
-        "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-        "text": "Add Danfoss Icon2 main controller quirk\n## Proposed change\n\nAdds a v2 quirk for the Danfoss Icon2 floor heating main controller (`0x0210` Basic, `0x0211` Advanced).\n\nThe controller exposes one endpoint per configured room (1–15) with a Thermostat cluster, and endpoint 232 for the controller itself. Without a quirk, `pi_heating_demand` and `running_state` are not available on the zone endpoints, so the climate entities never show an HVAC action. Danfoss reports zone activity in the manufacturer specific `output_status` attribute (0x4110) instead.\n\nThe quirk:\n\n- adds the Danfoss Icon2 attributes to the Thermostat cluster on every zone (`room_status_code`, `output_status`, `room_floor_sensor_mode`, `floor_min_setpoint`, `floor_max_setpoint`),\n- exposes per zone:\n  - `output_status` as a running binary sensor (`BinarySensorDeviceClass.RUNNING`), with reporting (0–900 s, on change),\n  - `room_status_code` as a diagnostic problem binary sensor. The attribute is a `bitmap16` with the codes from the Danfoss Zigbee API document (missing room thermostat, touch error, floor sensor short circuit / disconnected, battery low, battery critical). It isn't reported; it is read on startup, and a zone reads it again when its `output_status` is reported and the cached value is older than an hour (not for attributes the controller reports as unsupported),\n  - the room thermostat's battery (`battery_percentage_remaining`, `divisor=2`) as a diagnostic sensor. ZHA doesn't create a battery entity by itself because the controller is mains powered, but its battery cluster config still reads it on sta",
-        "at": "2026-12-09T17:02:13Z",
-        "kind": "snapshot",
-        "excerpted": true
-      },
-      "0423b61a9c9bcd69a9016f1cfb5f29b38ebc260205254ccd88ecf03b24e050dd": {
-        "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-7559069736",
-        "text": "Thanks for the thorough reviews! Since the last one:\n\n- **Problem sensor:** a zone reads its `room_status_code` again when its `output_status` is reported and the cached value is older than an hour (retried after 5 minutes if unanswered), the same way as the water status, through a small `RefreshingCluster` base. Attributes the controller reports as unsupported are no longer re-read (8c7684c).\n- **Child devices:** each zone is its own child device, battery sensor included. Tested on my controller and by @rapmue (HA 2026.12.1).\n- Both clusters are based on plain `CustomCluster`, the `_on_attribute_unsupported` override and its tests are gone, entity arguments are keywords, and the battery comment says what ZHA does.\n- **Battery reporting:** a Reconfigure with this head accepted `battery_percentage_remaining` reporting on all five zones (`battery_voltage` is unsupported). `output_status` reporting succeeded on all zones as well; only `system_mode` (and one `occupied_cooling_setpoint`) got `INSUFFICIENT_SPACE`.\n\nThe description is updated and has fresh diagnostics.",
-        "at": "2026-12-09T16:57:25Z",
-        "kind": "comment",
-        "excerpted": false
-      },
-      "0e570d99c6222bb31ff00015eabb262ba3055d065e94051c218e6b15c490fad2": {
-        "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-7558017676",
-        "text": "Tested a03a830 on the same 5-zone Icon2 `0x0210` controller with HA 2026.12.1: each zone shows up as its own child device with climate, running, problem and battery entities, the controller keeps identify and firmware update, and no child devices appear for unused zones.",
-        "at": "2026-12-09T16:23:17Z",
-        "kind": "comment",
-        "excerpted": false
-      },
-      "item:PR_kwDOCWxUHM8AAAABVaEUEw:8e559dc073e40e059adf9879e4906cfe9e8df9bc7a0e5e902a3fb6ebc48c6a71": {
+      "item:PR_kwDOCWxUHM8AAAABVaEUEw:2ad7e2df2110987ea162969de39497ed2f820c731de05d7f94a4a13e9e1880e8": {
         "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5955",
-        "text": "Add Sonoff SNZB-02M temperature, humidity and pressure sensor\n## Proposed change\n\nAdds support for the SONOFF SNZB-02M temperature, humidity and pressure sensor.\n\nThe quirk:\n- Preserves the original temperature, relative humidity and pressure compensation controls.\n- Adds calculated Dew Point, Saturation Vapor Pressure (SVP) and Vapor Pressure Deficit (VPD) sensors.\n- Exposes SVP and VPD in hPa.\n- Uses short entity names (SVP and VPD) to keep dashboards readable. These abbreviations are commonly used in environmental monitoring and plant-growing contexts. Expanding the terms in entity names alone would not necessarily make their meaning clearer to users unfamiliar with these concepts; the full terms remain available in the attribute definitions.\n\n## Additional information\n\nAltitude-based pressure correction is intentionally not implemented in the quirk. It can be handled separately in Home Assistant using helpers, templates or automations.\n\n## Device diagnostics\n\nAttached: SONOFF SNZB-02M device diagnostics collected after applying the updated quirk.\n\n## Testing\n\nVerified on a physical SONOFF SNZB-02M in Home Assistant:\n- Quirk is applied.\n- Temperature, humidity and pressure entities are available.\n- Dew Point, SVP and VPD entities are created and report values.\n- All three compensation controls remain available.\n\nAutomated tests have not yet been run.\n\n[zha-diag-SONOFF SNZB-02M.json](https://github.com/user-attachments/files/36090780/zha-diag-SONOFF.SNZB-02M.json)\n\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nnew quirk",
-        "at": "2026-12-09T18:12:54Z",
+        "text": "Add Sonoff SNZB-02M temperature, humidity and pressure sensor\n## Proposed change\r\n\r\nAdds support for the SONOFF SNZB-02M temperature, humidity and pressure sensor.\r\n\r\nThe quirk adds temperature, humidity and pressure offset controls.\r\n\r\n## Additional information\r\n\r\nCalculated sensors (dew point, SVP, VPD) were removed after review. Altitude-based pressure correction is not implemented either. Both can be handled in Home Assistant.\r\n\r\nThis overlaps #4263 for the SNZB-02M.\r\n\r\n## Device diagnostics\r\n\r\n[zha-diag-SONOFF-SNZB-02M.json](https://github.com/user-attachments/files/36158807/zha-diag-SONOFF-SNZB-02M.json)\r\n\r\n## Testing\r\n\r\nVerified on a physical SONOFF SNZB-02M in Home Assistant:\r\n- Quirk is applied.\r\n- Temperature, humidity and pressure entities are available.\r\n- All three offset controls are available.\r\n- Pressure offset writes work across the new range.\r\n\r\n\r\n\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+        "at": "2026-12-10T11:35:08Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "e2cddd4de49e94503010bd51d51b02fdf4cd6ea05fa592ffd0be3ed2f0bfb7fb": {
+      "99e91f31b4b06e5ab79f2fc8029a980999a6f3ae8b2007e566da651360e0306b": {
         "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7561165267",
-        "text": "Hi maintainers,\r\n\r\nThe SONOFF SNZB-02M quirk PR is now passing all CI checks, including Python 3.12 and 3.13 tests, pre-commit, and Codecov.\r\n\r\nThe Quirk 2.0 migration is also marked as complete.\r\n\r\nCould you please review the PR and let me know if any further changes are required? The merge is currently blocked with the message \"Cannot update this protected ref\".\r\n\r\nThank you for your time and help!",
-        "at": "2026-12-09T18:12:54Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584202718",
+        "text": "@zigpy-review-bot Thanks for the review. Changes since then:\r\n\r\n- Removed the calculated sensors (dew point, SVP, VPD) and their tests, so the blocker no longer applies.\r\n- Renamed the pressure attribute to `pressure_offset`.\r\n- Switched to keyword arguments and `zhaquirks.builder` imports.\r\n- Used the `PRESSURE` device class for the pressure offset.\r\n- Widened the pressure offset to -200…200 hPa in 0.1 hPa steps and tested it on the device.\r\n\r\nOne point not applied: I kept `_is_manuf_specific`. Without it, writing the pressure offset failed on my device (Home Assistant VERSION); with it restored, writing works again.\r\n\r\nCI is green. Could you please review again?",
+        "at": "2026-12-10T11:17:57Z",
         "kind": "comment",
         "excerpted": false
       },
-      "item:I_kwDOByrqxs8AAAABllS_bw:005987785c3a2b60aee5a531e6ce385eed9b94956582d57e44b3342952254e73": {
-        "itemId": "I_kwDOByrqxs8AAAABllS_bw",
-        "url": "https://github.com/zigpy/zigpy/issues/2028",
-        "text": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"\n## Summary\n\nAn EnOcean PTM 215Z based Friends of Hue switch (Gira / Senic Friends of Hue Smart Switch) commissions successfully in ZHA. It gets four event entities and a quirk. Pressing a button never updates any event entity. Every press shows up in the log as a Green Power tunneled frame from the GPD alias NWK address, and zigpy answers with `Unknown device AddrModeAddress(... address=0x5EE2)` and sends a ZDO IEEE_addr_req for the alias.\n\n## Environment\n\n- Home Assistant Core 2026.12.0, Home Assistant OS 18.4 (generic x86-64)\n- ZHA 2.5.2, zha-quirks 2.5.1, zigpy 2.5.2, zigpy-znp 1.1.2\n- Coordinator: SMLIGHT SLZB-06P10 over network (socket://...:6638), radio type znp, TI CC2652, Z-Stack 20240716, channel 15\n- Routers in range: GLEDOPTO GL-G-001P (NWK 0x7852), Tuya TS0502B (NWK 0xE0DC)\n- Switch: EnOcean PTM 215Z (Gira/Senic 100119), GPD src_id 0x01785EE2, alias NWK 0x5EE2\n\n## Steps to reproduce\n\n1. ZHA > Add device (permit join on).\n2. Put the switch in commissioning mode by holding the top-left rocker button (A top) for about 10 seconds. Pairing completes on its own; no second button combination is needed.\n3. The device is added: `GP device commissioned: <GreenPowerDevice ... src_id=0x01785EE2 ... nwk=0x5EE2>`, quirk `zhaquirks.enocean.ptm215z` applied, device type `GreenPower`, four event entities (rocker A top/bottom, rocker B top/bottom).\n4. Press a rocker.\n\n## Expected\n\n`press_start` / `press_end` event on the matching event entity.\n\n## Actual\n\nThe eve",
-        "at": "2026-12-09T15:59:38Z",
-        "kind": "snapshot",
-        "excerpted": true
-      },
-      "5a709718c475e9637c90473e7d3f20d7940b2041d1da619962106f522c9cc1d0": {
-        "itemId": "I_kwDOByrqxs8AAAABllS_bw",
-        "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7556858720",
-        "text": "**Confirmed on a second TI coordinator, plus a working workaround**\n\nSame symptom here: a Niko Friends of Hue dimmer (EnOcean PTM 215Z, src_id `0x0172F755`) pairs fine, but button presses never reach ZHA.\n\nSetup: TubesZB CC2652 PoE, Z-Stack `20261203`, ZHA 2.5.2, zigpy 2.5.2, zigpy-znp 1.1.2, channel 15.\n\nI can confirm the analysis above. `GreenPowerManager` calls `subscribe_to_multicast_group(0x0B84, endpoint_id=242)` at startup and during commissioning. zigpy-znp 1.1.2 doesn't implement `_subscribe_to_multicast_group` / `_unsubscribe_from_multicast_group`, so the call does nothing and endpoint 242 never joins group 0x0B84.\n\nFilling in the two hooks with `ZDO.ExtAddGroup` / `ZDO.ExtRemoveGroup` fixes it. bellows has its own implementation, and zigbee-herdsman's Z-Stack adapter adds endpoint 242 to group 0x0B84 at startup:\n\n```python\nasync def _subscribe_to_multicast_group(self, group_id, endpoint_id) -> None:\n    await self._znp.request(\n        c.ZDO.ExtAddGroup.Req(\n            Endpoint=endpoint_id,\n            GroupId=t.GroupId(group_id),\n            GroupName=t.CharacterString(\"\"),\n        )\n    )\n\nasync def _unsubscribe_from_multicast_group(self, group_id, endpoint_id) -> None:\n    await self._znp.request(\n        c.ZDO.ExtRemoveGroup.Req(Endpoint=endpoint_id, GroupId=t.GroupId(group_id))\n    )\n```\n\nWith this in place, presses are delivered to endpoint 242 with profile `0xA1E0`. They're recognised as tunneled GP notifications and reach all four event entities:\n\n```\nReceived a GP packet: ZigbeeGpPacket(... src_id=0x0172F755, command_id=<GPDCommandID.RecallScene0: 16>,\n",
-        "at": "2026-12-09T15:59:38Z",
+      "4b6392c32b21ec2ad99ee74b869c1ffed7982ac5eccbc0f5c9b7a42d9828f923": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584410024",
+        "text": "@zigpy-review-bot You're right. I retested without _is_manuf_specific and writing works, so I removed it. The earlier error was \"Failed to send request: device did not respond\", most likely because the battery device was asleep.",
+        "at": "2026-12-10T11:26:25Z",
         "kind": "comment",
+        "excerpted": false
+      },
+      "14dae232c3537bc8a3fdafd8f7c02d0464149e4c0e57c4fa406be9d73b11a609": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584624115",
+        "text": "For maintainers: this PR and #4263 both add zhaquirks/sonoff/snzb02m.py. This one covers only the SNZB-02M, has the review feedback applied and passes CI.\n\nAbout calculated values: the quirk in #4263 provides dew point and VPD, and Zigbee2MQTT calculates them for this sensor too. I think they would be useful to ZHA users. If you're open to having them in a quirk, I can add them in a follow-up PR with tests. Which approach would you prefer?",
+        "at": "2026-12-10T11:35:08Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "4857e762eee491b3ac5c04caabf77c97be93799fbb87cd9ad9226db6d2cb5e42": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#pullrequestreview-6278895632",
+        "text": "**Verdict: ready from my side. The only open item is the maintainer decision on zigpy/zha-device-handlers#4263.** Without that question this would be an approval; it's a comment because which of the two SNZB-02M quirks lands is a maintainer's call. Everything the earlier reviews asked for is in: the broken test file is gone, the description matches the quirk, and b648342bfe514e6fc104261750e498bbe6e49430 removes `_is_manuf_specific`.\n\nThanks for retesting. \"Device did not respond\" fits a sleeping battery sensor: the write only reaches it once it is awake, so pressing its button before changing an offset helps.\n\n### Maintainer decision: zigpy/zha-device-handlers#4263\n\nzigpy/zha-device-handlers#4263 is still open and adds the same file, `zhaquirks/sonoff/snzb02m.py`, with its own SNZB-02M quirk (plus SNZB-02P and SNZB-04PR2). Only one of them can land as written. Its SNZB-02M part still has the calculated values this PR dropped, the pre-2.0 `zigpy.quirks` imports and the `*_compensation` attribute names, so it would need the same changes this PR went through.\n\n<details><summary>Verified (5 checks)</summary>\n\n- Head b648342bfe514e6fc104261750e498bbe6e49430, merge-base with `origin/dev` 0365b800f36201230e610abf53bb5c6340f48d26 (current `dev`). Since the last review (13b5d762524b6b92b66540fbacede2c45ac1945c) only the `_is_manuf_specific` property was removed; the PR now adds `zhaquirks/sonoff/snzb02m.py` alone.\n- `pytest tests/` at the head: 5444 passed, 2 xfailed. `pre-commit run` on `snzb02m.py` passes. All CI checks are green, codecov patch included.\n- Writing `pressure_offset",
+        "at": "2026-12-10T11:30:05Z",
+        "kind": "review",
         "excerpted": true
-      },
-      "item:PR_kwDOByrqxs8AAAABT-1ujw:376a4983b44e938575960efdc792693f4f6fbef0a5b76b1fd94f953d54bed8a7": {
-        "itemId": "PR_kwDOByrqxs8AAAABT-1ujw",
-        "url": "https://github.com/zigpy/zigpy/pull/2027",
-        "text": "Don't use the Z2M index's fileSize as the OTA file size\n### Summary\n\nThe Z2M OTA index's `fileSize` is the total image size from the OTA header (zigbee-OTA fills it from the parsed image), not the size of the file that gets downloaded. zigpy mapped it to `file_size`, which `BaseOtaImageMetadata._validate()` compares with the length of the downloaded data before the image is unwrapped. For wrapped images, such as IKEA's signed (NGIS) containers, the two differ, so every such image from the Z2M provider was rejected with `Image size is invalid` and dropped from the upgrade list.\n\nFixes zigpy/zigpy#2026\n\n### Changes\n\n- `BaseZ2MProvider._load_z2m_index()` no longer maps `fileSize` to `file_size`, so Z2M entries have no size check. The index's `sha512`, which is computed over the whole file, is still checked.\n- `fileSize` stays required in the Z2M JSON schema; only its use changes.\n\n### Testing\n\n- New `test_z2m_provider_wrapped_image`: a Z2M index entry for an IKEA-wrapped image whose `fileSize` is the inner image's size loads and fetches. Without the fix it fails with `ValueError: Image size is invalid: expected 74 bytes, got 686 bytes`.\n- The existing Z2M index tests now expect `file_size` to be `None`.\n- Full suite passes (1927 tests), pre-commit clean.\n\nbot-watch: fix\nbugfix",
-        "at": "2026-12-04T19:41:56Z",
-        "kind": "snapshot",
-        "excerpted": false
-      },
-      "3d95f088f798580683b79d2d5ee759f2edd40d7b94d45087aa43e26b49a6b33e": {
-        "itemId": "PR_kwDOByrqxs8AAAABT-1ujw",
-        "url": "https://github.com/zigpy/zigpy/pull/2027#event-38256872443",
-        "text": "{\"event\":\"merged\",\"commit_id\":\"5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee\"}",
-        "at": "2026-12-04T19:41:56Z",
-        "kind": "merged",
-        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-10T00:33:01.808Z",
-    "throughSequence": 2863
+    "generatedAt": "2026-12-10T12:49:12.147Z",
+    "throughSequence": 2992
   },
   "I_kwDOByrqxs8AAAABllS_bw": {
     "summary": {
@@ -1724,5 +1617,103 @@
     },
     "generatedAt": "2026-12-10T06:44:05.510Z",
     "throughSequence": 2925
+  },
+  "PR_kwDOCWxUHM8AAAABTuPvew": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTuPvew"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes fast-click controls and double- and long-press triggers for the SONOFF ZBM5.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:55ad05e864b50eb9ec1405a1de1dca3f28c440cddad36ad769f9693236bf8539"
+        ]
+      },
+      "changed": {
+        "text": "The author says that on firmware 1.1.0, enabling fast click makes a double press send two OnOff toggles. The author also asked the hardware tester to add a replay test.",
+        "evidenceIds": [
+          "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+        ]
+      },
+      "why": {
+        "text": "Fast-click and detached-mode settings affect which reports the quirk can use to recognize button presses.",
+        "evidenceIds": [
+          "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+        ]
+      },
+      "request": {
+        "text": "The PR author asked the hardware tester to add a replay test.",
+        "quote": "Yes, please add the replay test — that would be useful.",
+        "evidenceId": "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABTuPvew:55ad05e864b50eb9ec1405a1de1dca3f28c440cddad36ad769f9693236bf8539": {
+        "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+        "text": "Add fast click switch and double/long press triggers to SONOFF ZBM5\n## Proposed change\n\nAdd the following features to the SONOFF ZBM5 1/2/3-gang switch modules:\n\n- **Fast click switches** — a per-relay switch to enable/disable fast click mode. When enabled, the relay responds to the button without controlling the load, allowing the button to be used as a scene controller.\n- **Double press / long press triggers** — new device automation triggers for each button, usable in automations alongside the existing short press trigger.\n\nThese features require firmware v1.0.9 or newer. Devices on older firmware continue to expose the existing detach relay switches and short press triggers, with no change in behavior.\n\n## Additional information\n\n## Device diagnostics\n\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [ ] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nenhancement",
+        "at": "2026-12-10T09:05:06Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0": {
+        "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5891#issuecomment-7580850636",
+        "text": "@matt-thepie Yes, please add the replay test — that would be useful.\n\nTwo clarifications that explain your observations:\n\n1. V1.1.0 added a “fast click” configuration. With it enabled, a double press sends two OnOff toggles instead of the 0xFC11/0x0028 Report_Attributes. \n\n2. This is by design: only when detached mode is enabled does the device send OnOff toggles or the 0xFC11/0x0028 Report_Attributes. That’s why coupled gang 2 only produced OnOff reports and no 0xFC11 report.\n\nThanks again for the detailed hardware data point.",
+        "at": "2026-12-10T09:05:06Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-10T12:49:12.147Z",
+    "throughSequence": 2992
+  },
+  "PR_kwDOCWxUHM8AAAABN1RViQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABN1RViQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes exposing the tamper switch on the SONOFF SNZB-04PR2 contact sensor as a diagnostic entity.",
+        "evidenceIds": [
+          "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102"
+        ]
+      },
+      "changed": {
+        "text": "A tester clarified that all entities on the tested device become unavailable, including the tamper entity.",
+        "evidenceIds": [
+          "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16"
+        ]
+      },
+      "why": {
+        "text": "The author asked whether the same behavior occurs without the quirk. The exchange leaves that question open.",
+        "evidenceIds": [
+          "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102",
+          "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16"
+        ]
+      }
+    },
+    "evidence": {
+      "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102": {
+        "itemId": "PR_kwDOCWxUHM8AAAABN1RViQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5690#issuecomment-7579253134",
+        "text": "Thanks for testing. The quirk only adds the tamper entity.\r\n\r\nFirmware \"Unknown\": no OTA index (SONOFF, Koenkk) has an SNZB-04PR2 image. Same on my device.\r\n\r\n\"Unknown\" state: not seen here. Which entity? \"Unknown\" or \"Unavailable\"? Also without the quirk?",
+        "at": "2026-12-10T07:55:39Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16": {
+        "itemId": "PR_kwDOCWxUHM8AAAABN1RViQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5690#issuecomment-7579823745",
+        "text": "All entities move to \"Unavailable\" and it looks like a schema (here the temper entity, but that's identical for all entities):\r\n<img width=\"560\" height=\"55\" alt=\"grafik\" src=\"https://github.com/user-attachments/assets/425189b9-4c64-444d-a4ee-b4d8b9217d71\" />\r\nCurrently I have two of those devices, they strangely directly connect to the coordinator, while routers are next to them (but that's the case with some of the Shelly Sensors as well, which don't show this issue).\r\n... maybe I should try to re-pair them and see if they connect via router afterwards.\r\n\r\nDo you have the same firmware version on those devices?",
+        "at": "2026-12-10T08:21:14Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-10T12:49:12.147Z",
+    "throughSequence": 2992
   }
 }

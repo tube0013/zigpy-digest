@@ -1,0 +1,234 @@
+{
+  "id": "2026-12-10T12-49-12-153Z",
+  "generatedAt": "2026-12-10T12:49:12.147Z",
+  "bundleHash": "b8f4c482851ddddb0e1fe0a93f5e11a6f59f2b64efcb0e13395233dbb69dc3ca",
+  "throughSequence": 2992,
+  "overview": "Collection recorded no new pull requests, merges, issues or releases in this edition.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABVaEUEw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes a SONOFF SNZB-02M quirk with temperature, humidity and pressure offset controls.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABVaEUEw:2ad7e2df2110987ea162969de39497ed2f820c731de05d7f94a4a13e9e1880e8"
+        ]
+      },
+      "changed": {
+        "text": "The author removed calculated sensors and reports that pressure-offset writes worked after removing the manufacturer-specific property.",
+        "evidenceIds": [
+          "99e91f31b4b06e5ab79f2fc8029a980999a6f3ae8b2007e566da651360e0306b",
+          "4b6392c32b21ec2ad99ee74b869c1ffed7982ac5eccbc0f5c9b7a42d9828f923"
+        ]
+      },
+      "why": {
+        "text": "Two open PRs propose the same quirk file. The author asks maintainers which approach they prefer and offers to add calculated values in a follow-up.",
+        "evidenceIds": [
+          "14dae232c3537bc8a3fdafd8f7c02d0464149e4c0e57c4fa406be9d73b11a609",
+          "4857e762eee491b3ac5c04caabf77c97be93799fbb87cd9ad9226db6d2cb5e42"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTuPvew"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes fast-click controls and double- and long-press triggers for the SONOFF ZBM5.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:55ad05e864b50eb9ec1405a1de1dca3f28c440cddad36ad769f9693236bf8539"
+        ]
+      },
+      "changed": {
+        "text": "The author says that on firmware 1.1.0, enabling fast click makes a double press send two OnOff toggles. The author also asked the hardware tester to add a replay test.",
+        "evidenceIds": [
+          "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+        ]
+      },
+      "why": {
+        "text": "Fast-click and detached-mode settings affect which reports the quirk can use to recognize button presses.",
+        "evidenceIds": [
+          "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+        ]
+      },
+      "request": {
+        "text": "The PR author asked the hardware tester to add a replay test.",
+        "quote": "Yes, please add the replay test — that would be useful.",
+        "evidenceId": "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABN1RViQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This PR proposes exposing the tamper switch on the SONOFF SNZB-04PR2 contact sensor as a diagnostic entity.",
+        "evidenceIds": [
+          "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102"
+        ]
+      },
+      "changed": {
+        "text": "A tester clarified that all entities on the tested device become unavailable, including the tamper entity.",
+        "evidenceIds": [
+          "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16"
+        ]
+      },
+      "why": {
+        "text": "The author asked whether the same behavior occurs without the quirk. The exchange leaves that question open.",
+        "evidenceIds": [
+          "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102",
+          "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM8AAAABVaEUEw:2ad7e2df2110987ea162969de39497ed2f820c731de05d7f94a4a13e9e1880e8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955",
+      "text": "Add Sonoff SNZB-02M temperature, humidity and pressure sensor\n## Proposed change\r\n\r\nAdds support for the SONOFF SNZB-02M temperature, humidity and pressure sensor.\r\n\r\nThe quirk adds temperature, humidity and pressure offset controls.\r\n\r\n## Additional information\r\n\r\nCalculated sensors (dew point, SVP, VPD) were removed after review. Altitude-based pressure correction is not implemented either. Both can be handled in Home Assistant.\r\n\r\nThis overlaps #4263 for the SNZB-02M.\r\n\r\n## Device diagnostics\r\n\r\n[zha-diag-SONOFF-SNZB-02M.json](https://github.com/user-attachments/files/36158807/zha-diag-SONOFF-SNZB-02M.json)\r\n\r\n## Testing\r\n\r\nVerified on a physical SONOFF SNZB-02M in Home Assistant:\r\n- Quirk is applied.\r\n- Temperature, humidity and pressure entities are available.\r\n- All three offset controls are available.\r\n- Pressure offset writes work across the new range.\r\n\r\n\r\n\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+      "at": "2026-12-10T11:35:08Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "99e91f31b4b06e5ab79f2fc8029a980999a6f3ae8b2007e566da651360e0306b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584202718",
+      "text": "@zigpy-review-bot Thanks for the review. Changes since then:\r\n\r\n- Removed the calculated sensors (dew point, SVP, VPD) and their tests, so the blocker no longer applies.\r\n- Renamed the pressure attribute to `pressure_offset`.\r\n- Switched to keyword arguments and `zhaquirks.builder` imports.\r\n- Used the `PRESSURE` device class for the pressure offset.\r\n- Widened the pressure offset to -200…200 hPa in 0.1 hPa steps and tested it on the device.\r\n\r\nOne point not applied: I kept `_is_manuf_specific`. Without it, writing the pressure offset failed on my device (Home Assistant VERSION); with it restored, writing works again.\r\n\r\nCI is green. Could you please review again?",
+      "at": "2026-12-10T11:17:57Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "4b6392c32b21ec2ad99ee74b869c1ffed7982ac5eccbc0f5c9b7a42d9828f923": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584410024",
+      "text": "@zigpy-review-bot You're right. I retested without _is_manuf_specific and writing works, so I removed it. The earlier error was \"Failed to send request: device did not respond\", most likely because the battery device was asleep.",
+      "at": "2026-12-10T11:26:25Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "14dae232c3537bc8a3fdafd8f7c02d0464149e4c0e57c4fa406be9d73b11a609": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#issuecomment-7584624115",
+      "text": "For maintainers: this PR and #4263 both add zhaquirks/sonoff/snzb02m.py. This one covers only the SNZB-02M, has the review feedback applied and passes CI.\n\nAbout calculated values: the quirk in #4263 provides dew point and VPD, and Zigbee2MQTT calculates them for this sensor too. I think they would be useful to ZHA users. If you're open to having them in a quirk, I can add them in a follow-up PR with tests. Which approach would you prefer?",
+      "at": "2026-12-10T11:35:08Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "4857e762eee491b3ac5c04caabf77c97be93799fbb87cd9ad9226db6d2cb5e42": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955#pullrequestreview-6278895632",
+      "text": "**Verdict: ready from my side. The only open item is the maintainer decision on zigpy/zha-device-handlers#4263.** Without that question this would be an approval; it's a comment because which of the two SNZB-02M quirks lands is a maintainer's call. Everything the earlier reviews asked for is in: the broken test file is gone, the description matches the quirk, and b648342bfe514e6fc104261750e498bbe6e49430 removes `_is_manuf_specific`.\n\nThanks for retesting. \"Device did not respond\" fits a sleeping battery sensor: the write only reaches it once it is awake, so pressing its button before changing an offset helps.\n\n### Maintainer decision: zigpy/zha-device-handlers#4263\n\nzigpy/zha-device-handlers#4263 is still open and adds the same file, `zhaquirks/sonoff/snzb02m.py`, with its own SNZB-02M quirk (plus SNZB-02P and SNZB-04PR2). Only one of them can land as written. Its SNZB-02M part still has the calculated values this PR dropped, the pre-2.0 `zigpy.quirks` imports and the `*_compensation` attribute names, so it would need the same changes this PR went through.\n\n<details><summary>Verified (5 checks)</summary>\n\n- Head b648342bfe514e6fc104261750e498bbe6e49430, merge-base with `origin/dev` 0365b800f36201230e610abf53bb5c6340f48d26 (current `dev`). Since the last review (13b5d762524b6b92b66540fbacede2c45ac1945c) only the `_is_manuf_specific` property was removed; the PR now adds `zhaquirks/sonoff/snzb02m.py` alone.\n- `pytest tests/` at the head: 5444 passed, 2 xfailed. `pre-commit run` on `snzb02m.py` passes. All CI checks are green, codecov patch included.\n- Writing `pressure_offset",
+      "at": "2026-12-10T11:30:05Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABTuPvew:55ad05e864b50eb9ec1405a1de1dca3f28c440cddad36ad769f9693236bf8539": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "text": "Add fast click switch and double/long press triggers to SONOFF ZBM5\n## Proposed change\n\nAdd the following features to the SONOFF ZBM5 1/2/3-gang switch modules:\n\n- **Fast click switches** — a per-relay switch to enable/disable fast click mode. When enabled, the relay responds to the button without controlling the load, allowing the button to be used as a scene controller.\n- **Double press / long press triggers** — new device automation triggers for each button, usable in automations alongside the existing short press trigger.\n\nThese features require firmware v1.0.9 or newer. Devices on older firmware continue to expose the existing detach relay switches and short press triggers, with no change in behavior.\n\n## Additional information\n\n## Device diagnostics\n\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [ ] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nenhancement",
+      "at": "2026-12-10T09:05:06Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "bfaa433312b96a9dd8620a78561fac9881773be30a8c2211dadd3a34c299b2c0": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891#issuecomment-7580850636",
+      "text": "@matt-thepie Yes, please add the replay test — that would be useful.\n\nTwo clarifications that explain your observations:\n\n1. V1.1.0 added a “fast click” configuration. With it enabled, a double press sends two OnOff toggles instead of the 0xFC11/0x0028 Report_Attributes. \n\n2. This is by design: only when detached mode is enabled does the device send OnOff toggles or the 0xFC11/0x0028 Report_Attributes. That’s why coupled gang 2 only produced OnOff reports and no 0xFC11 report.\n\nThanks again for the detailed hardware data point.",
+      "at": "2026-12-10T09:05:06Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "3e492be822cfaf5b7a8c5ffd543610abedf1737a97981463b22912fba6dd6102": {
+      "itemId": "PR_kwDOCWxUHM8AAAABN1RViQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5690#issuecomment-7579253134",
+      "text": "Thanks for testing. The quirk only adds the tamper entity.\r\n\r\nFirmware \"Unknown\": no OTA index (SONOFF, Koenkk) has an SNZB-04PR2 image. Same on my device.\r\n\r\n\"Unknown\" state: not seen here. Which entity? \"Unknown\" or \"Unavailable\"? Also without the quirk?",
+      "at": "2026-12-10T07:55:39Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "2033b31b23b328d8185c4ca4b6569486d4374d58cedd8a8c0c92ea0bf3776a16": {
+      "itemId": "PR_kwDOCWxUHM8AAAABN1RViQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5690#issuecomment-7579823745",
+      "text": "All entities move to \"Unavailable\" and it looks like a schema (here the temper entity, but that's identical for all entities):\r\n<img width=\"560\" height=\"55\" alt=\"grafik\" src=\"https://github.com/user-attachments/assets/425189b9-4c64-444d-a4ee-b4d8b9217d71\" />\r\nCurrently I have two of those devices, they strangely directly connect to the coordinator, while routers are next to them (but that's the case with some of the Shelly Sensors as well, which don't show this issue).\r\n... maybe I should try to re-pair them and see if they connect via router afterwards.\r\n\r\nDo you have the same firmware version on those devices?",
+      "at": "2026-12-10T08:21:14Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM8AAAABVaEUEw": {
+      "id": "PR_kwDOCWxUHM8AAAABVaEUEw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5955,
+      "type": "pr",
+      "title": "Add Sonoff SNZB-02M temperature, humidity and pressure sensor",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5955",
+      "status": "open",
+      "createdAt": "2026-12-09T10:41:15Z",
+      "updatedAt": "2026-12-10T11:35:08Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "b648342bfe514e6fc104261750e498bbe6e49430",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABTuPvew": {
+      "id": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5891,
+      "type": "pr",
+      "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "status": "open",
+      "createdAt": "2026-12-03T02:19:03Z",
+      "updatedAt": "2026-12-10T09:05:06Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "z-qj",
+      "bot": false,
+      "links": [],
+      "head": "e933c508b0138792f95aa48fe805cc7928fd0446",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABN1RViQ": {
+      "id": "PR_kwDOCWxUHM8AAAABN1RViQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5690,
+      "type": "pr",
+      "title": "Add Sonoff SNZB-04PR2 tamper quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5690",
+      "status": "open",
+      "createdAt": "2026-11-09T11:37:49Z",
+      "updatedAt": "2026-12-10T08:21:14Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "jabla",
+      "bot": false,
+      "links": [
+        "https://github.com/phipz/zha-device-handlers/issues/1"
+      ],
+      "head": "24426e0f3438fe726a364ab268efa730aace650a",
+      "draft": false
+    }
+  }
+}
