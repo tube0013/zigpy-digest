@@ -45,3 +45,9 @@ scheduled run executed.
 - Rechecked mobile width: document scroll width equals the 390px viewport.
   Exported preferences, changed search, and imported the export; saved filters and
   the expected item count were restored. Test follows/read markers were reset.
+
+- Initial Pages workflow 48441231814 successfully built and deployed commit
+  7af5c877a56e8cc35a9420e4e821f51b078dcc3f. Live site and Atom returned HTTP 200;
+  deployment acknowledgment advanced the editorial checkpoint to sequence 2,863.
+- Upgraded official Actions to current stable releases after GitHub's first build
+  reported deprecated Node 20 runtime annotations. Actions remain build/publish only.

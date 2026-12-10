@@ -27,7 +27,9 @@ branches from monitored repositories. Do not send messages to source authors.
    as evidence, plus `data/latest.json`, relevant archived editions, and prior
    summaries supplied by the preparation command. Read docs/editorial.md. Use
    Codex directly to write `.local/plan.json`; never call a separate model API.
-5. Run `npm run publish:data -- .local/plan.json`. The validator requires current
+5. If the bundle has no unpublished events, preserve the latest briefing and use
+   `npm run publish:data -- --factual` to refresh collection status without an empty
+   edition. Otherwise run `npm run publish:data -- .local/plan.json`. The validator requires current
    evidence IDs, an exact bundle hash and sequence. If editorial work fails, run
    `npm run publish:data -- --factual` to publish factual activity while keeping
    the previous AI briefing. Do not claim that briefing covers the new data.
