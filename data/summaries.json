@@ -1715,5 +1715,415 @@
     },
     "generatedAt": "2026-12-10T12:49:12.147Z",
     "throughSequence": 2992
+  },
+  "PR_kwDOCWxUHM8AAAABV0y0lA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV0y0lA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The SONOFF SNZB-02B stores temperature and humidity calibration offsets on the device.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV0y0lA:292541c3595d8fd66ec2f35e57fdc5dd8fab5e81f50a64fec61ed3c82903f3fe"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk PR proposes exposing both offsets as ZHA number entities. The author reports that writing offsets shifted subsequent readings on a physical sensor.",
+        "evidenceIds": [
+          "e0ea3087a7d36483d1fa2583cc20a925cdb8561d1f7bbf653df394ec88bd0f61",
+          "08f34994aa1dd057b3f9bcb3d9f8b8e13d81348b6f1f9837222a21272b9294c7"
+        ]
+      },
+      "why": {
+        "text": "The controls would let users apply calibration at the sensor. The PR notes that the sleepy device must be awake to accept a write.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV0y0lA:292541c3595d8fd66ec2f35e57fdc5dd8fab5e81f50a64fec61ed3c82903f3fe"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABV0y0lA:292541c3595d8fd66ec2f35e57fdc5dd8fab5e81f50a64fec61ed3c82903f3fe": {
+        "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5968",
+        "text": "Add Sonoff SNZB-02B temperature and humidity offsets\n## Proposed change\n\nAdds a v2 quirk for the SONOFF SNZB-02B temperature and humidity sensor.\n\nThe quirk replaces the Sonoff manufacturer cluster `0xFC11` and exposes the on-device calibration attributes as number entities:\n\n- Temperature offset (`0x2003`, `int16s`, 0.01 °C, -50 to 50 °C)\n- Humidity offset (`0x2004`, `int16s`, 0.01 %, -50 to 50 %)\n\nThe attributes are the same as on the SNZB-02D / SNZB-02WD quirks and match the Zigbee2MQTT definition for SNZB-02B.\n\n## Additional information\n\nThe SNZB-02B is a sleepy end device. Press the button on top to wake it before changing an offset, otherwise the write times out.\n\n## Device diagnostics\n\n[zha-diag-SONOFF-SNZB-02B.json](https://github.com/user-attachments/files/36176895/zha-diag-SONOFF-SNZB-02B.json)\n\n## Testing\n\nVerified on a physical SONOFF SNZB-02B (firmware `0x00001007`) in Home Assistant 2026.12.1, loaded as a custom quirk:\n\n- Quirk is applied, and the Temperature offset and Humidity offset entities are created.\n- Writing 0.2 °C and 1.3 % shifted the next temperature and humidity reports by the expected amounts, compared against a reference SHT45 sensor placed next to it.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+        "at": "2026-12-10T17:48:46Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "e0ea3087a7d36483d1fa2583cc20a925cdb8561d1f7bbf653df394ec88bd0f61": {
+        "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5968",
+        "text": "Add Sonoff SNZB-02B temperature and humidity offsets",
+        "at": "2026-12-10T17:30:15Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "08f34994aa1dd057b3f9bcb3d9f8b8e13d81348b6f1f9837222a21272b9294c7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/64dfbf23d6c652fe3abf047dba2687c98ad9db4a",
+        "text": "Add Sonoff SNZB-02B temperature and humidity offsets\n\nExpose the on-device temperature and humidity calibration attributes\n(0x2003 / 0x2004 on the Sonoff 0xFC11 cluster) as number entities,\nmatching the existing SNZB-02D and SNZB-02WD quirks.\n\nTested on a physical SONOFF SNZB-02B (firmware 0x00001007) in Home\nAssistant: the offset entities are created, and writing 0.2 °C and\n1.3 % shifted the next reports by the expected amounts, checked\nagainst a reference SHT45 sensor placed next to it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "at": "2026-12-10T17:27:19Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "I_kwDOCWxUHM8AAAABnKwIrA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABnKwIrA",
+        "PR_kwDOCWxUHM8AAAABVydcbw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit report flags that the WAXMAN leakSMART v2 quirk could interpret low-battery alerts as changes in water state.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes parsing the full alert list and skipping the low-battery alert when updating the leak state.",
+        "evidenceIds": [
+          "57fc3712939cb0260c05c0d2047e67619df3b1807d7254204b3a92e2648298e0",
+          "c38e01e5afb86070568b7ba866e78194560c3417d80144a97084f8d466030513",
+          "4773d14abe2041b4559475a30042e65997b28153dd0b31b8d3de87e7d79b6f8a"
+        ]
+      },
+      "why": {
+        "text": "The fix is intended to prevent false leak alerts and erroneous clears. The PR review leaves one behavior open for a maintainer decision: whether empty or battery-only notifications should clear the leak state.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92",
+          "87dc94ae7a13af129bfb70ce77f5510225cf37119cd6adb34179eb3ae04d7e54"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92": {
+        "itemId": "I_kwDOCWxUHM8AAAABnKwIrA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5965",
+        "text": "WAXMAN leakSMART v2 shows its low-battery alert as a water leak\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe WAXMAN leakSMART Water Sensor V2 quirk ([zhaquirks/waxman/leaksmart.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/waxman/leaksmart.py#L96-L99)) turns every Appliance Event Alerts notification whose presence bit (0x1000) is set into a water leak, without looking at the alert id. The sensor also holds a low-battery alert on that cluster: Zigbee2MQTT captured it from an 8840100H at 2400 mV, in an answer to `getAlerts`, as raw 0x1182 (alert id 0x82, category warning, present), and it cleared when the cells were replaced. When the sensor sends that alert in an Alerts Notification, ZHA shows the sensor as wet, so a low battery fires leak automations (for example a water shut-off); a recovery of that alert (presence 0) would likewise show a sensor that is really wet as dry.\n\nThe command schema the quirk uses (`{\"param1\": uint8, \"state\": bitmap24}`) also reads only the first alert structure of a notification. The Alerts Count byte can announce several (ZCL R8 15.4.2.4.1.1.1, Table 15-19: bits 0-3 are the number of alerts), so with the low-battery alert first and the water alert second, only the low-battery alert is read. A notification with no alerts (count 0) does not parse at all, and a command 0x01 sent towards the alerts server (client to server) is read as a notification too.\n\n### Evidence\n\n- Alert structure layout, ZCL R8 15.4.2.4.1.1.1 (Table 15-20): bits 0-7 alert id (128-255 manufacturer specifi",
+        "at": "2026-12-10T15:55:14Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "57fc3712939cb0260c05c0d2047e67619df3b1807d7254204b3a92e2648298e0": {
+        "itemId": "I_kwDOCWxUHM8AAAABnKwIrA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5965",
+        "text": "WAXMAN leakSMART v2 shows its low-battery alert as a water leak",
+        "at": "2026-12-10T15:09:34Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "c38e01e5afb86070568b7ba866e78194560c3417d80144a97084f8d466030513": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5966",
+        "text": "Ignore the low-battery alert in the leakSMART water state",
+        "at": "2026-12-10T15:09:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4773d14abe2041b4559475a30042e65997b28153dd0b31b8d3de87e7d79b6f8a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/411b67e374867e19576e11521b9d0b6cb73ef1c4",
+        "text": "Ignore the low-battery alert in the leakSMART water state\n\nThe WAXMAN leakSMART v2 quirk turned every Appliance Event Alerts\nnotification with the presence bit set into a water leak, read only the\nfirst alert structure of the payload and could not parse a notification\nwith no alerts. The sensor's low-battery alert (id 0x82) was therefore\nread as a leak, and a recovery of that alert as dry.\n\nParse the payload with zigpy's standard Alerts Notification schema\n(ZCL R8 15.4.2.4.2), skip the low-battery alert id and set the emulated\nIAS zone from the remaining alerts' presence bits; a notification without\nany other alert leaves the leak state alone. Frames sent towards the\nalerts server (client to server) are no longer read as notifications.",
+        "at": "2026-12-10T15:09:40Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "87dc94ae7a13af129bfb70ce77f5510225cf37119cd6adb34179eb3ae04d7e54": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5966#pullrequestreview-6282679243",
+        "text": "Second look at the bot's own PR: ready as far as the code goes (would-be verdict **ready**; a COMMENT because it is the bot's own PR). One maintainer call is open.\n\n### Pushed\n\n- a58bd8c22982ebf1887284f46c716881805b6c80: the new tests refer to `ApplianceEventAlerts.cluster_id`, `zha.PROFILE_ID` and `IasZone.ClientCommandDefs.status_change_notification.id` instead of raw numbers (the repo's no-magic-numbers rule). No behaviour change.\n\n### Open for a maintainer\n\n- Should an Alerts Notification carrying only the low-battery alert, or no alert at all, clear the leak state? ZCL R8 15.4.2.4.2 describes the notification as a change (\"notify the current modification\"), and this PR leaves the state alone there, the fail-safe side; Zigbee2MQTT reads every notification as the full list of active alerts and would report dry. Either way it is a one-line change in `handle_cluster_request`.\n- The drafts zigpy/zha-device-handlers#4772 and zigpy/zha-device-handlers#5193 touch the same handler (and zigpy/zha-device-handlers#4772 also adds tests/test_waxman.py), so whichever lands second needs a merge. The PR body now lists both.\n\n<details><summary>Verified (7 checks)</summary>\n\n- The new tests at dev's leakSMART code (0365b800f36201230e610abf53bb5c6340f48d26): 34 failed, 32 passed, as the body says. With the fix: 66 passed, before and after a58bd8c22982ebf1887284f46c716881805b6c80.\n- Full suite at a58bd8c22982ebf1887284f46c716881805b6c80: 5510 passed, 2 xfailed. pre-commit (codespell, mypy, ruff, ruff format) clean on both changed files; CI green at the previous head.\n- zigpy 2.5.0's `Alert",
+        "at": "2026-12-10T15:16:55Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "PR_kwDOCWxUHM8AAAABVydcbw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABnKwIrA",
+        "PR_kwDOCWxUHM8AAAABVydcbw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit report flags that the WAXMAN leakSMART v2 quirk could interpret low-battery alerts as changes in water state.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes parsing the full alert list and skipping the low-battery alert when updating the leak state.",
+        "evidenceIds": [
+          "57fc3712939cb0260c05c0d2047e67619df3b1807d7254204b3a92e2648298e0",
+          "c38e01e5afb86070568b7ba866e78194560c3417d80144a97084f8d466030513",
+          "4773d14abe2041b4559475a30042e65997b28153dd0b31b8d3de87e7d79b6f8a"
+        ]
+      },
+      "why": {
+        "text": "The fix is intended to prevent false leak alerts and erroneous clears. The PR review leaves one behavior open for a maintainer decision: whether empty or battery-only notifications should clear the leak state.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92",
+          "87dc94ae7a13af129bfb70ce77f5510225cf37119cd6adb34179eb3ae04d7e54"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABnKwIrA:ddc0c97dc082a556805da8169acbcf038667183aa93c263650d687c33c384b92": {
+        "itemId": "I_kwDOCWxUHM8AAAABnKwIrA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5965",
+        "text": "WAXMAN leakSMART v2 shows its low-battery alert as a water leak\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe WAXMAN leakSMART Water Sensor V2 quirk ([zhaquirks/waxman/leaksmart.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/waxman/leaksmart.py#L96-L99)) turns every Appliance Event Alerts notification whose presence bit (0x1000) is set into a water leak, without looking at the alert id. The sensor also holds a low-battery alert on that cluster: Zigbee2MQTT captured it from an 8840100H at 2400 mV, in an answer to `getAlerts`, as raw 0x1182 (alert id 0x82, category warning, present), and it cleared when the cells were replaced. When the sensor sends that alert in an Alerts Notification, ZHA shows the sensor as wet, so a low battery fires leak automations (for example a water shut-off); a recovery of that alert (presence 0) would likewise show a sensor that is really wet as dry.\n\nThe command schema the quirk uses (`{\"param1\": uint8, \"state\": bitmap24}`) also reads only the first alert structure of a notification. The Alerts Count byte can announce several (ZCL R8 15.4.2.4.1.1.1, Table 15-19: bits 0-3 are the number of alerts), so with the low-battery alert first and the water alert second, only the low-battery alert is read. A notification with no alerts (count 0) does not parse at all, and a command 0x01 sent towards the alerts server (client to server) is read as a notification too.\n\n### Evidence\n\n- Alert structure layout, ZCL R8 15.4.2.4.1.1.1 (Table 15-20): bits 0-7 alert id (128-255 manufacturer specifi",
+        "at": "2026-12-10T15:55:14Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "57fc3712939cb0260c05c0d2047e67619df3b1807d7254204b3a92e2648298e0": {
+        "itemId": "I_kwDOCWxUHM8AAAABnKwIrA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5965",
+        "text": "WAXMAN leakSMART v2 shows its low-battery alert as a water leak",
+        "at": "2026-12-10T15:09:34Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "c38e01e5afb86070568b7ba866e78194560c3417d80144a97084f8d466030513": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5966",
+        "text": "Ignore the low-battery alert in the leakSMART water state",
+        "at": "2026-12-10T15:09:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4773d14abe2041b4559475a30042e65997b28153dd0b31b8d3de87e7d79b6f8a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/411b67e374867e19576e11521b9d0b6cb73ef1c4",
+        "text": "Ignore the low-battery alert in the leakSMART water state\n\nThe WAXMAN leakSMART v2 quirk turned every Appliance Event Alerts\nnotification with the presence bit set into a water leak, read only the\nfirst alert structure of the payload and could not parse a notification\nwith no alerts. The sensor's low-battery alert (id 0x82) was therefore\nread as a leak, and a recovery of that alert as dry.\n\nParse the payload with zigpy's standard Alerts Notification schema\n(ZCL R8 15.4.2.4.2), skip the low-battery alert id and set the emulated\nIAS zone from the remaining alerts' presence bits; a notification without\nany other alert leaves the leak state alone. Frames sent towards the\nalerts server (client to server) are no longer read as notifications.",
+        "at": "2026-12-10T15:09:40Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "87dc94ae7a13af129bfb70ce77f5510225cf37119cd6adb34179eb3ae04d7e54": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVydcbw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5966#pullrequestreview-6282679243",
+        "text": "Second look at the bot's own PR: ready as far as the code goes (would-be verdict **ready**; a COMMENT because it is the bot's own PR). One maintainer call is open.\n\n### Pushed\n\n- a58bd8c22982ebf1887284f46c716881805b6c80: the new tests refer to `ApplianceEventAlerts.cluster_id`, `zha.PROFILE_ID` and `IasZone.ClientCommandDefs.status_change_notification.id` instead of raw numbers (the repo's no-magic-numbers rule). No behaviour change.\n\n### Open for a maintainer\n\n- Should an Alerts Notification carrying only the low-battery alert, or no alert at all, clear the leak state? ZCL R8 15.4.2.4.2 describes the notification as a change (\"notify the current modification\"), and this PR leaves the state alone there, the fail-safe side; Zigbee2MQTT reads every notification as the full list of active alerts and would report dry. Either way it is a one-line change in `handle_cluster_request`.\n- The drafts zigpy/zha-device-handlers#4772 and zigpy/zha-device-handlers#5193 touch the same handler (and zigpy/zha-device-handlers#4772 also adds tests/test_waxman.py), so whichever lands second needs a merge. The PR body now lists both.\n\n<details><summary>Verified (7 checks)</summary>\n\n- The new tests at dev's leakSMART code (0365b800f36201230e610abf53bb5c6340f48d26): 34 failed, 32 passed, as the body says. With the fix: 66 passed, before and after a58bd8c22982ebf1887284f46c716881805b6c80.\n- Full suite at a58bd8c22982ebf1887284f46c716881805b6c80: 5510 passed, 2 xfailed. pre-commit (codespell, mypy, ruff, ruff format) clean on both changed files; CI green at the previous head.\n- zigpy 2.5.0's `Alert",
+        "at": "2026-12-10T15:16:55Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "I_kwDOCWxUHM8AAAABnMOHvQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABnMOHvQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The reporter says the Shelly BLU Wall Switch 4 ZB lacks button events in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABnMOHvQ:53f1b15ed0f41039315fb0c06af32d39bbcbf75a32ce81ed5640a3e9936dbf96"
+        ]
+      },
+      "changed": {
+        "text": "A new device support request asks for single, double, triple and long click events. A follow-up suggests adapting the proposed Shelly BLU RC Button 4 ZB quirk because both devices document the same Zigbee commands.",
+        "evidenceIds": [
+          "ae8aaa5094e87026c52f5f4ef509bf0def93cc6cf9261150074873306409fd84",
+          "item:I_kwDOCWxUHM8AAAABnMOHvQ:53f1b15ed0f41039315fb0c06af32d39bbcbf75a32ce81ed5640a3e9936dbf96",
+          "6ad1d5ae997b08443f67ad2ae0bef1bfc743d2fe38a8d968ece9f9fd575b9925"
+        ]
+      },
+      "why": {
+        "text": "The follow-up asks for hardware confirmation that gestures reach the correct button entity, with the switch mode recorded because it changes how single clicks are sent.",
+        "evidenceIds": [
+          "6ad1d5ae997b08443f67ad2ae0bef1bfc743d2fe38a8d968ece9f9fd575b9925"
+        ]
+      },
+      "request": {
+        "text": "Report which switch mode you tested and whether each gesture reached the correct button entity.",
+        "quote": "Please report whether each gesture lands on the right button, and which mode your switch is in",
+        "evidenceId": "6ad1d5ae997b08443f67ad2ae0bef1bfc743d2fe38a8d968ece9f9fd575b9925"
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABnMOHvQ:53f1b15ed0f41039315fb0c06af32d39bbcbf75a32ce81ed5640a3e9936dbf96": {
+        "itemId": "I_kwDOCWxUHM8AAAABnMOHvQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5967",
+        "text": "[Device Support Request] Shelly BLU Wall Switch 4 ZB\n### Problem description\n\nNo support for buttons/events\n\n### Solution description\n\nButtons are exposed with events for 1-2-3, and long clicks\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Diagnostics information\n\n[zha-af4ff1fa0879ca5e7f7e1d8c06120129-Shelly BLU Wall Switch 4 ZB-09e74771978587e80e15bee0bb47be85.json](https://github.com/user-attachments/files/36174079/zha-af4ff1fa0879ca5e7f7e1d8c06120129-Shelly.BLU.Wall.Switch.4.ZB-09e74771978587e80e15bee0bb47be85.json)\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\n[Paste the device signature here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Custom quirk\n\n<details><summary>Custom quirk</summary>\n\n```python\n\n[Paste your custom quirk here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\nbot-watch: fix\ndevice support request",
+        "at": "2026-12-10T16:34:58Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "ae8aaa5094e87026c52f5f4ef509bf0def93cc6cf9261150074873306409fd84": {
+        "itemId": "I_kwDOCWxUHM8AAAABnMOHvQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5967",
+        "text": "[Device Support Request] Shelly BLU Wall Switch 4 ZB",
+        "at": "2026-12-10T16:20:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "6ad1d5ae997b08443f67ad2ae0bef1bfc743d2fe38a8d968ece9f9fd575b9925": {
+        "itemId": "I_kwDOCWxUHM8AAAABnMOHvQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5967#issuecomment-7593058246",
+        "text": "ntities, \"Button 1\" to \"Button 4\". A single click should fire `single_press` on that button's entity, a double or triple click `multi_press` (press count 2 or 3), and a long click `long_press_start`. Please report whether each gesture lands on the right button, and which mode your switch is in (in On/Off mode, single clicks arrive as `on` / `off` from endpoints 1 and 2). If a gesture fires nothing or lands on the wrong button, ZHA debug logs of that press would help: the [Home Assistant guide](https://www.home-assistant.io/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) shows how to enable them.\n\nThe automation editor's device triggers in this file cover single clicks in Toggle mode only (On/Off-mode single clicks fire the event entities but no device trigger).\n\n<details><summary>Custom quirk for testing (built from f0cbbf3d97bff81ac4d12469ec1fe989c6fac467)</summary>\n\n```python\n\"\"\"Shelly BLU Wall Switch 4 ZB, test quirk for zigpy/zha-device-handlers#5967.\n\nThe quirk of zigpy/zha-device-handlers#5836 (Shelly BLU RC Button 4 ZB), applied to\nthe Wall Switch 4 ZB, which sends the same commands per Shelly's API docs:\n\n* Toggle mode: a single click on button k sends OnOff toggle from endpoint k.\n* On/Off mode: buttons 1 and 2 send OnOff on and off from endpoint 1, buttons 3\n  and 4 send them from endpoint 2.\n* Both modes: a double, triple or long click on button k sends Scenes recall from\n  endpoint k (scene 1, 2 and 11).\n\"\"\"\n\nfrom zigpy.zcl import ClusterType\nfrom zigpy.zcl.clusters.general import OnOff, Scenes\n\nfrom zhaquirks.builder import ButtonEvent, ButtonEv",
+        "at": "2026-12-10T16:34:58Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "PR_kwDOCWxUHM8AAAABR_RKhA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABR_RKhA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Shelly BLU RC Button 4 ZB PR proposes one event entity per button and device automation triggers.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABR_RKhA:79be5dd3f2cc572ced579ded04051228a6249818d4a0c8447008d8697a831236"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer updated the branch from current dev and added alternate short-press triggers for single clicks in On/Off mode.",
+        "evidenceIds": [
+          "e490e3a3c94843aa9721af007766dbc3b9237741b1c97a079bd4771eab11a56e",
+          "dc40768d797f9fe03b2070f491f2c719f5d2b2ce8aec437e8983585f48b5c695",
+          "ef4c29d3a3526055069fabbf7bb1e72794bc371de2bc721251b6b054813ddce9"
+        ]
+      },
+      "why": {
+        "text": "The trigger change covers the remote’s On/Off commands. The review still asks for device diagnostics and confirmation that the events and triggers work on hardware.",
+        "evidenceIds": [
+          "e490e3a3c94843aa9721af007766dbc3b9237741b1c97a079bd4771eab11a56e",
+          "ef4c29d3a3526055069fabbf7bb1e72794bc371de2bc721251b6b054813ddce9"
+        ]
+      },
+      "request": {
+        "text": "Attach device diagnostics after a fresh pair or reconfigure.",
+        "quote": "Please attach device diagnostics",
+        "evidenceId": "e490e3a3c94843aa9721af007766dbc3b9237741b1c97a079bd4771eab11a56e"
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABR_RKhA:79be5dd3f2cc572ced579ded04051228a6249818d4a0c8447008d8697a831236": {
+        "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5836",
+        "text": "Add Shelly BLU RC Button 4 ZB quirk\n## Proposed change\n\nAdds a v2 quirk for the Shelly BLU RC Button 4 ZB (SBBT-104CUS), a four-button battery remote. The remote sends plain Zigbee commands from its client clusters and doesn't report button presses. This quirk exposes one event entity per button and adds device automation triggers.\n\nMapping, from the [Shelly API docs](https://shelly-api-docs.shelly.cloud/docs-ble/Devices/BLU_ZB/button4_ZB):\n\n| Gesture | Command | Event entity |\n|---|---|---|\n| Single click, Toggle mode | OnOff `toggle` from EP k | `single_press` |\n| Single click, On/Off mode | OnOff `on` / `off` from EP1 (buttons 1/2) or EP2 (buttons 3/4) | `single_press` |\n| Double click | Scenes `recall` scene 1 from EP k | `multi_press`, `press_count=2` |\n| Triple click | Scenes `recall` scene 2 from EP k | `multi_press`, `press_count=3` |\n| Long click | Scenes `recall` scene 11 from EP k | `long_press_start` |\n\nThe remote resolves its multi-clicks itself, so a single click is a concluded `single_press`.\n\nThese gestures have no standard button event type, so they aren't exposed:\n- Double and triple long clicks (scenes 12 and 13)\n- The Level Control `step` commands sent while a button is held in On/Off mode\n\n## Device signature\n\n<!-- Paste the Zigbee device signature from Home Assistant here -->\n\n## Testing\n\n- Tested on real hardware in Home Assistant <!-- version -->, in <!-- Toggle / On/Off --> mode. Every gesture in the table above produced the expected event.\n- Unit tests in `tests/test_shelly.py` cover both modes, the scene gestures, the ignored gestures and the devi",
+        "at": "2026-12-10T17:51:05Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "e490e3a3c94843aa9721af007766dbc3b9237741b1c97a079bd4771eab11a56e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5836#pullrequestreview-6284921296",
+        "text": "on, triggers or event mappings ([AGENTS.md, \"Testing\"](https://github.com/zigpy/zha-device-handlers/blob/dev/AGENTS.md#testing)). ZHA's diagnostics snapshot covers definitions.\n\n### Must-address\n\n- **Please attach device diagnostics** (HA device page → ⋮ → \"Download diagnostics\"), downloaded after a fresh pair or a \"Reconfigure\". This is a new device, so ZHA needs the dump for a snapshot of it. It also gives the real signature: the \"Device signature\" section of the description is empty, and the endpoints the quirk relies on come from the API docs rather than the device.\n- **Please update the \"Testing\" section.** It still has its placeholders (HA version, mode): please say which mode(s) you tested on the remote, and whether the event entities and triggers fired as expected. With the tests dropped, the bullet about unit tests in `tests/test_shelly.py` and the ticked \"Tests have been added\" checklist item no longer hold, so please remove them too.\n\n### Optional\n\n- Nit: `.friendly_name(manufacturer=\"Shelly\", model=\"BLU RC Button 4 ZB\")` repeats the device's own manufacturer and model, so it has no effect and can go (inline).\n- Consider: the module docstring calls On/Off mode the default. If it is, swapping the two single-click trigger keys (`SHORT_PRESS` for On/Off mode, `ALT_SHORT_PRESS` for Toggle mode) would label the default mode's trigger without \"(Alternate mode)\". Either works; your call.\n- Consider: Z2M handles `BLU Wall Switch 4 ZB` and `BLU Wall Switch 4 ZB DK` with the same converter as this remote. If you can confirm one of them sends the same commands (a diagnostic",
+        "at": "2026-12-10T17:32:20Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "dc40768d797f9fe03b2070f491f2c719f5d2b2ce8aec437e8983585f48b5c695": {
+        "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/f96d72da0fa11694d58cb46af73471e0063e58bb",
+        "text": "Merge dev into shelly-blu-rc-button-4\n\nThe branch was based on a 2019 commit, so it conflicted with dev.\n\nConflicts:\n- tests/test_shelly.py (add/add): kept dev's file, which already has the\n  Shelly WiFi setup tests (zigpy/zha-device-handlers#5748 changed them since\n  the PR's copy was taken), and added the PR's BLU RC Button 4 ZB fixture,\n  tests and their imports on top.",
+        "at": "2026-12-10T17:26:34Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "ef4c29d3a3526055069fabbf7bb1e72794bc371de2bc721251b6b054813ddce9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/921e5dff66c411d1aaa197196e84f3a07cc392b3",
+        "text": "Add On/Off-mode device triggers and drop definition tests\n\n- Single clicks in On/Off mode (on/off from endpoints 1 and 2) matched no\n  device automation trigger. Add an alternate-mode short press trigger per\n  button for them, and point the On/Off-mode button event at it.\n- Drop the BLU RC Button 4 ZB tests: the quirk is a QuirkBuilder definition\n  with no custom code, and the repo doesn't take tests for definitions.",
+        "at": "2026-12-10T17:27:38Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "I_kwDOByrqxs8AAAABmFll-g": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABmFll-g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The issue discussion concerns Aqara lights briefly turning off around Zigbee firmware update checks.",
+        "evidenceIds": [
+          "ee642d171d13ec973994d51af7de2b725c1369658c7701e777dc1a8515029353"
+        ]
+      },
+      "changed": {
+        "text": "Another user reports similar symptoms on two Aqara H2 US lights. They say the outage counter stopped rising with OTA broadcasts disabled and resumed after broadcasts were re-enabled.",
+        "evidenceIds": [
+          "ee642d171d13ec973994d51af7de2b725c1369658c7701e777dc1a8515029353"
+        ]
+      },
+      "why": {
+        "text": "The commenter also reports a brief interruption after a manual firmware check, adding a second Aqara model to the reports of OTA-related interruptions.",
+        "evidenceIds": [
+          "ee642d171d13ec973994d51af7de2b725c1369658c7701e777dc1a8515029353"
+        ]
+      }
+    },
+    "evidence": {
+      "ee642d171d13ec973994d51af7de2b725c1369658c7701e777dc1a8515029353": {
+        "itemId": "I_kwDOByrqxs8AAAABmFll-g",
+        "url": "https://github.com/zigpy/zigpy/issues/2032#issuecomment-7596312943",
+        "text": "Funny timing, after a few months of chasing this down I came to the same findings and conclusion, but with the Aqara H2 US lights (lumi.switch.agl007).\n\nI used a local patch to expose the `power_outage_count` attribute and noted the regularity with which it happened on 2 different lights, then on 12/6 (maybe on the same day as OP? such a funny coincidence) I disabled `broadcast_enabled` -- as you can see the power outage count stopped incrementing. I re-enabled last night and it came back:\n\n<img width=\"921\" height=\"508\" alt=\"image\" src=\"https://github.com/user-attachments/assets/362b1c3f-77eb-4833-903b-7087d8c533dd\" />\n\nAs further evidence, I manually called `homeassistant.update_entity`: `update.dining_room_dining_room_light_firmware` and within a few seconds it triggered the device to briefly turn off.",
+        "at": "2026-12-10T18:31:08Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
+  },
+  "I_kwDOCWxUHM8AAAABSPw0Ug": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABSPw0Ug"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The support thread concerns the TS0601 power meter sold as the Zemismart SPM01-D2TZ-ZM.",
+        "evidenceIds": [
+          "12cb2d25784967bb3e2b57931878cb6a1f37fe257d00288692f6f210a9a8ce1a"
+        ]
+      },
+      "changed": {
+        "text": "A user with the same meter reports mapping its Tuya datapoints under live load and shares a custom ZHA quirk.",
+        "evidenceIds": [
+          "12cb2d25784967bb3e2b57931878cb6a1f37fe257d00288692f6f210a9a8ce1a"
+        ]
+      },
+      "why": {
+        "text": "The reported mapping covers voltage, current, active power, and separate consumed and produced energy totals.",
+        "evidenceIds": [
+          "12cb2d25784967bb3e2b57931878cb6a1f37fe257d00288692f6f210a9a8ce1a"
+        ]
+      }
+    },
+    "evidence": {
+      "12cb2d25784967bb3e2b57931878cb6a1f37fe257d00288692f6f210a9a8ce1a": {
+        "itemId": "I_kwDOCWxUHM8AAAABSPw0Ug",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5360#issuecomment-7591549874",
+        "text": "Hello! I have the exact same device (Zemismart SPM01-D2TZ-ZM, _TZE284_d2zfgtij / TS0601) and managed to capture the raw Tuya datapoints and build a working v2 custom quirk for ZHA (thanks to google AI).\n\nDatapoints breakdown (verified on live load):\n\n• dp=1 (uint32_t, divisor 100): Total energy consumed (kWh)\n• dp=23 (uint32_t, divisor 100): Total energy produced (kWh)\n• dp=6 (raw, 8 bytes): Phase measurements packed as big-endian integers:\n\t• Bytes 0..1: RMS Voltage (divisor=10, V)\n\t• Bytes 2..4: RMS Current (divisor=1000, A)\n\t• Bytes 5..7: Active Power (divisor=1, W)\n\nWorking custom quirk:\n\n\n```\nfrom zigpy.quirks.v2.homeassistant import UnitOfEnergy\nfrom zigpy.quirks.v2.homeassistant.sensor import SensorDeviceClass, SensorStateClass\nimport zigpy.types as t\nfrom zigpy.zcl.clusters.homeautomation import ElectricalMeasurement\nfrom zhaquirks.tuya import TuyaLocalCluster\nfrom zhaquirks.tuya.builder import TuyaQuirkBuilder\nfrom zhaquirks.tuya.mcu import DPToAttributeMapping\n\n\nclass TuyaElectricalMeasurement(ElectricalMeasurement, TuyaLocalCluster):\n    \"\"\"Tuya Electrical Measurement cluster with standard divisors.\"\"\"\n\n    _CONSTANT_ATTRIBUTES = {\n        ElectricalMeasurement.AttributeDefs.ac_voltage_multiplier.id: 1,\n        ElectricalMeasurement.AttributeDefs.ac_voltage_divisor.id: 10,\n        ElectricalMeasurement.AttributeDefs.ac_current_multiplier.id: 1,\n        ElectricalMeasurement.AttributeDefs.ac_current_divisor.id: 1000,\n        ElectricalMeasurement.AttributeDefs.ac_power_multiplier.id: 1,\n        ElectricalMeasurement.AttributeDefs.ac_power_divisor.id: 1,\n    }\n\n\n(\n",
+        "at": "2026-12-10T15:44:04Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-10T18:46:44.488Z",
+    "throughSequence": 3068
   }
 }
