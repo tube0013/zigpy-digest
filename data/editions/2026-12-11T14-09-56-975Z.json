@@ -1,0 +1,2015 @@
+{
+  "id": "2026-12-11T14-09-56-975Z",
+  "generatedAt": "2026-12-11T14:09:56.960Z",
+  "bundleHash": "5308889b7427ddf6ff738ef51437a648b9de72e24dac7b7ccedac35409e11ad0",
+  "throughSequence": 3431,
+  "overview": "Zigpy merged a fix for periodic firmware scans that could stop when the device list changed. ZHA opened a PR to preserve the button press that wakes an unavailable device. New quirk PRs address Xiaomi 100% humidity readings and Centralite fan modes, and propose support for several more devices.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABnW0sJA",
+        "PR_kwDOByrqxs8AAAABV8ofFg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy report found that the periodic firmware update scan could stop early when a device joined or left during the scan.",
+        "evidenceIds": [
+          "e126a299fdeac5cab18af4d07ed0876acb9d569e333e590a4c89ca16bbd31abf",
+          "item:PR_kwDOByrqxs8AAAABV8ofFg:d74216b2a6636a45ea500358c528cf38f278fe2a4d89c31d9f584c5f6df55baf"
+        ]
+      },
+      "changed": {
+        "text": "The linked fix merged. The scan now iterates over a copy of the device list.",
+        "evidenceIds": [
+          "6eed36557891506e6d747da5d8b4865f7d799b2b599c87c57f10ed54479e789f",
+          "item:PR_kwDOByrqxs8AAAABV8ofFg:d74216b2a6636a45ea500358c528cf38f278fe2a4d89c31d9f584c5f6df55baf"
+        ]
+      },
+      "why": {
+        "text": "Devices later in the list can still be checked in the same cycle when membership changes during an image lookup.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABV8ofFg:d74216b2a6636a45ea500358c528cf38f278fe2a4d89c31d9f584c5f6df55baf"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABnUR0LQ",
+        "PR_kwDOLeEdzc8AAAABV5s-fQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A press that wakes an unavailable Zigbee button can be missed by Home Assistant’s button trigger.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABV5s-fQ:d1346c09d28a5e3e5b4ca033a58a6fae0372e45c67ecfb46332699702f4c14b1"
+        ]
+      },
+      "changed": {
+        "text": "A new ZHA PR proposes publishing the event entity’s availability before the press. A linked issue reports a similar gap for state changes that wake a device.",
+        "evidenceIds": [
+          "a606765c9fa5a12cb59faaea5b4fc9da0f373f03a60665edebc5aaf6b851fef0",
+          "ee61008c804257952448003b35bb39b7e7be141ddbb0c8df7a41650dae2a3639",
+          "e07d489fc7dc0a4ef9037d3f1cbac69366be2fcec51953eb42950a27b0b51c12",
+          "item:I_kwDOLeEdzc8AAAABnUR0LQ:020e23bf2257d4339869a05513c27bbbc0b3c98b025e7bd85cd7f91182ebf316"
+        ]
+      },
+      "why": {
+        "text": "The proposed ordering lets the button trigger see a fresh press. The PR review notes that an unfiltered state trigger could run twice.",
+        "evidenceIds": [
+          "e07d489fc7dc0a4ef9037d3f1cbac69366be2fcec51953eb42950a27b0b51c12",
+          "3a44dc3465e5ddacac7d6f14195970c20ca3ca85b6fc746eb1196fa9f6995e66"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABnbeaag",
+        "PR_kwDOCWxUHM8AAAABWAi7GQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says Xiaomi temperature and humidity quirks reject a reading of exactly 100% relative humidity.",
+        "evidenceIds": [
+          "6e1930b1e49a8bca36bfac85da773e09cfc0f9be143872749ff49ef6a4d8bbe3",
+          "item:PR_kwDOCWxUHM8AAAABWAi7GQ:bd05e478768eba685f651f435b52952a27b8e3b3470650901252887795480242"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes accepting the upper endpoint of the valid range and adds regression cases for both standard reports and a Xiaomi heartbeat.",
+        "evidenceIds": [
+          "9fda9b317f38ceb6a5abb7340ef5f422c2bd6e2a681445d796253a00d2ffc41b",
+          "item:PR_kwDOCWxUHM8AAAABWAi7GQ:bd05e478768eba685f651f435b52952a27b8e3b3470650901252887795480242"
+        ]
+      },
+      "why": {
+        "text": "At saturation, Home Assistant could show the current reading instead of retaining an older one.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABWAi7GQ:bd05e478768eba685f651f435b52952a27b8e3b3470650901252887795480242"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV8p30g",
+        "PR_kwDOCWxUHM8AAAABV8qDDw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Centralite Pearl 3157100 reportedly rejects the Low, Medium and High fan speeds that it advertises.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV8qDDw:8f4d6d3380deae7a98928a4382f24c97760f45aae88066bcdac675c407da6217"
+        ]
+      },
+      "changed": {
+        "text": "Two linked PRs propose migrating the thermostat quirk to v2 and limiting the exposed fan modes to On and Auto.",
+        "evidenceIds": [
+          "8601482d1321fd68bc22abac84d1bbdc6edf7bc56a6223fa9f5b1617a538d677",
+          "c012d429a7208f39e06c4d658364061a2d461c70524352a29b85a933d857a570",
+          "54ecba612bffc58930239cce94ed88fcbb58b20878a0b83bf6b6f12bdb3eb509",
+          "1e2c402ce86dc21350003ca4df8ac0329d78a24a29ae405fdcd078a4de7a535e"
+        ]
+      },
+      "why": {
+        "text": "The proposed mode list would match the controls the hardware supports.",
+        "evidenceIds": [
+          "54ecba612bffc58930239cce94ed88fcbb58b20878a0b83bf6b6f12bdb3eb509",
+          "item:PR_kwDOCWxUHM8AAAABV8qDDw:8f4d6d3380deae7a98928a4382f24c97760f45aae88066bcdac675c407da6217"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV5DYQw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The SDevices work covers wall switches, a socket, a thermostat and in-wall relays.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV5DYQw:468a8be230fffe0d0f14e43964686e366d800da97555428d12549f6610d5726a"
+        ]
+      },
+      "changed": {
+        "text": "A new PR replaces the earlier six-model proposal and adds the SBDV-00301 and SBDV-00302 relay modules.",
+        "evidenceIds": [
+          "de24625c2e30bc89f280a74ed6e6c7412370239656793e903f0fa298ca6b777a",
+          "90c9609185d23e1ca3acb0034e769459fb292324037ab0343d03c914d6541b3d",
+          "item:PR_kwDOCWxUHM8AAAABV5DYQw:468a8be230fffe0d0f14e43964686e366d800da97555428d12549f6610d5726a"
+        ]
+      },
+      "why": {
+        "text": "The PR proposes per-channel controls in relay mode and a single cover on the main device in cover mode.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV5DYQw:468a8be230fffe0d0f14e43964686e366d800da97555428d12549f6610d5726a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV78pkA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Heatzy Micro Duo combines a heating relay and pilot-wire controls.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV78pkA:cce446b6831f7620c03db44bdb919073da282adc3abacf8be3636f58bdb543d3"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk PR proposes relay and pilot-wire controls, power and energy readings, temperature and Bluetooth OTA controls. The author reports testing a physical unit.",
+        "evidenceIds": [
+          "36f03799a98ce8a739aa25790a86bbaaf2368dca4d026ce23d0261f4496320ff",
+          "item:PR_kwDOCWxUHM8AAAABV78pkA:cce446b6831f7620c03db44bdb919073da282adc3abacf8be3636f58bdb543d3"
+        ]
+      },
+      "why": {
+        "text": "The proposal would make heating controls and energy readings available together in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV78pkA:cce446b6831f7620c03db44bdb919073da282adc3abacf8be3636f58bdb543d3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV8B2bg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The LinknLink eMotion Air combines a multisensor and a button, with capabilities that vary by firmware.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV8B2bg:cf13a4f45df85964bea714bf85dd669c1fd6cb6585345c03f0747a6e02b03b59"
+        ]
+      },
+      "changed": {
+        "text": "A new v2 quirk PR proposes sensor configuration controls and single, double, triple and hold actions. The branch added firmware range filters.",
+        "evidenceIds": [
+          "734d52ac7b99964af821485cbeba56eee1d8d82161031f1e5536e39ce6904796",
+          "2a8b668d0ce33a71e4fd389fbadd006c572de8ea790c2556580eeab54c1cab64",
+          "item:PR_kwDOCWxUHM8AAAABV8B2bg:cf13a4f45df85964bea714bf85dd669c1fd6cb6585345c03f0747a6e02b03b59"
+        ]
+      },
+      "why": {
+        "text": "Firmware-specific matching would avoid exposing controls on versions that lack the required clusters.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV8B2bg:cf13a4f45df85964bea714bf85dd669c1fd6cb6585345c03f0747a6e02b03b59",
+          "2a8b668d0ce33a71e4fd389fbadd006c572de8ea790c2556580eeab54c1cab64"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV5f1yQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The existing ZHA quirk maps the no-neutral Tuya TS0011 variant to basic on/off control.",
+        "evidenceIds": [
+          "ce072d011f1db5c9601293db6426c9ef40162bb3d751f14d2074dc238b74f9d8"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes exposing external switch type and power-on behavior for the _TZ3000_ji4araar variant.",
+        "evidenceIds": [
+          "ad2b29124951017ac2ce497f542a17e44fee66e5c011a4469669eea701fe6fb4",
+          "ce072d011f1db5c9601293db6426c9ef40162bb3d751f14d2074dc238b74f9d8",
+          "item:PR_kwDOCWxUHM8AAAABV5f1yQ:2ec07df3a916ee46075477526596e6745669358139d1c27a1fe7b05e3d093dc2"
+        ]
+      },
+      "why": {
+        "text": "The settings would let users choose how the physical input behaves and how the relay resumes after a power loss.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV5f1yQ:2ec07df3a916ee46075477526596e6745669358139d1c27a1fe7b05e3d093dc2"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV3rycw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The newer Avatto ZWT100-WH-3A module reportedly accepts commands but fails to report state and shows the wrong time in ZHA.",
+        "evidenceIds": [
+          "11387a155e40a2b36cc9ec1a1e9a8911cbf8bd564042f27d14d558a57e5b45d7"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk PR proposes a separate entry that runs the required Tuya initialization and answers the device’s time-sync requests.",
+        "evidenceIds": [
+          "3641818791f550d3f0b06ae385840e1b86704577fb3ba4f749d402c1cb3489d3",
+          "11387a155e40a2b36cc9ec1a1e9a8911cbf8bd564042f27d14d558a57e5b45d7"
+        ]
+      },
+      "why": {
+        "text": "The proposed changes would let ZHA receive thermostat state and set the on-device clock.",
+        "evidenceIds": [
+          "11387a155e40a2b36cc9ec1a1e9a8911cbf8bd564042f27d14d558a57e5b45d7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABnW07DQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new zigpy report describes a gap late in Zigbee device discovery.",
+        "evidenceIds": [
+          "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+        ]
+      },
+      "changed": {
+        "text": "The report says an interview can fail while reading model information or firmware after endpoint discovery, and later traffic can leave the interview stuck.",
+        "evidenceIds": [
+          "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+        ]
+      },
+      "why": {
+        "text": "An affected device may join the network without becoming usable in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABnTZ9mg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A SONOFF ZBMINIL2 user reports that the relay can change state promptly while the next command waits about 28 seconds.",
+        "evidenceIds": [
+          "612d4eed57946d8ff87b1df41fcc8845676fa1e14710a3ec626e7d646a9a2062"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up reports reproducing an older off command retrying after a newer on command.",
+        "evidenceIds": [
+          "612d4eed57946d8ff87b1df41fcc8845676fa1e14710a3ec626e7d646a9a2062",
+          "6efeb2804032c969431725f44d9ed13fb6f9383166707680e15c7ac3819ddc0d"
+        ]
+      },
+      "why": {
+        "text": "A delayed retry could leave the relay in the state requested by the earlier command.",
+        "evidenceIds": [
+          "6efeb2804032c969431725f44d9ed13fb6f9383166707680e15c7ac3819ddc0d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABnVKklQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Home Assistant’s door and window triggers look for specific device classes.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABnVKklQ:05e5c846a0bea88cc62956e96a54254195c488cdc138f54077772a7440f7b127"
+        ]
+      },
+      "changed": {
+        "text": "A new ZHA report says contact sensors can default to the generic opening class. It also identifies classification gaps for covers and other devices.",
+        "evidenceIds": [
+          "037183b48647c6af11e2dab8fce4a2aca6ae14acb14dcb237e2a9ab68e6e343c",
+          "item:I_kwDOLeEdzc8AAAABnVKklQ:05e5c846a0bea88cc62956e96a54254195c488cdc138f54077772a7440f7b127"
+        ]
+      },
+      "why": {
+        "text": "A contact sensor may require a manual class override before it appears in the door or window trigger picker.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABnVKklQ:05e5c846a0bea88cc62956e96a54254195c488cdc138f54077772a7440f7b127"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABndACzQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A SONOFF TP-WGZBA user reports that their custom thermostat quirk stopped loading after a Home Assistant update.",
+        "evidenceIds": [
+          "4790eda5c7600cb3930eb5b2908f5acf32c023c2ac0205b968312709235b7de9",
+          "7b47f977073c52c7b3d11d8d231a9e75d6e51927d27ea0cd0aacc2f6fff129a6"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up traced the failure to a missing ZCL attribute type in an older revision and reports that the current PR revision loads.",
+        "evidenceIds": [
+          "4790eda5c7600cb3930eb5b2908f5acf32c023c2ac0205b968312709235b7de9",
+          "7b47f977073c52c7b3d11d8d231a9e75d6e51927d27ea0cd0aacc2f6fff129a6"
+        ]
+      },
+      "why": {
+        "text": "The diagnosis narrows the problem to the custom quirk’s compatibility with the newer zigpy version.",
+        "evidenceIds": [
+          "7b47f977073c52c7b3d11d8d231a9e75d6e51927d27ea0cd0aacc2f6fff129a6"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABR_RKhA",
+        "I_kwDOCWxUHM8AAAABnMOHvQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Shelly PR originally targeted the BLU RC Button 4 ZB. A linked issue tracks the wall switch models.",
+        "evidenceIds": [
+          "79bf02d6e239e7e6299664cbf45d4128035235d2bf25c53ae0017c94c2299037",
+          "d086bc7340495f65a958a80b9ae1c22feb07f65ff0f1644d9a627eecb361c44a"
+        ]
+      },
+      "changed": {
+        "text": "A Wall Switch 4 ZB owner reports their test quirk worked. The PR now also matches that model and the DK variant.",
+        "evidenceIds": [
+          "278bd4ab302c9fe98951850c900a2ca471768d752d36bff7bbdca045efa1c200",
+          "d086bc7340495f65a958a80b9ae1c22feb07f65ff0f1644d9a627eecb361c44a",
+          "f3537693debf1ff957734c628c46d9de57397d488b76feff94da22c966a4e2a9"
+        ]
+      },
+      "why": {
+        "text": "The proposed shared quirk would give the wall switches per-button events and keep their own model names.",
+        "evidenceIds": [
+          "79bf02d6e239e7e6299664cbf45d4128035235d2bf25c53ae0017c94c2299037",
+          "f3537693debf1ff957734c628c46d9de57397d488b76feff94da22c966a4e2a9"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTuPvew"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The SONOFF ZBM5 PR proposes fast-click settings and double- and long-press triggers.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:cb2a60a12ebf9af476581f434dc904dc55f077bebab3552355cc3869609d2ab9",
+          "ef158640a55eb39387d796390c40d2ad7fb3cecc6cd711b256086ef41225e83f"
+        ]
+      },
+      "changed": {
+        "text": "The requested replay test was added. The latest review found that the quirk adds the SONOFF cluster to extra endpoints even on older firmware where it is absent.",
+        "evidenceIds": [
+          "ef158640a55eb39387d796390c40d2ad7fb3cecc6cd711b256086ef41225e83f",
+          "923dd56856e12409753d894472637833504c80a5b8718aece3903f6800858618"
+        ]
+      },
+      "why": {
+        "text": "Diagnostics from a three-gang unit on the newer firmware could confirm which endpoints expose the cluster.",
+        "evidenceIds": [
+          "923dd56856e12409753d894472637833504c80a5b8718aece3903f6800858618"
+        ]
+      },
+      "request": {
+        "text": "The reviewer asked for diagnostics after Reconfigure, ideally from a three-gang ZBM5 on the newer firmware.",
+        "quote": "please attach a diagnostics dump from a device on the new firmware, ideally a 3-gang one, downloaded after a Reconfigure.",
+        "evidenceId": "923dd56856e12409753d894472637833504c80a5b8718aece3903f6800858618"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABSlo3Lg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The TS130F cover PR aims to correct stale lift positions and duplicate targets.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABSlo3Lg:6fb3afde20910928e6928395a14d7343250a07d8f7a1f203fb26b136f4b208f4"
+        ]
+      },
+      "changed": {
+        "text": "The update extends the settle window to two seconds and uses calibration time to size the final position adjustment.",
+        "evidenceIds": [
+          "c30276807a47023078970f2fc7456ee76f8bcaa5f035377fad8ee4ad804594e7",
+          "b3015d0479464339c90fa1935db26cfb88c14415d94c479f2b060b2f9b0310ca"
+        ]
+      },
+      "why": {
+        "text": "The review reports that the keyword form of the lift command can still fail through ZHA’s cluster-command service.",
+        "evidenceIds": [
+          "b3015d0479464339c90fa1935db26cfb88c14415d94c479f2b060b2f9b0310ca",
+          "ad716dcc81fee1fe9e2514b751598a92ccd95a4079ea633dc6e1a855f96c0942"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNIOklg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Third Reality night-light PR adds a local-routine switch and documents reconfiguration for existing devices.",
+        "evidenceIds": [
+          "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4",
+          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer says the firmware and reconfiguration questions were resolved and reports a passing test suite after merging current dev locally.",
+        "evidenceIds": [
+          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+        ]
+      },
+      "why": {
+        "text": "The proposed values were checked against firmware 0x00000056. Other firmware remains outside the author’s reported testing.",
+        "evidenceIds": [
+          "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4",
+          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABahSeAg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A TS011F plug issue concerns current and energy scaling on the _TZ3218_o1slgs0r variant.",
+        "evidenceIds": [
+          "e92cb3d4b409e72528678b0c0e1027dd56e38879152d1e7a0c527fa6a989e612"
+        ]
+      },
+      "changed": {
+        "text": "Another user reports the same problem on two plugs and tested a custom v2 quirk against a known load.",
+        "evidenceIds": [
+          "e92cb3d4b409e72528678b0c0e1027dd56e38879152d1e7a0c527fa6a989e612"
+        ]
+      },
+      "why": {
+        "text": "The report gives maintainers a hardware check for both current and cumulative energy scaling.",
+        "evidenceIds": [
+          "e92cb3d4b409e72528678b0c0e1027dd56e38879152d1e7a0c527fa6a989e612"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABXVewXg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Avatto support issue tracks a module that accepts commands but fails to report state.",
+        "evidenceIds": [
+          "77fc0ac7241a6436041b9949242c25502169041172a6e8136923b4c2ea563436"
+        ]
+      },
+      "changed": {
+        "text": "A contributor reports getting the same module to report in ZHA after adding the Tuya initialization step and handling clock sync.",
+        "evidenceIds": [
+          "77fc0ac7241a6436041b9949242c25502169041172a6e8136923b4c2ea563436"
+        ]
+      },
+      "why": {
+        "text": "The hardware check narrows the cause of the one-way behavior to initialization.",
+        "evidenceIds": [
+          "77fc0ac7241a6436041b9949242c25502169041172a6e8136923b4c2ea563436"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABmFll-g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara OTA reboot thread also contains a report from an H2 US owner.",
+        "evidenceIds": [
+          "6fac7cd758f49108f4ebca48504e52a01cf360d88b9083fe3e3ff1bd212d88a2"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up identified 0x00001116 as the affected switch’s firmware and explained why its update entity could show Unknown.",
+        "evidenceIds": [
+          "149f08ad07242464b9c41c202c03dfa37d3e7e6d2e4334d71b933589f0bfb92c"
+        ]
+      },
+      "why": {
+        "text": "The reported firmware can help compare affected units even when ZHA has no latest OTA image to display.",
+        "evidenceIds": [
+          "149f08ad07242464b9c41c202c03dfa37d3e7e6d2e4334d71b933589f0bfb92c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABllS_bw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Green Power report concerns PTM 215Z presses that are dropped after commissioning on a TI coordinator.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABllS_bw:34a25addb652edb3105345ff7917eafb0d77a055601d42200dc1a96c5e71e633"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up distinguishes the reported router-forwarded traffic gap from the earlier discussion about direct coordinator reception.",
+        "evidenceIds": [
+          "9e8b506a4fdca0000473e1f90e133420ad161d50d232d81eeba801659c227ead"
+        ]
+      },
+      "why": {
+        "text": "The comment points to multicast subscription handling as the path to investigate for router-forwarded presses.",
+        "evidenceIds": [
+          "9e8b506a4fdca0000473e1f90e133420ad161d50d232d81eeba801659c227ead"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABVcv0Sw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A ZHA draft adds delivery counters to device diagnostics.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABVcv0Sw:14a35a485e96e5dedb92817f87ea374750ec0d0359c70dd0551eb59ae9970df8"
+        ]
+      },
+      "changed": {
+        "text": "The author clarified the documentation and plans to remove compatibility branches after the related zigpy counters are released.",
+        "evidenceIds": [
+          "127bb4d7b89a029a3818f87a089b6055aebafd53f202bf151a2b9b5b9133ce07",
+          "92f4a92012883fc7ffff5fa03e07a2e27cdebaf8b5929147c31d621dffc9a0e6"
+        ]
+      },
+      "why": {
+        "text": "The draft will keep delivery information optional for Green Power devices.",
+        "evidenceIds": [
+          "127bb4d7b89a029a3818f87a089b6055aebafd53f202bf151a2b9b5b9133ce07"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABT2J37Q"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Moes ZHT-S03 needs its own datapoint mapping to expose thermostat entities in ZHA.",
+        "evidenceIds": [
+          "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f"
+        ]
+      },
+      "changed": {
+        "text": "The quirk PR reopened, and a commenter reports that all entities work.",
+        "evidenceIds": [
+          "f57aad3f193b39c12eab90574255c0afc9f422dd6e5ca381bcac3e90d224da04",
+          "8f9e711461e35afad4e49ffbc69181de2480f8beb6cb57f174ffe13a9795ca90"
+        ]
+      },
+      "why": {
+        "text": "The proposed mapping would add heating controls and settings to a device that otherwise pairs without entities.",
+        "evidenceIds": [
+          "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM79pV_-"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The earlier SDevices PR covered switches, covers, a socket and a thermostat.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM79pV_-:5b2ee0567a28ed95c70d77795dc918a121bc10a32f2ff790275ec5a3e4f07971"
+        ]
+      },
+      "changed": {
+        "text": "The author closed it in favor of a new PR with two more relay models.",
+        "evidenceIds": [
+          "dcd73b2baf906f69450bbccbc452e1d0ed6765d65f3e98ea0aaaddc9c9aa6ab5",
+          "448641fe5141e8188177b529eaeaa9e05e58e7f48083f3f6ccdf1c0d05bf9ea9"
+        ]
+      },
+      "why": {
+        "text": "The author moved review of the original six models to the replacement PR.",
+        "evidenceIds": [
+          "448641fe5141e8188177b529eaeaa9e05e58e7f48083f3f6ccdf1c0d05bf9ea9"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNSEdNw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR proposed coverage for a six-endpoint variant of the Tuya TS0044 remote.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNSEdNw:467989849e0c02724d0091ca1d89a1976759a01ff40855818050502c607625f9"
+        ]
+      },
+      "changed": {
+        "text": "The PR was closed without merging.",
+        "evidenceIds": [
+          "042a76e2c9ffbec23a48914ae87e0261fe80515014e88455a012fb0eeeb04d2e",
+          "3ad98f8f1a01dfd0fe49e50e22e8fc84c4a2f3e8daeb2da3214be63b371e1c14"
+        ]
+      },
+      "why": {
+        "text": "The proposed support did not land through this PR.",
+        "evidenceIds": [
+          "042a76e2c9ffbec23a48914ae87e0261fe80515014e88455a012fb0eeeb04d2e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7Et1BM"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Senoro.Win v2 PR proposes support for its door sensor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7Et1BM:384939d73090b077046be2bb219d3fbf93d2a37fc1f3bdeb618fcc3e0258685d"
+        ]
+      },
+      "changed": {
+        "text": "The branch was rebased on dev and adds a diagnostic vibration-intensity sensor for two manufacturer variants.",
+        "evidenceIds": [
+          "4a666385df124e3d66d726643ad1a73127b6bc9e7f4137493b35a3349bc0eb5e",
+          "dcb28b479f82419461a66e8e58d58fbed4f6b6bf704f7911d5b1421fcbb75519"
+        ]
+      },
+      "why": {
+        "text": "The added diagnostic would expose the reported vibration level separately from contact state.",
+        "evidenceIds": [
+          "dcb28b479f82419461a66e8e58d58fbed4f6b6bf704f7911d5b1421fcbb75519"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTdN_oQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The MOES smoke and CO detector PR adds support for the _TZE284_lik4ifxp variant.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTdN_oQ:51f3892263f2c23d49796f0bc3467d5a9701982a221fcbc0cd330a70f7794d82"
+        ]
+      },
+      "changed": {
+        "text": "New regression tests cover custom configuration, query rate limiting and unrelated commands. The author reports passing on Python 3.12 and 3.13.",
+        "evidenceIds": [
+          "840cbef40659195dd14f6c1d7a7a81f8398a49ac3f49b6a0741570ad81c4142f",
+          "7a807f20e49c66654e081b0791998f848de3145580774f19efc51873e36de954"
+        ]
+      },
+      "why": {
+        "text": "The update checks the proposed behavior without changing device functionality, according to the author.",
+        "evidenceIds": [
+          "7a807f20e49c66654e081b0791998f848de3145580774f19efc51873e36de954"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "e126a299fdeac5cab18af4d07ed0876acb9d569e333e590a4c89ca16bbd31abf": {
+      "itemId": "I_kwDOByrqxs8AAAABnW0sJA",
+      "url": "https://github.com/zigpy/zigpy/issues/2040",
+      "text": "The periodic OTA check stops at a device that joins or is removed while it runs",
+      "at": "2026-12-11T03:29:44Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABV8ofFg:d74216b2a6636a45ea500358c528cf38f278fe2a4d89c31d9f584c5f6df55baf": {
+      "itemId": "PR_kwDOByrqxs8AAAABV8ofFg",
+      "url": "https://github.com/zigpy/zigpy/pull/2041",
+      "text": "Check all devices for OTA images over a copy of the device list\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`check_all_devices_for_ota()` iterated the live `devices` dict while awaiting each device's image lookup, so a device joining or being removed during the check raised `RuntimeError: dictionary changed size during iteration`. The periodic broadcast loop logs that at debug level only, and the devices after that point weren't checked until the next broadcast cycle (3.9 h by default). The loop now iterates over a copy of the device list, as the topology scanner does.\n\n### Changes\n\n- `zigpy/ota/__init__.py`: `check_all_devices_for_ota()` iterates over `list(self._application.devices.values())`.\n- `tests/ota/test_ota_matching.py`: new `test_check_all_devices_for_ota_device_joins_during_check`, in which a device joins while the first device's images are looked up, and the second device must still be checked.\n\n### Testing\n\n- The new test fails at 5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee with the `RuntimeError` and passes with the fix.\n- Full test suite: 1928 passed. pre-commit (ruff, ruff-format, codespell, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zigpy#2040\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-11T03:51:25Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "6eed36557891506e6d747da5d8b4865f7d799b2b599c87c57f10ed54479e789f": {
+      "itemId": "PR_kwDOByrqxs8AAAABV8ofFg",
+      "url": "https://github.com/zigpy/zigpy/pull/2041",
+      "text": "\"merged\"",
+      "at": "2026-12-11T03:51:25Z",
+      "kind": "merged",
+      "excerpted": false
+    },
+    "item:PR_kwDOLeEdzc8AAAABV5s-fQ:d1346c09d28a5e3e5b4ca033a58a6fae0372e45c67ecfb46332699702f4c14b1": {
+      "itemId": "PR_kwDOLeEdzc8AAAABV5s-fQ",
+      "url": "https://github.com/zigpy/zha/pull/1141",
+      "text": "Emit an event entity's availability before its event\n### Summary\n\nA press from a sleeping battery button that ZHA has marked unavailable doesn't fire Home Assistant's `button.pressed` trigger. The next press does. Reported in home-assistant/core#197795.\n\nWhen a message comes in from an unavailable device, `Gateway.handle_message` marks the device available again and schedules its re-initialization. The device's entities only emit their new availability once that re-initialization has finished, and it waits for the device. zigpy then passes the same message to the device right away, so an event entity fires its event while Home Assistant still has it as unavailable. Home Assistant records the press on the unavailable entity. When the availability arrives later, the entity goes from `unavailable` straight to the new press in a single state change. `button.pressed`, like every stateless-entity trigger, ignores changes out of `unavailable`. That has to stay: from that change alone, a new press looks the same as a recovery that only shows the last restored event again.\n\n### Changes\n\n- `BaseEvent._trigger_event` emits the entity's state (`maybe_emit_state_changed_event`) before the event. When the device has just become available, that sends the availability first, so in Home Assistant the entity goes `unavailable` → previous event (ignored by the trigger) → new event (fires). In every other case the state hasn't changed and nothing extra is emitted. The emit after the re-initialization then finds nothing new for this entity.\n\n### Behaviour change\n\nIn Home Assistant, a press that",
+      "at": "2026-12-10T23:10:37Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a606765c9fa5a12cb59faaea5b4fc9da0f373f03a60665edebc5aaf6b851fef0": {
+      "itemId": "PR_kwDOLeEdzc8AAAABV5s-fQ",
+      "url": "https://github.com/zigpy/zha/pull/1141",
+      "text": "Emit an event entity's availability before its event",
+      "at": "2026-12-10T23:01:33Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "ee61008c804257952448003b35bb39b7e7be141ddbb0c8df7a41650dae2a3639": {
+      "itemId": "I_kwDOLeEdzc8AAAABnUR0LQ",
+      "url": "https://github.com/zigpy/zha/issues/1142",
+      "text": "Entities of a device that comes back from unavailable wait for its re-initialization, which hides a wake-up change from entity triggers",
+      "at": "2026-12-11T00:12:22Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "e07d489fc7dc0a4ef9037d3f1cbac69366be2fcec51953eb42950a27b0b51c12": {
+      "itemId": "PR_kwDOLeEdzc8AAAABV5s-fQ",
+      "url": "https://github.com/zigpy/zha/commit/d866d5e2ac58b2a25d63d89c84512dfdbc48dca9",
+      "text": "Emit an event entity's availability before its event\n\nA message from an unavailable device makes it available again, but its\nentities only emit that after the device has been re-initialized, which\nwaits for the device. An event the same message triggers is emitted\nimmediately, so Home Assistant recorded it while the entity was still\nunavailable and then showed one change from unavailable to the new\nevent, which state-based triggers such as `button.pressed` ignore.\n\nEmit the event entity's state before the event, so the availability\nchange comes first.",
+      "at": "2026-12-10T22:50:59Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABnUR0LQ:020e23bf2257d4339869a05513c27bbbc0b3c98b025e7bd85cd7f91182ebf316": {
+      "itemId": "I_kwDOLeEdzc8AAAABnUR0LQ",
+      "url": "https://github.com/zigpy/zha/issues/1142",
+      "text": "Entities of a device that comes back from unavailable wait for its re-initialization, which hides a wake-up change from entity triggers\n### Problem\n\nWhen a device ZHA has marked unavailable sends a message, `Gateway.handle_message` marks it available again and schedules `_async_became_available`. That re-initializes the device (`async_initialize(from_cache=False)`) and only afterwards emits every entity's state ([device.py](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/zigbee/device.py#L832-L836)). The message that woke the device is processed right away.\n\nWhether the entities' availability reaches Home Assistant before that message depends on the device. The re-initialization task is started eagerly. If it has nothing to read from the device, it finishes inside `handle_message` and every entity emits its availability before the message is processed: devices with `skip_configuration` (set by some quirks) and devices whose configured attributes are all cached with none `read_on_startup`. Most devices read something, the battery attributes for example, so their re-initialization waits for the radio and the waking message is processed first.\n\nFor event entities this lost the press that woke a sleeping button: home-assistant/core#197795, fixed by zigpy/zha#1141, which makes an event entity emit its state before its event. Two parts remain.\n\n#### 1. A state change in the waking message is invisible to Home Assistant's entity triggers\n\nIf the waking message is itself a state change, for example an occupancy sensor reporting \"occupied\", the attribu",
+      "at": "2026-12-11T00:12:23Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "3a44dc3465e5ddacac7d6f14195970c20ca3ca85b6fc746eb1196fa9f6995e66": {
+      "itemId": "PR_kwDOLeEdzc8AAAABV5s-fQ",
+      "url": "https://github.com/zigpy/zha/pull/1141#pullrequestreview-6289988409",
+      "text": "Would-be verdict: ready (a COMMENT, as this is the bot's own PR). An adversarial pass found no defect in the change. It leaves one Home Assistant trade-off for a maintainer to weigh, now also in the PR body under \"Behaviour change\".\n\n### Trade-off: one extra state change in Home Assistant\n\nA press that wakes an unavailable device now gives two state changes in Home Assistant instead of one: `unavailable` → the restored previous event, then the new press. That intermediate state is what lets `button.pressed` fire, and triggers that exclude changes out of `unavailable` see only the new press. A plain `state` trigger on the event entity with no `from` / `not_from` filter (or only `not_to: [unavailable, unknown]`) now runs twice for that press. The first run has the previous event's `event_type` in `trigger.to_state`, so an automation that toggles a light on `single_press` can toggle it twice. Before this change it ran once. Such an automation already gets the stale run whenever the device comes back without a press. No ordering on the ZHA side avoids it: the entity has to be available before the event, and Home Assistant shows its restored state in between. Taking that as is, or asking for a different approach, is a maintainer's call.\n\n<details><summary>Verified (6 checks)</summary>\n\n- The ordering the fix relies on: zigpy's `packet_received` calls the `handle_message` listener before `device.packet_received` ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/2.5.2/zigpy/application.py), zigpy 2.5.2 in the PR's venv). `Gateway.handle_message` sets `on_network`, and `_",
+      "at": "2026-12-10T23:10:37Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "6e1930b1e49a8bca36bfac85da773e09cfc0f9be143872749ff49ef6a4d8bbe3": {
+      "itemId": "I_kwDOCWxUHM8AAAABnbeaag",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5977",
+      "text": "Xiaomi temperature and humidity sensors never show 100 % humidity",
+      "at": "2026-12-11T09:06:18Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABWAi7GQ:bd05e478768eba685f651f435b52952a27b8e3b3470650901252887795480242": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWAi7GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5978",
+      "text": "Accept 100 % humidity readings on Xiaomi sensors\n### Summary\n\nSeverity: low (the audit's estimate)\n\nThe shared Xiaomi `RelativeHumidityCluster` dropped every humidity reading above 9999, so a sensor reporting exactly 100.00 % (10000, the top of the ZCL range) was ignored and Home Assistant kept showing the previous value while the air was saturated. This accepts 0 to 10000, as ZCL R8 §4.7.2.1 and Zigbee2MQTT do.\n\n### Changes\n\n- `zhaquirks/xiaomi/__init__.py`: `RelativeHumidityCluster._update_attribute` keeps `measured_value` from 0 to 10000 instead of 0 to 9999. Values above 100 % and the invalid 0xFFFF are still dropped.\n- `tests/test_xiaomi.py`: tests for the accepted range on the `lumi.weather` (both variants) and `lumi.sensor_ht.agl02` quirks, and for a 100 % reading in the Xiaomi heartbeat.\n\n### Testing\n\n- The new tests fail at 0365b800f36201230e610abf53bb5c6340f48d26 for the 100 % cases (the reading is dropped) and pass with the fix.\n- Full test suite: 5463 passed, 2 xfailed. pre-commit (codespell, ruff, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#5977\n\nAqara\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-11T09:11:29Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "9fda9b317f38ceb6a5abb7340ef5f422c2bd6e2a681445d796253a00d2ffc41b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWAi7GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5978",
+      "text": "Accept 100 % humidity readings on Xiaomi sensors",
+      "at": "2026-12-11T09:06:28Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV8qDDw:8f4d6d3380deae7a98928a4382f24c97760f45aae88066bcdac675c407da6217": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8qDDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5975",
+      "text": "Limit Centralite 3157100 fan modes to On and Auto\n### Summary\n\nThe Centralite Pearl 3157100 thermostat reports the ZCL default `fan_mode_sequence` (`0x02`, Low/Med/High/Auto), but it only supports On and Auto: writing Low, Medium or High to `fan_mode` fails with `INVALID_VALUE`. Since zigpy/zha#708 (zha 2.4.0, first shipped in Home Assistant 2026.11), ZHA builds a thermostat's fan mode list from `fan_mode_sequence`, so Home Assistant now offers `low`, `medium`, `high` and `auto` for this thermostat, and `on` only while the thermostat is currently in On (home-assistant/core#197444). Before that change, ZHA always offered Auto and On.\n\nStacked on zigpy/zha-device-handlers#5974.\n\n### Changes\n\n- New `CentraliteFanCluster` replaces the Fan cluster and pins `fan_mode_sequence` to `On_Auto` (`0x04`) with `_CONSTANT_ATTRIBUTES`. The constant is served by `get()` and by attribute reads, ahead of any cached value, so it also applies to devices whose cache already holds `0x02`.\n- Evidence that the device only supports On/Auto: the reporter's log (Low, Medium and High rejected with `INVALID_VALUE`, Auto works), the device manual (factory configuration is a single-speed fan, the FAN button toggles between Fan On and Fan Auto, and the programming menu has no fan speed setting), and Zigbee2MQTT, which exposes only `auto` and `on` for this model.\n\n### Testing\n\n- The quirk only defines a constant attribute, so it has no dedicated test (definitions aren't tested in this repo); `tests/test_quirks.py` covers how `CustomCluster` serves `_CONSTANT_ATTRIBUTES` from `get()` and attribute reads wit",
+      "at": "2026-12-11T04:20:28Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "8601482d1321fd68bc22abac84d1bbdc6edf7bc56a6223fa9f5b1617a538d677": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8p30g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5974",
+      "text": "Convert Centralite 3157100 thermostat quirk to quirks v2",
+      "at": "2026-12-11T03:32:06Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "c012d429a7208f39e06c4d658364061a2d461c70524352a29b85a933d857a570": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8qDDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5975",
+      "text": "Limit Centralite 3157100 fan modes to On and Auto",
+      "at": "2026-12-11T03:32:23Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "54ecba612bffc58930239cce94ed88fcbb58b20878a0b83bf6b6f12bdb3eb509": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8qDDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/b22efd89eec22058ba13dd0133552fe91cc00439",
+      "text": "Limit Centralite 3157100 fan modes to On and Auto\n\nThe thermostat reports the ZCL default fan mode sequence (Low/Med/High/Auto)\nbut only accepts On and Auto: writing Low, Medium or High fails with\nINVALID_VALUE. Since ZHA builds the fan mode list from fan_mode_sequence,\nHome Assistant offered the three unsupported speeds. Pin the sequence to\nOn/Auto.",
+      "at": "2026-12-11T03:19:52Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "1e2c402ce86dc21350003ca4df8ac0329d78a24a29ae405fdcd078a4de7a535e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8p30g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/d22d9bea654cd2e1aaa0ff71782d7671e0f02da6",
+      "text": "Convert Centralite 3157100 thermostat quirk to quirks v2\n\nThe quirk only replaces the PowerConfiguration cluster with the common\nbattery-voltage implementation; express that with QuirkBuilder. The\nresulting endpoint (profile, device type, cluster classes and order) is\nidentical to the v1 replacement for all four manufacturer/model pairs.",
+      "at": "2026-12-11T03:18:39Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV5DYQw:468a8be230fffe0d0f14e43964686e366d800da97555428d12549f6610d5726a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5DYQw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5970",
+      "text": "Add SDevices wiring-device family quirk\n## Proposed change\n\nAdd ZHA v2 quirks for eight SDevices wiring devices.\n\n| Models | Support |\n| --- | --- |\n| SBDV-00196, SBDV-00197 | Single-channel wall switches with relay control, button events, and LED and input settings. |\n| SBDV-00199, SBDV-00200 | Two-channel wall switches with relay and cover modes. |\n| SBDV-00202 | Wall socket with electrical measurements, optional energy metering, and protection settings. |\n| SBDV-00205 | Floor-heating thermostat with scheduling, keypad lockout, and optional energy metering. |\n| SBDV-00301, SBDV-00302 | In-wall relay modules with external inputs. SBDV-00302 supports two relays or one cover. |\n\nThe models share cluster implementations. In switch mode, two-channel devices place each relay and its settings on its own channel. In cover mode, one cover stays on the main device. Standard ZHA button event entities are available alongside existing device triggers. Existing entity unique IDs are preserved.\n\nThis supersedes [#5242](https://github.com/zigpy/zha-device-handlers/pull/5242) and adds SBDV-00301 and SBDV-00302.\n\n## Additional information\n\nTested on Home Assistant 2026.12.1 with ZHA 2.5.2.\n\n## Device diagnostics\n\n[SBDV-00302-switch.json](https://github.com/user-attachments/files/36185792/SBDV-00302-switch.json)\n[SBDV-00302-cover.json](https://github.com/user-attachments/files/36185793/SBDV-00302-cover.json)\n[SBDV-00301.json](https://github.com/user-attachments/files/36185794/SBDV-00301.json)\n[SBDV-00205.json](https://github.com/user-attachments/files/36185795/SBDV-00205.json)\n[SBDV-00202.j",
+      "at": "2026-12-10T22:55:21Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "de24625c2e30bc89f280a74ed6e6c7412370239656793e903f0fa298ca6b777a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5DYQw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5970",
+      "text": "Add SDevices wiring-device family quirk",
+      "at": "2026-12-10T22:12:35Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "90c9609185d23e1ca3acb0034e769459fb292324037ab0343d03c914d6541b3d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5DYQw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/12159760ecf336c872a215a8c933c89f0c076749",
+      "text": "Add SDevices SBDV-00301 and SBDV-00302 quirks",
+      "at": "2026-12-10T19:55:16Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV78pkA:cce446b6831f7620c03db44bdb919073da282adc3abacf8be3636f58bdb543d3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV78pkA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5972",
+      "text": "Add Heatzy Micro Duo\n## Proposed change\n\nAdd support for the Heatzy Micro Duo.\n\nThe quirk exposes:\n\n- Relay control\n- Pilot wire mode\n- Power and energy measurements\n- Internal device temperature\n- Read-only overheat and overload thresholds\n- Bluetooth OTA control and status\n\n## Additional information\n\nTested locally with Home Assistant and a physical Micro Duo.\n\n## Device diagnostics\n\n[zha-01M5KMNPSZYTV7YKCZ9D615V4A-Heatzy micro-duo-7f1a43aab9a654ab596ac80316b7f131.json](https://github.com/user-attachments/files/36193076/zha-01M5KMNPSZYTV7YKCZ9D615V4A-Heatzy.micro-duo-7f1a43aab9a654ab596ac80316b7f131.json)\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: nearly ready\nnew quirk",
+      "at": "2026-12-11T03:01:27Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "36f03799a98ce8a739aa25790a86bbaaf2368dca4d026ce23d0261f4496320ff": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV78pkA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5972",
+      "text": "Add Heatzy Micro Duo",
+      "at": "2026-12-11T02:24:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV8B2bg:cf13a4f45df85964bea714bf85dd669c1fd6cb6585345c03f0747a6e02b03b59": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8B2bg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5973",
+      "text": "Add LinknLink eMotion Air quirk\n## Proposed change\n\nAdd a v2 quirk for the **LinknLink eMotion Air** multi-sensor / smart button (`LinknLink` / `eMotion Air`, manufacturer code `0x4231`) in `zhaquirks/linknlink/emotion_air.py` with unit tests in `tests/test_linknlink.py`:\n\n- **`AirConfigCluster` (`0xFC00`)**: Exposes the 8 configuration entities (`freq`, `trith`, `absence_timeout`, `radar_enable`, `lx_interval`, `sht_interval`, `lx_thread1`, `lx_thread2`), translates attribute writes into `SET_CONFIG` (`0x01`) frames with bitmask updates and sleepy-end-device retries, and refreshes the parameter block via `GET_CONFIG` (`0x02`) / `CONFIG_STATUS` (`0x81`) / `GET_CONFIG_RSP` (`0x82`).\n- **`ButtonActionCluster` (`0xFC01`)**: Decodes manufacturer-specific `button_action` (`0x00`) server-to-client commands (`single`, `double`, `triple`, `hold`), updates the `last_action` enum sensor entity, emits `zha_event`, and registers `device_automation_triggers`.\n- **Firmware-aware matching**: Selects entities based on endpoint 1 server clusters so older firmwares do not get non-existent clusters or broken entities:\n  - `< V1.2.4`: neither `0xFC00` nor `0xFC01` (standard ZHA handling)\n  - `V1.2.4` – `V1.2.6`: `0xFC00` only (`AirConfigCluster` entities only)\n  - `>= V1.2.7`: `0xFC00` + `0xFC01` (`AirConfigCluster` + `ButtonActionCluster`)\n\n## Additional information\n\nVerified against physical **LinknLink eMotion Air** hardware (up to `v1.3.0`) running under Home Assistant ZHA, as well as unit tests in `tests/test_linknlink.py`.\n\n## Device diagnostics\n[zha-01M22DRBDAGG46EC80FM5GVAZJ-LinknLink ",
+      "at": "2026-12-11T02:56:49Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "734d52ac7b99964af821485cbeba56eee1d8d82161031f1e5536e39ce6904796": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8B2bg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5973",
+      "text": "Add LinknLink eMotion Air quirk",
+      "at": "2026-12-11T02:32:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "2a8b668d0ce33a71e4fd389fbadd006c572de8ea790c2556580eeab54c1cab64": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV8B2bg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/a2d1c20ac1dd09c10f7982dfe7926f3be208c09a",
+      "text": "Filter eMotion Air quirks by firmware version range",
+      "at": "2026-12-11T02:40:41Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ce072d011f1db5c9601293db6426c9ef40162bb3d751f14d2074dc238b74f9d8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5f1yQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/29e3da93d2aa0ae66383ab7fb315b7204f6a475a",
+      "text": "Add Tuya TS0011 switch module option quirk\n\nCovers _TZ3000_ji4araar, a 1 gang switch module without neutral. The v1\nts001x quirks match it by endpoint signature and only map on/off, so this\nv2 quirk matches by manufacturer, keeps the Tuya enchantment spell and\nreuses the existing clusters for the two options Zigbee2MQTT publishes:\nswitch type on cluster 0xE001 and power-on behavior on the OnOff cluster.\n\nBoth attributes must be written without a manufacturer code; with the\nTuya code this firmware answers MAC_PAN_ACCESS_DENIED. The countdown that\nZ2M also exposes uses the onWithTimedOff command, so it has no attribute\nbacked entity equivalent and is left out.",
+      "at": "2026-12-10T22:45:22Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ad2b29124951017ac2ce497f542a17e44fee66e5c011a4469669eea701fe6fb4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5f1yQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5971",
+      "text": "Add Tuya TS0011 switch module option quirk (_TZ3000_ji4araar)",
+      "at": "2026-12-10T22:45:33Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV5f1yQ:2ec07df3a916ee46075477526596e6745669358139d1c27a1fe7b05e3d093dc2": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV5f1yQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5971",
+      "text": "Add Tuya TS0011 switch module option quirk (_TZ3000_ji4araar)\n## Device\n\nTuya 1 gang switch module without neutral, manufacturer `_TZ3000_ji4araar`, model `TS0011`.\n\nThe v1 `ts001x` quirks already match this hardware by endpoint signature (OnOff plus the Tuya private clusters 0xE000 and 0xE001), but they only map on/off. Zigbee2MQTT publishes two more options for the same manufacturer, and ZHA had no way to reach them.\n\n## What this adds\n\n| Option | Where it lives | Values |\n|---|---|---|\n| switch type | cluster `0xE001`, attribute `0xD030` | toggle, state, momentary |\n| power-on behavior | OnOff cluster, attribute `0x8002` | off, on, previous |\n\nThe quirk matches by manufacturer, takes precedence over the v1 quirk, keeps the Tuya enchantment spell these modules need during configuration, and reuses the existing `TuyaZBOnOffAttributeCluster` and `TuyaZBExternalSwitchTypeCluster` rather than defining new clusters.\n\nTwo findings worth recording:\n\n- **Both attributes must be written without a manufacturer code.** Sending them with the Tuya code (`0x1002`) makes this firmware answer `MAC_PAN_ACCESS_DENIED`; plain ZCL writes are accepted. The test asserts the effective manufacturer code is `None` for both definitions so this cannot regress silently.\n- **Power-on behavior is not on `0xE001`/`0xD010`** for this firmware, which answers `UNSUPPORTED_ATTRIBUTE` there; it is the OnOff `0x8002` attribute that zigbee-herdsman-converters writes as `moesStartUpOnOff`.\n\nThe countdown that Z2M also exposes is implemented with the ZCL `onWithTimedOff` command rather than an attribute, so it ",
+      "at": "2026-12-10T23:02:45Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "11387a155e40a2b36cc9ec1a1e9a8911cbf8bd564042f27d14d558a57e5b45d7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV3rycw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/271af3aae62029f26b26c4728242efdb8d136e91",
+      "text": "Add Avatto ZWT100-WH-3A (_TZE28C1000000_aaeaifez) thermostat\n\nRegisters the _TZE28C1000000_ module generation of the Avatto ZWT100 wall\nthermostat, which reports as _TZE28C1000000_aaeaifez / TS0601.\n\nUnlike the _TZE284_aaeaifez sibling it needs two things the generic Avatto\npath does not provide, which is why it is a separate registry entry:\n  * .tuya_enchantment() casts the Tuya read-attribute spell on join; without\n    it the MCU never pushes datapoints and only answers DefaultResponse\n    (the \"one-way\" symptom in #5459),\n  * it keeps the default TuyaMCUCluster so the coordinator answers mcuSyncTime\n    (0x24) and the on-device clock sets.\n\nConfirmed on hardware (ZWT100-WH-3A, SLZB-06 / zigpy-znp).\n\nFixes #5459",
+      "at": "2026-12-10T20:50:39Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "3641818791f550d3f0b06ae385840e1b86704577fb3ba4f749d402c1cb3489d3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV3rycw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5969",
+      "text": "Add Avatto ZWT100-WH-3A (_TZE28C1000000_aaeaifez) thermostat",
+      "at": "2026-12-10T20:37:09Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b": {
+      "itemId": "I_kwDOByrqxs8AAAABnW07DQ",
+      "url": "https://github.com/zigpy/zigpy/issues/2042",
+      "text": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview",
+      "at": "2026-12-11T03:30:03Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd": {
+      "itemId": "I_kwDOByrqxs8AAAABnW07DQ",
+      "url": "https://github.com/zigpy/zigpy/issues/2042",
+      "text": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview\n### Problem\n\nSeverity: medium (the audit's estimate)\n\n`ZigbeeDevice._discover()` reads the node descriptor, discovers and initializes the endpoints, then reads the model and manufacturer (`Endpoint.get_model_info()`) and, for a device with an OTA client cluster, its `current_file_version` (added in zigpy/zigpy#1631) ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L1195-L1301)). When one of these last two reads fails, for example a `TimeoutError` from a sleepy device that stopped polling, `initialize()` fires `device_init_failure` and returns. At that point `is_initialized` is already `True`: it only checks the node descriptor and the endpoint status ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L897-L899)).\n\nNothing retries the interview after that:\n\n- `ControllerApplication.packet_received()` hands every packet of an `is_initialized` device straight to it. Only a device that isn't `is_initialized` gets `schedule_initialize()` from its traffic ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/application.py#L1639-L1691)).\n- `handle_join()` re-initializes only devices that aren't `is_initialized` (\"Re-initialize partially-initialized devices\"), so a re-announcement with the same NWK address only rescans its groups ([zigpy/application.py](https://github.com/zigpy/zigpy",
+      "at": "2026-12-11T03:30:03Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "612d4eed57946d8ff87b1df41fcc8845676fa1e14710a3ec626e7d646a9a2062": {
+      "itemId": "I_kwDOByrqxs8AAAABnTZ9mg",
+      "url": "https://github.com/zigpy/zigpy/issues/2039",
+      "text": "Missing DefaultResponse on EndDevice switch stalls commands for 28 s even after matching Report_Attributes",
+      "at": "2026-12-10T23:08:28Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "6efeb2804032c969431725f44d9ed13fb6f9383166707680e15c7ac3819ddc0d": {
+      "itemId": "I_kwDOByrqxs8AAAABnTZ9mg",
+      "url": "https://github.com/zigpy/zigpy/issues/2039#issuecomment-7604459249",
+      "text": "Thanks for the detailed trace. Below are some facts from the code that bear on where a fix could go. Nothing here has changed on current `dev` or in zigpy 2.5.2, the version Home Assistant 2026.12.2 ships.\n\n**The stale retry is reproducible.** When an attempt times out, [`Device.request`](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L1403-L1447) releases the device's concurrency slot before the retry delay, so a request already waiting for that slot goes first. I ran a test on `dev` with the reply timeout scaled down to 1 s, the first `off()` left unanswered and `on()` called 0.3 s later. The frames went out as `off`, then `on` (once the first attempt timed out), then the retried `off`. The switch ends up off, although `on()` was the newer command.\n\n**Why this switch gets 28 s.** The ZBMINIL2 diagnostics in [ZHA's test data](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/tests/data/devices/sonoff-zbminil2.json) report MAC capability flags `0x80` in the node descriptor. Only Allocate Address is set, and the receiver-on-when-idle bit is clear, so zigpy treats the switch as a sleepy end device. Its signature also has no Poll Control cluster that could tell zigpy how often it polls. [`Device.request`](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L1348-L1351) applies the 28 s extended timeout to every end device, and to any device without a node descriptor, and it overwrites a `timeout` passed by the caller. Option 1 therefore needs a change there, not only",
+      "at": "2026-12-10T23:49:55Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABnVKklQ:05e5c846a0bea88cc62956e96a54254195c488cdc138f54077772a7440f7b127": {
+      "itemId": "I_kwDOLeEdzc8AAAABnVKklQ",
+      "url": "https://github.com/zigpy/zha/issues/1143",
+      "text": "Wrong or missing device classes keep HA's door, window and cover triggers from matching ZHA devices\n### Problem\n\nHome Assistant added purpose-specific automation triggers such as `door.opened` / `door.closed`, `window.opened`, `motion.detected` and `occupancy.detected` (all in 2026.4). For binary sensors each one targets exactly one device class: `door.opened` matches binary sensors with the `door` class, `window.opened` only `window`, `motion.detected` only `motion` ([door trigger](https://github.com/home-assistant/core/blob/c2ed74770fd4a56a778ff5436cb24dc464174eac/homeassistant/components/door/trigger.py#L16-L19), filtered in [helpers/automation.py](https://github.com/home-assistant/core/blob/c2ed74770fd4a56a778ff5436cb24dc464174eac/homeassistant/helpers/automation.py#L41-L58)). None of the new triggers takes the generic `opening` class; only the older binary sensor device triggers do.\n\nZHA gives contact sensors the `opening` class (or none at all, see point 3), so out of the box no ZHA contact sensor works with the door or window triggers. Users have to set \"Show as: Door\" (or Window) on each entity first; HA honours that override, because the trigger reads the device class from the entity's state. The Matter integration (contact sensor device type), Z-Wave JS (access control door/window notifications) and Zigbee2MQTT (its `contact` expose) all default to `door` instead.\n\nGoing through the 1,150 device snapshots in `tests/data/devices/` turned up more binary sensors with a wrong or missing device class, and similar gaps on the switch and cover platforms. Findings below, ",
+      "at": "2026-12-11T01:20:10Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "037183b48647c6af11e2dab8fce4a2aca6ae14acb14dcb237e2a9ab68e6e343c": {
+      "itemId": "I_kwDOLeEdzc8AAAABnVKklQ",
+      "url": "https://github.com/zigpy/zha/issues/1143",
+      "text": "Wrong or missing device classes keep HA's door, window and cover triggers from matching ZHA devices",
+      "at": "2026-12-11T01:20:09Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "4790eda5c7600cb3930eb5b2908f5acf32c023c2ac0205b968312709235b7de9": {
+      "itemId": "I_kwDOCWxUHM8AAAABndACzQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5979",
+      "text": "Wandthermostat Sonoff TP-WGZBA Home Assitant ZHA Custom",
+      "at": "2026-12-11T10:39:16Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "7b47f977073c52c7b3d11d8d231a9e75d6e51927d27ea0cd0aacc2f6fff129a6": {
+      "itemId": "I_kwDOCWxUHM8AAAABndACzQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5979#issuecomment-7620744864",
+      "text": "An addition to the comment above: the traceback matches the TP-WGZBA quirk from the open pull request zigpy/zha-device-handlers#5201 (Add SONOFF TP-WGZBA thermostat support), in its version from commit 924e181849 (2026-08-24). In that version `SonoffTPWGZBAPrivateCluster` starts at line 657, its `AttributeDefs` at line 664 and `hvac_message_notification` at line 740, exactly as in your log.\n\nThe PR's author made the same fix there on 2026-11-25 (commit c087b747d4, \"Fix TP-WGZBA HVAC attribute type for zigpy 2.5\"), so the PR's current version already sets `zcl_type=DataTypeId.array` on this attribute. Either of these gets the quirk loading again on Home Assistant 2026.12.2:\n\n- Keep your file and add only the line `zcl_type=DataTypeId.array,` to `hvac_message_notification`, as shown above. Your version already imports `DataTypeId` from `zigpy.zcl.foundation` (line 20), so the import line from the comment above isn't needed. Don't put it above `from __future__ import annotations`, where Python refuses to load the file. With just that change your version loads, and no other attribute in it fails.\n- Or replace the file with the PR's current version, [tp_wgzba.py at 022275ddee](https://github.com/zigpy/zha-device-handlers/blob/022275ddeeb579cd0335b7fe5b517c9594abca39/zhaquirks/sonoff/tp_wgzba.py). It loads too, but it also brings everything developed in the PR since August (about 800 more lines, with further entities and settings), so the device's entities will look different.\n\nRestart Home Assistant after changing the file. zigpy/zha-device-handlers#5201 is not merged yet, so no",
+      "at": "2026-12-11T12:40:41Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "79bf02d6e239e7e6299664cbf45d4128035235d2bf25c53ae0017c94c2299037": {
+      "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5836",
+      "text": "## Proposed change\n\nAdds a v2 quirk for the Shelly BLU RC Button 4 ZB (SBBT-104CUS), a four-button battery remote. The remote sends plain Zigbee commands from its client clusters and doesn't report button presses. This quirk exposes one event entity per button and adds device automation triggers.\n\nThe quirk also applies to the Shelly BLU Wall Switch 4 ZB and BLU Wall Switch 4 ZB DK, which send the same commands ([Shelly API docs](https://shelly-api-docs.shelly.cloud/docs-ble/Devices/BLU_ZB/button22_ZB)).\n\nFixes zigpy/zha-device-handlers#5967\n\nMapping, from the [Shelly API docs](https://shelly-api-docs.shelly.cloud/docs-ble/Devices/BLU_ZB/button4_ZB):\n\n| Gesture | Command | Event entity |\n|---|---|---|\n| Single click, Toggle mode | OnOff `toggle` from EP k | `single_press` |\n| Single click, On/Off mode | OnOff `on` / `off` from EP1 (buttons 1/2) or EP2 (buttons 3/4) | `single_press` |\n| Double click | Scenes `recall` scene 1 from EP k | `multi_press`, `press_count=2` |\n| Triple click | Scenes `recall` scene 2 from EP k | `multi_press`, `press_count=3` |\n| Long click | Scenes `recall` scene 11 from EP k | `long_press_start` |\n\nThe remote resolves its multi-clicks itself, so a single click is a concluded `single_press`.\n\nThese gestures have no standard button event type, so they aren't exposed:\n- Double and triple long clicks (scenes 12 and 13)\n- The Level Control `step` commands sent while a button is held in On/Off mode\n\n## Device signature\n\n<!-- Paste the Zigbee device signature from Home Assistant here -->\n\n## Testing\n\n- Tested on real hardware in Home Assistant <!-- versi",
+      "at": "2026-12-10T21:48:56Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "d086bc7340495f65a958a80b9ae1c22feb07f65ff0f1644d9a627eecb361c44a": {
+      "itemId": "I_kwDOCWxUHM8AAAABnMOHvQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5967#issuecomment-7600377846",
+      "text": "Added to zigpy/zha-device-handlers#5836 in ed503181ffecdce287bc25a191f2bab6733a437b: its quirk now also applies to `BLU Wall Switch 4 ZB` and `BLU Wall Switch 4 ZB DK`, and the `.friendly_name(...)` call is gone, so the switches keep their own model name. This is the patch from my earlier comment, unchanged apart from the commit.\n\nThe PR's title and body were updated: the title names the Wall Switch 4 ZB, the body says the quirk covers both Wall Switch models and links this issue with a closing keyword, and its Testing line about `tests/test_shelly.py` (that file was dropped from the PR earlier) now points at the device test here.\n\n<details><summary>Verified (3 checks)</summary>\n\n- The quirk registers for `BLU RC Button 4 ZB`, `BLU Wall Switch 4 ZB` and `BLU Wall Switch 4 ZB DK`.\n- The full test suite passes (5444 passed, 2 xfailed), and pre-commit is clean on the file.\n- The head of zigpy/zha-device-handlers#5836 is ed503181ffecdce287bc25a191f2bab6733a437b.\n\n</details>\n",
+      "at": "2026-12-10T21:03:48Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "278bd4ab302c9fe98951850c900a2ca471768d752d36bff7bbdca045efa1c200": {
+      "itemId": "I_kwDOCWxUHM8AAAABnMOHvQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5967#issuecomment-7599977496",
+      "text": "The test quirk works fine in my HA instance. So for me it would be nice if this model was included in #5836 or put into a separate PR for all three models as suggested above.",
+      "at": "2026-12-10T20:48:00Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "f3537693debf1ff957734c628c46d9de57397d488b76feff94da22c966a4e2a9": {
+      "itemId": "PR_kwDOCWxUHM8AAAABR_RKhA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/ed503181ffecdce287bc25a191f2bab6733a437b",
+      "text": "Add Shelly BLU Wall Switch 4 ZB to the BLU RC Button 4 ZB quirk\n\nThe Wall Switch 4 ZB (and its DK variant) sends the same commands as the\nRC Button 4 ZB. Drop the friendly_name call, which only repeated the\nremote's own model name and would rename the switches.\n\nRelated: zigpy/zha-device-handlers#5967",
+      "at": "2026-12-10T21:02:51Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABTuPvew:cb2a60a12ebf9af476581f434dc904dc55f077bebab3552355cc3869609d2ab9": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "text": "Add fast click switch and double/long press triggers to SONOFF ZBM5\n## Proposed change\n\nAdd the following features to the SONOFF ZBM5 1/2/3-gang switch modules:\n\n- **Fast click switches** — a per-relay switch to enable/disable fast click mode. When enabled, the relay responds to the button without controlling the load, allowing the button to be used as a scene controller.\n- **Double press / long press triggers** — new device automation triggers for each button, usable in automations alongside the existing short press trigger.\n\nThese features require firmware v1.0.9 or newer. Devices on older firmware continue to expose the existing detach relay switches and short press triggers, with no change in behavior.\n\n## Additional information\n\n## Device diagnostics\n\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [ ] Device diagnostics data has been attached\nbot-watch: review\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nenhancement",
+      "at": "2026-12-11T06:29:25Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "ef158640a55eb39387d796390c40d2ad7fb3cecc6cd711b256086ef41225e83f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/5a36d3e43499421922232197a672eeafe6c28637",
+      "text": "Add ZBM5 key action replay test from v1.1.0 hardware captures\n\nFeed Report_Attributes frames captured from a ZBM5-2C-80/86 on firmware\nv1.1.0 through the quirk and check that the emitted events match the\ndouble/long press device automation triggers.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+      "at": "2026-12-11T01:35:58Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "923dd56856e12409753d894472637833504c80a5b8718aece3903f6800858618": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891#pullrequestreview-6294098192",
+      "text": "so, the double and long press triggers only fire on a detached gang with fast click off. Please describe both, since that is what users will look for when a trigger doesn't fire.\n10. **Diagnostics**: please attach a diagnostics dump from a device on the new firmware, ideally a 3-gang one, downloaded after a Reconfigure. It shows which endpoints expose 0xFC11 on the new firmware (endpoint 3 is still unknown) and that 0x0028 and 0x002B are there. It also gives the new firmware tier a snapshot in ZHA's test data.\n\n### Questions\n\n- **Firmware threshold for fast click**: you wrote that fast click came with v1.1.0, but `ZBM5_KEY_ACTION_MIN_FW_VERSION = 0x00001009` gates the fast click switches and the multi-click triggers together at v1.0.9. Does v1.0.9 have 0x002B? If not, v1.0.9 devices get a fast click switch that does nothing, and fast click needs its own 0x00001100 threshold.\n- Does a **detached gang 2 or 3** send its 0x0028 report from its own endpoint? The triggers expect `ENDPOINT_ID: gang`, and the endpoint 2 case in the replay test is synthetic (the captured gang 2 was coupled).\n- Is `Single_click` (0x0028 = 1) ever sent? Is the long press (0x0028 = 3) sent when the hold time is reached, or on release? The second answer decides between `long_press_start` and a different event type for item 7.\n\n### Notes\n\n- ZHA picks the quirk from the firmware version it has cached when it loads the device. A device updated to the new firmware only gets the new switches and triggers after Home Assistant reloads it. Its fast click mask is only read on the next Reconfigure. A line about t",
+      "at": "2026-12-11T06:29:24Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABSlo3Lg:6fb3afde20910928e6928395a14d7343250a07d8f7a1f203fb26b136f4b208f4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABSlo3Lg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5858",
+      "text": "Fix stale lift position and duplicate targets on TS130F _TZ3210_ol1uhvza\n## Proposed change\n\nAdd a firmware-scoped quirk for Tuya `TS130F` (`_TZ3210_ol1uhvza`) with OTA version `0x00000081` and the `TuyaTS130FTOGP` endpoint signature.\n\n- After a movement, save the last valid lift report to `current_position_lift_percentage` (`0x0008`). A short delay lets the final position and idle reports arrive separately. The write uses `update_cache=False` to preserve the inherited Tuya position conversion.\n- Coalesce identical intermediate `go_to_lift_percentage` requests within one second. Concurrent calls and immediate repeats share a single Zigbee transmission and response. New targets, full-travel commands, stop commands, and retries after a failed send can proceed.\n\n## Additional information\n\nThis follows the discussion in [#5691](https://github.com/zigpy/zha-device-handlers/pull/5691#issuecomment-7241746074) and relates to home-assistant/core#142224. [Zigbee2MQTT's fix for the same variant](https://github.com/Koenkk/zigbee-herdsman-converters/pull/13286) describes the repeated-target behavior.\n\nHardware validation used one matching module and a local implementation of both workarounds. Before the position fix, an uncached read returned 100% after a wall-button move that reported 69%. With write-back enabled, a later move stopped at 71% and read back 71% after three minutes.\n\nBefore the duplicate-command fix, Emulated Hue delivered two requests for 20% about 0.2 seconds apart. The cover closed fully while reporting 20%. On a retest from 30%, Home Assistant executed one position co",
+      "at": "2026-12-11T09:15:45Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c30276807a47023078970f2fc7456ee76f8bcaa5f035377fad8ee4ad804594e7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABSlo3Lg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/390d8cb5c60ba267224e988919b4d98eb3a55ce2",
+      "text": "Widen TS130F final position handling for faster covers\n\nWait 2 s after the idle report before writing the position, since the\nfinal lift report arrived up to 1.7 s later on 13 units. Derive the\naccepted final step from calibration_time again (never below 7) and\nread that attribute once on the first movement if it is not cached.",
+      "at": "2026-12-11T08:59:50Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "b3015d0479464339c90fa1935db26cfb88c14415d94c479f2b060b2f9b0310ca": {
+      "itemId": "PR_kwDOCWxUHM8AAAABSlo3Lg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5858#pullrequestreview-6296051065",
+      "text": "Verdict: nearly ready. Against current `dev` it needs one small change, and the maintainer question below is still open, so approval stays with a maintainer.\n\nThanks for the update. Commit 390d8cb5c60ba267224e988919b4d98eb3a55ce2 takes up both timing points from the conversation. The settle window is now 2 s, which covers the latest final report in the 13-unit data (1.7 s after idle). The final-step bound follows `calibration_time` again with 7 as the floor: 9 for 140 and 13 for 90, which covers the 8 and 12 point final steps reported for the faster covers if their `calibration_time` matches their travel time. Commit e7e4fea6655864f7c7871e9b9b9a5493365bbdbb makes the two send tests compare only the command arguments, so they pass on the merge with current `dev` too.\n\n### Needed\n\n- **Keyword `go_to_lift_percentage` calls.** Since zigpy/zha-device-handlers#5883, merged into `dev` after this branch was cut, `TuyaCoveringCluster.command` accepts the target as `percentage_lift_value=`. That is how ZHA's cluster-command service sends it when the target is given in `params`. This override reads `args[0]` before calling the parent, so such a call raises `IndexError`. Normal cover control from the entity passes the target positionally and is not affected; the service call is. Details inline, and a test of the keyword form next to the two send tests would cover it.\n\n### Open maintainer question\n\nUnchanged: whether a built-in quirk should write the read-only `current_position_lift_percentage` (0x0008), and whether this PR and zigpy/zha-device-handlers#5691 should share one implementat",
+      "at": "2026-12-11T09:15:45Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "ad716dcc81fee1fe9e2514b751598a92ccd95a4079ea633dc6e1a855f96c0942": {
+      "itemId": "PR_kwDOCWxUHM8AAAABSlo3Lg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5858#discussion_r4885644468",
+      "text": "When the target comes as `percentage_lift_value=` (the parent accepts that since zigpy/zha-device-handlers#5883, and ZHA's cluster-command service uses it for `params`), `args` is empty and this raises `IndexError`. Reading the target the way the parent does keeps both forms working:\n\n```python\ntarget = args[0] if args else kwargs.get(\"percentage_lift_value\")\nif (\n    command_id != CMD_GO_TO_LIFT_PERCENTAGE\n    or not kwargs.get(\"expect_reply\", True)\n    or target is None\n    or not 0 < target < 100\n):\n```\n\nwith `target` used below as before (the `target = args[0]` line goes).",
+      "at": "2026-12-11T09:15:45Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNIOklg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5663#issuecomment-7608617291",
+      "text": "Both review points are handled: the description now has the one-time Reconfigure note for existing users, and the firmware question is answered in the thread (all my lights are on 0x00000056; I'll follow up with a `firmware_version_filter` registration if another firmware turns out to use different values). Is there anything else needed before this can be approved?",
+      "at": "2026-12-11T03:20:59Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNIOklg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5663#issuecomment-7608722861",
+      "text": "Nothing else is needed from my side. Both points from my review are done: the description has the Reconfigure note for existing users, and keeping the 86/87 values for firmware 0x00000056 until another firmware shows up is fine. Both threads are resolved.\n\nI also merged current `dev` into this branch locally (62 commits, including the child-device and button-event changes to the quirk builder). It merges cleanly and the full test suite passes on the result, so the branch doesn't need an update before merging.\n\nThe approval and merge are up to a maintainer (@TheJulianJES). The PR is in the \"Ready for final review\" column.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Head 5e6e910cc1872f83751e7a2ae585d03c7caa231e unchanged since my review; CI green on it.\n- PR description contains the one-time Reconfigure note; both review threads resolved.\n- Local merge of `origin/dev` (0365b800) into the head: no conflicts, `pytest tests/` 5436 passed, 2 xfailed.\n\n</details>\n",
+      "at": "2026-12-11T03:26:48Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "e92cb3d4b409e72528678b0c0e1027dd56e38879152d1e7a0c527fa6a989e612": {
+      "itemId": "I_kwDOCWxUHM8AAAABahSeAg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5595#issuecomment-7615059396",
+      "text": "I can confirm this issue on two additional TS011F plugs with the same manufacturer ID `_TZ3218_o1slgs0r` and firmware version `0x0000004a` (74).\n\nI have successfully implemented and tested a custom V2 quirk that fixes both current and energy scaling directly in ZHA, without requiring template sensors.\n\n### Environment\n\n- Home Assistant Core: 2026.12.2\n- ZHA: 2.5.2\n- ZHA Quirks: 2.5.1\n- Manufacturer: `_TZ3218_o1slgs0r`\n- Model: `TS011F`\n- Firmware: `0x0000004a`\n\n### Working custom quirk\n\n```python\n\"\"\"Tuya TS011F _TZ3218_o1slgs0r metering fix.\"\"\"\n\nfrom zigpy.zcl.clusters.homeautomation import ElectricalMeasurement\nfrom zigpy.zcl.clusters.smartenergy import Metering\n\nfrom zhaquirks.clusters import CustomCluster\nfrom zhaquirks.builder import QuirkBuilder\n\n\nclass CorrectedElectricalMeasurement(ElectricalMeasurement, CustomCluster):\n    \"\"\"Correct current scaling.\"\"\"\n\n    _CONSTANT_ATTRIBUTES = {\n        ElectricalMeasurement.AttributeDefs.ac_current_multiplier.id: 1,\n        ElectricalMeasurement.AttributeDefs.ac_current_divisor.id: 1000,\n    }\n\n\nclass CorrectedMetering(Metering, CustomCluster):\n    \"\"\"Correct energy scaling.\"\"\"\n\n    _CONSTANT_ATTRIBUTES = {\n        Metering.AttributeDefs.unit_of_measure.id: 0,\n        Metering.AttributeDefs.multiplier.id: 1,\n        Metering.AttributeDefs.divisor.id: 100,\n    }\n\n\n(\n    QuirkBuilder(\"_TZ3218_o1slgs0r\", \"TS011F\")\n    .replaces(CorrectedMetering)\n    .replaces(CorrectedElectricalMeasurement)\n    .add_to_registry()\n)\n```\n\n### Test results\n\nThe energy divisor was independently verified using an electric kettle:\n\n- Approximate power:",
+      "at": "2026-12-11T08:45:22Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "77fc0ac7241a6436041b9949242c25502169041172a6e8136923b4c2ea563436": {
+      "itemId": "I_kwDOCWxUHM8AAAABXVewXg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5459#issuecomment-7600276972",
+      "text": "Thanks for the really thorough report, the signature, logs and your custom quirk made this quick to pin down. 🙏 I got the same `_TZE28C1000000_aaeaifez` unit reporting fully on ZHA; here's what it needed, building on what you already had:\n\n1. **It won't report until it receives the Tuya read-attribute \"spell\"**, a `genBasic` read that includes attr `0xFFFE`. Until then the MCU only answers `DefaultResponse` on `0xEF00`, which is exactly the \"one-way\" behaviour you saw. So to answer your question: the extra input clusters (`0xE000`/`0xEB00`/`0xED00`) aren't the missing handshake, the spell is. In a v2 quirk it's just `.tuya_enchantment()`.\n2. **The clock:** `NoManufTimeNoVersionRespTuyaMCUCluster` suppresses the `mcuSyncTime` (`0x24`) reply, so the time never gets set. Keeping the **default** `TuyaMCUCluster` fixes it: it answers with the UTC/local payload and the on-device clock syncs.\n\nAnd yes, the same unit reports fully on Zigbee2MQTT. That's actually where I captured the spell to confirm what was missing.\n\nWith the spell enabled + the default MCU cluster, everything came alive: live temperature, running state, setpoint control and the clock. Confirmed on hardware (ZWT100-WH-3A, SLZB-06 / zigpy-znp). I have put it up as #5969. Feel free to try it as a custom quirk in the meantime and let me know how it goes on your ZBT-2 / bellows setup.\n",
+      "at": "2026-12-10T21:51:45Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "6fac7cd758f49108f4ebca48504e52a01cf360d88b9083fe3e3ff1bd212d88a2": {
+      "itemId": "I_kwDOByrqxs8AAAABmFll-g",
+      "url": "https://github.com/zigpy/zigpy/issues/2032#issuecomment-7596856918",
+      "text": "> Funny timing, after a few months of chasing this down I came to the same findings and conclusion, but with the Aqara H2 US lights (lumi.switch.agl007).\n> \n> I used a local patch to expose the `power_outage_count` attribute and noted the regularity with which it happened on 2 different lights, then on 12/6 (maybe on the same day as OP? such a funny coincidence) I disabled `broadcast_enabled` -- as you can see the power outage count stopped incrementing. I re-enabled last night and it came back:\n> <img alt=\"image\" width=\"921\" height=\"508\" src=\"https://private-user-images.githubusercontent.com/1234956/737487126-362b1c3f-77eb-4833-903b-7087d8c533dd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY5Mjg2ODksIm5iZiI6MTc5NjkyODM4OSwicGF0aCI6Ii8xMjM0OTU2LzczNzQ4NzEyNi0zNjJiMWMzZi03N2ViLTQ4MzMtOTAzYi03MDg3ZDhjNTMzZGQucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTIxMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMTBUMTg0NjI5WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NjBlYTZlODQ0NzIyOGEwMTUzZWNlNmEwMGViNmQ0YzliNGE4YTdkZjJmNmY3NTQ3YzI3MGMxNmQ0ZTAzZjZjZSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.mICgpWLNDzpac78ClDRgFiK8SkcjJWf0J64j3BN8pq8\">\n> \n> As further evidence, I manually called `homeassistant.update_entity`: `update.dining_room_dining_room_light_firmware` and within a few seconds it triggered the device to briefly turn off.\n\nHa, that is a funny coincidence.",
+      "at": "2026-12-10T18:51:26Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "149f08ad07242464b9c41c202c03dfa37d3e7e6d2e4334d71b933589f0bfb92c": {
+      "itemId": "I_kwDOByrqxs8AAAABmFll-g",
+      "url": "https://github.com/zigpy/zigpy/issues/2032#issuecomment-7598266357",
+      "text": "On the firmware question: 0x00001116 in the Device info card is the switch's own firmware, not the coordinator's. That line is the device's software version, which ZHA takes from the installed version of the switch's firmware update entity, i.e. the `current_file_version` of the switch's OTA cluster ([homeassistant/components/zha/helpers.py](https://github.com/home-assistant/core/blob/2026.12.1/homeassistant/components/zha/helpers.py#L1125), [zha/zigbee/device.py](https://github.com/zigpy/zha/blob/da12a4382fb202dd79d8ece67921dbf60ba06fac/zha/zigbee/device.py#L1084-L1091)). The HUSBZB-1's firmware shows on the coordinator's own device page. So the Piano light switch runs 0x00001116.\n\nThe \"Unknown\" on the Firmware update entity doesn't mean the version is missing. Home Assistant shows an update entity as Unknown while it has no latest version ([homeassistant/components/update/entity.py](https://github.com/home-assistant/core/blob/2026.12.1/homeassistant/components/update/entity.py#L342-L347)). ZHA sets a latest version only after zigpy has a Query Next Image from the switch on record and finds an image for its model, newer or older, in the enabled OTA providers ([zha/application/platforms/update.py](https://github.com/zigpy/zha/blob/da12a4382fb202dd79d8ece67921dbf60ba06fac/zha/application/platforms/update.py#L189-L230), [`check_cluster_for_ota`](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/ota/__init__.py#L303-L327)). Until then the entity stays Unknown while the installed version is known.\n\nOn the custom quirk: zigpy/zha-device-handlers#",
+      "at": "2026-12-10T19:43:49Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOByrqxs8AAAABllS_bw:34a25addb652edb3105345ff7917eafb0d77a055601d42200dc1a96c5e71e633": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
+      "text": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"\n## Summary\n\nAn EnOcean PTM 215Z based Friends of Hue switch (Gira / Senic Friends of Hue Smart Switch) commissions successfully in ZHA. It gets four event entities and a quirk. Pressing a button never updates any event entity. Every press shows up in the log as a Green Power tunneled frame from the GPD alias NWK address, and zigpy answers with `Unknown device AddrModeAddress(... address=0x5EE2)` and sends a ZDO IEEE_addr_req for the alias.\n\n## Environment\n\n- Home Assistant Core 2026.12.0, Home Assistant OS 18.4 (generic x86-64)\n- ZHA 2.5.2, zha-quirks 2.5.1, zigpy 2.5.2, zigpy-znp 1.1.2\n- Coordinator: SMLIGHT SLZB-06P10 over network (socket://...:6638), radio type znp, TI CC2652, Z-Stack 20240716, channel 15\n- Routers in range: GLEDOPTO GL-G-001P (NWK 0x7852), Tuya TS0502B (NWK 0xE0DC)\n- Switch: EnOcean PTM 215Z (Gira/Senic 100119), GPD src_id 0x01785EE2, alias NWK 0x5EE2\n\n## Steps to reproduce\n\n1. ZHA > Add device (permit join on).\n2. Put the switch in commissioning mode by holding the top-left rocker button (A top) for about 10 seconds. Pairing completes on its own; no second button combination is needed.\n3. The device is added: `GP device commissioned: <GreenPowerDevice ... src_id=0x01785EE2 ... nwk=0x5EE2>`, quirk `zhaquirks.enocean.ptm215z` applied, device type `GreenPower`, four event entities (rocker A top/bottom, rocker B top/bottom).\n4. Press a rocker.\n\n## Expected\n\n`press_start` / `press_end` event on the matching event entity.\n\n## Actual\n\nThe eve",
+      "at": "2026-12-11T10:44:44Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "9e8b506a4fdca0000473e1f90e133420ad161d50d232d81eeba801659c227ead": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7617893676",
+      "text": "On a separate zigpy-znp issue: no open issue or PR in [zigpy/zigpy-znp](https://github.com/zigpy/zigpy-znp) tracks the router path. zigpy/zigpy-znp#47 was closed as not planned on 2026-10-31. It was about the coordinator receiving Green Power frames itself, which puddly found isn't compiled into Z-Stack, and the closing comments there point to the router path instead. This issue and zigpy/zigpy#1964 are where the router-path gap is reported. The zigpy-znp change it needs is in this thread: implementing `_subscribe_to_multicast_group` / `_unsubscribe_from_multicast_group` with `ZDO.ExtAddGroup` / `ZDO.ExtRemoveGroup`, which KrisBerd confirmed on hardware.\n\nzigbeefordomoticz/Domoticz-Zigbee#2388 (open) makes the same group join, but in the Domoticz plugin's own subclass of zigpy-znp's `ControllerApplication`, so it changes nothing for ZHA. It checks with `ZDO.ExtFindGroup` before sending `ZDO.ExtAddGroup`, which avoids the `APS_DUPLICATE_ENTRY` failure on a repeated add that KrisBerd described. It joins the group at every startup as well as from the subscribe hook, and has no unsubscribe.\n\n<details>\n<summary>What I checked</summary>\n\n- zigbeefordomoticz/Domoticz-Zigbee#2388 at 9b0b8d02173fb71e0901ef6dbb2e9deadfb64d3f changes only `Classes/ZigpyTransport/AppZnp.py` (its `App_znp` subclass: `register_endpoints` now calls `register_green_power_group`, plus `_subscribe_to_multicast_group`) and adds a test; no `_unsubscribe_from_multicast_group`. The add is skipped when the first byte of the `ZDO.ExtFindGroup` response is 0 (already a member), as in zigbee-herdsman's Z-Stack adapt",
+      "at": "2026-12-11T10:44:44Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOLeEdzc8AAAABVcv0Sw:14a35a485e96e5dedb92817f87ea374750ec0d0359c70dd0551eb59ae9970df8": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVcv0Sw",
+      "url": "https://github.com/zigpy/zha/pull/1138",
+      "text": "Add delivery counters to device info\n## Proposed change\n\nAdds a `delivery` entry to `ExtendedDeviceInfo` with the per-device request delivery counters zigpy keeps (`delivered`, `delivered_after_retry`, `failed`), so the frontend can show which devices miss requests.\n\nDepends on zigpy/zigpy#2031. With a zigpy release that has no counters, `delivery` is `None` and nothing changes.\n\nThis is step 2 of 4: zigpy counts (#2031), ZHA exposes the counts (this PR), the websocket API passes them on, the network health page in the frontend shows them.\n\n## Additional information\n\nRunning #2031 on my own network for a day: requests to sleepy end devices behind a misbehaving router failed every time, while those behind healthy routers arrived. That pattern is what the counters make visible.\n\n## Checklist\n\n- [x] Test added (`test_delivery_info`)\n- [ ] Tests pass in CI (local test runs hang on Windows, also for unchanged tests)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nbot-watch: review\nnew feature",
+      "at": "2026-12-11T08:11:40Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "127bb4d7b89a029a3818f87a089b6055aebafd53f202bf151a2b9b5b9133ce07": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVcv0Sw",
+      "url": "https://github.com/zigpy/zha/pull/1138#issuecomment-7614260494",
+      "text": "Thanks! Docstring reworded as suggested in dcb6101. I'll drop the `getattr` fallback and the `hasattr` branch in the test together with the zigpy bump once zigpy/zigpy#2031 is released, and keep `| None` on `ExtendedDeviceInfo.delivery` for Green Power devices.\n",
+      "at": "2026-12-11T08:11:40Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "92f4a92012883fc7ffff5fa03e07a2e27cdebaf8b5929147c31d621dffc9a0e6": {
+      "itemId": "PR_kwDOLeEdzc8AAAABVcv0Sw",
+      "url": "https://github.com/zigpy/zha/commit/dcb61014fa1f2a00ca4b9e1f9ea90a222f1222fe",
+      "text": "Clarify delivery info docstring\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "at": "2026-12-11T07:50:49Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5895",
+      "text": "## Device\n\nMoes ZHT-S03 wall thermostat, manufacturer `_TZE204_zxkwaztm`. No upstream quirk matches it, so it pairs as a bare `TS0601` endpoint with no entities.\n\nThe Avatto ZWT198 family already in `tuya_thermostat.py` looks similar but uses a different datapoint map (setpoint on 2 vs 16, local temperature on 3 vs 24, calibration on 19 vs 109), so this needs its own definition rather than an `applies_to` entry.\n\n## Datapoints\n\n| DP | Exposed as | Conversion |\n|---|---|---|\n| 1 | system mode | bool → off / heat |\n| 2 | preset mode | enum, schedule / manual |\n| 10 | frost protection | switch |\n| 16 | heating setpoint | tenths of a degree, ×10 for the cluster |\n| 24 | local temperature | tenths of a degree, ×10 |\n| 31 | working day | enum, mon_fri / mon_sat / mon_sun |\n| 36 | running state | 0 idle, 1 heat |\n| 40 | child lock | switch |\n| 67 | schedule | eight periods of hour, minute, temperature ×10, decoded into `Mon-Fri: 06:10/40.0°C … \\| Sat-Sun: 08:05/20.0°C` |\n| 109 | temperature calibration | tenths of a degree |\n| 112 | temperature delta | tenths of a degree |\n\nDP 67 carries the weekday and weekend schedules in one payload, which Z2M exposes as two entities. The ZHA builder maps one datapoint to one attribute and refuses duplicates, so it is exposed as a single readable string containing both.\n\n## Testing\n\n```\nuv run pytest tests/test_tuya_thermostat.py -q    # 20 passed\nuv run pytest tests/ -q                           # 5471 passed, 2 xfailed\nuv run ruff check zhaquirks/tuya/tuya_thermostat.py tests/test_tuya_thermostat.py\nuv run mypy zhaquirks/tuya/tuya_thermostat.",
+      "at": "2026-12-11T00:02:02Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "f57aad3f193b39c12eab90574255c0afc9f422dd6e5ca381bcac3e90d224da04": {
+      "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5895#event-38952454374",
+      "text": "{\"event\":\"reopened\",\"commit_id\":null}",
+      "at": "2026-12-10T22:44:54Z",
+      "kind": "reopened",
+      "excerpted": false
+    },
+    "8f9e711461e35afad4e49ffbc69181de2480f8beb6cb57f174ffe13a9795ca90": {
+      "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5895#issuecomment-7603027112",
+      "text": "All entity is work",
+      "at": "2026-12-10T22:45:56Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM79pV_-:5b2ee0567a28ed95c70d77795dc918a121bc10a32f2ff790275ec5a3e4f07971": {
+      "itemId": "PR_kwDOCWxUHM79pV_-",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5242",
+      "text": "Add SDevices wall switch, cover, socket, and thermostat quirks\n## Proposed change\r\n\r\n  Add ZHA v2 quirks for the following SDevices devices:\r\n\r\n  - SBDV-00196 — single-button wall switch with neutral\r\n  - SBDV-00197 — single-button wall switch with optional neutral\r\n  - SBDV-00199 — two-button wall switch with neutral and cover mode\r\n  - SBDV-00200 — two-button wall switch with optional neutral and cover mode\r\n  - SBDV-00202 — wall socket with energy metering and protection settings\r\n  - SBDV-00205 — in-wall floor-heating thermostat with display and schedule\r\n\r\n  The quirks add:\r\n\r\n  - shared SDevices manufacturer-specific clusters and attributes;\r\n  - switch, cover, socket, metering, protection, LED and diagnostic entities;\r\n  - button event handling for single- and two-button devices;\r\n  - correct scaling for device temperature and metering values;\r\n  - preservation of existing ZHA entity unique IDs where applicable;\r\n  - binding of report-producing clusters without replacing the reporting configuration supplied by the device firmware.\r\n\r\n  Reporting intervals are intentionally not duplicated in the quirk. ZHA reporting configuration requests are acknowledged locally, while the device firmware remains responsible for its reporting table.\r\n\r\n  ## Additional information\r\n\r\n  The changes were tested with Home Assistant 2026.7.1 and a Nabu Casa SkyConnect coordinator.\r\n\r\nAll five device models were paired on a clean Home Assistant installation.\r\nDevice discovery, entity creation, relay control, physical state reporting, restart persistence, and ZHA device reconfiguration were",
+      "at": "2026-12-10T22:14:23Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "dcd73b2baf906f69450bbccbc452e1d0ed6765d65f3e98ea0aaaddc9c9aa6ab5": {
+      "itemId": "PR_kwDOCWxUHM79pV_-",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5242",
+      "text": "\"closed\"",
+      "at": "2026-12-10T22:14:23Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "448641fe5141e8188177b529eaeaa9e05e58e7f48083f3f6ccdf1c0d05bf9ea9": {
+      "itemId": "PR_kwDOCWxUHM79pV_-",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5242#issuecomment-7602244018",
+      "text": "I'm closing this PR in favor of the https://github.com/zigpy/zha-device-handlers/pull/5970, which adds SBDV-00301 and SBDV-00302 and updates the other six models. Please continue review there.",
+      "at": "2026-12-10T22:14:22Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABNSEdNw:467989849e0c02724d0091ca1d89a1976759a01ff40855818050502c607625f9": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNSEdNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5666",
+      "text": "Add Tuya TS0044 remote variant with six endpoints\n## Proposed change\n<!--\n  Explain your proposed change below.\n-->\n\n\n## Additional information\n<!--\n  Please include any additional information that is important to this PR.\n  For example, if this PR is a potentially breaking change, mention that here.\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\n-->\n\n\n## Device diagnostics\n<!--\n  Diagnostics data is used by ZHA unit tests to make sure quirks create the expected\n  entities and we do not have regressions. For all new quirks, we require device\n  diagnostics.\n\n  You can find the diagnostics information by going to the device page, clicking the\n  three dots, and then by clicking on \"Download diagnostics\". Drag-and-drop the\n  downloaded file into this section.\n-->\n\n\n## Checklist\n<!--\n  Put an 'x' in all boxes that apply.\n  Note: You do not need to tick all boxes before creating a PR.\n-->\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [ ] Device diagnostics data has been attached\n\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nbot: new variant\nenhancement",
+      "at": "2026-12-11T02:38:39Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "042a76e2c9ffbec23a48914ae87e0261fe80515014e88455a012fb0eeeb04d2e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNSEdNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5666",
+      "text": "\"closed\"",
+      "at": "2026-12-11T02:38:39Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "3ad98f8f1a01dfd0fe49e50e22e8fc84c4a2f3e8daeb2da3214be63b371e1c14": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNSEdNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5666#event-38970134333",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-11T02:38:39Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM7Et1BM:384939d73090b077046be2bb219d3fbf93d2a37fc1f3bdeb618fcc3e0258685d": {
+      "itemId": "PR_kwDOCWxUHM7Et1BM",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4770",
+      "text": "Add Senoro.Win v2 door sensor (_TZE284_6teua268)\n- Added sensor definition for DP 102 (vibration intensity)\r\n- Configured as DIAGNOSTIC entity type\r\n- Add Support for Senoro.WIN v2 Door Sensor. This PR adds support for the new Senoro.WIN v2 device, a Tuya door sensor variant _TZE284_6teua268 with enhanced features.\r\n\r\nDevice Settings\r\nThe Senoro.WIN v2 device requires entering setup mode to accept configuration changes. To enter setup mode, press the button on the device. Once in setup mode, the device will accept settings changes. The \"setup_mode\" push button in the interface can be used to exit setup mode, after which the device will resume normal operation.\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nneeds reviewer answer\nnew quirk",
+      "at": "2026-12-11T11:09:14Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "4a666385df124e3d66d726643ad1a73127b6bc9e7f4137493b35a3349bc0eb5e": {
+      "itemId": "PR_kwDOCWxUHM7Et1BM",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4770#issuecomment-7618480080",
+      "text": "Hi @puddly @TheJulianJES,\n\nfriendly ping on this one: the branch is rebased onto the current `dev` (including the quirks API migration from #5113), has no merge conflicts, and all CI checks pass. Several users are already running the SENORO.WIN v2 with our custom quirk and are waiting for native support.\n\nIf anything is missing (diagnostics, tests, changes to the quirk), just let us know and we'll take care of it right away.\n\nThanks!\nThe Senoro team",
+      "at": "2026-12-11T11:08:23Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "dcb28b479f82419461a66e8e58d58fbed4f6b6bf704f7911d5b1421fcbb75519": {
+      "itemId": "PR_kwDOCWxUHM7Et1BM",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/ff2eae93a3565a95e552d98b9477751730f2a9da",
+      "text": "Add vibration sensor support for Senoro door sensor\n- Added sensor definition for DP 102 (vibration intensity)\n- Configured as DIAGNOSTIC entity type\n- Supports models _TZE200_ytx9fudw and _TZE284_6teua268",
+      "at": "2026-12-11T11:05:52Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABTdN_oQ:51f3892263f2c23d49796f0bc3467d5a9701982a221fcbc0cd330a70f7794d82": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTdN_oQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5885",
+      "text": "Add support for MOES smoke and CO detector (_TZE284_lik4ifxp)\n## Proposed change\n\nAdd support for the MOES JKD-513COM-Z combined smoke and carbon monoxide detector (`_TZE284_lik4ifxp`, `TS0601`) using `TuyaQuirkBuilder` in the existing `tuya_smoke.py` module.\n\nAlthough this device shares the same commercial model name as the device described in #5326, it has a different Zigbee manufacturer identifier and additional datapoints. Therefore, a separate quirk definition is required.\n\n## Supported datapoints\n\n| DP | Description |\n|---|---|\n| 1 | Smoke detection state |\n| 2 | Smoke concentration (dB/m) |\n| 9 | Self-test result |\n| 11 | Fault bitmap |\n| 14 | Battery state |\n| 16 | Silence alarm |\n| 18 | Carbon monoxide detection state |\n| 19 | Carbon monoxide concentration (ppm) |\n\n## Additional information\n\n- Independent smoke and CO alarm entities.\n- Smoke and CO concentration measurements.\n- Battery state and low-battery indication.\n- Self-test and fault diagnostics.\n- Silence control.\n- Rate-limited status queries to assist device initialization.\n- Unknown states are preserved until valid device reports are received.\n\nThis PR modifies two existing files without introducing new Python modules:\n\n- `zhaquirks/tuya/tuya_smoke.py`\n- `tests/test_tuya.py`\n\nThis PR is independent of #5326.\n\n### Hardware testing\n\nThe local quirk implementation was tested on a physical MOES JKD-513COM-Z detector.\n\n- Home Assistant: 2026.10.2\n- ZHA: 2.3.1\n- ZHA Quirks: 2.3.0\n- Firmware: 0x00000050\n- MCU version: 2.3.6\n\nBoth normal and low-battery states were observed. The device diagnostics also confirm s",
+      "at": "2026-12-11T00:49:35Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "840cbef40659195dd14f6c1d7a7a81f8398a49ac3f49b6a0741570ad81c4142f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTdN_oQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/08c13115126f57aad219ea066f46de20be432a08",
+      "text": "Improve MOES smoke and CO detector test coverage\n\nAdd regression tests for custom configuration, query rate limiting,\r\nand unrelated command handling to improve patch coverage.",
+      "at": "2026-12-11T00:43:39Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "7a807f20e49c66654e081b0791998f848de3145580774f19efc51873e36de954": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTdN_oQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5885#issuecomment-7605751857",
+      "text": "Hi @TheJulianJES,\r\n\r\nA quick update on this PR:\r\n\r\n- All 9 CI checks are now passing.\r\n- Full regression tests passed on Python 3.12 and 3.13.\r\n- Patch coverage has reached 100%.\r\n- All merge conflicts have been resolved.\r\n\r\nThe additional changes only improve test coverage and do not modify the device functionality.\r\n\r\nPlease let me know if any further changes are required.\r\n\r\nThank you for your time and review!",
+      "at": "2026-12-11T00:49:35Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOByrqxs8AAAABnW0sJA": {
+      "id": "I_kwDOByrqxs8AAAABnW0sJA",
+      "repo": "zigpy/zigpy",
+      "number": 2040,
+      "type": "issue",
+      "title": "The periodic OTA check stops at a device that joins or is removed while it runs",
+      "url": "https://github.com/zigpy/zigpy/issues/2040",
+      "status": "closed",
+      "createdAt": "2026-12-11T03:29:44Z",
+      "updatedAt": "2026-12-11T03:51:26Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1843"
+      ]
+    },
+    "PR_kwDOByrqxs8AAAABV8ofFg": {
+      "id": "PR_kwDOByrqxs8AAAABV8ofFg",
+      "repo": "zigpy/zigpy",
+      "number": 2041,
+      "type": "pr",
+      "title": "Check all devices for OTA images over a copy of the device list",
+      "url": "https://github.com/zigpy/zigpy/pull/2041",
+      "status": "merged",
+      "createdAt": "2026-12-11T03:29:54Z",
+      "updatedAt": "2026-12-11T03:51:25Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2040"
+      ],
+      "head": "e2ee2079bd069d10d3c6d6030f31179df6ae34bf",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABnUR0LQ": {
+      "id": "I_kwDOLeEdzc8AAAABnUR0LQ",
+      "repo": "zigpy/zha",
+      "number": 1142,
+      "type": "issue",
+      "title": "Entities of a device that comes back from unavailable wait for its re-initialization, which hides a wake-up change from entity triggers",
+      "url": "https://github.com/zigpy/zha/issues/1142",
+      "status": "open",
+      "createdAt": "2026-12-11T00:12:22Z",
+      "updatedAt": "2026-12-11T00:12:23Z",
+      "labels": [
+        "entities"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/197795",
+        "https://github.com/zigpy/zha/issues/1141",
+        "https://github.com/zigpy/zha/issues/1113"
+      ]
+    },
+    "PR_kwDOLeEdzc8AAAABV5s-fQ": {
+      "id": "PR_kwDOLeEdzc8AAAABV5s-fQ",
+      "repo": "zigpy/zha",
+      "number": 1141,
+      "type": "pr",
+      "title": "Emit an event entity's availability before its event",
+      "url": "https://github.com/zigpy/zha/pull/1141",
+      "status": "open",
+      "createdAt": "2026-12-10T23:01:33Z",
+      "updatedAt": "2026-12-10T23:10:37Z",
+      "labels": [
+        "bot-watch: fix",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/197795"
+      ],
+      "head": "d866d5e2ac58b2a25d63d89c84512dfdbc48dca9",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABnbeaag": {
+      "id": "I_kwDOCWxUHM8AAAABnbeaag",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5977,
+      "type": "issue",
+      "title": "Xiaomi temperature and humidity sensors never show 100 % humidity",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5977",
+      "status": "open",
+      "createdAt": "2026-12-11T09:06:18Z",
+      "updatedAt": "2026-12-11T09:40:28Z",
+      "labels": [
+        "Aqara",
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/134"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABWAi7GQ": {
+      "id": "PR_kwDOCWxUHM8AAAABWAi7GQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5978,
+      "type": "pr",
+      "title": "Accept 100 % humidity readings on Xiaomi sensors",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5978",
+      "status": "open",
+      "createdAt": "2026-12-11T09:06:28Z",
+      "updatedAt": "2026-12-11T09:11:29Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5977"
+      ],
+      "head": "b864ce38a990c0dec17d96a11deaad353239a76d",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV8p30g": {
+      "id": "PR_kwDOCWxUHM8AAAABV8p30g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5974,
+      "type": "pr",
+      "title": "Convert Centralite 3157100 thermostat quirk to quirks v2",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5974",
+      "status": "open",
+      "createdAt": "2026-12-11T03:32:06Z",
+      "updatedAt": "2026-12-11T04:18:41Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "code quality",
+        "v2 quirk"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/197444",
+        "https://github.com/zigpy/zha-device-handlers/issues/5975"
+      ],
+      "head": "d22d9bea654cd2e1aaa0ff71782d7671e0f02da6",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV8qDDw": {
+      "id": "PR_kwDOCWxUHM8AAAABV8qDDw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5975,
+      "type": "pr",
+      "title": "Limit Centralite 3157100 fan modes to On and Auto",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5975",
+      "status": "open",
+      "createdAt": "2026-12-11T03:32:23Z",
+      "updatedAt": "2026-12-11T04:20:28Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "bugfix",
+        "has tests",
+        "v2 quirk"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/708",
+        "https://github.com/home-assistant/core/issues/197444",
+        "https://github.com/zigpy/zha-device-handlers/issues/5974"
+      ],
+      "head": "c2448a75edd5e1dddef3dc1ba61c0a3d9e6f690a",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV5DYQw": {
+      "id": "PR_kwDOCWxUHM8AAAABV5DYQw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5970,
+      "type": "pr",
+      "title": "Add SDevices wiring-device family quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5970",
+      "status": "open",
+      "createdAt": "2026-12-10T22:12:35Z",
+      "updatedAt": "2026-12-10T22:55:21Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "ks-a",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5242"
+      ],
+      "head": "12159760ecf336c872a215a8c933c89f0c076749",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV78pkA": {
+      "id": "PR_kwDOCWxUHM8AAAABV78pkA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5972,
+      "type": "pr",
+      "title": "Add Heatzy Micro Duo",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5972",
+      "status": "open",
+      "createdAt": "2026-12-11T02:24:37Z",
+      "updatedAt": "2026-12-11T03:01:27Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "heatzy-labs",
+      "bot": false,
+      "links": [],
+      "head": "4378dec7d1c35f23466e230782c63f6552ed08be",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV8B2bg": {
+      "id": "PR_kwDOCWxUHM8AAAABV8B2bg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5973,
+      "type": "pr",
+      "title": "Add LinknLink eMotion Air quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5973",
+      "status": "open",
+      "createdAt": "2026-12-11T02:32:37Z",
+      "updatedAt": "2026-12-11T02:56:49Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "StarStarDust",
+      "bot": false,
+      "links": [],
+      "head": "c93ffd44f8ae5599707def0348125d460274f743",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV5f1yQ": {
+      "id": "PR_kwDOCWxUHM8AAAABV5f1yQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5971,
+      "type": "pr",
+      "title": "Add Tuya TS0011 switch module option quirk (_TZ3000_ji4araar)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5971",
+      "status": "open",
+      "createdAt": "2026-12-10T22:45:33Z",
+      "updatedAt": "2026-12-10T23:02:45Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "Liionboy",
+      "bot": false,
+      "links": [],
+      "head": "29e3da93d2aa0ae66383ab7fb315b7204f6a475a",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABV3rycw": {
+      "id": "PR_kwDOCWxUHM8AAAABV3rycw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5969,
+      "type": "pr",
+      "title": "Add Avatto ZWT100-WH-3A (_TZE28C1000000_aaeaifez) thermostat",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5969",
+      "status": "open",
+      "createdAt": "2026-12-10T20:37:09Z",
+      "updatedAt": "2026-12-10T20:54:19Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "romapi",
+      "bot": false,
+      "links": [],
+      "head": "271af3aae62029f26b26c4728242efdb8d136e91",
+      "draft": false
+    },
+    "I_kwDOByrqxs8AAAABnW07DQ": {
+      "id": "I_kwDOByrqxs8AAAABnW07DQ",
+      "repo": "zigpy/zigpy",
+      "number": 2042,
+      "type": "issue",
+      "title": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview",
+      "url": "https://github.com/zigpy/zigpy/issues/2042",
+      "status": "open",
+      "createdAt": "2026-12-11T03:30:03Z",
+      "updatedAt": "2026-12-11T03:30:03Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1631",
+        "https://github.com/zigpy/zigpy/issues/1817"
+      ]
+    },
+    "I_kwDOByrqxs8AAAABnTZ9mg": {
+      "id": "I_kwDOByrqxs8AAAABnTZ9mg",
+      "repo": "zigpy/zigpy",
+      "number": 2039,
+      "type": "issue",
+      "title": "Missing DefaultResponse on EndDevice switch stalls commands for 28 s even after matching Report_Attributes",
+      "url": "https://github.com/zigpy/zigpy/issues/2039",
+      "status": "open",
+      "createdAt": "2026-12-10T23:08:28Z",
+      "updatedAt": "2026-12-10T23:49:56Z",
+      "labels": [],
+      "author": "io41",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABnVKklQ": {
+      "id": "I_kwDOLeEdzc8AAAABnVKklQ",
+      "repo": "zigpy/zha",
+      "number": 1143,
+      "type": "issue",
+      "title": "Wrong or missing device classes keep HA's door, window and cover triggers from matching ZHA devices",
+      "url": "https://github.com/zigpy/zha/issues/1143",
+      "status": "open",
+      "createdAt": "2026-12-11T01:20:09Z",
+      "updatedAt": "2026-12-11T01:20:10Z",
+      "labels": [
+        "entities"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4364",
+        "https://github.com/zigpy/zha/issues/896",
+        "https://github.com/zigpy/zha/issues/916"
+      ]
+    },
+    "I_kwDOCWxUHM8AAAABndACzQ": {
+      "id": "I_kwDOCWxUHM8AAAABndACzQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5979,
+      "type": "issue",
+      "title": "Wandthermostat Sonoff TP-WGZBA Home Assitant ZHA Custom",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5979",
+      "status": "open",
+      "createdAt": "2026-12-11T10:39:16Z",
+      "updatedAt": "2026-12-11T12:40:41Z",
+      "labels": [
+        "bot: PR open"
+      ],
+      "author": "Gitp-ter",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABR_RKhA": {
+      "id": "PR_kwDOCWxUHM8AAAABR_RKhA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5836,
+      "type": "pr",
+      "title": "Add Shelly BLU RC Button 4 ZB and BLU Wall Switch 4 ZB quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5836",
+      "status": "open",
+      "createdAt": "2026-11-26T01:18:17Z",
+      "updatedAt": "2026-12-10T21:48:56Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk",
+        "smash"
+      ],
+      "author": "IanAber",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5967",
+        "https://github.com/zigpy/zha-device-handlers/issues/5850"
+      ],
+      "head": "ed503181ffecdce287bc25a191f2bab6733a437b",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABnMOHvQ": {
+      "id": "I_kwDOCWxUHM8AAAABnMOHvQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5967,
+      "type": "issue",
+      "title": "[Device Support Request] Shelly BLU Wall Switch 4 ZB",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5967",
+      "status": "open",
+      "createdAt": "2026-12-10T16:20:56Z",
+      "updatedAt": "2026-12-10T21:03:48Z",
+      "labels": [
+        "bot-watch: fix",
+        "device support request"
+      ],
+      "author": "astrandb",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABTuPvew": {
+      "id": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5891,
+      "type": "pr",
+      "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "status": "open",
+      "createdAt": "2026-12-03T02:19:03Z",
+      "updatedAt": "2026-12-11T06:29:25Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "z-qj",
+      "bot": false,
+      "links": [],
+      "head": "4897efbc0d70f58d6873de37ed7b780f436b2145",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABSlo3Lg": {
+      "id": "PR_kwDOCWxUHM8AAAABSlo3Lg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5858,
+      "type": "pr",
+      "title": "Fix stale lift position and duplicate targets on TS130F _TZ3210_ol1uhvza",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5858",
+      "status": "open",
+      "createdAt": "2026-11-28T16:42:03Z",
+      "updatedAt": "2026-12-11T09:15:45Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "bugfix"
+      ],
+      "author": "saropuglisi",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5691",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/pull/13286",
+        "https://github.com/home-assistant/core/issues/142224",
+        "https://github.com/zigpy/zha-device-handlers/issues/5226"
+      ],
+      "head": "e7e4fea6655864f7c7871e9b9b9a5493365bbdbb",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABNIOklg": {
+      "id": "PR_kwDOCWxUHM8AAAABNIOklg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5663,
+      "type": "pr",
+      "title": "Add local routine switch for Third Reality night light",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5663",
+      "status": "open",
+      "createdAt": "2026-11-05T17:42:07Z",
+      "updatedAt": "2026-12-11T03:26:48Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "enhancement"
+      ],
+      "author": "MrAlders0n",
+      "bot": false,
+      "links": [],
+      "head": "5e6e910cc1872f83751e7a2ae585d03c7caa231e",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABahSeAg": {
+      "id": "I_kwDOCWxUHM8AAAABahSeAg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5595,
+      "type": "issue",
+      "title": "TS011F from _TZ3218_o1slgs0r",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5595",
+      "status": "open",
+      "createdAt": "2026-10-28T07:39:03Z",
+      "updatedAt": "2026-12-11T08:45:22Z",
+      "labels": [
+        "device support request"
+      ],
+      "author": "MATI8888M1",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOCWxUHM8AAAABXVewXg": {
+      "id": "I_kwDOCWxUHM8AAAABXVewXg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5459,
+      "type": "issue",
+      "title": "[Device Support Request] Avatto ZWT100-WH-3A (TS0601 _TZE28C1000000_aaeaifez): accepts datapoints and time sync, but never reports state to ZHA (related to #5411)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5459",
+      "status": "open",
+      "createdAt": "2026-10-15T05:59:35Z",
+      "updatedAt": "2026-12-10T21:51:45Z",
+      "labels": [
+        "device support request"
+      ],
+      "author": "prikonstantinos-ops",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOByrqxs8AAAABmFll-g": {
+      "id": "I_kwDOByrqxs8AAAABmFll-g",
+      "repo": "zigpy/zigpy",
+      "number": 2032,
+      "type": "issue",
+      "title": "Aqara T1M (lumi.light.acn032) reboots ~5 s after every OTA Image Notify, so the default broadcast restarts it every 3h55m",
+      "url": "https://github.com/zigpy/zigpy/issues/2032",
+      "status": "open",
+      "createdAt": "2026-12-07T16:31:01Z",
+      "updatedAt": "2026-12-10T19:54:55Z",
+      "labels": [
+        "firmware bug"
+      ],
+      "author": "TziguraKakuru",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOByrqxs8AAAABllS_bw": {
+      "id": "I_kwDOByrqxs8AAAABllS_bw",
+      "repo": "zigpy/zigpy",
+      "number": 2028,
+      "type": "issue",
+      "title": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
+      "status": "open",
+      "createdAt": "2026-12-05T20:24:36Z",
+      "updatedAt": "2026-12-11T10:44:44Z",
+      "labels": [],
+      "author": "jurrjuna-art",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1964"
+      ]
+    },
+    "PR_kwDOLeEdzc8AAAABVcv0Sw": {
+      "id": "PR_kwDOLeEdzc8AAAABVcv0Sw",
+      "repo": "zigpy/zha",
+      "number": 1138,
+      "type": "pr",
+      "title": "Add delivery counters to device info",
+      "url": "https://github.com/zigpy/zha/pull/1138",
+      "status": "open",
+      "createdAt": "2026-12-09T13:35:56Z",
+      "updatedAt": "2026-12-11T08:11:40Z",
+      "labels": [
+        "bot-watch: review",
+        "new feature"
+      ],
+      "author": "hoizi89",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2031"
+      ],
+      "head": "dcb61014fa1f2a00ca4b9e1f9ea90a222f1222fe",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABT2J37Q": {
+      "id": "PR_kwDOCWxUHM8AAAABT2J37Q",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5895,
+      "type": "pr",
+      "title": "Add Moes ZHT-S03 wall thermostat quirk (_TZE204_zxkwaztm)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5895",
+      "status": "open",
+      "createdAt": "2026-12-03T12:49:17Z",
+      "updatedAt": "2026-12-11T00:02:02Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "Liionboy",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4397"
+      ],
+      "head": "78e4258e8c553468737b805992ce0c53014ca763",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM79pV_-": {
+      "id": "PR_kwDOCWxUHM79pV_-",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5242,
+      "type": "pr",
+      "title": "Add SDevices wall switch, cover, socket, and thermostat quirks",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5242",
+      "status": "closed",
+      "createdAt": "2026-08-11T17:30:12Z",
+      "updatedAt": "2026-12-10T22:14:23Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "ks-a",
+      "bot": false,
+      "links": [],
+      "head": "216fe3cef2a681b7434fb3e036d4655d000e2312",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABNSEdNw": {
+      "id": "PR_kwDOCWxUHM8AAAABNSEdNw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5666,
+      "type": "pr",
+      "title": "Add Tuya TS0044 remote variant with six endpoints",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5666",
+      "status": "closed",
+      "createdAt": "2026-11-06T10:18:13Z",
+      "updatedAt": "2026-12-11T02:38:39Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: new variant",
+        "enhancement"
+      ],
+      "author": "xsp1989",
+      "bot": false,
+      "links": [],
+      "head": "a5c8758ad1d75f5bfcfdfe8c0c125f3bb9e68075",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7Et1BM": {
+      "id": "PR_kwDOCWxUHM7Et1BM",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4770,
+      "type": "pr",
+      "title": "Add Senoro.Win v2 door sensor (_TZE284_6teua268)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4770",
+      "status": "open",
+      "createdAt": "2026-02-18T20:50:45Z",
+      "updatedAt": "2026-12-11T11:09:14Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "needs reviewer answer",
+        "new quirk"
+      ],
+      "author": "senorosoftware",
+      "bot": false,
+      "links": [],
+      "head": "ff2eae93a3565a95e552d98b9477751730f2a9da",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABTdN_oQ": {
+      "id": "PR_kwDOCWxUHM8AAAABTdN_oQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5885,
+      "type": "pr",
+      "title": "Add support for MOES smoke and CO detector (_TZE284_lik4ifxp)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5885",
+      "status": "open",
+      "createdAt": "2026-12-02T05:47:20Z",
+      "updatedAt": "2026-12-11T00:49:35Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "DASH7771124",
+      "bot": false,
+      "links": [],
+      "head": "17665a666db866b82e6cb2e6c751e6fcdc4969cb",
+      "draft": false
+    }
+  }
+}
