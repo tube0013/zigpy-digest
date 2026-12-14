@@ -1,0 +1,646 @@
+{
+  "id": "2026-12-14T18-42-31-324Z",
+  "generatedAt": "2026-12-14T18:42:31.314Z",
+  "bundleHash": "0140a5a4cfe907de0b3eb1db31336a1df17d3094acbce272570cbc694dde9b93",
+  "throughSequence": 4378,
+  "overview": "A new Ziggurat issue reports a parser crash on oversized 802.15.4 MAC payloads. A linked pull request proposes rejecting those frames during parsing.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABW1wW_A",
+        "I_kwDOOG-yEs8AAAABobUqAw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat audit reports that an oversized 802.15.4 MAC payload can crash the frame parser and stop the server.",
+        "evidenceIds": [
+          "b638d9d29d6a6eb5d346efe29ca926ff53b94cf766f64fcbcd99313e2076b870"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes checking the MAC payload length during parsing and rejecting oversized frames.",
+        "evidenceIds": [
+          "ba996b1f45a191e95286b5976c79c34c41944fc02f9c342db8314f357d5f95e9",
+          "b638d9d29d6a6eb5d346efe29ca926ff53b94cf766f64fcbcd99313e2076b870"
+        ]
+      },
+      "why": {
+        "text": "The change aims to let the server discard an invalid frame and keep receiving traffic.",
+        "evidenceIds": [
+          "ba996b1f45a191e95286b5976c79c34c41944fc02f9c342db8314f357d5f95e9",
+          "b638d9d29d6a6eb5d346efe29ca926ff53b94cf766f64fcbcd99313e2076b870"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABikLSEQ"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The original report describes IKEA lights stopping partway through a brightness transition after a redundant color command.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABikLSEQ:da0fe0ad34dd5ed272a11e35ceb79f49fa53fc4cdbbd93242fa93c83b809f1cb"
+        ]
+      },
+      "changed": {
+        "text": "A TRÅDFRI E27 owner reports that three bulbs can stay near 1% brightness while Home Assistant shows full brightness. They say disabling transitions appears to avoid it.",
+        "evidenceIds": [
+          "8c7c513d825ca310b1ac0ee36e5ea11c4abfc739ca14d2dbf9a8413d46486237"
+        ]
+      },
+      "why": {
+        "text": "A debug trace could show whether the E27 bulbs received the same command sequence as the original report.",
+        "evidenceIds": [
+          "19f00e0e29bb75b1b805aedee394671a33d9999573e9dcd8846429607f522e3a"
+        ]
+      },
+      "request": {
+        "text": "Automated triage asks the reporter for a debug log from an affected turn-on and the action data and transition settings used.",
+        "quote": "Could you reproduce it once with debug logging on and attach the log?",
+        "evidenceId": "19f00e0e29bb75b1b805aedee394671a33d9999573e9dcd8846429607f522e3a"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS011F DIN-rail quirk adds configuration for breaker protection settings.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:6ebd981c710ebf66bf8ad9530692d1904e2505a6ace18fd0b1528082695a54c8"
+        ]
+      },
+      "changed": {
+        "text": "A new commit adds tests for cache expiry, reports from another settings group during a write, readback failures and timeouts, and multi-attribute writes.",
+        "evidenceIds": [
+          "610f930859eaa4e32b843b938a2c6c5928157fac180bc051dbe7f3aa64a1a952"
+        ]
+      },
+      "why": {
+        "text": "The tests cover how a write is verified when a report is unrelated or the fallback readback fails.",
+        "evidenceIds": [
+          "610f930859eaa4e32b843b938a2c6c5928157fac180bc051dbe7f3aa64a1a952"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM772oLv"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A hardware trial compares the patched SONOFF TRV-ZBT quirk with the released quirk.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM772oLv:9b9ebff2f0606f65f39286819b32bd8c6f909a838ee9dd9a6fee0e1ffa2d6393",
+          "1e3ff6d93a8358f788551bdb39a40b5660964daa9aa4cd0b5a0edef233eb3f7a"
+        ]
+      },
+      "changed": {
+        "text": "A tester reported that ZHA startup increased from 20–30 seconds to more than 75 seconds with the patched quirk and shared a startup log.",
+        "evidenceIds": [
+          "1e3ff6d93a8358f788551bdb39a40b5660964daa9aa4cd0b5a0edef233eb3f7a",
+          "7da96d7caff6ab13270fb2ed332fd4f5719d67cbda3df62903b1828444a931ff"
+        ]
+      },
+      "why": {
+        "text": "A contributor measured roughly 40 ms for valve initialization in that log. The trace was incomplete, so waits later in startup remain a possibility.",
+        "evidenceIds": [
+          "4d4529bc7060bd981f6bbd42fe0660bd83dd524e645120adec5999c2bf026af8"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABaL9Biw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This report concerns KAJPLATS bulbs that stay off after a level command on firmware 1.1.20.",
+        "evidenceIds": [
+          "c5034b9683ea06470dc0612bc4030e3aa930d1a7f6116506b88e2696a03ad452"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reported a low-brightness symptom on TRÅDFRI E27 bulbs when using transitions. Automated triage directed that report to ZHA issue 1097.",
+        "evidenceIds": [
+          "e49daadcd9152026773e3b2f42b1c89e4baf02328ea795cd35a294e19eaf44d0",
+          "c5034b9683ea06470dc0612bc4030e3aa930d1a7f6116506b88e2696a03ad452"
+        ]
+      },
+      "why": {
+        "text": "The extra On command in the proposed KAJPLATS quirk addresses bulbs that stay off. The TRÅDFRI report still needs a trace to identify the command sequence.",
+        "evidenceIds": [
+          "c5034b9683ea06470dc0612bc4030e3aa930d1a7f6116506b88e2696a03ad452"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNIooLA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The NodOn SIN-4-RS-20 PR corrects the vertical run-time unit and adds calibration controls.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNIooLA:b0439fb866183da8bdcb5fe022734d4b7e90309241a608043e3376e81622eba2"
+        ]
+      },
+      "changed": {
+        "text": "A new commit moves the calibration button onto the Window Covering cluster and shares the switch-type definition with the NodOn switch quirk.",
+        "evidenceIds": [
+          "85fd1542027f81626ed337086106c18445e2ce867a9a80ae853dc9632ca47ccc"
+        ]
+      },
+      "why": {
+        "text": "The button preserves other mode settings and stops without writing if the device returns an error on read.",
+        "evidenceIds": [
+          "85fd1542027f81626ed337086106c18445e2ce867a9a80ae853dc9632ca47ccc"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNCTd7Q"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The NodOn FPS-4-1-00 pilot-wire module has two proposed quirks. An automated review left the choice between them with maintainers.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNCTd7Q:36e3f9c255b03e6002906aa8efc91ce3ed429e4a2d598642199bd0c464ed5bb6",
+          "64a6d8aeb7c51d1ff6d034b90beb9b1a31c437f217be8c6cd82cbaaa7f145cf7"
+        ]
+      },
+      "changed": {
+        "text": "A new commit retains the temperature sensor, corrects its whole-degree scaling, and preserves its entity ID.",
+        "evidenceIds": [
+          "eddb153d81182f99ea489c5de1d544762caf3b58efcff7dda6626e4b2f710f98"
+        ]
+      },
+      "why": {
+        "text": "The review asks whether the On/Off controls affect pilot-wire mode on this model. The answer bears on whether to expose the switch entity.",
+        "evidenceIds": [
+          "64a6d8aeb7c51d1ff6d034b90beb9b1a31c437f217be8c6cd82cbaaa7f145cf7"
+        ]
+      },
+      "request": {
+        "text": "The automated reviewer asks the author to check how On/Off and startup behavior affect pilot-wire mode on physical hardware.",
+        "quote": "how do the On/Off cluster and `start_up_on_off` behave on the FPS-4-1-00? If they set the pilot wire mode like on recent SIN-4-FP-21 firmware, the switch should probably be hidden as zigpy/zha-device-handlers#5511 does. That needs your device.",
+        "evidenceId": "64a6d8aeb7c51d1ff6d034b90beb9b1a31c437f217be8c6cd82cbaaa7f145cf7"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM7SbBk0"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara W500 thread tracks ZHA support for the floor-heating thermostat.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM7SbBk0:92194b5486911ee6f49e17fb81cbf3847126382ddbb71e4782423ac31f6eee5f"
+        ]
+      },
+      "changed": {
+        "text": "A commenter pointed to Zigbee2MQTT documentation listing cooling as a reported running state and raised the possibility of using the thermostat to control cooling.",
+        "evidenceIds": [
+          "95620151dd9e5bc295c46c6dfde36561cea002f7b46441fde34cddb1250dc754"
+        ]
+      },
+      "why": {
+        "text": "The cited documentation describes how to read that state. Whether the device accepts a command to enter cooling mode remains open.",
+        "evidenceIds": [
+          "95620151dd9e5bc295c46c6dfde36561cea002f7b46441fde34cddb1250dc754"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABWfMZVw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF soil-sensor quirk adds moisture and temperature readings, threshold controls, and three proposed computed status sensors.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABWfMZVw:eb84c4e7e7191f48e5a90698f7d31e6ccded98647e5c19ddde9c5cbaaa195853"
+        ]
+      },
+      "changed": {
+        "text": "The PR keeps both model identifiers and restores the temperature threshold range to −10 to 60 °C. The author attributes the second identifier to SONOFF and says their physical unit reports SS-Z2N.",
+        "evidenceIds": [
+          "dcd1e69b00a7f114694603f838f1c46cba4e4b95c85dabb15ada56cc4cec2385",
+          "a9548b9c6b1b2a93d6d0a5e12c73d7402c0a89602bc86c5635e7c153de45a463"
+        ]
+      },
+      "why": {
+        "text": "Maintainers still need to decide whether to include the computed statuses and whether to represent them as enums.",
+        "evidenceIds": [
+          "a9548b9c6b1b2a93d6d0a5e12c73d7402c0a89602bc86c5635e7c153de45a463"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "b638d9d29d6a6eb5d346efe29ca926ff53b94cf766f64fcbcd99313e2076b870": {
+      "itemId": "I_kwDOOG-yEs8AAAABobUqAw",
+      "url": "https://github.com/zigpy/ziggurat/issues/175",
+      "text": "A received 802.15.4 frame with an oversized MAC payload panics the frame parser and aborts the server",
+      "at": "2026-12-14T18:12:22Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "ba996b1f45a191e95286b5976c79c34c41944fc02f9c342db8314f357d5f95e9": {
+      "itemId": "PR_kwDOOG-yEs8AAAABW1wW_A",
+      "url": "https://github.com/zigpy/ziggurat/pull/176",
+      "text": "Reject 802.15.4 frames whose MAC payload exceeds aMaxMACPayloadSize",
+      "at": "2026-12-14T18:12:33Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABikLSEQ:da0fe0ad34dd5ed272a11e35ceb79f49fa53fc4cdbbd93242fa93c83b809f1cb": {
+      "itemId": "I_kwDOLeEdzc8AAAABikLSEQ",
+      "url": "https://github.com/zigpy/zha/issues/1097",
+      "text": "IKEA lights stop mid-transition when ZHA sends a redundant color command after the level command\n**Setup**\n- Home Assistant 2026.11.2, ZHA (zigpy-znp), coordinator CC2674P10 (SLZB-MR4U)\n- 3× IKEA TRÅDFRI bulb GU10 CWS 345lm, switched individually (unicast)\n- ZHA options: default light transition = 1 s, \"Enhanced light transition from an off-state\" = on\n\n**What happens**\n\nTurning the lights on from off with `brightness: 204` and `color_temp_kelvin: 3000`, while all three bulbs are **already at 333 mireds** (color temperature mode), ZHA sends:\n\n    19:18:46.872  move_to_level_with_on_off(level=204, transition_time=10)\n    19:18:47.044  move_to_color_temp(color_temp_mireds=333, transition_time=10)   ← 0.15–0.5 s later\n\nAll commands are acknowledged with `SUCCESS`. But the bulbs abort the level transition when the color command arrives, and stay at an intermediate level. Reported `current_level` after the transition (target 204):\n\n| switch-on | bulb A | bulb B | bulb C |\n|---|---|---|---|\n| 19:18:46 | 41 | 41 | 82 |\n| 19:19:00 | 102 | 41 | 41 |\n| 19:19:13 | 143 | 61 | 122 |\n\nWith transition 0, all bulbs reach 204 every time.\n\n**What works**\n\n- **Color actually changes** (e.g. it was set to an XY color before): the enhanced off-state path kicks in. ZHA turns on at minimum level, sets the color, then moves to the level. All bulbs reach 204.\n- **Only the level is sent** (we stopped sending the unchanged color from our side): `move_to_level_with_on_off(204, 10)` alone. All bulbs fade cleanly to 204.\n\n**Why**\n\nIn `zha/application/platforms/light/__init__.py`, `new_color_provided_whi",
+      "at": "2026-12-14T14:51:31Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "8c7c513d825ca310b1ac0ee36e5ea11c4abfc739ca14d2dbf9a8413d46486237": {
+      "itemId": "I_kwDOLeEdzc8AAAABikLSEQ",
+      "url": "https://github.com/zigpy/zha/issues/1097#issuecomment-7701761584",
+      "text": "I’m seeing similar behaviour with three IKEA TRADFRI E27 WS globe 1055lm bulbs on firmware 0x03000008, using ZHA with Home Assistant 2026.12.2.\n\nA turn on request with 100% brightness (or other combinations of options like transition time and colour temperature) can sometimes leave the physical brightness near 1%, while HA and ZHA both report 254/255. Changing to another brightness and back to 100% fixes it immediately. Removing transition appears to avoid it.\n\nThis also looks related to https://github.com/zigpy/zha-device-handlers/issues/5552 and https://github.com/Koenkk/zigbee2mqtt/issues/19211.\n\nThere are also some previously closed issues related to this same problem:\nhttps://github.com/home-assistant/core/issues/120365\nhttps://github.com/home-assistant/core/issues/99850\nhttps://github.com/home-assistant/core/issues/85535\n\nSince it occurs across multiple IKEA models and coordinator stacks, it looks more like an IKEA firmware issue.\nIt would be great if the fix could eventually cover all affected IKEA bulbs.",
+      "at": "2026-12-14T14:16:24Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "19f00e0e29bb75b1b805aedee394671a33d9999573e9dcd8846429607f522e3a": {
+      "itemId": "I_kwDOLeEdzc8AAAABikLSEQ",
+      "url": "https://github.com/zigpy/zha/issues/1097#issuecomment-7703053598",
+      "text": "lication/platforms/light/const.py#L13)). A bulb that drops that last command stays at about 1%.\n- **Brightness only:** a single `move_to_level_with_on_off` with the transition, and no color command.\n\nCould you reproduce it once with debug logging on and attach the log? On the integration page (Settings → Devices & services → Zigbee Home Automation), the ⋮ menu at the top right has \"Enable debug logging\"; reproduce the problem, then \"Disable debug logging\" downloads the log. Please also add:\n\n- the action that turned the light on (the `light.turn_on` data, or the scene or automation), and how the light was turned off before it (with or without a transition);\n- whether \"Enable enhanced light color/temperature transition from an off-state\" is on and what \"Default light transition time (seconds)\" is set to (ZHA panel → Options);\n- the IEEE address of the bulb in the log.\n\nOn the linked reports: home-assistant/core#99850 and home-assistant/core#85535 describe the same level-then-color sequence with a transition. zigpy/zha-device-handlers#5552 is a different symptom (a KAJPLATS bulb that stays off after `move_to_level_with_on_off`), and home-assistant/core#120365 is about turning off a bulb that is already off.\n\n<details><summary>What was checked</summary>\n\n- `zha/application/platforms/light/__init__.py` at cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79: the only light change since 2026-11-26, zigpy/zha#1096, is in `LightGroup`; `zha/application/platforms/light/` has no diff between the 2.5.2 tag and cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79.\n- `new_color_provided_while_off` (L482-L501)",
+      "at": "2026-12-14T14:51:31Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:6ebd981c710ebf66bf8ad9530692d1904e2505a6ace18fd0b1528082695a54c8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-14T12:46:49Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "610f930859eaa4e32b843b938a2c6c5928157fac180bc051dbe7f3aa64a1a952": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/122b68dbcc99504cd1e912bd872fd2726fa37216",
+      "text": "Add behavioral edge-case tests for TS011F breaker quirk\n\nCover allow_cache after cooldown expiration, cross-group reports arriving mid-write, fallback read-back failure/timeout paths, and multi-attribute write_attributes calls.",
+      "at": "2026-12-14T12:43:57Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM772oLv:9b9ebff2f0606f65f39286819b32bd8c6f909a838ee9dd9a6fee0e1ffa2d6393": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "text": "Add quirk for SONOFF TRV-ZBT\n## Proposed change\r\n\r\nAdds a quirk for the SONOFF TRV-ZBT thermostatic radiator valve.\r\n\r\nThe quirk replaces the standard Basic, Thermostat, and SONOFF private `0xFC11`\r\nclusters and exposes thermostat controls, device configuration, diagnostics,\r\ntemporary mode, weekly schedule, Bluetooth pairing, and motor calibration.\r\n\r\n## Additional information\r\n\r\nNo breaking changes and no dependent PRs.\r\n\r\n## Device diagnostics\r\n[zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF TRV-ZBT-35dbdd55e1706bfd8e75407990309c84 (5).json](https://github.com/user-attachments/files/30811849/zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF.TRV-ZBT-35dbdd55e1706bfd8e75407990309c84.5.json)\r\n\r\nValidated with a physical SONOFF TRV-ZBT using Home Assistant Core 2026.8.0,\r\nZHA 2.1.0, and zha-quirks 2.2.0.\r\n\r\nThe device reports `quirk_applied: true` with\r\n`quirk_class: trv_zbt:(SONOFF / TRV-ZBT)`.\r\n\r\nVerified thermostat control, target temperature, system mode, child lock,\r\nopen-window settings, temperature sensor selection, valve settings, temporary\r\nmode, weekly schedule read/write, and motor calibration.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-14T15:19:26Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "1e3ff6d93a8358f788551bdb39a40b5660964daa9aa4cd0b5a0edef233eb3f7a": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7702729754",
+      "text": "I now have the latest copy from here, with the patch applied.\r\n\r\nFor the last week, I have been running the released `trvzb.py`.\r\n\r\nFirst observation (which is linked to \"Startup may block on a sleeping valve\") is with my startup time for ZHA is consistently 20- 30 seconds.    With this version, it jumps to 75+ seconds.",
+      "at": "2026-12-14T14:40:30Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "7da96d7caff6ab13270fb2ed332fd4f5719d67cbda3df62903b1828444a931ff": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7703639923",
+      "text": "Hi,\r\nI don't really know what to look for in the log, but here is the full debug for a ZHA startup.\r\n\r\n[home-assistant_zha_2026-12-14T15-01-38.174Z.log](https://github.com/user-attachments/files/36331592/home-assistant_zha_2026-12-14T15-01-38.174Z.log)\r\n\r\n(NB startup takes even longer here due to stopping a 10M log file).\r\n",
+      "at": "2026-12-14T15:10:36Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "4d4529bc7060bd981f6bbd42fe0660bd83dd524e645120adec5999c2bf026af8": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7703915983",
+      "text": "The TRVZB device initialization itself is very fast. It completes in roughly 40 ms. So the delay does not appear to come from the initialization routine itself.\nHowever, the log is incomplete. It's not possible to cannot draw a definitive conclusion. The subsequent Zigbee communication, especially requests waiting for responses from sleeping valves, would be worth investigating.\n\nI also think GitHub may not be the best place for a detailed discussion of this kind of diagnostic issue. It might be easier to investigate it through a more direct channel, where we can exchange logs and observations without cluttering the issue or PR discussion.",
+      "at": "2026-12-14T15:19:26Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "c5034b9683ea06470dc0612bc4030e3aa930d1a7f6116506b88e2696a03ad452": {
+      "itemId": "I_kwDOCWxUHM8AAAABaL9Biw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5552#issuecomment-7702745907",
+      "text": "The behaviour on the TRADFRI E27 WS globe 1055lm (firmware 0x03000008) is a different one from this issue. Here, KAJPLATS bulbs on firmware 1.1.20 stay off after `move_to_level_with_on_off` when the target is at or below the stored level, also with no transition at all (the original log has `transition_time=0`). Your bulbs do turn on, but end near 1% while ZHA shows the requested brightness, and only when a transition is used. That matches zigpy/zha#1097 (IKEA bulbs cutting a level transition short when ZHA sends the color command right after the level command), where the same report is posted.\n\nzigpy/zha-device-handlers#5863 covers only the KAJPLATS E26 WS globe 450lm and KAJPLATS E27 WS globe 470lm. It gives their light entity ZHA's `ForceOnLight`, which sends an extra `on()` after the level command so that these bulbs turn on. It doesn't change how the transition is sent or the color command that follows it, so adding the TRADFRI E27 WS globe 1055lm to it wouldn't address a transition that ends short. A debug log of a turn-on that ended near 1%, together with the action data used (brightness, color temperature, transition), would show which commands ZHA sent; zigpy/zha#1097 is where that behaviour is tracked.\n\nFor the KAJPLATS bulbs: Gurkhub's test above was made with the quirk file at the current head of zigpy/zha-device-handlers#5863 (ebe7ac9ce9e7034f4403cbba867b4edb40e5ba3b), so it confirms the PR on the KAJPLATS E27 WS globe 470lm. Two cases are still untested:\n\n- With the quirk, ZHA also sends `on()` after the level command when the bulb is already on and only its b",
+      "at": "2026-12-14T14:41:02Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "e49daadcd9152026773e3b2f42b1c89e4baf02328ea795cd35a294e19eaf44d0": {
+      "itemId": "I_kwDOCWxUHM8AAAABaL9Biw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5552#issuecomment-7701954676",
+      "text": "I’m seeing similar behaviour with three IKEA TRADFRI E27 WS globe 1055lm bulbs on firmware 0x03000008, using ZHA with Home Assistant 2026.12.2.\n\nA turn on request with 100% brightness (or other combinations of options like transition time and colour temperature) can sometimes leave the physical brightness near 1%, while HA and ZHA both report 254/255. Changing to another brightness and back to 100% fixes it immediately. Removing transition appears to avoid it.\n\nThis also looks related to https://github.com/zigpy/zha/issues/1097 and https://github.com/Koenkk/zigbee2mqtt/issues/19211.\n\nThere are also some previously closed issues related to this same problem:\nhttps://github.com/home-assistant/core/issues/120365\nhttps://github.com/home-assistant/core/issues/99850\nhttps://github.com/home-assistant/core/issues/85535\n\nSince it occurs across multiple IKEA models and coordinator stacks, it looks more like an IKEA firmware issue.\nIt would be great if the fix could eventually cover all affected IKEA bulbs.",
+      "at": "2026-12-14T14:17:13Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABNIooLA:b0439fb866183da8bdcb5fe022734d4b7e90309241a608043e3376e81622eba2": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNIooLA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5664",
+      "text": "Fix NodOn SIN-4-RS-20 vertical run time unit and add calibration options\n## Proposed change\n\nFix and complete the NodOn SIN-4-RS-20 / SIN-4-RS-20_PRO roller shutter quirk:\n\n- **Vertical run time unit**: the vertical calibration run times (`0x0001`, `0x0002`) are in 10 ms steps, not in ms (the rotation run times `0x0003`, `0x0004` are in ms). A `multiplier` of 10 is added so the entities show the real value in ms; the unique IDs don't change.\n- **Calibration run times enabled by default**: on a module that isn't calibrated, these run times are the only thing the module uses to move the shutter, so they shouldn't be hidden.\n- **Switch type** (`0x1001`, manufacturer specific): select for the type of switch wired to the module (bistable, monostable, auto detect).\n- **Calibration auto adjust** (`0x1002`, manufacturer specific): switch. When on (default), the module recomputes the run times on each full run and overwrites the values set manually.\n- **Run auto-calibration** button: sets the \"run in calibration mode\" bit of `window_covering_mode` (`0x0017`). The module then runs a full calibration on its own (up, down, up), stores the measured run times and clears the bit. The button only sets that bit, so the other bits (motor direction reversed, LED feedback) are kept.\n- **Factory reset** button: sends the Basic `reset_fact_default` command. It resets `window_covering_mode` and the switch type (back to auto detect), but it doesn't clear the calibration run times.\n\n## Additional information\n\nTested on two real devices (firmware `3.13.0-3.1.4` and `4.0.0-3.1.6`) with this quirk loa",
+      "at": "2026-12-14T15:50:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "85fd1542027f81626ed337086106c18445e2ce867a9a80ae853dc9632ca47ccc": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNIooLA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2dc51a67a9d0f04e90f4b257a9eb72e495bf8f5b",
+      "text": "Move NodOn calibration button onto WindowCovering, share switch type enum\n\n- Replace the virtual NodOnCalibrationCluster (0xFBFD) with a custom\n  WriteAttributeButton on the WindowCovering cluster, added with\n  .adds_entity(). It keeps the unique_id suffix (start_calibration) and the\n  config category, keeps the other window_covering_mode bits, and raises\n  instead of writing when the mode read fails.\n- Move NodOnSwitchType to zhaquirks/nodon/__init__.py and import it in\n  switch.py and roller_shutter.py.\n- Drop the definition tests; test the calibration button only.",
+      "at": "2026-12-14T15:46:19Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABNCTd7Q:36e3f9c255b03e6002906aa8efc91ce3ed429e4a2d598642199bd0c464ed5bb6": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661",
+      "text": "Add NodOn FPS-4-1-00 pilot wire module\n## Proposed change\n\nAdd support for the NodOn FPS-4-1-00 pilot wire heating module. It uses the same manufacturer-specific pilot wire cluster (`0xFC00`, manufacturer code `0x128B`) as the SIN-4-FP-21, so the quirk reuses `NodOnPilotWireCluster` and exposes the same \"Pilot wire mode\" select (same `pilot_wire_mode` translation key).\n\nCompared with the SIN-4-FP-21, the FPS-4-1-00 needs two more changes:\n\n- **Humidity**: the `RelativeHumidity` cluster is declared, but the firmware always reports an invalid measured value (`0xFFFF`). NodOn does this on purpose because the sensor reading isn't considered reliable. The quirk removes the cluster.\n- **Device temperature**: `DeviceTemperature` is the internal temperature of the module, only meant for diagnostics. The device reports it in whole degrees Celsius (as the ZCL defines it), but ZHA's default sensor divides it by 100, so 28 °C showed as 0.28 °C. The quirk replaces that sensor with `WholeDegreeDeviceTemperature` from `zhaquirks/develco/power_plug.py`, the same fix used for the frient/Develco plugs. It stays a diagnostic entity and keeps its unique_id.\n\n## Additional information\n\nTested on a real device (firmware 2.2.0, OTA file version `0x00000202`) with this quirk loaded as a custom quirk:\n\n- The pilot wire mode can be read and written through the attribute (`0x0000`), like on the SIN-4-FP-21. `Eco` and then `FrostProtection` were set from Home Assistant and read back from the device.\n- On a fresh pairing, ZHA creates: switch, start-up behavior select, pilot wire mode select, energy, in",
+      "at": "2026-12-14T16:47:34Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "64a6d8aeb7c51d1ff6d034b90beb9b1a31c437f217be8c6cd82cbaaa7f145cf7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661#issuecomment-7704654778",
+      "text": "e been added\" and \"Device diagnostics data has been attached\" checkboxes (the diagnostics are now only reachable through the link above).\n\nStill open:\n- **The On/Off switch question** from my review: how do the On/Off cluster and `start_up_on_off` behave on the FPS-4-1-00? If they set the pilot wire mode like on recent SIN-4-FP-21 firmware, the switch should probably be hidden as zigpy/zha-device-handlers#5511 does. That needs your device.\n- **The competing PR** zigpy/zha-device-handlers#5779 for the same model: which one goes in is a maintainer's call.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Joining your diagnostics with the quirk at the new head creates `WholeDegreeDeviceTemperature` (unique_id `<ieee>-1-2`, diagnostic category, value 28), the pilot wire mode select, the On/Off switch, the start-up behavior select, temperature, instantaneous demand, summation, identify and firmware update. There is no humidity entity.\n- The full test suite passes at the new head (5246 passed, 2 xfailed: one fewer than before, the removed test). `WholeDegreeDeviceTemperature` itself is already tested in `tests/test_develco.py`.\n- pre-commit (ruff, ruff format, mypy, codespell) passes on `zhaquirks/nodon/pilot_wire.py`.\n\n</details>\n",
+      "at": "2026-12-14T15:43:34Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "eddb153d81182f99ea489c5de1d544762caf3b58efcff7dda6626e4b2f710f98": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/93d57813f827a4ad58346bd1c701517a6b1422fa",
+      "text": "Keep the FPS-4-1-00 device temperature with whole-degree scaling\n\nThe device reports DeviceTemperature in whole degrees Celsius, as ZCL\ndefines it, while ZHA's default sensor divides it by 100 (28 showed as\n0.28 °C). Replace that entity with the develco WholeDegreeDeviceTemperature\ninstead of hiding it: it reads 28 °C, stays a diagnostic entity and keeps\nZHA's unique_id, so existing pairings keep a working entity.\n\nDrop the definition-only test and its fixture: ZHA's snapshot tests cover\nthe entity result once the diagnostics are added to zigpy/zha.",
+      "at": "2026-12-14T15:40:20Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM7SbBk0:92194b5486911ee6f49e17fb81cbf3847126382ddbb71e4782423ac31f6eee5f": {
+      "itemId": "I_kwDOCWxUHM7SbBk0",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4412",
+      "text": "[Device Support Request] Please add Aqara W500 Floor Heating Thermostat\n### Problem description\n\nAqara W500 Floor Heating Thermostat is connected to the Home Assistant ZHA, most of the entities are created, but if the device settings page is opened, it freezes the browser.\n\n### Solution description\n\nI would be happy if all thermostat settings were displayed and worked properly in the Home Assistant app (similar to Aqara E1 Radiator Thermostat).\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n<img width=\"1344\" height=\"1047\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/1df4a72b-a884-487f-93d8-f7c4c6b0f822\" />\n\n</details>\n\n\n### Diagnostics information\n\nI was able to download the file after disabling the device, otherwise the browser freezes when I open the device page.\n\n[zha-01JW4N42Z09JPGAVQDYCRGJY3G-Aqara lumi.airrtc.aeu001-7672cc358841848d21936dc5de096a24.json](https://github.com/user-attachments/files/22991682/zha-01JW4N42Z09JPGAVQDYCRGJY3G-Aqara.lumi.airrtc.aeu001-7672cc358841848d21936dc5de096a24.json)\n\n### Device signature\n\nSee the comment above.\n<details><summary>Device signature</summary>\n\n```json\n\n{\n  \"node_descriptor\": {\n    \"logical_type\": 1,\n    \"complex_descriptor_available\": 0,\n    \"user_descriptor_available\": 0,\n    \"reserved\": 0,\n    \"aps_flags\": 0,\n    \"frequency_band\": 8,\n    \"mac_capability_flags\": 142,\n    \"manufacturer_code\": 4447,\n    \"maximum_buffer_size\": 82,\n    \"maximum_incoming_transfer_size\": 82,\n    \"server_mask\": 11264,\n    \"maximum_outgoing_transfer_size\": 82,\n    \"descriptor_capability_field\": 0\n  },\n  \"endp",
+      "at": "2026-12-14T15:59:11Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "95620151dd9e5bc295c46c6dfde36561cea002f7b46441fde34cddb1250dc754": {
+      "itemId": "I_kwDOCWxUHM7SbBk0",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4412#issuecomment-7705136908",
+      "text": "In the device page it seems to support the cool mode for the climate:\n\n> running_state: The current running state. Possible values are: idle, heat, cool, fan_only. To read send a message to zigbee2mqtt/FRIENDLY_NAME/get with payload {\"running_state\": \"\"}.\n\nhttps://www.zigbee2mqtt.io/devices/UT-A01E.html\n\nI was interested in using it also to command cooling devices.",
+      "at": "2026-12-14T15:59:11Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABWfMZVw:eb84c4e7e7191f48e5a90698f7d31e6ccded98647e5c19ddde9c5cbaaa195853": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
+      "text": "Add SONOFF SNZB-SSZ2N quirk\n## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+      "at": "2026-12-14T13:23:32Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "dcd1e69b00a7f114694603f838f1c46cba4e4b95c85dabb15ada56cc4cec2385": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#discussion_r4913499196",
+      "text": "The `SNZB-SSZ2N` identifier comes from SONOFF's direct response to my inquiry about the model identifier discrepancy.\n\nSONOFF confirmed that the current Zigbee model identifier is `SNZB-SSZ2N` and that they plan to fix the firmware discrepancy affecting devices that currently report `SS-Z2N`.\n\nMy physical device, running firmware 1.0.4, reports `SS-Z2N`, as shown in the attached diagnostics. I agree that this does not independently verify the second identifier on a physical device.\n\nFor now, I would prefer to retain both identifiers based on the manufacturer's confirmation, to maintain compatibility with the reported model identifier.",
+      "at": "2026-12-14T13:13:00Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "a9548b9c6b1b2a93d6d0a5e12c73d7402c0a89602bc86c5635e7c153de45a463": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#pullrequestreview-6331377950",
+      "text": "**Verdict: ready from my side.** Only the maintainer question about the status sensors is left, so this is a comment review. At 74eac3ca8f79ae3b04a90ce12b56d821a2382356 all three points from my last review are addressed:\n\n- The model-matching test is gone, and the test helper is back to the single `SS-Z2N` model.\n- Both temperature thresholds are back to -10 to 60 °C with the 0.1 step. Keeping -10 rather than -20 until a device confirms the lower limit is fine.\n- `SNZB-SSZ2N` stays, now as `.applies_to()`, on SONOFF's confirmation that it is the current model identifier for this sensor. That's a fair source, and no other quirk matches either model. Optional: a one-line code comment above that line saying SONOFF named it would keep the reason next to the code.\n\n### Still open\n\n- **Maintainer question:** whether the three computed status sensors (0xF001–0xF003) stay, and if so as enum sensors (thread on line 136).\n\n<details><summary>Verified (5 checks)</summary>\n\n- Delta since 6c757e111c4258e0a9fc18cac29eb20f15e47d6d (author commits 24f5e872c04cb3f49ab8574456a3b0b55abccc8d and a351de88b67fe232770ccb8befafc23aef79fd93, plus two pre-commit autofixes): `.also_applies_to()` → `.applies_to()` for `SNZB-SSZ2N`, both temperature thresholds -9.9..59.9 → -10..60, and the model-matching test and the helper's `model` parameter removed. The custom cluster code is unchanged.\n- At 74eac3ca8f79ae3b04a90ce12b56d821a2382356 the PR's 24 tests pass with 100% coverage of `zhaquirks/sonoff/snzb_ssz2n.py`. The full suite passes (5468 passed, 2 xfailed), and pre-commit is clean on the two files.\n- ",
+      "at": "2026-12-14T13:23:18Z",
+      "kind": "review",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOOG-yEs8AAAABW1wW_A": {
+      "id": "PR_kwDOOG-yEs8AAAABW1wW_A",
+      "repo": "zigpy/ziggurat",
+      "number": 176,
+      "type": "pr",
+      "title": "Reject 802.15.4 frames whose MAC payload exceeds aMaxMACPayloadSize",
+      "url": "https://github.com/zigpy/ziggurat/pull/176",
+      "status": "open",
+      "createdAt": "2026-12-14T18:12:33Z",
+      "updatedAt": "2026-12-14T18:12:39Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/175"
+      ],
+      "head": "0e28650cc3892403b07fff85253407fec07f869d",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABobUqAw": {
+      "id": "I_kwDOOG-yEs8AAAABobUqAw",
+      "repo": "zigpy/ziggurat",
+      "number": 175,
+      "type": "issue",
+      "title": "A received 802.15.4 frame with an oversized MAC payload panics the frame parser and aborts the server",
+      "url": "https://github.com/zigpy/ziggurat/issues/175",
+      "status": "open",
+      "createdAt": "2026-12-14T18:12:22Z",
+      "updatedAt": "2026-12-14T18:12:35Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABikLSEQ": {
+      "id": "I_kwDOLeEdzc8AAAABikLSEQ",
+      "repo": "zigpy/zha",
+      "number": 1097,
+      "type": "issue",
+      "title": "IKEA lights stop mid-transition when ZHA sends a redundant color command after the level command",
+      "url": "https://github.com/zigpy/zha/issues/1097",
+      "status": "open",
+      "createdAt": "2026-11-25T21:59:08Z",
+      "updatedAt": "2026-12-14T14:51:31Z",
+      "labels": [],
+      "author": "flauschi1985",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/18574",
+        "https://github.com/home-assistant/core/issues/117604"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-14T12:46:49Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "davidswelt",
+      "bot": false,
+      "links": [],
+      "head": "122b68dbcc99504cd1e912bd872fd2726fa37216",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM772oLv": {
+      "id": "PR_kwDOCWxUHM772oLv",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5234,
+      "type": "pr",
+      "title": "Add quirk for SONOFF TRV-ZBT",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "status": "open",
+      "createdAt": "2026-08-07T03:26:04Z",
+      "updatedAt": "2026-12-14T15:19:26Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABaL9Biw": {
+      "id": "I_kwDOCWxUHM8AAAABaL9Biw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5552,
+      "type": "issue",
+      "title": "[BUG] IKEA KAJPLATS E26 WS globe 450lm ignores move_to_level_with_on_off while off (fw 1.1.20)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5552",
+      "status": "open",
+      "createdAt": "2026-10-27T03:28:42Z",
+      "updatedAt": "2026-12-14T14:41:07Z",
+      "labels": [
+        "bot: PR open",
+        "firmware bug",
+        "waiting for reply"
+      ],
+      "author": "tsmvp",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABNIooLA": {
+      "id": "PR_kwDOCWxUHM8AAAABNIooLA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5664,
+      "type": "pr",
+      "title": "Fix NodOn SIN-4-RS-20 vertical run time unit and add calibration options",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5664",
+      "status": "open",
+      "createdAt": "2026-11-05T18:14:46Z",
+      "updatedAt": "2026-12-14T15:50:20Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bugfix",
+        "manufacturer",
+        "ready",
+        "smash"
+      ],
+      "author": "nthiers",
+      "bot": false,
+      "links": [],
+      "head": "2dc51a67a9d0f04e90f4b257a9eb72e495bf8f5b",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABNCTd7Q": {
+      "id": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5661,
+      "type": "pr",
+      "title": "Add NodOn FPS-4-1-00 pilot wire module",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661",
+      "status": "open",
+      "createdAt": "2026-11-05T10:12:39Z",
+      "updatedAt": "2026-12-14T16:47:34Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "manufacturer",
+        "new quirk"
+      ],
+      "author": "nthiers",
+      "bot": false,
+      "links": [],
+      "head": "bc7d15ae8a5f5726674430041ba4ce6bd27c2c13",
+      "draft": false
+    },
+    "I_kwDOCWxUHM7SbBk0": {
+      "id": "I_kwDOCWxUHM7SbBk0",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4412,
+      "type": "issue",
+      "title": "[Device Support Request] Please add Aqara W500 Floor Heating Thermostat",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4412",
+      "status": "open",
+      "createdAt": "2025-10-19T18:03:07Z",
+      "updatedAt": "2026-12-14T15:59:11Z",
+      "labels": [
+        "device support request"
+      ],
+      "author": "soosp",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9616"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABWfMZVw": {
+      "id": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5997,
+      "type": "pr",
+      "title": "Add SONOFF SNZB-SSZ2N quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
+      "status": "open",
+      "createdAt": "2026-12-13T11:25:40Z",
+      "updatedAt": "2026-12-14T13:23:32Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "74eac3ca8f79ae3b04a90ce12b56d821a2382356",
+      "draft": false
+    }
+  }
+}
