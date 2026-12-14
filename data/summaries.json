@@ -4050,56 +4050,43 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABWfMZVw"
       ],
-      "audience": "following",
+      "audience": "input",
       "context": {
-        "text": "The SONOFF SS-Z2N soil-sensor quirk proposes configurable temperature thresholds alongside its soil measurements.",
+        "text": "The SONOFF SS-Z2N soil-sensor quirk includes three locally computed status sensors.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1",
-          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7"
+          "c069a2cefc4491c3428e8b4f89d7e10a899577aca7548247c62e5a0c08d82e07"
         ]
       },
       "changed": {
-        "text": "The author questioned whether “comfort temperature” fits a soil sensor. An automated reviewer suggested reusing the existing “Alarm temperature max” and “Alarm temperature min” translations.",
+        "text": "The author asked a maintainer to weigh in on whether ZHA should expose the statuses and whether enum entities are the right representation.",
         "evidenceIds": [
-          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7",
-          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
+          "c069a2cefc4491c3428e8b4f89d7e10a899577aca7548247c62e5a0c08d82e07"
         ]
       },
       "why": {
-        "text": "Those labels would match the proposed Temperature alarm switch and preserve existing translations.",
+        "text": "The decision determines which derived statuses users see and how ZHA represents them.",
         "evidenceIds": [
-          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
+          "c069a2cefc4491c3428e8b4f89d7e10a899577aca7548247c62e5a0c08d82e07"
         ]
+      },
+      "request": {
+        "text": "The author is asking for maintainer input on whether to expose the three computed status sensors and whether they should be enum entities.",
+        "quote": "Could you or another maintainer take a look at the remaining design question in this PR when you have a chance?",
+        "evidenceId": "c069a2cefc4491c3428e8b4f89d7e10a899577aca7548247c62e5a0c08d82e07"
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1": {
+      "c069a2cefc4491c3428e8b4f89d7e10a899577aca7548247c62e5a0c08d82e07": {
         "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
-        "text": "Add SONOFF SNZB-SSZ2N quirk\n## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
-        "at": "2026-12-13T20:45:01Z",
-        "kind": "snapshot",
-        "excerpted": false
-      },
-      "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7": {
-        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7679979903",
-        "text": "@zigpy-review-bot I'd like to raise one additional point regarding the naming of the two temperature threshold entities.\n\nIn the original SONOFF quirk, the attributes are named `temperature_threshold_high` (0x0003) and `temperature_threshold_low` (0x0004). I initially used corresponding entity names:\n\n- Temperature threshold high\n- Temperature threshold low\n\nHowever, following the review feedback, I reused the existing translation keys `comfort_temperature_max` and `comfort_temperature_min`, which meant aligning the fallback names with the existing translations:\n\n- Comfort temperature max\n- Comfort temperature min\n\nI did this only for translation consistency and reuse, not because I believe \"comfort temperature\" is necessarily the most appropriate description for a soil temperature sensor. Unlike a room thermostat, this device monitors soil temperature. In this context, \"Temperature threshold high/low\" seems more neutral and accurately describes the function of these settings. There have been no functional issues with either naming approach during testing.\n\nMy question is: from the ZHA maintainers' perspective, should I prioritize reusing existing translation keys, even when their wording is not particularly appropriate for the device, or would device-specific translation keys and more context-appropriate fallback names be preferable here?\n\nTo be clear, this concerns naming and translations only. Both configurable threshold entities should remain available.",
-        "at": "2026-12-13T20:41:14Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7689219695",
+        "text": "Hi @puddly,\n\nCould you or another maintainer take a look at the remaining design question in this PR when you have a chance?\n\nThe technical review is now positive, and the requested code and test changes have been addressed. The main outstanding question is whether the three locally derived status sensors (0xF001–0xF003) should remain exposed as entities and, if so, whether enum entities would be the preferred representation.\n\nI'd appreciate a maintainer's opinion before considering this part finalized.\n\nThanks!",
+        "at": "2026-12-14T05:59:26Z",
         "kind": "comment",
         "excerpted": false
-      },
-      "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250": {
-        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7680038126",
-        "text": "Good point, and you're right: \"Comfort temperature\" doesn't fit a soil sensor. That suggestion was mine, and it goes against my own rule from the table (a reused key must mean the same thing on this device), the same reason I advised against `comfort_humidity_min` / `comfort_humidity_max` for the soil moisture thresholds.\n\nYou don't have to choose between reusing a key and a fitting name here. Home Assistant's ZHA translations already have `alarm_temperature_max` (\"Alarm temperature max\") and `alarm_temperature_min` (\"Alarm temperature min\") for number entities. The Tuya temperature sensors in `zhaquirks/tuya/tuya_sensor.py` and the Tuya siren in `zhaquirks/tuya/tuya_siren.py` use them for the same thing: a high and a low threshold that go with a \"Temperature alarm\" entity. Your quirk already names the 0x202A switch \"Temperature alarm\" (`temperature_alarm`), so the three would read as one set:\n\n```python\ntranslation_key=\"alarm_temperature_max\",\nfallback_name=\"Alarm temperature max\",\n...\ntranslation_key=\"alarm_temperature_min\",\nfallback_name=\"Alarm temperature min\",\n```\n\nThis is optional, and it keeps the PR ready. Only `translation_key` and `fallback_name` change; the unique IDs come from `attribute_name`, so nothing breaks, and the fallback names above match the existing ones, so `test_translation_key_and_fallback_name_match` keeps passing.\n\nOn the general question: the repo prefers reusing an existing key when it describes the entity correctly, because the entity then gets that key's existing translations in other languages. A new key gets only its English name when ZHA i",
-        "at": "2026-12-13T20:45:01Z",
-        "kind": "comment",
-        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-14T00:45:16.957Z",
-    "throughSequence": 4050
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
   },
   "PR_kwDOCWxUHM8AAAABWem_Ow": {
     "summary": {
@@ -4876,44 +4863,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "This quirk PR adds controls for the protection settings of a Tuya TS011F DIN-rail breaker.",
+        "text": "This ZHA quirk proposes controls for the protection settings on Tuya TS011F DIN-rail breakers.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL-Le7g:b56c9032e8f2743a84d1e92d02fb3cd769e3e71bc468b2ffbfddf3463fde2fc5"
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:e2a5962400da8d2a33e835df5201a18b7c1511d978590db918c4737542a6b7ff"
         ]
       },
       "changed": {
-        "text": "A reviewer proposes refreshing the relevant settings immediately before each write and checking that the returned report contains the requested setting.",
+        "text": "The author added a refresh before writes, matching of replies to the requested setting, and verification with read-back when needed.",
         "evidenceIds": [
-          "7880434963a83591789d9868e5cae2754f9986dd76d4cc445ce62b867f21f293"
+          "1d075d32c6447a555c2bc8de9c0212113631fd992f3a8ec44504ab6632dc5acf"
         ]
       },
       "why": {
-        "text": "A refresh would reduce the chance that changing one setting in ZHA overwrites a newer value set on the breaker.",
+        "text": "Refreshing first reduces the chance of overwriting a newer setting. Reply matching and read-back help verify that the device applied the requested value.",
         "evidenceIds": [
-          "7880434963a83591789d9868e5cae2754f9986dd76d4cc445ce62b867f21f293"
+          "1d075d32c6447a555c2bc8de9c0212113631fd992f3a8ec44504ab6632dc5acf"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABL-Le7g:b56c9032e8f2743a84d1e92d02fb3cd769e3e71bc468b2ffbfddf3463fde2fc5": {
+      "item:PR_kwDOCWxUHM8AAAABL-Le7g:e2a5962400da8d2a33e835df5201a18b7c1511d978590db918c4737542a6b7ff": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
         "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-        "at": "2026-12-12T07:32:55Z",
+        "at": "2026-12-14T04:17:24Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "7880434963a83591789d9868e5cae2754f9986dd76d4cc445ce62b867f21f293": {
+      "1d075d32c6447a555c2bc8de9c0212113631fd992f3a8ec44504ab6632dc5acf": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7647342010",
-        "text": "Thanks for the work on this quirk. The recent changes, particularly the removal of the detached background refresh and the addition of end-to-end ZHA tests, are welcome.\n\nAfter reviewing the implementation, I would like to suggest a few additional safeguards for the protection settings. These are based on testing an alternative implementation for the `_TZ3000_cayepv1a` TS011F variant.\n\n**1. Always refresh the relevant settings group before writing**\n\nIn `_write_protection()`, the current implementation queries the breaker only when one or both values are missing from the attribute cache.\n\nHowever, both values can be present in the cache and still be outdated. For example, after changing the over-current threshold directly on the breaker, toggling only the enable state from ZHA could reuse the stale cached threshold and silently overwrite the device-side configuration.\n\nI would suggest querying the relevant settings group immediately before every protection write, regardless of whether the cache contains values. The write should proceed only if the report contains the requested setting.\n\nI realise that each additional query introduces another Zigbee exchange and some latency. However, protection settings are changed relatively rarely and are not real-time operations. In this context, correctness is more important than speed. An additional one or two seconds is a reasonable trade-off when it helps prevent an unintended change to a protection threshold, which could have considerably more serious consequences.\n\n**2. Validate report contents against the requested command and set",
-        "at": "2026-12-12T07:32:55Z",
-        "kind": "comment",
-        "excerpted": true
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/1d85ef9993178ba84a30e812a9d0675cd7ea67e2",
+        "text": "Extract VerifiedCommandClusterMixin and harden TS011F protection writes\n\n- Extract reusable VerifiedCommandClusterMixin(CustomCluster) encapsulating\n  serialized command/report correlation, cached/cooldown reads, unconditional\n  pre-write refresh (with idempotent no-op shortcut), post-write hardware\n  verification with fallback (or optional unconditional) read-back, and\n  boolean/bounded-integer validation.\n- Enforce command-group matching in TongouProtectionCluster.report_received()\n  and require expected setting_id correlation in _send_command().\n- Keep min_value/max_value bounds in one place on _WireSetting, shared by\n  both cluster-level validation and TuyaQuirkBuilder.\n- Expand unit and end-to-end tests to cover pre-write refresh, mismatched\n  group filtering, partial-report handling, fallback and unconditional\n  read-back, and cluster-level type/range validation (100% coverage).",
+        "at": "2026-12-14T04:15:27Z",
+        "kind": "commit",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-13T12:42:45.538Z",
-    "throughSequence": 3896
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
   },
   "PR_kwDOCWxUHM8AAAABIkH4Pg": {
     "summary": {
@@ -5628,5 +5615,240 @@
     },
     "generatedAt": "2026-12-14T00:45:16.957Z",
     "throughSequence": 4050
+  },
+  "PR_kwDOCWxUHM8AAAABWokFrQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABWokFrQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "This ZHA quirk targets Aqara Permanent Outdoor Lights H1, model 4447_6206.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABWokFrQ:a32d6b83958099e957ba46c80349e1ec22c550de0831a851ba4bbcd3f333c45c"
+        ]
+      },
+      "changed": {
+        "text": "The new PR adds scene commands for effects and color patterns and exposes music-sync controls. The author reports testing effects and static patterns on a four-strand kit.",
+        "evidenceIds": [
+          "3c7e182236f3b4dafe44da2fd62a2a9bd94656d4537186599aac401520ea6ad2",
+          "item:PR_kwDOCWxUHM8AAAABWokFrQ:a32d6b83958099e957ba46c80349e1ec22c550de0831a851ba4bbcd3f333c45c"
+        ]
+      },
+      "why": {
+        "text": "The quirk would let ZHA trigger custom scenes and use the XY color and color-temperature modes the author found supported.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABWokFrQ:a32d6b83958099e957ba46c80349e1ec22c550de0831a851ba4bbcd3f333c45c"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABWokFrQ:a32d6b83958099e957ba46c80349e1ec22c550de0831a851ba4bbcd3f333c45c": {
+        "itemId": "PR_kwDOCWxUHM8AAAABWokFrQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6002",
+        "text": "Add Aqara Permanent Outdoor Lights H1 quirk\n## Proposed change\n\nAdds a v2 quirk for the Aqara Permanent Outdoor Lights H1 (`lumi.models.4447_6206`).\n\n- Adds the Aqara lighting cluster `0xFC0F` with its two scene commands, so effects and color patterns can be sent with `zha.issue_zigbee_cluster_command`:\n  - `recall_scene` (`0x00`): recalls a stored scene by id.\n  - `apply_scene` (`0x0A`): long octet string, `01 00` followed by a CBOR map describing an effect or a static pattern. The payload type also accepts a hex string, so Home Assistant service calls can pass it directly.\n- Exposes music sync (switch), music sync effect (select), music sync sensitivity (number) and strand count (diagnostic sensor).\n- Fixes the color capabilities to xy and color temperature. The lights advertise hue/saturation (`color_capabilities` reads 25), but answer Move to Hue and Saturation with `UNSUP_COMMAND` and don't change.\n\nThe protocol was reverse engineered for the sister model (Outdoor String Lights H1, `4447_6205`) in Koenkk/zigbee-herdsman-converters#13997; Koenkk/zigbee-herdsman-converters#14043 added custom patterns for both models and removed hs from their color modes.\n\n## Additional information\n\nTested on a 4-strand, 60-light kit (firmware `0x00000024`) running this quirk as a custom quirk on HA 2026.12.2: effects and static patterns sent through `apply_scene`, solid colors, and color capabilities reading 24 after the quirk. Music sync reads back correctly; the effect of turning it on hasn't been checked on the lights.\n\nNot included on purpose:\n- The 4447_6205 string lights: they like",
+        "at": "2026-12-14T03:48:54Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3c7e182236f3b4dafe44da2fd62a2a9bd94656d4537186599aac401520ea6ad2": {
+        "itemId": "PR_kwDOCWxUHM8AAAABWokFrQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6002",
+        "text": "Add Aqara Permanent Outdoor Lights H1 quirk",
+        "at": "2026-12-14T03:39:30Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
+  },
+  "PR_kwDOOG-yEs8AAAABWqSwUQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABWqSwUQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Ziggurat’s ZBT-2 firmware uses a source-match table to flag when a sleepy Zigbee device has a queued frame.",
+        "evidenceIds": [
+          "9484236fdb528ad402e6c76c904f661d1f73db657e3c81cc255cb30f142e78a0"
+        ]
+      },
+      "changed": {
+        "text": "The new PR proposes raising the limit from 10 to 64 entries per address type in Ziggurat’s own firmware.",
+        "evidenceIds": [
+          "aa303731767e9b4720eddb48206ceb1042f9c2f61d86e5065fe2fb1efbec7a3f",
+          "9484236fdb528ad402e6c76c904f661d1f73db657e3c81cc255cb30f142e78a0"
+        ]
+      },
+      "why": {
+        "text": "The larger table is intended to prevent table writes from failing during broadcasts such as OTA image notifications when more than ten sleepy devices have pending frames.",
+        "evidenceIds": [
+          "9484236fdb528ad402e6c76c904f661d1f73db657e3c81cc255cb30f142e78a0",
+          "item:PR_kwDOOG-yEs8AAAABWqSwUQ:cae8d73ceb0c08783c4760ee28ffbc821ac90b29884f2ac01c3a1cf22ec05fdc"
+        ]
+      },
+      "request": {
+        "text": "The PR calls for a ZBT-2 hardware test with more than ten sleepy end devices joined directly to the coordinator.",
+        "quote": "Needs a hardware test",
+        "evidenceId": "item:PR_kwDOOG-yEs8AAAABWqSwUQ:cae8d73ceb0c08783c4760ee28ffbc821ac90b29884f2ac01c3a1cf22ec05fdc"
+      }
+    },
+    "evidence": {
+      "9484236fdb528ad402e6c76c904f661d1f73db657e3c81cc255cb30f142e78a0": {
+        "itemId": "PR_kwDOOG-yEs8AAAABWqSwUQ",
+        "url": "https://github.com/zigpy/ziggurat/commit/4ec737d0ac3c9569d5888d58f436e094745a845f",
+        "text": "Raise the ZBT-2 firmware's source address match table to 64 entries\n\nThe source match table of a single-instance EFR32 OpenThread build holds\nOPENTHREAD_CONFIG_MLE_MAX_CHILDREN entries per address type, 10 by default. A\ntable write with 11 or more devices awaiting their poll fails with NO_BUFS\n(NOMEM over Spinel), and the devices past the 10th are ACKed with\nframe-pending=0.\n\nNabuCasa/silabs-firmware-builder#273 raised it to 64 for the stock RCP\nfirmwares; Ziggurat's own ZBT-2 manifest is separate and kept the default.\n\nFixes zigpy/ziggurat#160",
+        "at": "2026-12-14T06:19:06Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "aa303731767e9b4720eddb48206ceb1042f9c2f61d86e5065fe2fb1efbec7a3f": {
+        "itemId": "PR_kwDOOG-yEs8AAAABWqSwUQ",
+        "url": "https://github.com/zigpy/ziggurat/pull/174",
+        "text": "Raise the ZBT-2 firmware's source address match table to 64 entries",
+        "at": "2026-12-14T06:21:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABWqSwUQ:cae8d73ceb0c08783c4760ee28ffbc821ac90b29884f2ac01c3a1cf22ec05fdc": {
+        "itemId": "PR_kwDOOG-yEs8AAAABWqSwUQ",
+        "url": "https://github.com/zigpy/ziggurat/pull/174",
+        "text": "ror and reports `NO_BUFS` as `SPINEL_STATUS_NOMEM`.\n- pre-commit and `cargo test --workspace` pass (no Rust code changes). The firmware itself is built by this PR's CI; it was not built locally.\n\n### Needs a hardware test\n\nFlash the `zbt2-ziggurat-rcp` artifact from this PR's CI run on a ZBT-2, with more than 10 sleepy end devices joined directly to the coordinator, and send a broadcast that reaches them (an OTA Image Notify). Used as an RCP for Ziggurat on the host, the trace log's `Set property MacSrcMatchShortAddresses` lines should show `LastStatus=[00]` for tables of more than 10 addresses, where the current firmware answers `LastStatus=[0B]` (NOMEM). On the device, the source match table write should no longer fail.\n\nOpened by the scheduled issue triage; not requested by a maintainer.\n\nbot-watch: fix\nbot: unrequested PR\nbugfix",
+        "at": "2026-12-14T06:21:31Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
+  },
+  "I_kwDOOG-yEs8AAAABjmIB-Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABjmIB-Q"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A Ziggurat user reported source-match table write failures during OTA broadcasts over Spinel.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABjmIB-Q:428034cb5ac1652b9786bd3976ea7d562017f96b6b72b790d62a90d60dd4c851"
+        ]
+      },
+      "changed": {
+        "text": "Automated triage traced the NOMEM response to the radio firmware’s table limit and identified a host path that records the write as successful even when the radio rejects it.",
+        "evidenceIds": [
+          "beb45daef96e15c9e2ec12ecd8c7d96e66c058d225368ba2acdd4a533b95baf3"
+        ]
+      },
+      "why": {
+        "text": "The host can treat a partial table write as complete, leaving the failure unreported.",
+        "evidenceIds": [
+          "beb45daef96e15c9e2ec12ecd8c7d96e66c058d225368ba2acdd4a533b95baf3"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOG-yEs8AAAABjmIB-Q:428034cb5ac1652b9786bd3976ea7d562017f96b6b72b790d62a90d60dd4c851": {
+        "itemId": "I_kwDOOG-yEs8AAAABjmIB-Q",
+        "url": "https://github.com/zigpy/ziggurat/issues/160",
+        "text": "NOMEM and NoAck during OTA broadcasts\nI noticed repeated `NOMEM` responses and `NoAck` warnings during OTA Image Notify broadcasts.\n\nDuring OTA broadcasts, writes to the source match table return `LastStatus=[0B]` (`NOMEM`) when there are 11 or more addresses of each type. Once the number drops to 10 or fewer, both writes succeed. Despite the failed writes, indirect delivery continues, followed by repeated `NoAck` warnings.\n\n`write_frame_pending()` appears to ignore the returned Spinel status, and `write_src_match_table()` updates `src_match_written` as if the writes had succeeded. This could explain the observed behavior.\n\nI'm not sure if this is expected behavior, so I thought it was worth reporting.\n\nHome Assistant Core 2026.12.0b2, ZBT-2 RCP 2.7.2.0, Ziggurat add-on 0.5.1\n\n[ziggurat_trace.log](https://github.com/user-attachments/files/35582216/ziggurat_trace.log)\nfirmware bug",
+        "at": "2026-12-14T06:21:44Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "beb45daef96e15c9e2ec12ecd8c7d96e66c058d225368ba2acdd4a533b95baf3": {
+        "itemId": "I_kwDOOG-yEs8AAAABjmIB-Q",
+        "url": "https://github.com/zigpy/ziggurat/issues/160#issuecomment-7689655020",
+        "text": "The NOMEM comes from the RCP firmware's source address match table: in a single-instance EFR32 OpenThread build it holds `OPENTHREAD_CONFIG_MLE_MAX_CHILDREN` entries per address type, 10 by default, and the RCP fills it up to the first failing entry and then answers the set with NOMEM. NabuCasa/silabs-firmware-builder#273 raised it to 64 for the stock ZBT-2, SkyConnect and Yellow RCP firmwares. It was merged on 2026-12-02 and is in the pre-release [v2026.12.02-beta3](https://github.com/NabuCasa/silabs-firmware-builder/releases/tag/v2026.12.02-beta3); the latest stable release, v2026.02.23, doesn't have it yet.\n\nZiggurat's own ZBT-2 firmware (the one its CI builds for Ziggurat on the device) has a manifest of its own, [firmwares/efr32mg24/zbt2_ziggurat_rcp.yaml](https://github.com/zigpy/ziggurat/blob/b846c8e7092d3a545561f5bf79f7d50784f28cda/firmwares/efr32mg24/zbt2_ziggurat_rcp.yaml), which still has the default of 10. zigpy/ziggurat#174 makes the same change there. It needs a hardware test on a ZBT-2 with more than 10 sleepy end devices joined directly to the coordinator. This doesn't affect your setup, which runs the stock RCP.\n\nOn the ignored Spinel status: that's right. [write_frame_pending](https://github.com/zigpy/ziggurat/blob/b846c8e7092d3a545561f5bf79f7d50784f28cda/crates/ziggurat-phy-spinel/src/lib.rs#L365-L390) discards the property the RCP answers with, so a `LastStatus` NOMEM reply counts as success and [write_src_match_table](https://github.com/zigpy/ziggurat/blob/b846c8e7092d3a545561f5bf79f7d50784f28cda/crates/ziggurat-driver/src/zigbee_stack/indirect.rs#L79-L",
+        "at": "2026-12-14T06:21:44Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
+  },
+  "I_kwDOOG-yEs8AAAABT7OT7Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABT7OT7Q"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A user reported a radio timeout while trying to form a Ziggurat network with a SONOFF Dongle-PMG24.",
+        "evidenceIds": [
+          "278bb8435d2733edff0f3c05729e6cd53f982ccb380a14105ee180cdc722d553"
+        ]
+      },
+      "changed": {
+        "text": "Automated triage reported that the user’s OpenThread RCP firmware answered after switching the add-on from hardware to software flow control.",
+        "evidenceIds": [
+          "278bb8435d2733edff0f3c05729e6cd53f982ccb380a14105ee180cdc722d553"
+        ]
+      },
+      "why": {
+        "text": "The flow-control setting can explain why this firmware appeared unresponsive during network setup.",
+        "evidenceIds": [
+          "278bb8435d2733edff0f3c05729e6cd53f982ccb380a14105ee180cdc722d553"
+        ]
+      }
+    },
+    "evidence": {
+      "278bb8435d2733edff0f3c05729e6cd53f982ccb380a14105ee180cdc722d553": {
+        "itemId": "I_kwDOOG-yEs8AAAABT7OT7Q",
+        "url": "https://github.com/zigpy/ziggurat/issues/63#issuecomment-7689751318",
+        "text": "No reflash is needed. Neither OpenThread RCP build that the Sonoff flasher offers for the Dongle-PMG24 uses hardware flow control, so the Ziggurat app's Flow control setting must not be `hardware`; `software`, which you switched to, works with them.\n\n- The Nerivec build that the Sonoff flasher lists next to Sonoff's own sets `SL_IOSTREAM_EUSART_UART_FLOW_CTRL_SOFT` and assigns no RTS/CTS pins in its [Dongle-PMG24 OpenThread RCP manifest](https://github.com/Nerivec/silabs-firmware-builder/blob/a16f0b07699d1cfb0b8e08e6d16f01af331fef44/manifests/sonoff/sonoff_dongle-pmg24_openthread_rcp.yaml).\n- Sonoff's own 2.7.2 build, the one you flashed, didn't answer with hardware flow control (your first log ends in `Radio error: radio command timed out`) and works with it off. The OpenThread Border Router app shows the same on this stick: home-assistant/app-openthread-border-router#7.\n\nSoftware flow control is safe with Ziggurat: its Spinel framing escapes the XON/XOFF bytes in both directions, so they never appear raw inside a frame. Keep the app on `software` with baudrate 460800.\n\n<details><summary>What I checked</summary>\n\n- The app's `flow_control` option takes `hardware`, `software` or `none` and defaults to `hardware` ([config.yaml](https://github.com/zigpy/addons/blob/1a0a8277a051c545736b44081edfb8af69b3a5aa/ziggurat/config.yaml#L18-L27)); the server applies it to the serial port as is ([main.rs](https://github.com/zigpy/ziggurat/blob/b846c8e7092d3a545561f5bf79f7d50784f28cda/crates/ziggurat-server/src/main.rs#L330-L334)).\n- XON (0x11) and XOFF (0x13) are escaped when Ziggurat en",
+        "at": "2026-12-14T06:26:38Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
+  },
+  "I_kwDOOG-yEs8AAAABkjb7Ow": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABkjb7Ow"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "A Ziggurat issue tracks several symptoms involving device rejoins, polling, and missed acknowledgments.",
+        "evidenceIds": [
+          "d3dfc051f9cef7f5e27e19e1bf708fcf3bdf897558a55c18b01a67313ffd13a5"
+        ]
+      },
+      "changed": {
+        "text": "Automated triage reported that the ZBMINIL2 was evicted after two minutes without polls and asked for a longer trace covering what happens after eviction.",
+        "evidenceIds": [
+          "d3dfc051f9cef7f5e27e19e1bf708fcf3bdf897558a55c18b01a67313ffd13a5"
+        ]
+      },
+      "why": {
+        "text": "The existing trace ends shortly after eviction, leaving the switch’s recovery behavior unclear.",
+        "evidenceIds": [
+          "d3dfc051f9cef7f5e27e19e1bf708fcf3bdf897558a55c18b01a67313ffd13a5"
+        ]
+      },
+      "request": {
+        "text": "The triage comment asks the reporter which Ziggurat version or commit produced the December 3 logs.",
+        "quote": "Which Ziggurat version or commit the 2026-12-03 logs were taken with.",
+        "evidenceId": "d3dfc051f9cef7f5e27e19e1bf708fcf3bdf897558a55c18b01a67313ffd13a5"
+      }
+    },
+    "evidence": {
+      "d3dfc051f9cef7f5e27e19e1bf708fcf3bdf897558a55c18b01a67313ffd13a5": {
+        "itemId": "I_kwDOOG-yEs8AAAABkjb7Ow",
+        "url": "https://github.com/zigpy/ziggurat/issues/164#issuecomment-7689448613",
+        "text": " \"Network key transport … was not delivered\" lines.\n- 0x4de7: do commands to the switch actually fail in Home Assistant (a toggle that doesn't happen, a timeout), or are the warnings the only sign?\n- Which Ziggurat version or commit the 2026-12-03 logs were taken with.\n\n<details><summary>Verified (6 checks)</summary>\n\n- Update-Device pairs: ziggurat_mains_power_restored.log at 22:02:47 (APS counter 89 encrypted, 90 NWK-only, from 0x0f6f) and ziggurat_update_device.log at 14:56:54 (134 encrypted, 135 NWK-only, from 0xebe2), with the same device, address and status in each pair. The pairs in the issue body show the same pattern: each warning comes within a few ms of an accepted update from the same router.\n- Poll handling: the spinel receive metadata flag 0x0010 (acked with frame pending) was decoded for every data poll in the six logs. All 66 indirect deliveries followed a poll with that flag set. The 11 flagged polls without a delivery all came right after that device's last queued frame had gone out. Successful deliveries got their ACK 8 to 16 ms after the poll (radio timestamps).\n- ZBMINIL2: its polls run from 11:03:22.644 to 11:03:43.914, the negotiated timeout is 120 s (EndDeviceTimeoutRequest Minutes2, response with MAC data poll keepalive supported), and the eviction is at 11:05:43.915. No router frame appears in that log.\n- 0x4de7: in ziggurat_ack_0x4de7_21.log the same NWK frame (sequence 0x90) was resent at 52.891, 53.146, 53.402, 53.658 and 53.913. The first four got spinel status NO_ACK and the fifth got an ACK.\n- Code, at b846c8e7092d3a545561f5bf79f7d50784f28cda",
+        "at": "2026-12-14T06:10:53Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-14T06:44:30.818Z",
+    "throughSequence": 4109
   }
 }
