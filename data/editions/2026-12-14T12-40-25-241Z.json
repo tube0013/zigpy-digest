@@ -1,0 +1,788 @@
+{
+  "id": "2026-12-14T12-40-25-241Z",
+  "generatedAt": "2026-12-14T12:40:25.231Z",
+  "bundleHash": "22777b538aa0bd8639583d8b08339fd129e70f9f7c45dd3c03714764533efd56",
+  "throughSequence": 4233,
+  "overview": "New pull requests address malformed serial frames in Bellows and shared route discovery in zigpy-znp. A new zigpy-deconz issue reports that a failed adapter poll can delay incoming Zigbee events.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOByrqxs6V9ytT"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "An open feature request asks for TouchLink support so ZHA can reset and pair compatible lights through the coordinator.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs6V9ytT:5d7596ba14ec964946216101475225b3b33e469aa8433f5f932e9ce93694cefc"
+        ]
+      },
+      "changed": {
+        "text": "A contributor pointed to zigpy’s existing inter-PAN packet API and shared a proposed integration checklist.",
+        "evidenceIds": [
+          "1035469978705e0e6bfac778a85d6fcee6110d9d525fe2ba4821049ad541f708",
+          "baeeca4887dabb818549d994a177ebae600007dfe29a7709421cbfaabeb75779"
+        ]
+      },
+      "why": {
+        "text": "The proposal would let users add lights that are still paired to another bridge through ZHA’s device-setup flow.",
+        "evidenceIds": [
+          "baeeca4887dabb818549d994a177ebae600007dfe29a7709421cbfaabeb75779"
+        ]
+      },
+      "request": {
+        "text": "A contributor invited a pull request for TouchLink support.",
+        "quote": "a pull request would be welcome from you or other developers.",
+        "evidenceId": "1035469978705e0e6bfac778a85d6fcee6110d9d525fe2ba4821049ad541f708"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABVg5csQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Some NodOn and Inovelli devices request two OTA image types through the same cluster.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABVg5csQ:15cfa8a484e1302612f8d56715a596720e08ad8d0feb1137c6d9c525d7646e1a"
+        ]
+      },
+      "changed": {
+        "text": "A contributor cited a Home Assistant log where a NodOn SIN-4-RS-20 asked for the antenna image first, ending the power-firmware install before the matching request arrived.",
+        "evidenceIds": [
+          "4f207aeec546ec69c8102a441763032853534c6929e0e1a7b50c3da3383498ca"
+        ]
+      },
+      "why": {
+        "text": "A draft zigpy patch would keep the install open after replying that no image is available for the other type.",
+        "evidenceIds": [
+          "4f207aeec546ec69c8102a441763032853534c6929e0e1a7b50c3da3383498ca"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTuPvew"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This SONOFF ZBM5 quirk proposes per-gang fast-click controls and double- and long-press triggers.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:9ff22a7cdf60f5141dd2a4444e66b26f5c6b92dcb586c41c695ed8fc43903b4b"
+        ]
+      },
+      "changed": {
+        "text": "The supplied three-gang switch diagnostics satisfied the review request. The reviewer reported that firmware 1.1.0 exposes the SONOFF cluster on all three endpoints and that each gang had the expected entities.",
+        "evidenceIds": [
+          "f2347ae486604264c7736564c241e9a3e80e7ffd0582d517fa5bea6c338671f8"
+        ]
+      },
+      "why": {
+        "text": "ZHA’s diagnostics importer still picks the older quirk variant for this file, according to the review. The choice of how to represent per-gang settings remains open for a maintainer.",
+        "evidenceIds": [
+          "f2347ae486604264c7736564c241e9a3e80e7ffd0582d517fa5bea6c338671f8"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNAugTA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The pull request proposed ZHA support for the Heatzy Micro Duo pilot-wire controller.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNAugTA:7c96a1eabb32d8dc94caeee1fab3a36f3981797824c1b662c2741db73eb622e9"
+        ]
+      },
+      "changed": {
+        "text": "The pull request was closed.",
+        "evidenceIds": [
+          "7d904acedb8d7f64dd852b0bd6ff2bf1c2ceefd387c7df58b1a1c68383d75063"
+        ]
+      },
+      "why": {
+        "text": "The closure ends this proposal to add the controller to ZHA.",
+        "evidenceIds": [
+          "7d904acedb8d7f64dd852b0bd6ff2bf1c2ceefd387c7df58b1a1c68383d75063"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM772oLv"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "This quirk proposes thermostat controls, weekly scheduling and temporary modes for the SONOFF TRV-ZBT radiator valve.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM772oLv:13447bb8c5dfb02283bb2d41e1b9a87ae4764a3427b27f8f71f56ed93c125a00"
+        ]
+      },
+      "changed": {
+        "text": "The PR added a valve-opening sensor. A contributor posted a patch after reproducing schedule and temporary-mode problems on a simulated valve.",
+        "evidenceIds": [
+          "fa2af6435c2caaad87b478373c388664453243cfad1304097d02dc17868829c7",
+          "98919018abb1884f0482bc7d64e901d9c8a731535a9533fcc42514ade6b4f27b"
+        ]
+      },
+      "why": {
+        "text": "The proposed schedule guard depends on whether real hardware responds when asked to read an empty schedule group.",
+        "evidenceIds": [
+          "98919018abb1884f0482bc7d64e901d9c8a731535a9533fcc42514ade6b4f27b"
+        ]
+      },
+      "request": {
+        "text": "The contributor asked for a hardware check of the response when reading an empty schedule group.",
+        "quote": "Please check on hardware that the valve answers a fetch for an empty group",
+        "evidenceId": "98919018abb1884f0482bc7d64e901d9c8a731535a9533fcc42514ade6b4f27b"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This Tuya TS011F DIN-rail breaker quirk proposes controls for the device’s protection settings.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:229f1e4accd4ffe438cafffebb05f184c0c8da4e02ee206f064369ff8756efb5"
+        ]
+      },
+      "changed": {
+        "text": "A new commit rejects missing values during write verification and starts the refresh cooldown only after an explicit settings query. It adds tests for both cases.",
+        "evidenceIds": [
+          "132eddf7710c46f1b898fff7744bc85af2ff27b1337987adadcf1e7fff362c0e"
+        ]
+      },
+      "why": {
+        "text": "A missing reply can no longer look like a confirmed off setting under the proposed change, and a partial report no longer suppresses a needed refresh.",
+        "evidenceIds": [
+          "132eddf7710c46f1b898fff7744bc85af2ff27b1337987adadcf1e7fff362c0e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDODojvD88AAAABhjnTbQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This issue tracks sleepy Z-Stack devices dropping out after a send expires.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABhjnTbQ:296d3cea626565716856992cae9d902bdb17278fadb5a7409ec2b608591bfdfe"
+        ]
+      },
+      "changed": {
+        "text": "A reporter intercepted 491 expiries over roughly 23 hours across seven Samjin motion sensors and reported better reliability when the workaround kept the coordinator’s child entries.",
+        "evidenceIds": [
+          "f9ff258f468887061ebc6a49f19d18dc6e2412325bd25c97aade891c2f532b2d",
+          "4ceabfe5ec7c79adfd5bb5ff14d1c128a9a80c7642b105656d2fc1f4bd94e166"
+        ]
+      },
+      "why": {
+        "text": "The workaround skips the expired send as well as preserving the entry. The discussion asks which Zigbee commands were affected to help assess a retry before removal.",
+        "evidenceIds": [
+          "4ceabfe5ec7c79adfd5bb5ff14d1c128a9a80c7642b105656d2fc1f4bd94e166"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABWupODQ",
+        "I_kwDOBLhC9c8AAAABoS9ZYQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows issue reports that the ASH serial layer can make the wrong acknowledgment decision for a malformed frame.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABoS9ZYQ:19ab48f1d332b5ce51b69015b30d3239d00714bd6d678c7f3738069f287e059c"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes using the failing frame’s own type to decide whether to send a negative acknowledgment.",
+        "evidenceIds": [
+          "947aeba49bca2d05f0609c273334b1c4a6e965cc0320d3d8ff9cd31bf0a980a6",
+          "846000d581f186e787200f3299cef62208d1d5242730b83a970137e4b997bbf1",
+          "21c16c99424074057ef35e6fee1a78d0e5e734f9f13d81309dfd3a41ccc4cd93"
+        ]
+      },
+      "why": {
+        "text": "The change aims to prevent unnecessary rejection of control frames and let the radio retry corrupted data sooner.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABoS9ZYQ:19ab48f1d332b5ce51b69015b30d3239d00714bd6d678c7f3738069f287e059c",
+          "21c16c99424074057ef35e6fee1a78d0e5e734f9f13d81309dfd3a41ccc4cd93"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDODojvD88AAAABWu8_PA",
+        "I_kwDODojvD88AAAABoTUxbA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp report describes how cancelling one caller can interrupt route discovery shared by several callers.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABoTUxbA:55e092676c55bc516c61f12b383e63052a47b5edcafa3577c8f48d5d762d5a55"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes keeping the shared task alive while any caller is waiting and cancelling it when the last caller leaves.",
+        "evidenceIds": [
+          "a0688b87d199659537fe76e960b35030dce840d64719d0d514e8a18fa4dee085",
+          "9a72e1a173b25c592ac6eb50169b5d50382cc85555f7dc524cd33df5f4b4ad65",
+          "item:PR_kwDODojvD88AAAABWu8_PA:997e72c5f58e90f9c78ed2c6cbd47a5905d65f677ce9adaadbde573091e06767"
+        ]
+      },
+      "why": {
+        "text": "Other callers could still get their result, while shutdown could stop a route search that nobody needs.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABWu8_PA:997e72c5f58e90f9c78ed2c6cbd47a5905d65f677ce9adaadbde573091e06767",
+          "1cd6bae06125ff187bad94e6d7139866f30869d71f9e0a8252bd5344a2b68200"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCZha388AAAABoT4ang"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report describes how a failed poll can leave zigpy-deconz waiting for another adapter state update.",
+        "evidenceIds": [
+          "item:I_kwDOCZha388AAAABoT4ang:300a82aa94679b217acbf4ad1dd96dfb82ff9741cdc72b9b5143069f431e537e"
+        ]
+      },
+      "changed": {
+        "text": "The issue proposes rechecking the adapter’s state when the poller restarts so it can resume reading queued frames.",
+        "evidenceIds": [
+          "bebefed60ffa206f3d400caf29c98d8f2800a7bde244c2c4b12e99cd91421b54",
+          "item:I_kwDOCZha388AAAABoT4ang:300a82aa94679b217acbf4ad1dd96dfb82ff9741cdc72b9b5143069f431e537e"
+        ]
+      },
+      "why": {
+        "text": "The report says that pending device events and send confirmations can be delayed, depending on whether the firmware sends another state notification.",
+        "evidenceIds": [
+          "item:I_kwDOCZha388AAAABoT4ang:300a82aa94679b217acbf4ad1dd96dfb82ff9741cdc72b9b5143069f431e537e"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOByrqxs6V9ytT:5d7596ba14ec964946216101475225b3b33e469aa8433f5f932e9ce93694cefc": {
+      "itemId": "I_kwDOByrqxs6V9ytT",
+      "url": "https://github.com/zigpy/zigpy/issues/1468",
+      "text": "Allow factory reset of Philips Hue Zigbee Light Link (ZLL) devices through TouchLink?\nFeature request for \"ZLL Touchlink\" support (also known as \"Zigbee Light Link Touch Link\" or \"Touchlinking\") for factory-reset and pairing.\n\nNote! Not sure this request only belongs in [zigpy](https://github.com/zigpy/zigpy) or also in the [zha](https://github.com/zigpy/zha) library as an API as well as in [zigpy-cli](https://github.com/zigpy/zigpy-cli) as a CLI (command-line interface) tool for zigpy or a combination of some or all of those, but regardless think this feature should be added to Home Assistant’s [ZHA integration](https://www.home-assistant.io/integrations/zha) Zigbee Gateway application (which depends on all these zigpy libraries/projects). \n\nFor reference, Zigbee2MQTT do feature some user-friendly touchlinking functions if using a compatible Zigbee Coordinator adapter:\n\n* https://www.zigbee2mqtt.io/guide/usage/touchlink.html\n\n  * https://github.com/Koenkk/zigbee2mqtt.io/blob/master/docs/guide/usage/touchlink.md\n\nTouchlink Commissioning was designed to be used is used in the ZLL network, with the yhe idea of touchlink commissioning is to facilitate close physical proximity(approx. 10 cm) instead of cryptographic authentication. Zigbee 3.0 inherited the touchlink commissioning procedure as an optional commissioning mechanism where nodes are commissioned on a network using commands sent using inter-PAN communication in close physical proximity:\n\n* https://docs.silabs.com/zigbee/latest/zigbee-concepts/touchlink\n\n  * https://github.com/SiliconLabsSoftware/zigbee_applications/bl",
+      "at": "2026-12-14T10:05:54Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1035469978705e0e6bfac778a85d6fcee6110d9d525fe2ba4821049ad541f708": {
+      "itemId": "I_kwDOByrqxs6V9ytT",
+      "url": "https://github.com/zigpy/zigpy/issues/1468#issuecomment-7694162223",
+      "text": "s://www.home-assistant.io/integrations/zha/#add-philips-hue-bulbs-that-have-previously-been-added-to-another-bridge\n\nBut as far as I know these requested Touchlink features are not in development, so a pull request would be welcome from you or other developers.\n\nPS: For reference, there is an open dicussion in the Open Home Foundation \"goals\" tracker which is indirectly related to this because it talks there about making zha and zigpy have feature-parity from en end-users point-of-view with Zigbee2MQTT and zigbee-herdsman, see:\n\n* https://github.com/OpenHomeFoundation/roadmap/issues/93",
+      "at": "2026-12-14T09:51:38Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "baeeca4887dabb818549d994a177ebae600007dfe29a7709421cbfaabeb75779": {
+      "itemId": "I_kwDOByrqxs6V9ytT",
+      "url": "https://github.com/zigpy/zigpy/issues/1468#issuecomment-7694605238",
+      "text": "I asked Claude Open 5.5 Max AI to generate a what-is-missing checklist for this request to make ZHA have feature-parity with Zigbee2MQTT:\n\n## Proposed goal: factory-reset and pair TouchLink/ZLL lights directly from the coordinator\n\n**Goal:** A ZHA user can factory-reset a TouchLink/ZLL device (above all an older Philips Hue bulb that is still paired to a Hue Bridge or another network) and pair it to ZHA **directly through their existing Zigbee coordinator**. That means no Zigbee remote (Hue Dimmer Switch / Lutron Connected Bulb Remote), no phone app, no second USB stick, and no third-party tools like [hue-thief](https://github.com/vanviegen/hue-thief). Once that works, the ZHA docs section [Add Philips Hue bulbs that have previously been added to another bridge](https://www.home-assistant.io/integrations/zha/#add-philips-hue-bulbs-that-have-previously-been-added-to-another-bridge) can describe the built-in feature instead of those workarounds.\n\nZigbee2MQTT / zigbee-herdsman already handle the TouchLink reset, so they're the reference for parity. I went through the current `dev` branches of zigpy, bellows, zigpy-znp, zigpy-cli and zha and compared them with zigbee-herdsman / Zigbee2MQTT. Below is my attempt at a checklist; corrections welcome.\n\n### 1. Definition of done (an end-users point-of-view)\n\n- [ ] **Reset and pair in one flow, with no extra hardware.** From ZHA's *Add device* dialog (or the ZHA config panel), the user picks \"Reset and add a nearby light (TouchLink)\". ZHA opens permit join, resets the light over TouchLink, and the light joins and is interviewed like a",
+      "at": "2026-12-14T10:05:54Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABVg5csQ:15cfa8a484e1302612f8d56715a596720e08ad8d0feb1137c6d9c525d7646e1a": {
+      "itemId": "I_kwDOLeEdzc8AAAABVg5csQ",
+      "url": "https://github.com/zigpy/zha/issues/925",
+      "text": "Support devices that use multiple OTA image types (NodOn SIN-4, Inovelli VZM32-SN)\n**TL;DR**\n\n- **The problem.** NodOn SIN-4-* modules and the Inovelli VZM32-SN request two OTA image types (two chips) from one OTA cluster. ZHA has one update entity per cluster, so its installed and latest versions flip between the two images every poll, and every flip rewrites the HA device registry (zigpy/zha#844, home-assistant/core#182381).\n- **A zigpy bug.** zigpy aborts an install when the device asks for its other image type in the meantime. A test reproducing this is below, and a Home Assistant log shows it failing a NodOn power-image install (home-assistant/core#198221).\n- **The proposal.** A quirk lists a device's *secondary* image types, and each gets its own update entity. The primary entity takes every other image type and follows the newest query. Without a quirk that is exactly today's behaviour, which also keeps devices that change their image type after an upgrade working.\n- **Needed underneath.** zigpy caches queries per image type and keeps that cache across the re-interview that follows every OTA update. Installs are queued per device and wait for that re-interview.\n- **Before zigpy/zigpy#1849 merges.** Its new \"firmware version changed\" detection would re-interview these devices on every alternating query.\n- **First step.** The zigpy install-abort fix: small, independent of the rest of this plan, and it fixes failed installs today. It is open as the draft zigpy/zigpy#2009, part of the zigpy OTA audit zigpy/zigpy#2005. zigpy-ota already ships the VZM32 switch image.\n\n## B",
+      "at": "2026-12-14T11:07:08Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "4f207aeec546ec69c8102a441763032853534c6929e0e1a7b50c3da3383498ca": {
+      "itemId": "I_kwDOLeEdzc8AAAABVg5csQ",
+      "url": "https://github.com/zigpy/zha/issues/925#issuecomment-7696599827",
+      "text": "home-assistant/core#198221 has the first logged install on a SIN-4 module, and it fails the way step 3 of this issue predicts. A power-image install (image type 265, `0x00010300` → `0x00030103`, offered from the Z2M OTA index) on a SIN-4-RS-20 sent its Image Notify, the antenna query (image type 9) arrived first, zigpy replied NO_IMAGE_AVAILABLE and ended the install, and Home Assistant showed \"The device's firmware request does not match this image\". The power query the install was waiting for arrived about 5 s later. The same error shows on four earlier attempts in that log, on three units.\n\nThe reporter also writes that an antenna-image install (`0x00000300` → `0x0000030c`) on another unit completed. That install is not in the attached log, so it is unverified. If it holds, it fits the observation that the power query is sent in response to zigpy's NO_IMAGE_AVAILABLE reply to the antenna query: after a SUCCESS reply it may not come at all, so antenna installs would work today and only power installs hit the abort. The body now says so in step 3 and lists the report.\n\nThe fix for the power-install case is still the draft zigpy/zigpy#2009 (stacked on zigpy/zigpy#2006 to zigpy/zigpy#2008): it answers the other image type's query NO_IMAGE_AVAILABLE without ending the install.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Attached debug log, 19:21:35–19:21:41: `ImageNotifyCommand(QueryJitter, 100)` at 35.272, `QueryNextImageCommand(image_type=9, current_file_version=780)` at 35.844, `query_next_image_response(status=NO_IMAGE_AVAILABLE, image_type=265, file_version=19686",
+      "at": "2026-12-14T11:07:08Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABTuPvew:9ff22a7cdf60f5141dd2a4444e66b26f5c6b92dcb586c41c695ed8fc43903b4b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "text": "Add fast click switch and double/long press triggers to SONOFF ZBM5\n## Proposed change\n\nAdd the following to the SONOFF ZBM5 1/2/3-gang switch modules, on firmware v1.0.9\nand newer (`current_file_version` 0x00001009):\n\n- **Fast click switches** – one per relay. Fast click is SONOFF's `single_press_only`\n  mask (0x002B): while it is on for a gang, the button no longer reports double or\n  long presses (a double press turns into two toggles), so the relay's button can be\n  used as a plain scene controller. It is not the same as the detach relay switch,\n  which keeps the button working while it stops switching the load.\n- **Double press / long press triggers** – per button. They only fire while the gang\n  is detached from its relay and fast click is off for that gang.\n\nDevices on older firmware keep the detach relay switches and the short press\ntrigger, with no entity or cluster change.\n\nA device that is updated to the new firmware only gets the new switches and triggers\nafter Home Assistant reloads the device, and its fast click state is read on the next\nReconfigure.\n\n## Additional information\n\nHardware observations on v1.1.0 (gangs detached, fast click off):\n- detached gang 2 reports 0x0028 from endpoint 2, gang 3 from endpoint 3.\n- 0x0028 = 3 (Long_press) is sent about a second after the press starts, while the\n  button is still held, and once per hold.\n- 0x0028 = 1 (Single_click) is never sent: a single press only sends the OnOff toggle.\n\nSo the `ENDPOINT_ID: gang` triggers and the `long_press_start` button event match what\nthe device reports.\n\n## Diagnostics\n\n[zha-01M8DRQC",
+      "at": "2026-12-14T11:22:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f2347ae486604264c7736564c241e9a3e80e7ffd0582d517fa5bea6c338671f8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891#issuecomment-7697098144",
+      "text": "Thanks, that's the switch's own diagnostics: a ZBM5-3C-120 on v1.1.0 (`current_file_version` 0x1100). It closes the last item from the review. 0xFC11 is on endpoints 1, 2 and 3. The quirk replaced it on all three, and your device has the three fast click switches, the three detach relay switches and one button event entity per gang. Nothing is left from my side. The only open point is the approach question for a maintainer: this PR's per-bit attributes on `SonoffInputConfigCluster`, or the `mask=` switches of zigpy/zha-device-handlers#5141.\n\nOne correction to the earlier review: the file will not give the new firmware tier a snapshot in ZHA's test data yet. ZHA's import tool and snapshot tests pick the quirk before they load the firmware version from the file, so this file lands on the older tier there, without the fast click switches. That is a limit of ZHA's tooling, not of this PR. On a real device, zigpy reads the firmware version before it picks the quirk, and this PR's unit tests cover both tiers.\n\n<details><summary>Verified (4 checks)</summary>\n\n- The description's attachment is now `zha-01M8DRQCR0QKYN2DAJ9DA1JH4W-SONOFF ZBM5-3C-120-….json`, device diagnostics with `quirk_applied: true`. The OTA cluster's `current_file_version` is 4352 (0x1100). `original_signature` lists 0xFC11 on endpoints 1, 2 and 3. Endpoint 1's 0xFC11 has `detach_relay_mask` 7 and `fast_click_mask` 0, which matches the three `relay_N_detached` (on) and `relay_N_fast_click` (off) attributes of the local 0xFBFE cluster.\n- The file's entities include three `fast_click` and three `detach_relay` swit",
+      "at": "2026-12-14T11:22:49Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABNAugTA:7c96a1eabb32d8dc94caeee1fab3a36f3981797824c1b662c2741db73eb622e9": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNAugTA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5656",
+      "text": "Add Heatzy Micro Duo pilot wire controller\n## Proposed change\nAdd a new device\n\n\n## Additional information\nAdd a new vendor and device\n- Vendor : Heatzy\n- Device : micro-duo\n\n\n## Device diagnostics\n\n[zha-01M5KMNPSZYTV7YKCZ9D615V4A-Heatzy micro-duo-7f1a43aab9a654ab596ac80316b7f131.json](https://github.com/user-attachments/files/34414486/zha-01M5KMNPSZYTV7YKCZ9D615V4A-Heatzy.micro-duo-7f1a43aab9a654ab596ac80316b7f131.json)\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: needs changes\nnew quirk",
+      "at": "2026-12-14T07:16:30Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "7d904acedb8d7f64dd852b0bd6ff2bf1c2ceefd387c7df58b1a1c68383d75063": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNAugTA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5656",
+      "text": "\"closed\"",
+      "at": "2026-12-14T07:16:30Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM772oLv:13447bb8c5dfb02283bb2d41e1b9a87ae4764a3427b27f8f71f56ed93c125a00": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "text": "Add quirk for SONOFF TRV-ZBT\n## Proposed change\r\n\r\nAdds a quirk for the SONOFF TRV-ZBT thermostatic radiator valve.\r\n\r\nThe quirk replaces the standard Basic, Thermostat, and SONOFF private `0xFC11`\r\nclusters and exposes thermostat controls, device configuration, diagnostics,\r\ntemporary mode, weekly schedule, Bluetooth pairing, and motor calibration.\r\n\r\n## Additional information\r\n\r\nNo breaking changes and no dependent PRs.\r\n\r\n## Device diagnostics\r\n[zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF TRV-ZBT-35dbdd55e1706bfd8e75407990309c84 (5).json](https://github.com/user-attachments/files/30811849/zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF.TRV-ZBT-35dbdd55e1706bfd8e75407990309c84.5.json)\r\n\r\nValidated with a physical SONOFF TRV-ZBT using Home Assistant Core 2026.8.0,\r\nZHA 2.1.0, and zha-quirks 2.2.0.\r\n\r\nThe device reports `quirk_applied: true` with\r\n`quirk_class: trv_zbt:(SONOFF / TRV-ZBT)`.\r\n\r\nVerified thermostat control, target temperature, system mode, child lock,\r\nopen-window settings, temperature sensor selection, valve settings, temporary\r\nmode, weekly schedule read/write, and motor calibration.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-14T11:20:02Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "fa2af6435c2caaad87b478373c388664453243cfad1304097d02dc17868829c7": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "text": "feat: expose TRV-ZBT valve opening",
+      "at": "2026-12-14T10:13:48Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "98919018abb1884f0482bc7d64e901d9c8a731535a9533fcc42514ade6b4f27b": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7697019113",
+      "text": "efault plan. After switching to a group that was never fetched, the editor shows that plan, and apply writes it to the device. The patch refuses to apply a schedule that was not read from the device. Please check on hardware that the valve answers a fetch for an empty group, otherwise such a group could not be written.\n2. **Exiting temporary mode can restore stale settings.** The saved pre-temporary state is kept when Boost/Timer ends on the device. The next temporary mode then reuses it, and exit restores the old setpoint and system mode. This relies on the valve reporting the mode, so please check that on hardware too.\n3. **An unapplied editor selection hides later device changes** (since 957f25b). Select Timer without applying, then start Boost on the valve: the editor keeps showing Timer, even after Boost ends. The patch lets a real device state change win, while a repeated or stale report still keeps the selection.\n4. **The local temperature offset entity does not follow calibration reports** from the thermostat cluster.\n\nThe patch also updates `test_trv_zbt_command_paths_update_device_state` to load a schedule before applying it.\n\n**Not in the patch**\n\n- **Rejected writes look successful.** With a `FAILURE` status, `temporary_mode_apply` still sets \"apply sent\" and updates the cache. The apply status and schedule write response have no entity, so users see nothing.\n- **Startup may block on a sleeping valve.** `async_initialize` awaits the temporary mode read, work mode read and schedule fetch. Running the refresh as a background task would avoid this. We only read the",
+      "at": "2026-12-14T11:20:01Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:229f1e4accd4ffe438cafffebb05f184c0c8da4e02ee206f064369ff8756efb5": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-14T12:35:53Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "132eddf7710c46f1b898fff7744bc85af2ff27b1337987adadcf1e7fff362c0e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/0b8f66a6ae84bda4a893806f6ffd7fc8cc49b47c",
+      "text": "Fix None verification, partial-report cooldown, and manufacturer_code forwarding\n\n- Reject None in _matches_reported_value() so missing reported values\n  cannot falsely confirm False boolean writes.\n- Record _last_refresh[group_id] only after explicit group queries in\n  _refresh_groups() rather than on arbitrary partial reports.\n- Forward manufacturer_code to find_attribute() in read_attributes() and\n  write_attributes().\n- Add regression tests for partial reports and None reported values.",
+      "at": "2026-12-14T12:32:53Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDODojvD88AAAABhjnTbQ:296d3cea626565716856992cae9d902bdb17278fadb5a7409ec2b608591bfdfe": {
+      "itemId": "I_kwDODojvD88AAAABhjnTbQ",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/296",
+      "text": "After `MAC_TRANSACTION_EXPIRED`, a sleepy child is dropped from the association table and not restored (1.1.1)\n**Versions:** zigpy-znp 1.1.1, zigpy 2.3.0, zha 2.3.1, Home Assistant 2026.10.4; coordinator CC2652P (Sonoff Zigbee 3.0 USB Dongle Plus), Z-Stack 20240710. The end device: a sleepy end device (ZBOSS, nRF52840) polling its parent every ~5 s, its parent the coordinator.\n\n**What happens**\n\n`send_packet()` drops a working sleepy child after a single `MAC_TRANSACTION_EXPIRED`, and the restore path re-adds it, but from then on Z-Stack treats it as if it were not sleepy: polls are answered without frame pending, and every unicast to it goes out at once (up to 8 MAC tries) while its radio is off, so nearly all are lost. It lasts until the device itself rejoins or reboots: 37 and 45 hours on a battery-powered meter here, at ~3x its normal current (those two episodes were seen on the sniffer only; they also had a stale source route, and there only a reboot ended it).\n\nZHA debug log and a sniffer capture of one occurrence (two clocks, within ~0.1 s):\n\n```\n17:30:03.233 AF.DataRequestExt.Req(Dst=0xB625, ClusterId=1794, TSN=38, Options=ACK_REQUEST|SUPPRESS_ROUTE_DISC_NETWORK)\n             (the Default Response to the device's attribute report)\n[sniffer] 17:30:08.735 0xB625 -> 0x0000 Data Request, acked with frame pending\n[sniffer] 17:30:08.750 0x0000 -> 0xB625 Default Response, MAC-acked by the device\n[sniffer] 17:30:08.757 0xB625 -> 0x0000 APS Ack for it\n[sniffer] 17:30:08.762 0x0000 -> 0xB625 the same MAC frame 6 more times, unacked\n17:30:12.662 AF.DataConfirm.Callback(Status=",
+      "at": "2026-12-14T10:43:08Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f9ff258f468887061ebc6a49f19d18dc6e2412325bd25c97aade891c2f532b2d": {
+      "itemId": "I_kwDODojvD88AAAABhjnTbQ",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/296#issuecomment-7695469765",
+      "text": "Thanks for the detailed analysis. I thought I'd provide an update on a temporary workaround I've been testing since 18:52 UTC on 12 December.\n\nGiven how frequently my sensors were dropping offline and requiring manual intervention, I've implemented a custom Home Assistant integration specifically targeting my seven Samjin motion sensors.\n\nThe workaround wraps `_send_request_raw` and converts `MAC_TRANSACTION_EXPIRED` into a `DeliveryError` before it reaches the association removal logic in `send_packet()`.\n\nChild ageing remains enabled, and I've made no changes to the coordinator firmware or network topology.\n\nIt's worth mentioning that my network consists of a single CC2652 coordinator and ten battery-powered end devices. There are no additional Zigbee routers, so there is no possibility of these sensors silently switching parents.\n\n### Results so far\n\nBetween 11:26 UTC on 13 December and 10:23 UTC on 14 December, I've recorded **491 transaction expiries across all seven Samjin sensors**, with the workaround preventing `UTIL.AssocRemove` from being called on each occasion.\n\n| Sensor | NWK Address | Expiries intercepted |\n|---|---|---:|\n| Lounge | `0x3289` | 90 |\n| Office | `0x9ED0` | 88 |\n| Bathroom | `0xC6A5` | 79 |\n| Landing | `0x5C5E` | 76 |\n| Hallway | `0xF8EA` | 62 |\n| Kitchen | `0x9944` | 59 |\n| Dining room | `0xBBD0` | 37 |\n| **Total** | | **491** |\n\n### Example\n\nOne particularly interesting example from the landing sensor (`0x5C5E`):\n\n```text\n11:26:49.872 - Association removal prevented\n11:28:18     - Motion detected\n11:28:25.872 - Association removal prevented\n11:",
+      "at": "2026-12-14T10:26:38Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "4ceabfe5ec7c79adfd5bb5ff14d1c128a9a80c7642b105656d2fc1f4bd94e166": {
+      "itemId": "I_kwDODojvD88AAAABhjnTbQ",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/296#issuecomment-7695902012",
+      "text": "Thanks for the numbers, littlebeagle. Here is what the workaround changes in `send_packet`, so the result can be read against ptowalski's proposal.\n\nA plain `DeliveryError` raised from `_send_request_raw` is not the `InvalidCommandResponse` that the recovery block catches ([application.py L945-L1010](https://github.com/zigpy/zigpy-znp/blob/c758243c72b21e994799aba7918a04bd0d786f3b/zigpy_znp/zigbee/application.py#L945-L1010)). So with the workaround the send ends at the first `MAC_TRANSACTION_EXPIRED`: no association lookup, no `UTIL.AssocRemove`, no route discovery, no second attempt inside zigpy-znp, and no `UTIL.AssocAdd`. zigpy then resends a request up to its retry count (2 by default), and a reply to a sleepy end device, such as a Default Response, not at all since zigpy 2.5.0 ([device.py L901-L913](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/device.py#L901-L913)).\n\nSo your 23 hours were a test of keeping the child entry on every expiry, with child aging on. That differs from the plain first retry ptowalski proposed in one point: there zigpy-znp resends the frame once with the entry kept and removes the child only if the resend expires too, while the workaround never removes it and drops the frame. Both skip the removal on a single expiry, the step that the Leave follows with child aging on.\n\n491 expiries in about 23 hours is about three per sensor per hour, so for these sensors an expiry is routine, not a sign that one has left.\n\nOne thing your log can add: which frames the intercepted expiries were. The `AF.DataRequestExt` with t",
+      "at": "2026-12-14T10:43:02Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOBLhC9c8AAAABoS9ZYQ:19ab48f1d332b5ce51b69015b30d3239d00714bd6d678c7f3738069f287e059c": {
+      "itemId": "I_kwDOBLhC9c8AAAABoS9ZYQ",
+      "url": "https://github.com/zigpy/bellows/issues/787",
+      "text": "ASH layer decides whether to NAK an unparseable frame from the wrong frame's bytes\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen a received ASH frame fails to unstuff (a corrupted byte leaves an escape byte `0x7D` followed by a byte that does not decode to a reserved byte), `AshProtocol.data_received` decides whether to NAK it by looking at the wrong bytes. The check is meant to reject corrupted DATA frames only (the SDK behaviour adopted in zigpy/bellows#699), but it reads `data`, which at that point is not the failing frame: `data` is assigned by `self._unstuff_bytes(frame_bytes)`, and that call is the one that raised. So `data` still holds the `data` argument of `data_received` (the raw chunk read from the port, whose first byte is a byte from the middle of the frame when the frame started in an earlier read) or the unstuffed bytes of the previous frame in the same read.\n\nWhat goes wrong depends on which bytes that are, for example:\n\n- A corrupted DATA frame that follows an ACK frame is not NAKed. The NCP then retransmits it only after its own acknowledgement timeout (up to 3.2 s in ASH), or once its next DATA frame arrives out of sequence and is rejected, instead of right away, so the EZSP response or callback it carries arrives late.\n- A corrupted ACK or NAK frame that follows a DATA frame is NAKed, and the host enters the reject condition for a frame that is not a DATA frame.\n\nFrames whose CRC check fails after a successful unstuff are not affected: there `data` is the failing frame's own bytes.\n\nCode: [bellows/ash.py#L495-L508](https://github.com/zigpy/bell",
+      "at": "2026-12-14T11:21:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "947aeba49bca2d05f0609c273334b1c4a6e965cc0320d3d8ff9cd31bf0a980a6": {
+      "itemId": "PR_kwDOBLhC9c8AAAABWupODQ",
+      "url": "https://github.com/zigpy/bellows/pull/788",
+      "text": "Reject an unparseable ASH frame by its own frame type",
+      "at": "2026-12-14T11:21:48Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "846000d581f186e787200f3299cef62208d1d5242730b83a970137e4b997bbf1": {
+      "itemId": "I_kwDOBLhC9c8AAAABoS9ZYQ",
+      "url": "https://github.com/zigpy/bellows/issues/787",
+      "text": "ASH layer decides whether to NAK an unparseable frame from the wrong frame's bytes",
+      "at": "2026-12-14T11:21:38Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "21c16c99424074057ef35e6fee1a78d0e5e734f9f13d81309dfd3a41ccc4cd93": {
+      "itemId": "PR_kwDOBLhC9c8AAAABWupODQ",
+      "url": "https://github.com/zigpy/bellows/commit/565365af89668901a3ac8282be0cc6ead962088c",
+      "text": "Reject an unparseable ASH frame by its own frame type\n\nWhen a frame failed to unstuff, the NAK decision read the `data` argument\nof `data_received` or the previous frame's unstuffed bytes, not the\nfailing frame: a corrupted DATA frame after another frame in the same\nread was not NAKed, and a corrupted ACK or NAK frame after a DATA frame\nwas. Read the control byte from the failing frame's own bytes instead.",
+      "at": "2026-12-14T11:21:45Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDODojvD88AAAABoTUxbA:55e092676c55bc516c61f12b383e63052a47b5edcafa3577c8f48d5d762d5a55": {
+      "itemId": "I_kwDODojvD88AAAABoTUxbA",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/301",
+      "text": "Cancelling one caller of a shared route discovery cancels it for every other caller\n### Problem\n\nSeverity: low (the audit's estimate)\n\n`combine_concurrent_calls` in `zigpy_znp/utils.py` lets concurrent callers with the same arguments share one task. `ControllerApplication._discover_route` uses it, so concurrent requests to the same NWK share one route discovery (an `ExtRouteDisc` request plus a 1.3 s wait). Every caller awaits the shared task directly, though, and awaiting a task passes a cancellation on to it. So when **one** caller is cancelled, the shared task is cancelled, and **every other caller** waiting on it gets a `CancelledError` even though nothing cancelled it.\n\nWhat a user sees: a request that did nothing wrong is aborted with `CancelledError` instead of being sent. `CancelledError` is not an `Exception`, so it gets past zigpy's retry loop in `Device.request` (`except Exception`) and past the callers' error handling, and the caller's task ends as cancelled, usually without a log line. A command or read to the device is dropped without a trace.\n\nA concrete trigger: two requests to the same unreachable router run at once from different tasks. For ZDO requests that means the route check fails; for ZCL requests, the send fails with `NWK_NO_ROUTE`. Both callers then share `_discover_route(nwk)`. One of the tasks is cancelled during the 1.3 s discovery window, for example when a device's initialization task is cancelled on rejoin or re-interview (zigpy's `Device.cancel_initialization`, ZHA's `device_initialized` / `device_reinterviewed`). The other request then dies",
+      "at": "2026-12-14T12:10:36Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a0688b87d199659537fe76e960b35030dce840d64719d0d514e8a18fa4dee085": {
+      "itemId": "PR_kwDODojvD88AAAABWu8_PA",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/302",
+      "text": "Don't let one caller's cancellation cancel a combined call",
+      "at": "2026-12-14T11:42:31Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "9a72e1a173b25c592ac6eb50169b5d50382cc85555f7dc524cd33df5f4b4ad65": {
+      "itemId": "I_kwDODojvD88AAAABoTUxbA",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/301",
+      "text": "Cancelling one caller of a shared route discovery cancels it for every other caller",
+      "at": "2026-12-14T11:42:20Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDODojvD88AAAABWu8_PA:997e72c5f58e90f9c78ed2c6cbd47a5905d65f677ce9adaadbde573091e06767": {
+      "itemId": "PR_kwDODojvD88AAAABWu8_PA",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/302",
+      "text": "Don't let one caller's cancellation cancel a combined call\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`combine_concurrent_calls`, used by `ControllerApplication._discover_route`, shares one task between concurrent callers with the same arguments. Every caller awaited that task directly, so cancelling any caller cancelled the shared task too. Every other caller then got a `CancelledError` without having been cancelled. Their request was dropped, with no retry and usually no log line, because `CancelledError` gets past `except Exception` handlers. This happens, for example, when two requests to the same unreachable router share a route discovery and the task of one of them is cancelled, such as a device initialization task cancelled on rejoin.\n\n### Changes\n\n- `zigpy_znp/utils.py`:\n  - Callers wait for the shared task with `asyncio.wait()` and then take its result, so a cancelled caller only stops waiting while the other callers still get the result. `asyncio.wait()` rather than `asyncio.shield()`: on interpreters whose `shield` logs the inner task's exception once the shielding future is cancelled (CPython 3.14.4 does), a shared call that failed after one of its callers was cancelled would be logged as an unhandled \"exception in shielded future\", although the other caller handled it.\n  - The decorator counts the callers waiting for each shared task. When the last one leaves, the task is dropped from the cache, and if it is still running it is cancelled: a shared call whose callers were all cancelled stops, as a single caller's call did before. So zigpy's `ControllerAp",
+      "at": "2026-12-14T12:11:46Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1cd6bae06125ff187bad94e6d7139866f30869d71f9e0a8252bd5344a2b68200": {
+      "itemId": "PR_kwDODojvD88AAAABWu8_PA",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/6638ead76c7ebe4244abf9fcbc65d84ba26491dc",
+      "text": "Cancel a combined call once all of its callers are cancelled\n\nWith the shared task behind `asyncio.shield`, cancelling every caller left\nit running to the end. zigpy's `ControllerApplication.shutdown()` cancels\nits tracked tasks, which include the `_discover_route` calls started with\n`self.create_task()`, so a route discovery in flight kept running after the\nshutdown and the disconnect, and stayed in the cache until it finished.\n\nCount the callers waiting for each shared task. When the last one leaves,\ndrop the task from the cache and, if it is still running, cancel it. A\ncaller that arrives in the same loop iteration then starts a new call\ninstead of joining the one being cancelled. This replaces the done\ncallback: a call nobody waits for any more is cancelled rather than left to\nfail unseen, so its exception no longer needs retrieving there.",
+      "at": "2026-12-14T11:53:31Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOCZha388AAAABoT4ang:300a82aa94679b217acbf4ad1dd96dfb82ff9741cdc72b9b5143069f431e537e": {
+      "itemId": "I_kwDOCZha388AAAABoT4ang",
+      "url": "https://github.com/zigpy/zigpy-deconz/issues/285",
+      "text": "A failed data poll can stop zigpy-deconz from reading incoming frames until the host sends something\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a data poll fails, zigpy-deconz can stop reading incoming frames and TX confirms from the adapter until the firmware sends a new state notification or the host sends an APS request (on the first ConBee III firmware, also until the next watchdog feed). A poll fails on a command timeout, a response that fails to parse, or a non-SUCCESS status.\n\n`Deconz._data_poller` ([api.py#L726-L778](https://github.com/zigpy/zigpy-deconz/blob/1062c1cdd555eb33969ebeb3ab0942e67649a87f/zigpy_deconz/api.py#L726-L778)) waits on `_data_poller_event`, clears it, then polls `aps_data_indication` / `aps_data_confirm` while the cached device state has the matching flag set. Each successful poll feeds the response's device state back through `_handle_device_state_changed`, which sets the event again, so the loop keeps going while frames are queued.\n\nIf a poll raises, `restart_forever` ([utils.py#L14-L27](https://github.com/zigpy/zigpy-deconz/blob/1062c1cdd555eb33969ebeb3ab0942e67649a87f/zigpy_deconz/utils.py#L14-L27)) restarts the poller after one second, and the restarted poller waits on the event. When the failed poll was the first one of its loop iteration (an indication poll, or a confirm poll with no indication pending), nothing has set the event since it was cleared. After that, only these set it:\n\n- a `device_state_changed` notification from the firmware;\n- the response to an `aps_data_request`, i.e. the host sending something;\n- on the ",
+      "at": "2026-12-14T12:13:02Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bebefed60ffa206f3d400caf29c98d8f2800a7bde244c2c4b12e99cd91421b54": {
+      "itemId": "I_kwDOCZha388AAAABoT4ang",
+      "url": "https://github.com/zigpy/zigpy-deconz/issues/285",
+      "text": "A failed data poll can stop zigpy-deconz from reading incoming frames until the host sends something",
+      "at": "2026-12-14T12:13:02Z",
+      "kind": "new",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOByrqxs6V9ytT": {
+      "id": "I_kwDOByrqxs6V9ytT",
+      "repo": "zigpy/zigpy",
+      "number": 1468,
+      "type": "issue",
+      "title": "Allow factory reset of Philips Hue Zigbee Light Link (ZLL) devices through TouchLink?",
+      "url": "https://github.com/zigpy/zigpy/issues/1468",
+      "status": "open",
+      "createdAt": "2024-09-10T10:08:20Z",
+      "updatedAt": "2026-12-14T10:05:54Z",
+      "labels": [
+        "help wanted"
+      ],
+      "author": "Hedda",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/2396",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/3492"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABVg5csQ": {
+      "id": "I_kwDOLeEdzc8AAAABVg5csQ",
+      "repo": "zigpy/zha",
+      "number": 925,
+      "type": "issue",
+      "title": "Support devices that use multiple OTA image types (NodOn SIN-4, Inovelli VZM32-SN)",
+      "url": "https://github.com/zigpy/zha/issues/925",
+      "status": "open",
+      "createdAt": "2026-10-07T03:10:37Z",
+      "updatedAt": "2026-12-14T11:07:08Z",
+      "labels": [],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/925",
+        "https://github.com/zigpy/zha/issues/844",
+        "https://github.com/home-assistant/core/issues/182381",
+        "https://github.com/home-assistant/core/issues/198221",
+        "https://github.com/zigpy/zigpy/issues/1849",
+        "https://github.com/zigpy/zigpy/issues/2009",
+        "https://github.com/zigpy/zigpy/issues/2005",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/32405",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/29293",
+        "https://github.com/zigpy/zigpy/issues/1610",
+        "https://github.com/zigpy/zha/issues/923",
+        "https://github.com/home-assistant/core/issues/160487",
+        "https://github.com/zigpy/zha/issues/926",
+        "https://github.com/zigpy/zigpy-ota/issues/187",
+        "https://github.com/zigpy/zigpy-ota/issues/162",
+        "https://github.com/zigpy/zigpy-ota/issues/397",
+        "https://github.com/zigpy/zigpy-ota/issues/398",
+        "https://github.com/zigpy/zigpy-ota/issues/401",
+        "https://github.com/zigpy/zigpy-ota/issues/402",
+        "https://github.com/zigpy/zigpy-ota/issues/403",
+        "https://github.com/zigpy/zigpy-ota/issues/404",
+        "https://github.com/zigpy/zigpy-ota/issues/405",
+        "https://github.com/zigpy/zigpy-ota/issues/406",
+        "https://github.com/zigpy/zigpy-ota/issues/407",
+        "https://github.com/zigpy/zigpy-ota/issues/408",
+        "https://github.com/zigpy/zigpy-ota/issues/399",
+        "https://github.com/zigpy/zigpy-ota/issues/400",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/22245",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/30022",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/31529",
+        "https://github.com/zigpy/zigpy/issues/2008",
+        "https://github.com/zigpy/zigpy/issues/1852",
+        "https://github.com/zigpy/zha-device-handlers/issues/5410",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/31904",
+        "https://github.com/zigpy/zigpy/issues/2010",
+        "https://github.com/zigpy/zha/issues/815",
+        "https://github.com/zigpy/zigpy/issues/1850",
+        "https://github.com/zigpy/zigpy/issues/1851",
+        "https://github.com/zigpy/zigpy/issues/2006"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABTuPvew": {
+      "id": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5891,
+      "type": "pr",
+      "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "status": "open",
+      "createdAt": "2026-12-03T02:19:03Z",
+      "updatedAt": "2026-12-14T11:22:55Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "enhancement"
+      ],
+      "author": "z-qj",
+      "bot": false,
+      "links": [],
+      "head": "6ec5530adfb429795def207c886b635f0fc8b690",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABNAugTA": {
+      "id": "PR_kwDOCWxUHM8AAAABNAugTA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5656,
+      "type": "pr",
+      "title": "Add Heatzy Micro Duo pilot wire controller",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5656",
+      "status": "closed",
+      "createdAt": "2026-11-05T07:58:35Z",
+      "updatedAt": "2026-12-14T07:16:30Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "new quirk"
+      ],
+      "author": "heatzy-labs",
+      "bot": false,
+      "links": [],
+      "head": "46abb2f364f064d785c4fd4b1fe745c107eab67e",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM772oLv": {
+      "id": "PR_kwDOCWxUHM772oLv",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5234,
+      "type": "pr",
+      "title": "Add quirk for SONOFF TRV-ZBT",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "status": "open",
+      "createdAt": "2026-08-07T03:26:04Z",
+      "updatedAt": "2026-12-14T11:20:02Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-14T12:35:53Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "davidswelt",
+      "bot": false,
+      "links": [],
+      "head": "0b8f66a6ae84bda4a893806f6ffd7fc8cc49b47c",
+      "draft": false
+    },
+    "I_kwDODojvD88AAAABhjnTbQ": {
+      "id": "I_kwDODojvD88AAAABhjnTbQ",
+      "repo": "zigpy/zigpy-znp",
+      "number": 296,
+      "type": "issue",
+      "title": "After `MAC_TRANSACTION_EXPIRED`, a sleepy child is dropped from the association table and not restored (1.1.1)",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/296",
+      "status": "open",
+      "createdAt": "2026-11-22T19:45:27Z",
+      "updatedAt": "2026-12-14T10:43:08Z",
+      "labels": [
+        "regression",
+        "waiting for reply"
+      ],
+      "author": "ptowalski",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOBLhC9c8AAAABWupODQ": {
+      "id": "PR_kwDOBLhC9c8AAAABWupODQ",
+      "repo": "zigpy/bellows",
+      "number": 788,
+      "type": "pr",
+      "title": "Reject an unparseable ASH frame by its own frame type",
+      "url": "https://github.com/zigpy/bellows/pull/788",
+      "status": "open",
+      "createdAt": "2026-12-14T11:21:48Z",
+      "updatedAt": "2026-12-14T11:32:28Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/699",
+        "https://github.com/zigpy/bellows/issues/787"
+      ],
+      "head": "565365af89668901a3ac8282be0cc6ead962088c",
+      "draft": false
+    },
+    "I_kwDOBLhC9c8AAAABoS9ZYQ": {
+      "id": "I_kwDOBLhC9c8AAAABoS9ZYQ",
+      "repo": "zigpy/bellows",
+      "number": 787,
+      "type": "issue",
+      "title": "ASH layer decides whether to NAK an unparseable frame from the wrong frame's bytes",
+      "url": "https://github.com/zigpy/bellows/issues/787",
+      "status": "open",
+      "createdAt": "2026-12-14T11:21:38Z",
+      "updatedAt": "2026-12-14T11:21:50Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/699"
+      ]
+    },
+    "PR_kwDODojvD88AAAABWu8_PA": {
+      "id": "PR_kwDODojvD88AAAABWu8_PA",
+      "repo": "zigpy/zigpy-znp",
+      "number": 302,
+      "type": "pr",
+      "title": "Don't let one caller's cancellation cancel a combined call",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/302",
+      "status": "open",
+      "createdAt": "2026-12-14T11:42:31Z",
+      "updatedAt": "2026-12-14T12:11:46Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/301"
+      ],
+      "head": "abfa86e4affe4934682e61c394fb4ae3f878ac6a",
+      "draft": false
+    },
+    "I_kwDODojvD88AAAABoTUxbA": {
+      "id": "I_kwDODojvD88AAAABoTUxbA",
+      "repo": "zigpy/zigpy-znp",
+      "number": 301,
+      "type": "issue",
+      "title": "Cancelling one caller of a shared route discovery cancels it for every other caller",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/301",
+      "status": "open",
+      "createdAt": "2026-12-14T11:42:20Z",
+      "updatedAt": "2026-12-14T12:10:36Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/302"
+      ]
+    },
+    "I_kwDOCZha388AAAABoT4ang": {
+      "id": "I_kwDOCZha388AAAABoT4ang",
+      "repo": "zigpy/zigpy-deconz",
+      "number": 285,
+      "type": "issue",
+      "title": "A failed data poll can stop zigpy-deconz from reading incoming frames until the host sends something",
+      "url": "https://github.com/zigpy/zigpy-deconz/issues/285",
+      "status": "open",
+      "createdAt": "2026-12-14T12:13:02Z",
+      "updatedAt": "2026-12-14T12:13:02Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-deconz/issues/231"
+      ]
+    }
+  }
+}
