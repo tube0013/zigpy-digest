@@ -1,87 +1,31 @@
 {
-  "id": "2026-12-13T18-43-49-197Z",
-  "generatedAt": "2026-12-13T18:43:49.188Z",
-  "bundleHash": "303549785be1030eeaaf2a00a52f14947e82697e4a2d5465faa0810c6f9f2bf2",
-  "throughSequence": 4030,
-  "overview": "A ZHA quirk PR proposes a fix for standard entities that Home Assistant can skip after a category change. Two other PRs add controls for a Tuya floor-heating thermostat and expose separate tariff readings from a frient energy meter.",
+  "id": "2026-12-14T00-45-16-963Z",
+  "generatedAt": "2026-12-14T00:45:16.957Z",
+  "bundleHash": "e172facad573e70f91009b1129915cc501414c38b3190f90713dd136b8029bfd",
+  "throughSequence": 4050,
+  "overview": "This collection found no new Discover milestones.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABWiZi9A",
-        "I_kwDOCWxUHM8AAAABoER-VQ"
+        "PR_kwDOCWxUHM8AAAABPpPKRA"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A code audit reported that Home Assistant can skip a ZHA entity when a v2 quirk changes it to the standard entity type.",
+        "text": "The Lidl Melinera HG06467 string-light quirk keeps the controller powered when Home Assistant turns the lights off, setting white brightness to zero.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABoER-VQ:2405007773495b421d33401c2110848517cd61b33ac0b903767ecb5e0ad561f5"
+          "item:PR_kwDOCWxUHM8AAAABPpPKRA:0efe2b131cdfd47dfc9d251ee3d091935d98759721b963b7f0db530f639cdd57"
         ]
       },
       "changed": {
-        "text": "A linked PR proposes mapping standard entities to no category and assigning the corresponding categories to configuration and diagnostic entities.",
+        "text": "The author pushed a change that recognizes a physical button press from an off report followed by an on report while the lights are in soft-off mode.",
         "evidenceIds": [
-          "6d0dd5064e63ecd754651d139f9b7fb995c3323884c1074f58c15029bf7be6a9",
-          "2e1bda7815a6c3eaaa3944d193b7137a30f999791059133c8e743014829f8693",
-          "394778f252a87d8092f46f3f04d775b8f22f430fa20c0df9c6669da7dfb08b6c"
+          "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a"
         ]
       },
       "why": {
-        "text": "The fix would let custom quirks promote an entity to standard without passing an invalid category to Home Assistant.",
+        "text": "The change is intended to keep the string dark across a Home Assistant restart or a lone power-on report after an outage.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABoER-VQ:2405007773495b421d33401c2110848517cd61b33ac0b903767ecb5e0ad561f5",
-          "item:PR_kwDOCWxUHM8AAAABWiZi9A:35b00112053df7fb765007ccdf68a3d56e628a96eb3d209a3bf94c471ff126b9"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABWhw3vw"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "The Tuya _TZE204_8byfmxdv is a TS0601 floor-heating thermostat.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWhw3vw:bd01521676c8e7f8cc7f100bd388c5fea9caef1ca63b22431b14994b84a92417"
-        ]
-      },
-      "changed": {
-        "text": "A new quirk PR maps heating controls, schedule and manual presets, temperature, sensor selection and other settings. The author reports testing the mapped settings in both directions on hardware.",
-        "evidenceIds": [
-          "32d3cbd95ac021ca7ed884b7ec0f26816af3b0642f2645c6a0ed6384cf0f210f",
-          "c0c1e1e92d0a51e08e3aa98b1db82b47e2032150d9a9ff39c8af931698229c90",
-          "item:PR_kwDOCWxUHM8AAAABWhw3vw:bd01521676c8e7f8cc7f100bd388c5fea9caef1ca63b22431b14994b84a92417"
-        ]
-      },
-      "why": {
-        "text": "The proposed initial data query would populate entity values after pairing on a device that otherwise reports those values only when they change.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWhw3vw:bd01521676c8e7f8cc7f100bd388c5fea9caef1ca63b22431b14994b84a92417"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABWhXKmw"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "The frient EMIZB-151 reports separate delivered-energy totals for two tariff tiers.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWhXKmw:5809c246b5d67f3565cafa37417524d2241afbadcd9cc427a1c18eb5a5f0b004"
-        ]
-      },
-      "changed": {
-        "text": "A new PR exposes both totals through ZHA’s native Smart Energy sensors. The author reports validating entity creation and scaled readings against captured diagnostics.",
-        "evidenceIds": [
-          "5fb83172f2cc4c7641253c550892604e9cccb3c45c1af79ba7f8a9d58d7a088d",
-          "6feea98dc020245fa8188d8d104712fccc8ce6200cd1408c979ae9c208a2e8ff",
-          "item:PR_kwDOCWxUHM8AAAABWhXKmw:5809c246b5d67f3565cafa37417524d2241afbadcd9cc427a1c18eb5a5f0b004"
-        ]
-      },
-      "why": {
-        "text": "ZHA would show separate tariff readings using its existing meter scaling and units.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWhXKmw:5809c246b5d67f3565cafa37417524d2241afbadcd9cc427a1c18eb5a5f0b004"
+          "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a"
         ]
       }
     },
@@ -91,293 +35,91 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The SONOFF SS-Z2N soil-sensor quirk is still open. The author reports verifying device matching and measurement reporting on firmware 1.0.4.",
+        "text": "The SONOFF SS-Z2N soil-sensor quirk proposes configurable temperature thresholds alongside its soil measurements.",
         "evidenceIds": [
-          "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c",
-          "4c8bfe58e929e4486ebf2291c8de77a2fdfe35c4e3710c68673399848f2c061d"
+          "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1",
+          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7"
         ]
       },
       "changed": {
-        "text": "The author updated threshold validation so a write can proceed when the other threshold is unset. The latest automated review leaves the choice of whether and how to expose three computed status sensors with maintainers.",
+        "text": "The author questioned whether “comfort temperature” fits a soil sensor. An automated reviewer suggested reusing the existing “Alarm temperature max” and “Alarm temperature min” translations.",
         "evidenceIds": [
-          "40e80cc0c7c5159f7eecef5f7036c698bf9d328fa3cec31eca8095b18b935322",
-          "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a",
-          "f41042d52f21e9c4df467f823177e27daabaf29917205bb6df96936937c6b8a3"
+          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7",
+          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
         ]
       },
       "why": {
-        "text": "The revised validation allows users to set thresholds one at a time. The PR description still lists physical checks for writes, threshold transitions and refresh as pending.",
+        "text": "Those labels would match the proposed Temperature alarm switch and preserve existing translations.",
         "evidenceIds": [
-          "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a",
-          "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c"
+          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
         ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABaf19Dw"
-      ],
-      "audience": "input",
-      "context": {
-        "text": "The Aqara FP300 issue tracks battery readings that stop refreshing about a day after pairing.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABaf19Dw:ca1519ba76c743224b9ef559f780999a10855719d11d6ebd9f80b450693d437f"
-        ]
-      },
-      "changed": {
-        "text": "A commenter says a 48-hour retest saw battery reports stop after a coordinator descriptor request and asks whether a quirk-level reread would be acceptable as a stopgap.",
-        "evidenceIds": [
-          "6f32670bcc1abfe7c9608336eba976bcf678c9ab60b1df6fc9e2dea9c7066cf0"
-        ]
-      },
-      "why": {
-        "text": "The decision would affect users of third-party Silicon Labs coordinators running Bellows while they wait for a coordinator-side fix.",
-        "evidenceIds": [
-          "6f32670bcc1abfe7c9608336eba976bcf678c9ab60b1df6fc9e2dea9c7066cf0"
-        ]
-      },
-      "request": {
-        "text": "A commenter asks a maintainer whether to accept a battery-only reread in the Aqara FP300 quirk as a temporary workaround for Bellows users.",
-        "quote": "please provide input on the open question above",
-        "evidenceId": "6f32670bcc1abfe7c9608336eba976bcf678c9ab60b1df6fc9e2dea9c7066cf0"
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOCWxUHM8AAAABoER-VQ:2405007773495b421d33401c2110848517cd61b33ac0b903767ecb5e0ad561f5": {
-      "itemId": "I_kwDOCWxUHM8AAAABoER-VQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
-      "text": "change_entity_metadata(new_entity_category=EntityType.STANDARD) sets an invalid entity category and the entity is not added\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA v2 quirk can change the category of a default entity with `change_entity_metadata(new_entity_category=...)`, which takes a ZHA `EntityType` (`CONFIG`, `DIAGNOSTIC` or `STANDARD`). `QuirkV2Device._apply_entity_metadata_changes` stores that value as the entity's category unchanged ([zhaquirks/builder/device.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/builder/device.py#L232-L233)). `CONFIG` and `DIAGNOSTIC` happen to work, because their string values match the entity categories. `EntityType.STANDARD`, the one way to turn a config or diagnostic entity into a standard one, becomes the category `standard`, which does not exist.\n\nHome Assistant converts the category with `EntityCategory(meta.entity_category)` ([homeassistant/components/zha/entity.py](https://github.com/home-assistant/core/blob/90965000d71f655ebe5c3338da39760627fd3aac/homeassistant/components/zha/entity.py#L74-L75)), which raises `ValueError` for `standard`. The ZHA integration catches the error per entity and logs `Error while adding entity from entity data` ([homeassistant/components/zha/helpers.py](https://github.com/home-assistant/core/blob/90965000d71f655ebe5c3338da39760627fd3aac/homeassistant/components/zha/helpers.py#L1764-L1777)), so the entity the quirk meant to promote is missing in Home Assistant. Inside ZHA the entity also still counts as categorized, for example where ",
-      "at": "2026-12-13T17:13:30Z",
+    "item:PR_kwDOCWxUHM8AAAABPpPKRA:0efe2b131cdfd47dfc9d251ee3d091935d98759721b963b7f0db530f639cdd57": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPpPKRA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5733",
+      "text": "Add Lidl Melinera HG06467 string lights (_TZE200_s8gkrkxk)\n## Proposed change\n\nAdds a v2 Tuya quirk for the Lidl Melinera HG06467 smart LED string lights (`_TZE200_s8gkrkxk` / `TS0601`). Without a quirk, ZHA offers only on/off and brightness, colour does not work and brightness changes the colour.\n\n- **Colour** via XY, translated to Tuya DP5 (HSB). The xy → hue/saturation conversion is the inverse of Home Assistant's own `color_hs_to_xy` (Wide RGB D65), so the hue picked in HA reaches the string unchanged (an sRGB matrix shifts e.g. orange 30° → 19°).\n- **Brightness** is sent as the active mode's datapoint (DP5 in colour, DP3 in white, kept in effect mode), as in Zigbee2MQTT; the device's own Level Control changes the colour.\n- **Effects**: the 16 built-in effects are offered in the light's own effect list (`Light` subclass via `replaces_entity`). The only extra entity is the effect speed (0–100 %).\n- **White** picked in the colour picker uses the string's white mode.\n- **Soft off**: turning off from HA sets white mode at zero brightness instead of switching the controller off, because its power supply hums audibly when off. Zero brightness in colour mode does not darken the string. Turning on restores colour, white or effect. The physical button still switches fully; its DP1 report keeps the state in sync and resumes.\n- **Robustness**: echoes (0x01 data responses) of datapoints the quirk writes are dropped, and rapid on/off is coalesced with a short pause between datapoints. The MCU drops densely sent commands, and late echoes otherwise mixed up the state.\n\nProtocol as doc",
+      "at": "2026-12-13T19:47:13Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "6d0dd5064e63ecd754651d139f9b7fb995c3323884c1074f58c15029bf7be6a9": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWiZi9A",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
-      "text": "Map a changed entity type to the entity category",
-      "at": "2026-12-13T17:13:29Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "2e1bda7815a6c3eaaa3944d193b7137a30f999791059133c8e743014829f8693": {
-      "itemId": "I_kwDOCWxUHM8AAAABoER-VQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
-      "text": "change_entity_metadata(new_entity_category=EntityType.STANDARD) sets an invalid entity category and the entity is not added",
-      "at": "2026-12-13T17:13:18Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "394778f252a87d8092f46f3f04d775b8f22f430fa20c0df9c6669da7dfb08b6c": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWiZi9A",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/0d30a2d4dcbfa4aa8bcbd5a8042dab7b15f3e3db",
-      "text": "Map a changed entity type to the entity category\n\n`change_entity_metadata(new_entity_category=...)` takes an `EntityType` and\nstored it as the entity category unchanged. `EntityType.STANDARD` then became\nthe category `standard`, which Home Assistant rejects, so the entity was not\nadded. Map the entity type to the category as ZHA's entity base does: a\nstandard entity has no category.",
-      "at": "2026-12-13T17:13:25Z",
+    "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPpPKRA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2cec51a755dca750eba8b563848c90ae1c1dcc54",
+      "text": "Keep a soft-off HG06467 dark when Home Assistant restarts\n\nOn restart HA restores the light's stored off state, then reads the\ncontroller as on (it stays powered during a soft off). This was taken\nfor a physical button press and resumed the light. The button is now\ndetected from the string's own DP1 reports: off followed by on while\nsoft off. A lone power-on report, e.g. after a power cut, does not\nresume either.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_013zx93D3T8ybhhZQumwnYoz",
+      "at": "2026-12-13T19:45:06Z",
       "kind": "commit",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABWiZi9A:35b00112053df7fb765007ccdf68a3d56e628a96eb3d209a3bf94c471ff126b9": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWiZi9A",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
-      "text": "Map a changed entity type to the entity category\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`change_entity_metadata(new_entity_category=...)` takes a ZHA `EntityType`, and `QuirkV2Device._apply_entity_metadata_changes` stored it as the entity's category unchanged. `EntityType.STANDARD` then became the category `standard`, which Home Assistant's `EntityCategory` rejects, so the entity was not added. This maps the entity type to the category the way ZHA's entity base does: a standard entity has no category.\n\n### Changes\n\n- `zhaquirks/builder/device.py`: map `EntityType.CONFIG` / `DIAGNOSTIC` / `STANDARD` to `EntityCategory.CONFIG` / `EntityCategory.DIAGNOSTIC` / no category when a metadata change sets the entity category. Quirks passing `EntityType.CONFIG` keep the same category value. A value that is none of the three is stored as before.\n- `tests/test_quirks_v2_metadata.py`: a test applying each entity type to an entity and checking the resulting category.\n\n### Testing\n\n- The new test fails at 0365b800f36201230e610abf53bb5c6340f48d26 (`STANDARD` leaves the category `standard`, `CONFIG` and `DIAGNOSTIC` leave an `EntityType` instead of an `EntityCategory`) and passes with the fix.\n- Full test suite: 5447 passed, 2 xfailed. pre-commit (codespell, ruff, ruff format, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6000\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
-      "at": "2026-12-13T17:20:25Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABWhw3vw:bd01521676c8e7f8cc7f100bd388c5fea9caef1ca63b22431b14994b84a92417": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhw3vw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5999",
-      "text": "Add Tuya _TZE204_8byfmxdv floor heating thermostat\n## Proposed change\nAdds support for the Tuya floor heating thermostat `_TZE204_8byfmxdv` (TS0601, Tuya product ID 8byfmxdv).\n\nMapped datapoints:\n- DP 1 – on/off → `system_mode` (Heat/Off)\n- DP 2 – schedule/manual → preset mode\n- DP 16 – heating setpoint (0.1 °C)\n- DP 19 / 26 – max / min setpoint limit (0.1 °C)\n- DP 24 – local temperature (0.1 °C)\n- DP 27 – temperature calibration (whole °C, -9..9)\n- DP 36 – running state (0 = heating, 1 = idle)\n- DP 40 – child lock\n- DP 43 – sensor select (internal/external)\n- DP 52 – backlight (off/half/full)\n- DP 101 – hysteresis (0.1 °C, 0.5..5)\n\nDP 48 (schedule) is not mapped. The data query spell is enabled because the device only reports DPs on change. Without it, most entities stay unknown after pairing, and the thermostat also stayed in pairing mode until the read attributes spell was cast.\n\n## Additional information\nThe DP map is based on the reverse-engineered protocol from https://github.com/slacky1965/tuya_thermostat_zrd (model r0B). I tested it on a real device: every mapped DP works in both directions.\n\n## Device diagnostics\n[zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE204_8byfmxdv TS0601-cbf5f22e75026c5ce523a0f8582399ff.json](https://github.com/user-attachments/files/36288647/zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE204_8byfmxdv.TS0601-cbf5f22e75026c5ce523a0f8582399ff.json)\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostic",
-      "at": "2026-12-13T16:51:39Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "32d3cbd95ac021ca7ed884b7ec0f26816af3b0642f2645c6a0ed6384cf0f210f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhw3vw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5999",
-      "text": "Add Tuya _TZE204_8byfmxdv floor heating thermostat",
-      "at": "2026-12-13T16:07:06Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "c0c1e1e92d0a51e08e3aa98b1db82b47e2032150d9a9ff39c8af931698229c90": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhw3vw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/e39d9d7872d2025dee28436fa38c1fd76ce17a76",
-      "text": "Add Tuya _TZE204_8byfmxdv floor heating thermostat\n\nDatapoint map based on the reverse-engineered protocol from\nhttps://github.com/slacky1965/tuya_thermostat_zrd (model r0B).\nTested on a real device: all mapped DPs work in both directions.",
-      "at": "2026-12-13T16:00:16Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABWhXKmw:5809c246b5d67f3565cafa37417524d2241afbadcd9cc427a1c18eb5a5f0b004": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhXKmw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5998",
-      "text": "Expose tiered energy sensors for frient EMIZB-151\n## Proposed change\n<!--\n  Explain your proposed change below.\n-->\n\nExpose tier 1 and tier 2 summation delivered sensors for the frient EMIZB-151.\n\nThis reuses ZHA's native `Tier1SmartEnergySummation` and `Tier2SmartEnergySummation` entities instead of adding generic sensors with hardcoded scaling. The native entities already handle Smart Energy multiplier/divisor scaling, unit handling, device class, state class, and the existing translation keys.\n\n\n## Additional information\n<!--\n  Please include any additional information that is important to this PR.\n  For example, if this PR is a potentially breaking change, mention that here.\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\n-->\n\nFixes #5940\n\nThe reporter confirmed that endpoint 2 exposes `current_tier1_summ_delivered` and `current_tier2_summ_delivered`, with values matching the meter's 1.8.1 and 1.8.2 registers. I validated the change with the attached diagnostics data: the entities are created and report 7489.257 kWh and 2783.880 kWh from the captured raw values.\n\nNo committed entity-existence test was added, following the repository guidance for declarative quirk definitions.\n\n\n## Device diagnostics\n<!--\n  Diagnostics data is used by ZHA unit tests to make sure quirks create the expected\n  entities and we do not have regressions. For all new quirks, we require device\n  diagnostics.\n\n  You can find the diagnostics information by going to the device page, cl",
-      "at": "2026-12-13T15:49:53Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "5fb83172f2cc4c7641253c550892604e9cccb3c45c1af79ba7f8a9d58d7a088d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhXKmw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5998",
-      "text": "Expose tiered energy sensors for frient EMIZB-151",
-      "at": "2026-12-13T15:25:04Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "6feea98dc020245fa8188d8d104712fccc8ce6200cd1408c979ae9c208a2e8ff": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWhXKmw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/625b41a9b0fd29351293de3b96d91562d82fdafb",
-      "text": "Expose tiered energy sensors for frient EMIZB-151",
-      "at": "2026-12-13T15:04:42Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c": {
+    "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1": {
       "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
-      "text": "## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.",
-      "at": "2026-12-13T18:36:20Z",
-      "kind": "body_changed",
-      "excerpted": false
-    },
-    "4c8bfe58e929e4486ebf2291c8de77a2fdfe35c4e3710c68673399848f2c061d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7672528516",
-      "text": "@zigpy-review-bot Thanks for the detailed review. I've now downloaded and inspected the ZHA diagnostics from the physical SONOFF SNZB-SSZ2N device running firmware 1.0.4.\n\nThe diagnostics confirm the following:\n\n- The device identifies itself as `SONOFF / SS-Z2N`, with manufacturer code `0x1286`.\n- Both the standard Relative Humidity cluster (`0x0405`) and the Soil Moisture cluster (`0x0408`) are present.\n- Both clusters report the same measured value (`2360`), while `0x0408` is used as the source for the soil moisture entity.\n- The manufacturer-specific clusters `0xFC11` and `0xFC57` are also present.\n- The quirk is successfully applied to the device.\n- The device reports firmware version `0x00001004`.\n\n[Soil Sensor.json](https://github.com/user-attachments/files/36284154/Soil.Sensor.json)\n\nThis confirms the current cluster handling and the decision to expose the soil moisture measurement through `0x0408` rather than creating a duplicate entity from `0x0405`.\n\nI'll address the actionable code and test suggestions from your review, including the device classes for soil moisture configuration entities, redundant metadata handling, and the unreachable write-response branch.\n\nRegarding the three derived status sensors: these states are calculated locally by the quirk rather than reported by the device. I'd prefer to discuss the proposed `enum8` representation and translation approach with the maintainers before making that design change.\n\nThe diagnostics confirm the `SS-Z2N` model, but do not establish whether other hardware or firmware variants identify themselves as `SNZB-SS",
-      "at": "2026-12-13T12:52:35Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "40e80cc0c7c5159f7eecef5f7036c698bf9d328fa3cec31eca8095b18b935322": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/20c8361d8bd934d766b4ac3c4a58c21ccf123727",
-      "text": "Fix threshold validation with unavailable attributes",
-      "at": "2026-12-13T18:09:02Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#pullrequestreview-6321396814",
-      "text": "**Verdict: nearly ready.** Thanks, 20c8361d8bd934d766b4ac3c4a58c21ccf123727 restores the check at line 351. A threshold write now goes through again when the other threshold of the pair is unset or the device reports it as unsupported. A read that fails still refuses the write. The three test cases now cover every path of `_value_for_write`, so the code findings from my earlier reviews are all addressed. Two things are left: the PR description, and the open maintainer question about the status sensors. Because of that question, this is a comment review.\n\n### Please address\n\n- **PR description:** these corrections from my last review are still needed:\n  - \"The quirk supports both device model identifiers (`SS-Z2N` and `SNZB-SSZ2N`)\": it matches `SS-Z2N` only.\n  - \"Unit tests cover device registration, ... offset handling\": there are no registration or offset tests any more.\n  - \"All 29 unit tests pass\": there are 24 tests now.\n  - \"Some configuration write paths and threshold transitions still require further verification\": please say which ones you have checked on the device, or which are still unchecked.\n\n### Still open\n\n- **Maintainer question:** whether the three computed status sensors (0xF001–0xF003) stay, and if so as enum sensors (thread on line 136).\n- **Optional:** the comfort temperature thresholds could go down to -20 °C as in Zigbee2MQTT, if the device accepts that (thread on line 500).\n- **Nit:** `test_snzb_ssz2n_threshold_validation_reads_missing_value` still doesn't check that `write_attributes_raw` isn't called. Adding `mock_write.assert_not_called()` back w",
-      "at": "2026-12-13T18:16:26Z",
-      "kind": "review",
-      "excerpted": true
-    },
-    "f41042d52f21e9c4df467f823177e27daabaf29917205bb6df96936937c6b8a3": {
-      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#pullrequestreview-6321495377",
-      "text": "**Verdict: ready from my side; only the maintainer question is left.** Thanks: the PR description now matches the code (SS-Z2N only, 24 tests, and it lists what was checked on the device and what wasn't), and bcadb29015874bec409d5292fb7b265e8e90c83b adds the `mock_write.assert_not_called()` check. Nothing from my reviews is left for you to change. This is a comment review because the status-sensor question below is a maintainer call.\n\n### Still open\n\n- **Maintainer question:** whether the three computed status sensors (0xF001–0xF003) stay, and if so as enum sensors (thread on line 136).\n- **Optional:** the comfort temperature thresholds could go down to -20 °C as in Zigbee2MQTT, if the device accepts that (thread on line 500).\n\n<details><summary>Verified (3 checks)</summary>\n\n- At bcadb29015874bec409d5292fb7b265e8e90c83b the PR's 24 tests pass, with 100% coverage of `zhaquirks/sonoff/snzb_ssz2n.py`. The full suite passes locally (5468 passed, 2 xfailed), and CI is green on Python 3.12 and 3.13.\n- The change since 20c8361d8bd934d766b4ac3c4a58c21ccf123727 is the two-line test assertion only; the quirk code is unchanged.\n- The description's claims match the code: the quirk matches `SS-Z2N` only, there are 24 tests, and no registration or offset tests are claimed any more.\n\n</details>\n\nReview state: COMMENTED",
-      "at": "2026-12-13T18:36:13Z",
-      "kind": "review",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABaf19Dw:ca1519ba76c743224b9ef559f780999a10855719d11d6ebd9f80b450693d437f": {
-      "itemId": "I_kwDOCWxUHM8AAAABaf19Dw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587",
-      "text": "Aqara FP300: battery stops updating about 24 h after pairing (node descriptor without 0x115F)\n### Problem\nThe Aqara FP300 quirk added in zigpy/zha-device-handlers#5530 reads the Aqara struct (0xFCC0 / 0x00F7) once, in `apply_custom_configuration()` at pairing and on Reconfigure. Standard battery reports on the Power Configuration cluster are ignored on purpose, because they contradict the struct values.\n\nFirmware 0.0.0_6542 (OTA version 0x0000412a, the version in the FP300 diagnostics and in the zigpy/zha snapshot) pushes the struct by itself only until about 24 h after pairing, when the coordinator answers the device's repeat Node_Desc_req without the Lumi manufacturer code (see Context; Koenkk/zigbee2mqtt#32153 reported it as not pushing at all). From then on the read at Reconfigure is the only battery update: the value stays where it was, so a low battery is never reported, and if that single read fails (for example because the device was asleep) nothing updates it until the next Reconfigure.\n\n### Expected\nThe battery percentage and voltage follow the device over time on current firmware.\n\n### Context\nZigbee2MQTT handles this in `fp300BatteryPoll()` (`src/lib/lumi.ts`): it re-reads 0x00F7 once the last struct is older than 4 hours and queues the read until the device next wakes.\n\nRoot cause, from the discussion below and confirmed on one unit by a reset-and-pair log: the FP300 sends a Node_Desc_req to the coordinator again about 24 h after joining, and if the response doesn't carry the Lumi manufacturer code 0x115F, it stops sending everything except attributes with conf",
-      "at": "2026-12-13T18:04:43Z",
+      "text": "Add SONOFF SNZB-SSZ2N quirk\n## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+      "at": "2026-12-13T20:45:01Z",
       "kind": "snapshot",
-      "excerpted": true
+      "excerpted": false
     },
-    "6f32670bcc1abfe7c9608336eba976bcf678c9ab60b1df6fc9e2dea9c7066cf0": {
-      "itemId": "I_kwDOCWxUHM8AAAABaf19Dw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587#issuecomment-7677438979",
-      "text": "@puddly, please provide input on the open question above, since the root cause now looks settled (the 48 h retest shows the struct pushed for 24 h, then stopping right after the Node_Desc_req).\n\nFor bellows users on Silicon Labs sticks that won't get Nabu Casa's firmware, would a battery-only `0x00F7` re-read in the quirk be accepted as a stopgap until a coordinator-side fix exists? nokside's refinements (a 2 h interval for both the threshold and the retry, triggered from `0xFCC0` presence/PIR reports) for example.\n\nIf the answer is no and this stays a coordinator-only fix, that's useful to know too, so people on third-party sticks know what to expect.\n",
-      "at": "2026-12-13T18:04:43Z",
+    "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7679979903",
+      "text": "@zigpy-review-bot I'd like to raise one additional point regarding the naming of the two temperature threshold entities.\n\nIn the original SONOFF quirk, the attributes are named `temperature_threshold_high` (0x0003) and `temperature_threshold_low` (0x0004). I initially used corresponding entity names:\n\n- Temperature threshold high\n- Temperature threshold low\n\nHowever, following the review feedback, I reused the existing translation keys `comfort_temperature_max` and `comfort_temperature_min`, which meant aligning the fallback names with the existing translations:\n\n- Comfort temperature max\n- Comfort temperature min\n\nI did this only for translation consistency and reuse, not because I believe \"comfort temperature\" is necessarily the most appropriate description for a soil temperature sensor. Unlike a room thermostat, this device monitors soil temperature. In this context, \"Temperature threshold high/low\" seems more neutral and accurately describes the function of these settings. There have been no functional issues with either naming approach during testing.\n\nMy question is: from the ZHA maintainers' perspective, should I prioritize reusing existing translation keys, even when their wording is not particularly appropriate for the device, or would device-specific translation keys and more context-appropriate fallback names be preferable here?\n\nTo be clear, this concerns naming and translations only. Both configurable threshold entities should remain available.",
+      "at": "2026-12-13T20:41:14Z",
       "kind": "comment",
       "excerpted": false
+    },
+    "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7680038126",
+      "text": "Good point, and you're right: \"Comfort temperature\" doesn't fit a soil sensor. That suggestion was mine, and it goes against my own rule from the table (a reused key must mean the same thing on this device), the same reason I advised against `comfort_humidity_min` / `comfort_humidity_max` for the soil moisture thresholds.\n\nYou don't have to choose between reusing a key and a fitting name here. Home Assistant's ZHA translations already have `alarm_temperature_max` (\"Alarm temperature max\") and `alarm_temperature_min` (\"Alarm temperature min\") for number entities. The Tuya temperature sensors in `zhaquirks/tuya/tuya_sensor.py` and the Tuya siren in `zhaquirks/tuya/tuya_siren.py` use them for the same thing: a high and a low threshold that go with a \"Temperature alarm\" entity. Your quirk already names the 0x202A switch \"Temperature alarm\" (`temperature_alarm`), so the three would read as one set:\n\n```python\ntranslation_key=\"alarm_temperature_max\",\nfallback_name=\"Alarm temperature max\",\n...\ntranslation_key=\"alarm_temperature_min\",\nfallback_name=\"Alarm temperature min\",\n```\n\nThis is optional, and it keeps the PR ready. Only `translation_key` and `fallback_name` change; the unique IDs come from `attribute_name`, so nothing breaks, and the fallback names above match the existing ones, so `test_translation_key_and_fallback_name_match` keeps passing.\n\nOn the general question: the repo prefers reusing an existing key when it describes the entity correctly, because the entity then gets that key's existing translations in other languages. A new key gets only its English name when ZHA i",
+      "at": "2026-12-13T20:45:01Z",
+      "kind": "comment",
+      "excerpted": true
     }
   },
   "items": {
-    "PR_kwDOCWxUHM8AAAABWiZi9A": {
-      "id": "PR_kwDOCWxUHM8AAAABWiZi9A",
+    "PR_kwDOCWxUHM8AAAABPpPKRA": {
+      "id": "PR_kwDOCWxUHM8AAAABPpPKRA",
       "repo": "zigpy/zha-device-handlers",
-      "number": 6001,
+      "number": 5733,
       "type": "pr",
-      "title": "Map a changed entity type to the entity category",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
+      "title": "Add Lidl Melinera HG06467 string lights (_TZE200_s8gkrkxk)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5733",
       "status": "open",
-      "createdAt": "2026-12-13T17:13:29Z",
-      "updatedAt": "2026-12-13T17:20:25Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/6000"
-      ],
-      "head": "0d30a2d4dcbfa4aa8bcbd5a8042dab7b15f3e3db",
-      "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABoER-VQ": {
-      "id": "I_kwDOCWxUHM8AAAABoER-VQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6000,
-      "type": "issue",
-      "title": "change_entity_metadata(new_entity_category=EntityType.STANDARD) sets an invalid entity category and the entity is not added",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
-      "status": "open",
-      "createdAt": "2026-12-13T17:13:18Z",
-      "updatedAt": "2026-12-13T17:13:30Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha/issues/483"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABWhw3vw": {
-      "id": "PR_kwDOCWxUHM8AAAABWhw3vw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5999,
-      "type": "pr",
-      "title": "Add Tuya _TZE204_8byfmxdv floor heating thermostat",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5999",
-      "status": "open",
-      "createdAt": "2026-12-13T16:07:06Z",
-      "updatedAt": "2026-12-13T16:51:39Z",
+      "createdAt": "2026-11-16T20:47:57Z",
+      "updatedAt": "2026-12-13T19:47:13Z",
       "labels": [
         "Tuya",
         "bot: 2.0 migration done",
-        "bot: ready",
+        "bot: nearly ready",
+        "bot: needs maintainer",
         "new quirk"
       ],
-      "author": "Astamoth",
+      "author": "tonihoohoo",
       "bot": false,
       "links": [],
-      "head": "e39d9d7872d2025dee28436fa38c1fd76ce17a76",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABWhXKmw": {
-      "id": "PR_kwDOCWxUHM8AAAABWhXKmw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5998,
-      "type": "pr",
-      "title": "Expose tiered energy sensors for frient EMIZB-151",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5998",
-      "status": "open",
-      "createdAt": "2026-12-13T15:25:04Z",
-      "updatedAt": "2026-12-13T15:49:53Z",
-      "labels": [
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bot: small PR",
-        "enhancement"
-      ],
-      "author": "surajvelip",
-      "bot": false,
-      "links": [],
-      "head": "625b41a9b0fd29351293de3b96d91562d82fdafb",
+      "head": "2cec51a755dca750eba8b563848c90ae1c1dcc54",
       "draft": false
     },
     "PR_kwDOCWxUHM8AAAABWfMZVw": {
@@ -389,7 +131,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
       "status": "open",
       "createdAt": "2026-12-13T11:25:40Z",
-      "updatedAt": "2026-12-13T18:36:20Z",
+      "updatedAt": "2026-12-13T20:45:01Z",
       "labels": [
         "bot-watch: review",
         "bot: 2.0 migration done",
@@ -402,34 +144,6 @@
       "links": [],
       "head": "bcadb29015874bec409d5292fb7b265e8e90c83b",
       "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABaf19Dw": {
-      "id": "I_kwDOCWxUHM8AAAABaf19Dw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5587,
-      "type": "issue",
-      "title": "Aqara FP300: battery stops updating about 24 h after pairing (node descriptor without 0x115F)",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587",
-      "status": "open",
-      "createdAt": "2026-10-28T05:27:28Z",
-      "updatedAt": "2026-12-13T18:04:43Z",
-      "labels": [
-        "Aqara",
-        "bot: likely invalid",
-        "bot: needs maintainer",
-        "firmware bug"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/5587",
-        "https://github.com/zigpy/zha-device-handlers/issues/5530",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/32153",
-        "https://github.com/zigpy/zha-device-handlers/issues/4504",
-        "https://github.com/zigpy/zha-device-handlers/issues/5589",
-        "https://github.com/zigpy/zha-device-handlers/issues/5697",
-        "https://github.com/zigpy/zha-device-handlers/issues/5116"
-      ]
     }
   }
 }

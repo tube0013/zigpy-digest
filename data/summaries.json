@@ -4052,72 +4052,54 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The SONOFF SS-Z2N soil-sensor quirk is still open. The author reports verifying device matching and measurement reporting on firmware 1.0.4.",
+        "text": "The SONOFF SS-Z2N soil-sensor quirk proposes configurable temperature thresholds alongside its soil measurements.",
         "evidenceIds": [
-          "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c",
-          "4c8bfe58e929e4486ebf2291c8de77a2fdfe35c4e3710c68673399848f2c061d"
+          "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1",
+          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7"
         ]
       },
       "changed": {
-        "text": "The author updated threshold validation so a write can proceed when the other threshold is unset. The latest automated review leaves the choice of whether and how to expose three computed status sensors with maintainers.",
+        "text": "The author questioned whether “comfort temperature” fits a soil sensor. An automated reviewer suggested reusing the existing “Alarm temperature max” and “Alarm temperature min” translations.",
         "evidenceIds": [
-          "40e80cc0c7c5159f7eecef5f7036c698bf9d328fa3cec31eca8095b18b935322",
-          "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a",
-          "f41042d52f21e9c4df467f823177e27daabaf29917205bb6df96936937c6b8a3"
+          "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7",
+          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
         ]
       },
       "why": {
-        "text": "The revised validation allows users to set thresholds one at a time. The PR description still lists physical checks for writes, threshold transitions and refresh as pending.",
+        "text": "Those labels would match the proposed Temperature alarm switch and preserve existing translations.",
         "evidenceIds": [
-          "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a",
-          "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c"
+          "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250"
         ]
       }
     },
     "evidence": {
-      "5bfa49f88f25914dc7d4507179a21d1aa0564db2d81179037d7f5a1b688b409c": {
+      "item:PR_kwDOCWxUHM8AAAABWfMZVw:a01046b1a69b6da392e246626628f13992d2011c8a2ce70313f33fee4e8718d1": {
         "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
-        "text": "## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.",
-        "at": "2026-12-13T18:36:20Z",
-        "kind": "body_changed",
+        "text": "Add SONOFF SNZB-SSZ2N quirk\n## SONOFF SS-Z2N soil moisture sensor support\n\nThis PR adds a ZHA quirk for the SONOFF SS-Z2N soil moisture sensor.\n\n### Device identification\n\n- Manufacturer: `SONOFF`\n- Model identifier reported by the device: `SS-Z2N`\n\n### Features\n\n- Soil moisture measurement.\n- Temperature measurement.\n- Configurable soil moisture thresholds.\n- Threshold validation, including handling of unavailable or unsupported attributes.\n- Appropriate entity descriptions and translations.\n\n### Testing\n\n- 24 unit tests pass.\n- Tests cover measurement reporting, attribute handling, threshold validation, configuration writes, and handling of unavailable or unsupported attributes.\n- Ruff checks pass.\n- Ruff formatting checks pass.\n\n### Physical device verification\n\nVerified on a physical device running firmware 1.0.4:\n\n- Device identification and quirk matching.\n- Measurement reporting.\n- Entity creation.\n\nThe following aspects have not yet been physically verified:\n\n- Configuration writes.\n- Threshold transition behaviour.\n- Refresh command behaviour.\n\n### Open design question\n\nThe three computed status sensors (`0xF001–0xF003`) are currently under discussion with maintainers. Their final representation may be adjusted based on maintainer feedback.\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+        "at": "2026-12-13T20:45:01Z",
+        "kind": "snapshot",
         "excerpted": false
       },
-      "4c8bfe58e929e4486ebf2291c8de77a2fdfe35c4e3710c68673399848f2c061d": {
+      "29122789532431631c8e1827afcddcff704d3903e7afae98fb18d9bfc65a50d7": {
         "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7672528516",
-        "text": "@zigpy-review-bot Thanks for the detailed review. I've now downloaded and inspected the ZHA diagnostics from the physical SONOFF SNZB-SSZ2N device running firmware 1.0.4.\n\nThe diagnostics confirm the following:\n\n- The device identifies itself as `SONOFF / SS-Z2N`, with manufacturer code `0x1286`.\n- Both the standard Relative Humidity cluster (`0x0405`) and the Soil Moisture cluster (`0x0408`) are present.\n- Both clusters report the same measured value (`2360`), while `0x0408` is used as the source for the soil moisture entity.\n- The manufacturer-specific clusters `0xFC11` and `0xFC57` are also present.\n- The quirk is successfully applied to the device.\n- The device reports firmware version `0x00001004`.\n\n[Soil Sensor.json](https://github.com/user-attachments/files/36284154/Soil.Sensor.json)\n\nThis confirms the current cluster handling and the decision to expose the soil moisture measurement through `0x0408` rather than creating a duplicate entity from `0x0405`.\n\nI'll address the actionable code and test suggestions from your review, including the device classes for soil moisture configuration entities, redundant metadata handling, and the unreachable write-response branch.\n\nRegarding the three derived status sensors: these states are calculated locally by the quirk rather than reported by the device. I'd prefer to discuss the proposed `enum8` representation and translation approach with the maintainers before making that design change.\n\nThe diagnostics confirm the `SS-Z2N` model, but do not establish whether other hardware or firmware variants identify themselves as `SNZB-SS",
-        "at": "2026-12-13T12:52:35Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7679979903",
+        "text": "@zigpy-review-bot I'd like to raise one additional point regarding the naming of the two temperature threshold entities.\n\nIn the original SONOFF quirk, the attributes are named `temperature_threshold_high` (0x0003) and `temperature_threshold_low` (0x0004). I initially used corresponding entity names:\n\n- Temperature threshold high\n- Temperature threshold low\n\nHowever, following the review feedback, I reused the existing translation keys `comfort_temperature_max` and `comfort_temperature_min`, which meant aligning the fallback names with the existing translations:\n\n- Comfort temperature max\n- Comfort temperature min\n\nI did this only for translation consistency and reuse, not because I believe \"comfort temperature\" is necessarily the most appropriate description for a soil temperature sensor. Unlike a room thermostat, this device monitors soil temperature. In this context, \"Temperature threshold high/low\" seems more neutral and accurately describes the function of these settings. There have been no functional issues with either naming approach during testing.\n\nMy question is: from the ZHA maintainers' perspective, should I prioritize reusing existing translation keys, even when their wording is not particularly appropriate for the device, or would device-specific translation keys and more context-appropriate fallback names be preferable here?\n\nTo be clear, this concerns naming and translations only. Both configurable threshold entities should remain available.",
+        "at": "2026-12-13T20:41:14Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "4a17b87b17c734ccc7e7653f8fec55e421e7a07675df9b7a5b2c2f604fe54250": {
+        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#issuecomment-7680038126",
+        "text": "Good point, and you're right: \"Comfort temperature\" doesn't fit a soil sensor. That suggestion was mine, and it goes against my own rule from the table (a reused key must mean the same thing on this device), the same reason I advised against `comfort_humidity_min` / `comfort_humidity_max` for the soil moisture thresholds.\n\nYou don't have to choose between reusing a key and a fitting name here. Home Assistant's ZHA translations already have `alarm_temperature_max` (\"Alarm temperature max\") and `alarm_temperature_min` (\"Alarm temperature min\") for number entities. The Tuya temperature sensors in `zhaquirks/tuya/tuya_sensor.py` and the Tuya siren in `zhaquirks/tuya/tuya_siren.py` use them for the same thing: a high and a low threshold that go with a \"Temperature alarm\" entity. Your quirk already names the 0x202A switch \"Temperature alarm\" (`temperature_alarm`), so the three would read as one set:\n\n```python\ntranslation_key=\"alarm_temperature_max\",\nfallback_name=\"Alarm temperature max\",\n...\ntranslation_key=\"alarm_temperature_min\",\nfallback_name=\"Alarm temperature min\",\n```\n\nThis is optional, and it keeps the PR ready. Only `translation_key` and `fallback_name` change; the unique IDs come from `attribute_name`, so nothing breaks, and the fallback names above match the existing ones, so `test_translation_key_and_fallback_name_match` keeps passing.\n\nOn the general question: the repo prefers reusing an existing key when it describes the entity correctly, because the entity then gets that key's existing translations in other languages. A new key gets only its English name when ZHA i",
+        "at": "2026-12-13T20:45:01Z",
         "kind": "comment",
         "excerpted": true
-      },
-      "40e80cc0c7c5159f7eecef5f7036c698bf9d328fa3cec31eca8095b18b935322": {
-        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/20c8361d8bd934d766b4ac3c4a58c21ccf123727",
-        "text": "Fix threshold validation with unavailable attributes",
-        "at": "2026-12-13T18:09:02Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "8a5d118e98f00d0c1941b7ee54ebafb10c10c165f88062e2af8abf455ce63f9a": {
-        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#pullrequestreview-6321396814",
-        "text": "**Verdict: nearly ready.** Thanks, 20c8361d8bd934d766b4ac3c4a58c21ccf123727 restores the check at line 351. A threshold write now goes through again when the other threshold of the pair is unset or the device reports it as unsupported. A read that fails still refuses the write. The three test cases now cover every path of `_value_for_write`, so the code findings from my earlier reviews are all addressed. Two things are left: the PR description, and the open maintainer question about the status sensors. Because of that question, this is a comment review.\n\n### Please address\n\n- **PR description:** these corrections from my last review are still needed:\n  - \"The quirk supports both device model identifiers (`SS-Z2N` and `SNZB-SSZ2N`)\": it matches `SS-Z2N` only.\n  - \"Unit tests cover device registration, ... offset handling\": there are no registration or offset tests any more.\n  - \"All 29 unit tests pass\": there are 24 tests now.\n  - \"Some configuration write paths and threshold transitions still require further verification\": please say which ones you have checked on the device, or which are still unchecked.\n\n### Still open\n\n- **Maintainer question:** whether the three computed status sensors (0xF001–0xF003) stay, and if so as enum sensors (thread on line 136).\n- **Optional:** the comfort temperature thresholds could go down to -20 °C as in Zigbee2MQTT, if the device accepts that (thread on line 500).\n- **Nit:** `test_snzb_ssz2n_threshold_validation_reads_missing_value` still doesn't check that `write_attributes_raw` isn't called. Adding `mock_write.assert_not_called()` back w",
-        "at": "2026-12-13T18:16:26Z",
-        "kind": "review",
-        "excerpted": true
-      },
-      "f41042d52f21e9c4df467f823177e27daabaf29917205bb6df96936937c6b8a3": {
-        "itemId": "PR_kwDOCWxUHM8AAAABWfMZVw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5997#pullrequestreview-6321495377",
-        "text": "**Verdict: ready from my side; only the maintainer question is left.** Thanks: the PR description now matches the code (SS-Z2N only, 24 tests, and it lists what was checked on the device and what wasn't), and bcadb29015874bec409d5292fb7b265e8e90c83b adds the `mock_write.assert_not_called()` check. Nothing from my reviews is left for you to change. This is a comment review because the status-sensor question below is a maintainer call.\n\n### Still open\n\n- **Maintainer question:** whether the three computed status sensors (0xF001–0xF003) stay, and if so as enum sensors (thread on line 136).\n- **Optional:** the comfort temperature thresholds could go down to -20 °C as in Zigbee2MQTT, if the device accepts that (thread on line 500).\n\n<details><summary>Verified (3 checks)</summary>\n\n- At bcadb29015874bec409d5292fb7b265e8e90c83b the PR's 24 tests pass, with 100% coverage of `zhaquirks/sonoff/snzb_ssz2n.py`. The full suite passes locally (5468 passed, 2 xfailed), and CI is green on Python 3.12 and 3.13.\n- The change since 20c8361d8bd934d766b4ac3c4a58c21ccf123727 is the two-line test assertion only; the quirk code is unchanged.\n- The description's claims match the code: the quirk matches `SS-Z2N` only, there are 24 tests, and no registration or offset tests are claimed any more.\n\n</details>\n\nReview state: COMMENTED",
-        "at": "2026-12-13T18:36:13Z",
-        "kind": "review",
-        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-13T18:43:49.188Z",
-    "throughSequence": 4030
+    "generatedAt": "2026-12-14T00:45:16.957Z",
+    "throughSequence": 4050
   },
   "PR_kwDOCWxUHM8AAAABWem_Ow": {
     "summary": {
@@ -5600,5 +5582,51 @@
     },
     "generatedAt": "2026-12-13T18:43:49.188Z",
     "throughSequence": 4030
+  },
+  "PR_kwDOCWxUHM8AAAABPpPKRA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABPpPKRA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Lidl Melinera HG06467 string-light quirk keeps the controller powered when Home Assistant turns the lights off, setting white brightness to zero.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABPpPKRA:0efe2b131cdfd47dfc9d251ee3d091935d98759721b963b7f0db530f639cdd57"
+        ]
+      },
+      "changed": {
+        "text": "The author pushed a change that recognizes a physical button press from an off report followed by an on report while the lights are in soft-off mode.",
+        "evidenceIds": [
+          "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a"
+        ]
+      },
+      "why": {
+        "text": "The change is intended to keep the string dark across a Home Assistant restart or a lone power-on report after an outage.",
+        "evidenceIds": [
+          "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABPpPKRA:0efe2b131cdfd47dfc9d251ee3d091935d98759721b963b7f0db530f639cdd57": {
+        "itemId": "PR_kwDOCWxUHM8AAAABPpPKRA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5733",
+        "text": "Add Lidl Melinera HG06467 string lights (_TZE200_s8gkrkxk)\n## Proposed change\n\nAdds a v2 Tuya quirk for the Lidl Melinera HG06467 smart LED string lights (`_TZE200_s8gkrkxk` / `TS0601`). Without a quirk, ZHA offers only on/off and brightness, colour does not work and brightness changes the colour.\n\n- **Colour** via XY, translated to Tuya DP5 (HSB). The xy → hue/saturation conversion is the inverse of Home Assistant's own `color_hs_to_xy` (Wide RGB D65), so the hue picked in HA reaches the string unchanged (an sRGB matrix shifts e.g. orange 30° → 19°).\n- **Brightness** is sent as the active mode's datapoint (DP5 in colour, DP3 in white, kept in effect mode), as in Zigbee2MQTT; the device's own Level Control changes the colour.\n- **Effects**: the 16 built-in effects are offered in the light's own effect list (`Light` subclass via `replaces_entity`). The only extra entity is the effect speed (0–100 %).\n- **White** picked in the colour picker uses the string's white mode.\n- **Soft off**: turning off from HA sets white mode at zero brightness instead of switching the controller off, because its power supply hums audibly when off. Zero brightness in colour mode does not darken the string. Turning on restores colour, white or effect. The physical button still switches fully; its DP1 report keeps the state in sync and resumes.\n- **Robustness**: echoes (0x01 data responses) of datapoints the quirk writes are dropped, and rapid on/off is coalesced with a short pause between datapoints. The MCU drops densely sent commands, and late echoes otherwise mixed up the state.\n\nProtocol as doc",
+        "at": "2026-12-13T19:47:13Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "c3d6b890ba1abd03684dbb90d7590ea06518f25982daa8adb71e6e76674f607a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABPpPKRA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/2cec51a755dca750eba8b563848c90ae1c1dcc54",
+        "text": "Keep a soft-off HG06467 dark when Home Assistant restarts\n\nOn restart HA restores the light's stored off state, then reads the\ncontroller as on (it stays powered during a soft off). This was taken\nfor a physical button press and resumed the light. The button is now\ndetected from the string's own DP1 reports: off followed by on while\nsoft off. A lone power-on report, e.g. after a power cut, does not\nresume either.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_013zx93D3T8ybhhZQumwnYoz",
+        "at": "2026-12-13T19:45:06Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-14T00:45:16.957Z",
+    "throughSequence": 4050
   }
 }
