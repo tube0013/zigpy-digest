@@ -1,0 +1,878 @@
+{
+  "id": "2026-12-15T06-47-51-762Z",
+  "generatedAt": "2026-12-15T06:47:51.753Z",
+  "bundleHash": "dab36c27a16b45f0f2f1f1a04d2b9125b5ac9a2de37951c44ce512e3f403aa90",
+  "throughSequence": 4557,
+  "overview": "New Bellows pull requests address dropped fragmented messages and a radio startup error. Linked reports and fixes also cover stale joins in zigpy-znp, stalled requests in zigpy-deconz, and ZHA quirks that can show an unknown battery reading as 255%.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABW8a75A",
+        "I_kwDOBLhC9c8AAAABojPIRg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows report says fragmented Zigbee APS messages can be dropped on EZSP v14 and later because reassembly reads the older callback layout.",
+        "evidenceIds": [
+          "b47ffaa702e43c3142a6b57c5c4fd4a74dd3dd9b6e51df2cf23349f27ab10729"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes reading the sender and payload from the version-appropriate fields.",
+        "evidenceIds": [
+          "4448c6b7265176b1603bf83dbd005170b7d3c46cdc26c3e1bd33e6d1993de821",
+          "4dd6881df3551f3d2e1764193bc364dde39c9080379f15a42e329f5b1b1ab27b",
+          "b47ffaa702e43c3142a6b57c5c4fd4a74dd3dd9b6e51df2cf23349f27ab10729"
+        ]
+      },
+      "why": {
+        "text": "The change targets a receive-path failure on newer Silicon Labs firmware.",
+        "evidenceIds": [
+          "b47ffaa702e43c3142a6b57c5c4fd4a74dd3dd9b6e51df2cf23349f27ab10729"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABW8bK_w",
+        "I_kwDOBLhC9c8AAAABojPaLg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows report identifies a radio startup error when an EZSP configuration option with no default is explicitly disabled.",
+        "evidenceIds": [
+          "14031086c120bae7480e65e6bb422b2cc17c4b5563b52f65aa2982803a17dfdc"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes skipping that option when there is no default to remove.",
+        "evidenceIds": [
+          "f24cb3934b6aaaf17ad2165bfc19027b8c7037b379f040e1171234ae8f6f3327",
+          "81160d28b43761ba1ce003f6407db02af2b44238c1ee43b0c8026e68d64a90dc",
+          "14031086c120bae7480e65e6bb422b2cc17c4b5563b52f65aa2982803a17dfdc"
+        ]
+      },
+      "why": {
+        "text": "That would let the radio start with the option left unset.",
+        "evidenceIds": [
+          "14031086c120bae7480e65e6bb422b2cc17c4b5563b52f65aa2982803a17dfdc"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDODojvD88AAAABW9HX0A",
+        "I_kwDODojvD88AAAABokEMsg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp report describes delayed joins that can still run after a device has left or the adapter has disconnected.",
+        "evidenceIds": [
+          "225042b05132454bffa404913d600310049d5a1ef2d494fbd461b5d2533a2c96"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes canceling the affected join timer on leave and clearing all pending join timers on disconnect.",
+        "evidenceIds": [
+          "fb66e6cab08efaeb9af79ffb3703a0067631ae53fc67b5938eaf2e808993f2ac",
+          "c313d9f66eccec5b536323cb005fa1723e3572f263d121fe6760cd64f50ab366",
+          "item:PR_kwDODojvD88AAAABW9HX0A:3447873373cf13c526d4effeb5d8423ae244bb78e75ad2993991aec67e6afb6c"
+        ]
+      },
+      "why": {
+        "text": "The change would prevent an interview from starting for a departed device or after shutdown.",
+        "evidenceIds": [
+          "225042b05132454bffa404913d600310049d5a1ef2d494fbd461b5d2533a2c96"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCZha388AAAABW-Xxuw",
+        "I_kwDOCZha388AAAABoll3Pw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-deconz report says outgoing requests waiting for a free transmit slot can hang if the adapter disconnects.",
+        "evidenceIds": [
+          "2458f4a931cbb486c329f2debe6c8a19ffca3c81378481f0ff4290ca5b08032b"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes waking blocked requests during disconnect, including when serial shutdown fails or is canceled.",
+        "evidenceIds": [
+          "32848e02ca951cf5c33da883f61340549e0afee8412862a572a2471decbe4195",
+          "d52fd8b7530d0e94c92aa7e4b5e7bb9d9641f4623fb094f7b533339498dbe8ee",
+          "2458f4a931cbb486c329f2debe6c8a19ffca3c81378481f0ff4290ca5b08032b",
+          "572411888a78cf9eb0ab5e8be9ed57c803c920f0e3f1a277eb47f1f0a4cd7e5b"
+        ]
+      },
+      "why": {
+        "text": "Waiting callers would receive an error when the connection closes.",
+        "evidenceIds": [
+          "2458f4a931cbb486c329f2debe6c8a19ffca3c81378481f0ff4290ca5b08032b",
+          "572411888a78cf9eb0ab5e8be9ed57c803c920f0e3f1a277eb47f1f0a4cd7e5b"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABW8CJww",
+        "I_kwDOCWxUHM8AAAABoixbDQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says a shared ZHA battery quirk can turn the Zigbee value for an unknown battery reading into a displayed 255%.",
+        "evidenceIds": [
+          "2c720027c6d48cdfcdc6748412d6fe78ea8824c6ff57892f72392470cdede92e"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes preserving the unknown marker and allowing the cached attribute to be cleared.",
+        "evidenceIds": [
+          "c6281f54b78ece12b11baf9ddbf6fdfc16fb4c58c47d522666cb94f7d182cbea",
+          "0496504c5059be88753733c0aecfbdb645128767f58d1c25fa26d254630754af",
+          "2c720027c6d48cdfcdc6748412d6fe78ea8824c6ff57892f72392470cdede92e"
+        ]
+      },
+      "why": {
+        "text": "Quirks that use the shared cluster could continue scaling valid percentages while preserving unknown state.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABW8CJww:817c67c48919e75f3ac9a4d10b76a3b764962de95917fd0ce33359d7b62391c2",
+          "2c720027c6d48cdfcdc6748412d6fe78ea8824c6ff57892f72392470cdede92e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABQk0EDw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This pull request adds a ZHA quirk for the SONOFF MINI-ZBDIM dimmer.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABQk0EDw:aa9ab8e1e16866d630d16b0e930ec427dc3f4722e19822ecd772ac0f5f84aaf6"
+        ]
+      },
+      "changed": {
+        "text": "A new commit adds a turbo-mode setting.",
+        "evidenceIds": [
+          "c3b55190947f8cae2b431f74e9982332ec3010c13f2eb8070d4d94d6086ca5cd"
+        ]
+      },
+      "why": {
+        "text": "Turbo mode expands the dimmer controls exposed by the proposed quirk.",
+        "evidenceIds": [
+          "c3b55190947f8cae2b431f74e9982332ec3010c13f2eb8070d4d94d6086ca5cd"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS011F DIN-rail quirk proposes exposing device protection settings in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b"
+        ]
+      },
+      "changed": {
+        "text": "New commits reject writes when other settings in the same group have changed and revise voltage threshold bounds based on testing of one hardware variant.",
+        "evidenceIds": [
+          "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
+          "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+        ]
+      },
+      "why": {
+        "text": "The write check protects settings that share a record. The updated bounds reflect the values reported from the tested variant.",
+        "evidenceIds": [
+          "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
+          "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTuPvew"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF ZBM5 quirk proposes per-gang fast-click settings and additional press triggers.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:c52f6a2451143684664c84c1275f1adf83cb4f42401c35312a854137c2f78c6e"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer said they would accept the existing per-bit approach or masked switches once the supporting pull request lands, and left the choice with the maintainer.",
+        "evidenceIds": [
+          "48142109aa69ca293684aba5c807f9278c597d8f6235ebf4adf54a162e71e9f7"
+        ]
+      },
+      "why": {
+        "text": "The remaining decision affects how the firmware’s per-gang settings are represented in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTuPvew:c52f6a2451143684664c84c1275f1adf83cb4f42401c35312a854137c2f78c6e",
+          "48142109aa69ca293684aba5c807f9278c597d8f6235ebf4adf54a162e71e9f7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABaf2NJA"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The Aqara FP300 follow-up tracks behavior and features beyond the built-in quirk.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABaf2NJA:22732cfccc1c4ed557f3dc2a6cdc24853f0d0edab0b88a4e2b1cc0bfbead8184"
+        ]
+      },
+      "changed": {
+        "text": "The issue now records a report of presence and PIR events on firmware 0.0.0_6643 with a coordinator retaining the Lumi manufacturer code, even though the firmware still rejected reporting configuration.",
+        "evidenceIds": [
+          "740ae5c18d681143e9d06a9e7b9a86da65f54a2f104c3d2df0a8710350edec35"
+        ]
+      },
+      "why": {
+        "text": "Unedited diagnostics would provide a ZHA snapshot and show which battery source the built-in quirk receives.",
+        "evidenceIds": [
+          "740ae5c18d681143e9d06a9e7b9a86da65f54a2f104c3d2df0a8710350edec35"
+        ]
+      },
+      "request": {
+        "text": "The issue asks for the unedited Home Assistant device diagnostics after Reconfigure with the built-in FP300 quirk applied.",
+        "quote": "We need the unedited \"Download diagnostics\" file from Home Assistant with the built-in quirk applied, taken after a Reconfigure",
+        "evidenceId": "740ae5c18d681143e9d06a9e7b9a86da65f54a2f104c3d2df0a8710350edec35"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABaf19Dw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The FP300 issue tracks battery reports that stop roughly a day after pairing.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABaf19Dw:bfeffa01dd0bc5e9d499235b050ed4be1d5d6916f2b02f37b6fd620fa39f2d4f"
+        ]
+      },
+      "changed": {
+        "text": "A commenter points to W100 and P100 reports of different Zigbee events stopping at a similar interval.",
+        "evidenceIds": [
+          "e1fa58dbbac4395fd68852ad836eaf358bf27bf4fc72ca24c23c6718fb6e9553"
+        ]
+      },
+      "why": {
+        "text": "The reports broaden the case for investigating the coordinator. The issue still asks whether a battery-only reread should be accepted as a stopgap.",
+        "evidenceIds": [
+          "3d6b050e03a8bf979bc50f4d5fc521b222e4dedecab2dbd26cc32e5d1f0469f3",
+          "e1fa58dbbac4395fd68852ad836eaf358bf27bf4fc72ca24c23c6718fb6e9553"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "b47ffaa702e43c3142a6b57c5c4fd4a74dd3dd9b6e51df2cf23349f27ab10729": {
+      "itemId": "PR_kwDOBLhC9c8AAAABW8a75A",
+      "url": "https://github.com/zigpy/bellows/commit/999922a15af650e7b6de5683e400284fc89941a4",
+      "text": "Reassemble fragmented messages with the EZSPv14+ field layout\n\nEZSPv14 reordered the `incomingMessageHandler` fields, but the fragment\nreassembly still read the sender and the payload from the v4..v13\npositions. On v14+ firmware it acknowledged each fragment to the binding\nindex instead of the sender and collected the RSSI as the payload, so the\nlast fragment raised a `TypeError` and the message was dropped.",
+      "at": "2026-12-15T02:17:47Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "4448c6b7265176b1603bf83dbd005170b7d3c46cdc26c3e1bd33e6d1993de821": {
+      "itemId": "PR_kwDOBLhC9c8AAAABW8a75A",
+      "url": "https://github.com/zigpy/bellows/pull/790",
+      "text": "Reassemble fragmented messages with the EZSPv14+ field layout",
+      "at": "2026-12-15T02:17:51Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "4dd6881df3551f3d2e1764193bc364dde39c9080379f15a42e329f5b1b1ab27b": {
+      "itemId": "I_kwDOBLhC9c8AAAABojPIRg",
+      "url": "https://github.com/zigpy/bellows/issues/789",
+      "text": "Fragmented APS messages are dropped on EZSP v14+ firmware (fragment reassembly reads the v4..v13 field layout)",
+      "at": "2026-12-15T02:17:40Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "14031086c120bae7480e65e6bb422b2cc17c4b5563b52f65aa2982803a17dfdc": {
+      "itemId": "PR_kwDOBLhC9c8AAAABW8bK_w",
+      "url": "https://github.com/zigpy/bellows/commit/75c2102fa698a6e3fb33e20769fedfd9ff6e1a83",
+      "text": "Skip a config disabled with `None` that has no default\n\nThe EZSP config schema accepts `None` for every option, which removes the\ndefault bellows would write. For an option without a default (such as\n`CONFIG_NEIGHBOR_TABLE_SIZE`), `write_config` raised a `KeyError` and the\nradio failed to start; there is nothing to remove, so skip it.",
+      "at": "2026-12-15T02:18:06Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "f24cb3934b6aaaf17ad2165bfc19027b8c7037b379f040e1171234ae8f6f3327": {
+      "itemId": "PR_kwDOBLhC9c8AAAABW8bK_w",
+      "url": "https://github.com/zigpy/bellows/pull/792",
+      "text": "Skip a config disabled with `None` that has no default",
+      "at": "2026-12-15T02:18:10Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "81160d28b43761ba1ce003f6407db02af2b44238c1ee43b0c8026e68d64a90dc": {
+      "itemId": "I_kwDOBLhC9c8AAAABojPaLg",
+      "url": "https://github.com/zigpy/bellows/issues/791",
+      "text": "Disabling an EZSP config option that has no default (`null` in ezsp_config) stops the radio from starting with a KeyError",
+      "at": "2026-12-15T02:18:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "225042b05132454bffa404913d600310049d5a1ef2d494fbd461b5d2533a2c96": {
+      "itemId": "PR_kwDODojvD88AAAABW9HX0A",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/005f4b435c2635217640bf6b1f8fe3e0eb2627e3",
+      "text": "Drop a pending delayed join when the device leaves or on disconnect\n\nA trust center join indication schedules handle_join after\nDEVICE_JOIN_MAX_DELAY unless the device announces itself first. The timer\nwas not cancelled when the device left in the meantime, nor when the\napplication disconnected, so a device that had already left was added and\ninterviewed, and a join was handled on a shut-down application.",
+      "at": "2026-12-15T03:18:24Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "fb66e6cab08efaeb9af79ffb3703a0067631ae53fc67b5938eaf2e808993f2ac": {
+      "itemId": "PR_kwDODojvD88AAAABW9HX0A",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/304",
+      "text": "Drop a pending delayed join when the device leaves or on disconnect",
+      "at": "2026-12-15T03:18:28Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "c313d9f66eccec5b536323cb005fa1723e3572f263d121fe6760cd64f50ab366": {
+      "itemId": "I_kwDODojvD88AAAABokEMsg",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/303",
+      "text": "A device that leaves (or a shutdown) within 5 s of a trust center join still gets joined after the delay",
+      "at": "2026-12-15T03:18:18Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDODojvD88AAAABW9HX0A:3447873373cf13c526d4effeb5d8423ae244bb78e75ad2993991aec67e6afb6c": {
+      "itemId": "PR_kwDODojvD88AAAABW9HX0A",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/304",
+      "text": "Drop a pending delayed join when the device leaves or on disconnect\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA trust center join (`ZDO.TCDevInd`) of a device zigpy doesn't know yet schedules `handle_join` after `DEVICE_JOIN_MAX_DELAY` (5 seconds), unless the device announces itself first. Until now the timer kept running when the device left in the meantime (`ZDO.LeaveInd`), and when the application disconnected. In the first case zigpy added the device after it had left, emitted `device_joined` and started an interview that fails because the device is gone. In the second, the join was handled on an application that had already shut down.\n\n### Changes\n\n- `on_zdo_device_leave`: cancel and drop the leaving device's pending join timer before calling `handle_leave`.\n- `disconnect`: cancel and clear every pending join timer first.\n\nA device that rejoins after leaving sends a new `TCDevInd` or `Device_annce`, which is handled as before.\n\n### Testing\n\n- New tests in `tests/application/test_joining.py`, run against the three formed test devices: `test_on_zdo_device_join_then_leave` and `test_on_zdo_device_join_then_shutdown`. All six cases fail at c758243c72b21e994799aba7918a04bd0d786f3b (`handle_join` is called after the leave or the shutdown) and pass with the fix.\n- `tests/application/`: 173 passed. pre-commit (ruff, ruff format, codespell, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zigpy-znp#303\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-15T03:20:33Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "2458f4a931cbb486c329f2debe6c8a19ffca3c81378481f0ff4290ca5b08032b": {
+      "itemId": "PR_kwDOCZha388AAAABW-Xxuw",
+      "url": "https://github.com/zigpy/zigpy-deconz/commit/d3ba85c58cd19308e2fd55ca95894b8acaefe4e5",
+      "text": "Fail requests waiting for free slots when disconnecting\n\n`aps_data_request` waits for the firmware to report free APS request slots,\nand only a device state update sets that flag. Once the connection is closed\nno update arrives, so a request that was waiting when the radio disconnected\nnever finished. `disconnect` now wakes these requests, which then fail with\n\"API is not running\".",
+      "at": "2026-12-15T05:13:56Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "32848e02ca951cf5c33da883f61340549e0afee8412862a572a2471decbe4195": {
+      "itemId": "PR_kwDOCZha388AAAABW-Xxuw",
+      "url": "https://github.com/zigpy/zigpy-deconz/pull/287",
+      "text": "Fail requests waiting for free slots when disconnecting",
+      "at": "2026-12-15T05:14:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "d52fd8b7530d0e94c92aa7e4b5e7bb9d9641f4623fb094f7b533339498dbe8ee": {
+      "itemId": "I_kwDOCZha388AAAABoll3Pw",
+      "url": "https://github.com/zigpy/zigpy-deconz/issues/286",
+      "text": "A request waiting for free transmit slots hangs forever after the deCONZ adapter disconnects",
+      "at": "2026-12-15T05:13:49Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "572411888a78cf9eb0ab5e8be9ed57c803c920f0e3f1a277eb47f1f0a4cd7e5b": {
+      "itemId": "PR_kwDOCZha388AAAABW-Xxuw",
+      "url": "https://github.com/zigpy/zigpy-deconz/commit/07320aef2ff5f2d2f94835736807b65c03f94b5d",
+      "text": "Also wake waiting requests when closing the connection fails\n\nIf closing the serial connection raises or is cancelled, `_uart` is still\ncleared and the requests waiting for free slots are still woken up.",
+      "at": "2026-12-15T05:13:56Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "2c720027c6d48cdfcdc6748412d6fe78ea8824c6ff57892f72392470cdede92e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABW8CJww",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/048397a117308e47dc3ca77100f497894f0c4f17",
+      "text": "Keep 0xFF battery percentage unknown in DoublingPowerConfigurationCluster\n\nDoublingPowerConfigurationCluster doubled every battery_percentage_remaining\nvalue, including 0xFF, the ZCL marker for an invalid or unknown reading\n(ZCL R8 3.3.2.2.3.2). The cached 510 made ZHA show a battery of 255 %\ninstead of unknown. A None value, zigpy's way of clearing the attribute,\nraised a TypeError. Both are now stored as they are.",
+      "at": "2026-12-15T01:43:09Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "c6281f54b78ece12b11baf9ddbf6fdfc16fb4c58c47d522666cb94f7d182cbea": {
+      "itemId": "I_kwDOCWxUHM8AAAABoixbDQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6005",
+      "text": "DoublingPowerConfigurationCluster shows a battery of 255 % when the device reports 0xFF",
+      "at": "2026-12-15T01:43:02Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "0496504c5059be88753733c0aecfbdb645128767f58d1c25fa26d254630754af": {
+      "itemId": "PR_kwDOCWxUHM8AAAABW8CJww",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6006",
+      "text": "Keep a 0xFF battery percentage unknown in DoublingPowerConfigurationCluster",
+      "at": "2026-12-15T01:43:12Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABW8CJww:817c67c48919e75f3ac9a4d10b76a3b764962de95917fd0ce33359d7b62391c2": {
+      "itemId": "PR_kwDOCWxUHM8AAAABW8CJww",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6006",
+      "text": "Keep a 0xFF battery percentage unknown in DoublingPowerConfigurationCluster\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`DoublingPowerConfigurationCluster` doubles `battery_percentage_remaining` for devices that report it as 0–100. It doubled 0xFF too, which ZCL R8 3.3.2.2.3.2 defines as an invalid or unknown reading. The cached 510 made ZHA show the battery as 255 % instead of unknown on the Yale Real Living, Nimly (NimlyPRO24 quirk), Keen Home vent, Smartwings WM25/L-Z and Terncy SD01 / PP01 quirks. It also raised `TypeError` for `None`, zigpy's value for clearing an attribute. A 510 already cached stays until the device next reports or is read.\n\nThe IKEA doubling clusters in `zhaquirks/ikea/__init__.py` have the same problem in their own code. They are left out because the open zigpy/zha-device-handlers#5640 rewrites that code; it still doubles every value on old firmware, so the same guard is needed there.\n\n### Changes\n\n- `zhaquirks/__init__.py`: `DoublingPowerConfigurationCluster._update_attribute` now doubles only real readings. 0xFF and `None` are passed on unchanged.\n- `tests/test_quirks.py`: a test that sends Report Attributes frames for `battery_percentage_remaining` to the Yale YRD210 quirk. It checks that 0, 50 and 100 are doubled, that 0xFF stays 0xFF, and that clearing with `None` works.\n\n### Testing\n\n- The new test fails at 0365b800f36201230e610abf53bb5c6340f48d26 (0xFF is cached as 510, and `None` raises `TypeError`) and passes with the fix.\n- The full suite passes: `pytest tests/` gives 5448 passed and 2 xfailed. The pre-commit hooks (codespell, mypy",
+      "at": "2026-12-15T01:48:40Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABQk0EDw:aa9ab8e1e16866d630d16b0e930ec427dc3f4722e19822ecd772ac0f5f84aaf6": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQk0EDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5759",
+      "text": "Add Sonoff MINI-ZBDIM dimmer\n## Proposed change\n\nUpdate the SONOFF MINI-ZBDIM quirk to:\n\n- Add a network LED switch using attribute `0x0001` in the custom cluster `0xFC11`.\n- Fix percentage scaling for the minimum brightness threshold, maximum brightness threshold, and calibration level by changing the multiplier from `2.55` to `100 / 255`.\n- Display these brightness settings as rounded integer percentages while preserving the underlying raw ZCL values.\n\n## Additional information\n\nThe brightness settings use raw values from 0 to 255, mapped to 0–100%.\nThis correction affects both displayed percentages and values written to the device.\n\n## Device diagnostics\n\n[zha-01M77KB7CF5M4VX6CQ2PDAMTJP-SONOFF MINI-ZBDIM-5e947d96486166a8931806743aef6855.json](https://github.com/user-attachments/files/35126888/zha-01M77KB7CF5M4VX6CQ2PDAMTJP-SONOFF.MINI-ZBDIM-5e947d96486166a8931806743aef6855.json)\n\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [ ] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\n\nCloses zigpy/zha-device-handlers#4890\n\nbot: 2.0 migration needed\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-15T02:29:44Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "c3b55190947f8cae2b431f74e9982332ec3010c13f2eb8070d4d94d6086ca5cd": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQk0EDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2252f7a5239db0a4042af403276ae26aa3876187",
+      "text": "Update mini_zbdim.py\n\nadd turbo mode",
+      "at": "2026-12-15T02:27:23Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-15T05:08:33Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/9d23fee273c0f1915fc149d0b977fe74d65eeef7",
+      "text": "Simplify VerifiedCommandClusterMixin and refuse writes on companion drift\n\nReplace ambiguous _send_command/_query_group/_write_group wrappers with explicit _send_query, _send_write, and _await_report hooks. Move record completeness, companion-drift refusal, merging, and full-record post-write verification directly into _write_virtual_verified using _required_attr_ids so _encode_write only encodes bytes. Expand tests to cover companion drift refusal and incomplete pre/post-write reports.",
+      "at": "2026-12-15T04:35:38Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/7601820539824005bb8e905c2a0bb368c543afe5",
+      "text": "Correct TS011F voltage threshold limits from hardware testing\n\nUpdate over_voltage_threshold to 220..265 V (was 90..265 V) and under_voltage_threshold to 76..240 V (was 75..220 V). These bounds were derived by systematic live binary-search testing against _TZ3000_zrm3oxsh hardware, which confirmed 220..265 V for over-voltage, 76..240 V for under-voltage, and 1..26 kW for power (with over-current and temperature intentionally capped to 1..65 A and 40..100 C within the looser firmware ranges).",
+      "at": "2026-12-15T05:06:10Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABTuPvew:c52f6a2451143684664c84c1275f1adf83cb4f42401c35312a854137c2f78c6e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "text": "Add fast click switch and double/long press triggers to SONOFF ZBM5\n## Proposed change\n\nAdd the following to the SONOFF ZBM5 1/2/3-gang switch modules, on firmware v1.0.9\nand newer (`current_file_version` 0x00001009):\n\n- **Fast click switches** – one per relay. Fast click is SONOFF's `single_press_only`\n  mask (0x002B): while it is on for a gang, the button no longer reports double or\n  long presses (a double press turns into two toggles), so the relay's button can be\n  used as a plain scene controller. It is not the same as the detach relay switch,\n  which keeps the button working while it stops switching the load.\n- **Double press / long press triggers** – per button. They only fire while the gang\n  is detached from its relay and fast click is off for that gang.\n\nDevices on older firmware keep the detach relay switches and the short press\ntrigger, with no entity or cluster change.\n\nA device that is updated to the new firmware only gets the new switches and triggers\nafter Home Assistant reloads the device, and its fast click state is read on the next\nReconfigure.\n\n## Additional information\n\nHardware observations on v1.1.0 (gangs detached, fast click off):\n- detached gang 2 reports 0x0028 from endpoint 2, gang 3 from endpoint 3.\n- 0x0028 = 3 (Long_press) is sent about a second after the press starts, while the\n  button is still held, and once per hold.\n- 0x0028 = 1 (Single_click) is never sent: a single press only sends the OnOff toggle.\n\nSo the `ENDPOINT_ID: gang` triggers and the `long_press_start` button event match what\nthe device reports.\n\n## Diagnostics\n\n[zha-01M8DRQC",
+      "at": "2026-12-15T03:14:24Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "48142109aa69ca293684aba5c807f9278c597d8f6235ebf4adf54a162e71e9f7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891#issuecomment-7722057182",
+      "text": "@TheJulianJES happy with either approach — per-bit attributes as they are now, or the `mask=` switches once #5141 lands. Your call.\n",
+      "at": "2026-12-15T03:14:24Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABaf2NJA:22732cfccc1c4ed557f3dc2a6cdc24853f0d0edab0b88a4e2b1cc0bfbead8184": {
+      "itemId": "I_kwDOCWxUHM8AAAABaf2NJA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5589",
+      "text": "Aqara FP300: follow-ups after the basic quirk (diagnostics, features, overlapping PR)\n### Summary\nzigpy/zha-device-handlers#5530 merged a deliberately small quirk for the Aqara FP300 (`lumi.sensor_occupy.agl8`): presence, PIR detection and battery. This issue tracks what is still open around it. The battery refresh gap has its own issue, zigpy/zha-device-handlers#5587.\n\n### Open items\n- [ ] **Unmodified device diagnostics.** The dump on zigpy/zha-device-handlers#5530 is a hand-edited one from the earlier big quirk, so it can't be imported as a zigpy/zha snapshot. We need the unedited \"Download diagnostics\" file from Home Assistant with the built-in quirk applied, taken after a Reconfigure (it also shows which battery source a unit actually delivers). The zigpy/zha FP300 snapshots need a regen after the next quirks release.\n- [x] **Definition-only tests.** The four tests that only restate the quirk definition, or round-trip a cached value, were removed in zigpy/zha-device-handlers#5588. Once real diagnostics exist, the zigpy/zha snapshot tests cover the entities.\n- [ ] **Follow-up features, one PR each, in the style of the big quirk:** detection range, LED schedule (and LED off at night), motion sensitivity and the AI options (adaptive sensitivity, interference source self-identification), presence detection mode, absence delay timer, PIR detection interval, target distance (sensor and a \"track target distance\" button), temperature / humidity / illuminance sampling and reporting (interval, threshold, mode), and the spatial learning and restart buttons; the closed zigpy/zha-d",
+      "at": "2026-12-15T03:40:21Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "740ae5c18d681143e9d06a9e7b9a86da65f54a2f104c3d2df0a8710350edec35": {
+      "itemId": "I_kwDOCWxUHM8AAAABaf2NJA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5589",
+      "text": ".\n\n### Open items\n- [ ] **Unmodified device diagnostics.** The dump on zigpy/zha-device-handlers#5530 is a hand-edited one from the earlier big quirk, so it can't be imported as a zigpy/zha snapshot. We need the unedited \"Download diagnostics\" file from Home Assistant with the built-in quirk applied, taken after a Reconfigure (it also shows which battery source a unit actually delivers). The zigpy/zha FP300 snapshots need a regen after the next quirks release.\n- [x] **Definition-only tests.** The four tests that only restate the quirk definition, or round-trip a cached value, were removed in zigpy/zha-device-handlers#5588. Once real diagnostics exist, the zigpy/zha snapshot tests cover the entities.\n- [ ] **Follow-up features, one PR each, in the style of the big quirk:** detection range, LED schedule (and LED off at night), motion sensitivity and the AI options (adaptive sensitivity, interference source self-identification), presence detection mode, absence delay timer, PIR detection interval, target distance (sensor and a \"track target distance\" button), temperature / humidity / illuminance sampling and reporting (interval, threshold, mode), and the spatial learning and restart buttons; the closed zigpy/zha-device-handlers#5259 has the full set. Status: every feature here except the detection range and the LED schedule's start and end time now has an open PR, none merged yet: presence detection sensitivity (motion sensitivity, `0x010C`) in zigpy/zha-device-handlers#5719, the AI options in zigpy/zha-device-handlers#5929, presence detection mode in zigpy/zha-device-handlers",
+      "at": "2026-12-15T03:40:21Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM8AAAABaf19Dw:bfeffa01dd0bc5e9d499235b050ed4be1d5d6916f2b02f37b6fd620fa39f2d4f": {
+      "itemId": "I_kwDOCWxUHM8AAAABaf19Dw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587",
+      "text": "Aqara FP300: battery stops updating about 24 h after pairing (node descriptor without 0x115F)\n### Problem\nThe Aqara FP300 quirk added in zigpy/zha-device-handlers#5530 reads the Aqara struct (0xFCC0 / 0x00F7) once, in `apply_custom_configuration()` at pairing and on Reconfigure. Standard battery reports on the Power Configuration cluster are ignored on purpose, because they contradict the struct values.\n\nFirmware 0.0.0_6542 (OTA version 0x0000412a, the version in the FP300 diagnostics and in the zigpy/zha snapshot) pushes the struct by itself only until about 24 h after pairing, when the coordinator answers the device's repeat Node_Desc_req without the Lumi manufacturer code (see Context; Koenkk/zigbee2mqtt#32153 reported it as not pushing at all). From then on the read at Reconfigure is the only battery update: the value stays where it was, so a low battery is never reported, and if that single read fails (for example because the device was asleep) nothing updates it until the next Reconfigure.\n\n### Expected\nThe battery percentage and voltage follow the device over time on current firmware.\n\n### Context\nZigbee2MQTT handles this in `fp300BatteryPoll()` (`src/lib/lumi.ts`): it re-reads 0x00F7 once the last struct is older than 4 hours and queues the read until the device next wakes.\n\nRoot cause, from the discussion below and confirmed on one unit by a reset-and-pair log: the FP300 sends a Node_Desc_req to the coordinator again about 24 h after joining, and if the response doesn't carry the Lumi manufacturer code 0x115F, it stops sending everything except attributes with conf",
+      "at": "2026-12-15T03:40:16Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "e1fa58dbbac4395fd68852ad836eaf358bf27bf4fc72ca24c23c6718fb6e9553": {
+      "itemId": "I_kwDOCWxUHM8AAAABaf19Dw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587#issuecomment-7722541115",
+      "text": "The same 24 h pattern now shows up on two more Aqara devices, both fixed by keeping the coordinator's manufacturer code at `0x115F`:\n\n- **W100** (`lumi.sensor_ht.agl001`): button actions and thermostat-mode requests stop after a Node_Desc_req and a Trust Center link key request at join + 24 h; temperature and humidity keep reporting (Koenkk/zigbee2mqtt#33517). A ZHA user on a SONOFF ZBDongle-E saw every failure they caught follow bellows answering with `0x1049`, and has kept the code at `0x115F` since, with one unexplained outage of about 12 days on one unit (https://github.com/Koenkk/zigbee2mqtt/issues/33517#issuecomment-7516967155).\n- **P100** (`lumi.vibration.agl002`): open/close events stop after a Trust Center link key request at join + 24 h (https://github.com/Koenkk/zigbee2mqtt/issues/31503#issuecomment-6897070665).\n\nZigbee2MQTT users on Silicon Labs coordinators can keep the Lumi code permanently with the Ember stack config `DEFAULT_MANUFACTURER_CODE: 4447` (its docs warn that this may break other devices). The coordinator-side fix for zigpy (bellows, the Silicon Labs firmware, ConBee III) is collected in zigpy/backlog#92; this issue could then stay about the FP300's battery symptom and a possible stopgap.\n",
+      "at": "2026-12-15T03:40:03Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "3d6b050e03a8bf979bc50f4d5fc521b222e4dedecab2dbd26cc32e5d1f0469f3": {
+      "itemId": "I_kwDOCWxUHM8AAAABaf19Dw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587",
+      "text": "### Problem\nThe Aqara FP300 quirk added in zigpy/zha-device-handlers#5530 reads the Aqara struct (0xFCC0 / 0x00F7) once, in `apply_custom_configuration()` at pairing and on Reconfigure. Standard battery reports on the Power Configuration cluster are ignored on purpose, because they contradict the struct values.\n\nFirmware 0.0.0_6542 (OTA version 0x0000412a, the version in the FP300 diagnostics and in the zigpy/zha snapshot) pushes the struct by itself only until about 24 h after pairing, when the coordinator answers the device's repeat Node_Desc_req without the Lumi manufacturer code (see Context; Koenkk/zigbee2mqtt#32153 reported it as not pushing at all). From then on the read at Reconfigure is the only battery update: the value stays where it was, so a low battery is never reported, and if that single read fails (for example because the device was asleep) nothing updates it until the next Reconfigure.\n\n### Expected\nThe battery percentage and voltage follow the device over time on current firmware.\n\n### Context\nZigbee2MQTT handles this in `fp300BatteryPoll()` (`src/lib/lumi.ts`): it re-reads 0x00F7 once the last struct is older than 4 hours and queues the read until the device next wakes.\n\nRoot cause, from the discussion below and confirmed on one unit by a reset-and-pair log: the FP300 sends a Node_Desc_req to the coordinator again about 24 h after joining, and if the response doesn't carry the Lumi manufacturer code 0x115F, it stops sending everything except attributes with configured reporting (battery struct, time sync and some commands included). bellows answers with ",
+      "at": "2026-12-15T03:40:16Z",
+      "kind": "body_changed",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOBLhC9c8AAAABW8a75A": {
+      "id": "PR_kwDOBLhC9c8AAAABW8a75A",
+      "repo": "zigpy/bellows",
+      "number": 790,
+      "type": "pr",
+      "title": "Reassemble fragmented messages with the EZSPv14+ field layout",
+      "url": "https://github.com/zigpy/bellows/pull/790",
+      "status": "open",
+      "createdAt": "2026-12-15T02:17:51Z",
+      "updatedAt": "2026-12-15T02:19:59Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/706",
+        "https://github.com/zigpy/bellows/issues/789"
+      ],
+      "head": "999922a15af650e7b6de5683e400284fc89941a4",
+      "draft": true
+    },
+    "I_kwDOBLhC9c8AAAABojPIRg": {
+      "id": "I_kwDOBLhC9c8AAAABojPIRg",
+      "repo": "zigpy/bellows",
+      "number": 789,
+      "type": "issue",
+      "title": "Fragmented APS messages are dropped on EZSP v14+ firmware (fragment reassembly reads the v4..v13 field layout)",
+      "url": "https://github.com/zigpy/bellows/issues/789",
+      "status": "open",
+      "createdAt": "2026-12-15T02:17:40Z",
+      "updatedAt": "2026-12-15T02:17:52Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/669",
+        "https://github.com/zigpy/bellows/issues/706"
+      ]
+    },
+    "PR_kwDOBLhC9c8AAAABW8bK_w": {
+      "id": "PR_kwDOBLhC9c8AAAABW8bK_w",
+      "repo": "zigpy/bellows",
+      "number": 792,
+      "type": "pr",
+      "title": "Skip a config disabled with `None` that has no default",
+      "url": "https://github.com/zigpy/bellows/pull/792",
+      "status": "open",
+      "createdAt": "2026-12-15T02:18:10Z",
+      "updatedAt": "2026-12-15T02:20:34Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/791"
+      ],
+      "head": "75c2102fa698a6e3fb33e20769fedfd9ff6e1a83",
+      "draft": false
+    },
+    "I_kwDOBLhC9c8AAAABojPaLg": {
+      "id": "I_kwDOBLhC9c8AAAABojPaLg",
+      "repo": "zigpy/bellows",
+      "number": 791,
+      "type": "issue",
+      "title": "Disabling an EZSP config option that has no default (`null` in ezsp_config) stops the radio from starting with a KeyError",
+      "url": "https://github.com/zigpy/bellows/issues/791",
+      "status": "open",
+      "createdAt": "2026-12-15T02:18:00Z",
+      "updatedAt": "2026-12-15T02:18:11Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDODojvD88AAAABW9HX0A": {
+      "id": "PR_kwDODojvD88AAAABW9HX0A",
+      "repo": "zigpy/zigpy-znp",
+      "number": 304,
+      "type": "pr",
+      "title": "Drop a pending delayed join when the device leaves or on disconnect",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/304",
+      "status": "open",
+      "createdAt": "2026-12-15T03:18:28Z",
+      "updatedAt": "2026-12-15T03:20:33Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/303"
+      ],
+      "head": "005f4b435c2635217640bf6b1f8fe3e0eb2627e3",
+      "draft": false
+    },
+    "I_kwDODojvD88AAAABokEMsg": {
+      "id": "I_kwDODojvD88AAAABokEMsg",
+      "repo": "zigpy/zigpy-znp",
+      "number": 303,
+      "type": "issue",
+      "title": "A device that leaves (or a shutdown) within 5 s of a trust center join still gets joined after the delay",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/303",
+      "status": "open",
+      "createdAt": "2026-12-15T03:18:18Z",
+      "updatedAt": "2026-12-15T03:18:30Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCZha388AAAABW-Xxuw": {
+      "id": "PR_kwDOCZha388AAAABW-Xxuw",
+      "repo": "zigpy/zigpy-deconz",
+      "number": 287,
+      "type": "pr",
+      "title": "Fail requests waiting for free slots when disconnecting",
+      "url": "https://github.com/zigpy/zigpy-deconz/pull/287",
+      "status": "open",
+      "createdAt": "2026-12-15T05:14:00Z",
+      "updatedAt": "2026-12-15T05:31:04Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-deconz/issues/286"
+      ],
+      "head": "07320aef2ff5f2d2f94835736807b65c03f94b5d",
+      "draft": false
+    },
+    "I_kwDOCZha388AAAABoll3Pw": {
+      "id": "I_kwDOCZha388AAAABoll3Pw",
+      "repo": "zigpy/zigpy-deconz",
+      "number": 286,
+      "type": "issue",
+      "title": "A request waiting for free transmit slots hangs forever after the deCONZ adapter disconnects",
+      "url": "https://github.com/zigpy/zigpy-deconz/issues/286",
+      "status": "open",
+      "createdAt": "2026-12-15T05:13:49Z",
+      "updatedAt": "2026-12-15T05:14:02Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-deconz/issues/285"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABW8CJww": {
+      "id": "PR_kwDOCWxUHM8AAAABW8CJww",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6006,
+      "type": "pr",
+      "title": "Keep a 0xFF battery percentage unknown in DoublingPowerConfigurationCluster",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6006",
+      "status": "open",
+      "createdAt": "2026-12-15T01:43:12Z",
+      "updatedAt": "2026-12-15T01:48:40Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5640",
+        "https://github.com/zigpy/zha-device-handlers/issues/6005"
+      ],
+      "head": "048397a117308e47dc3ca77100f497894f0c4f17",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABoixbDQ": {
+      "id": "I_kwDOCWxUHM8AAAABoixbDQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6005,
+      "type": "issue",
+      "title": "DoublingPowerConfigurationCluster shows a battery of 255 % when the device reports 0xFF",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6005",
+      "status": "open",
+      "createdAt": "2026-12-15T01:43:02Z",
+      "updatedAt": "2026-12-15T05:19:41Z",
+      "labels": [
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5640"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABQk0EDw": {
+      "id": "PR_kwDOCWxUHM8AAAABQk0EDw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5759,
+      "type": "pr",
+      "title": "Add Sonoff MINI-ZBDIM dimmer",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5759",
+      "status": "open",
+      "createdAt": "2026-11-20T03:42:11Z",
+      "updatedAt": "2026-12-15T02:29:44Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "1775939187",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4890"
+      ],
+      "head": "3cc6845f4760868d3f9b7630e8cc3dd09bcd9615",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-15T05:08:33Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "davidswelt",
+      "bot": false,
+      "links": [],
+      "head": "7601820539824005bb8e905c2a0bb368c543afe5",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABTuPvew": {
+      "id": "PR_kwDOCWxUHM8AAAABTuPvew",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5891,
+      "type": "pr",
+      "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
+      "status": "open",
+      "createdAt": "2026-12-03T02:19:03Z",
+      "updatedAt": "2026-12-15T03:14:24Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "enhancement"
+      ],
+      "author": "z-qj",
+      "bot": false,
+      "links": [],
+      "head": "6ec5530adfb429795def207c886b635f0fc8b690",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABaf2NJA": {
+      "id": "I_kwDOCWxUHM8AAAABaf2NJA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5589,
+      "type": "issue",
+      "title": "Aqara FP300: follow-ups after the basic quirk (diagnostics, features, overlapping PR)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5589",
+      "status": "open",
+      "createdAt": "2026-10-28T05:27:55Z",
+      "updatedAt": "2026-12-15T03:40:21Z",
+      "labels": [
+        "Aqara"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5530",
+        "https://github.com/zigpy/zha-device-handlers/issues/5587",
+        "https://github.com/zigpy/zha-device-handlers/issues/5588",
+        "https://github.com/zigpy/zha-device-handlers/issues/5259",
+        "https://github.com/zigpy/zha-device-handlers/issues/5719",
+        "https://github.com/zigpy/zha-device-handlers/issues/5929",
+        "https://github.com/zigpy/zha-device-handlers/issues/5923",
+        "https://github.com/zigpy/zha-device-handlers/issues/5924",
+        "https://github.com/zigpy/zha-device-handlers/issues/5925",
+        "https://github.com/zigpy/zha-device-handlers/issues/5926",
+        "https://github.com/zigpy/zha-device-handlers/issues/5918",
+        "https://github.com/zigpy/zha-device-handlers/issues/5919",
+        "https://github.com/zigpy/zha-device-handlers/issues/5920",
+        "https://github.com/zigpy/zha-device-handlers/issues/5921",
+        "https://github.com/zigpy/zha-device-handlers/issues/5922",
+        "https://github.com/zigpy/zha-device-handlers/issues/5927",
+        "https://github.com/zigpy/zha-device-handlers/issues/5928",
+        "https://github.com/zigpy/zha-device-handlers/issues/5930",
+        "https://github.com/zigpy/zha-device-handlers/issues/4504",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/33926",
+        "https://github.com/zigpy/backlog/issues/92",
+        "https://github.com/zigpy/zha-device-handlers/issues/4487",
+        "https://github.com/zigpy/zha-device-handlers/issues/5116"
+      ]
+    },
+    "I_kwDOCWxUHM8AAAABaf19Dw": {
+      "id": "I_kwDOCWxUHM8AAAABaf19Dw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5587,
+      "type": "issue",
+      "title": "Aqara FP300: battery stops updating about 24 h after pairing (node descriptor without 0x115F)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5587",
+      "status": "open",
+      "createdAt": "2026-10-28T05:27:28Z",
+      "updatedAt": "2026-12-15T03:40:16Z",
+      "labels": [
+        "Aqara",
+        "bot: likely invalid",
+        "bot: needs maintainer",
+        "firmware bug"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5587",
+        "https://github.com/zigpy/zha-device-handlers/issues/5530",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/32153",
+        "https://github.com/zigpy/zha-device-handlers/issues/4504",
+        "https://github.com/zigpy/zha-device-handlers/issues/5589",
+        "https://github.com/zigpy/backlog/issues/92",
+        "https://github.com/zigpy/zha-device-handlers/issues/5697",
+        "https://github.com/zigpy/zha-device-handlers/issues/5116"
+      ]
+    }
+  }
+}
