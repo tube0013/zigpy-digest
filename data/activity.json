@@ -1,411 +1,411 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T12:44:09.983Z",
-  "retainedFrom": "2026-11-15T12:44:09.983Z",
+  "generatedAt": "2026-12-15T18:43:53.047Z",
+  "retainedFrom": "2026-11-15T18:43:53.047Z",
   "retention": {
     "rawEventDays": 30,
     "closedBodyDays": 30,
     "liveActivityDays": 30
   },
-  "throughSequence": 4592,
+  "throughSequence": 4633,
   "coverage": {
     "zigpy/zigpy-ziggurat:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-znp:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-zigate:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-xbee:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:availability": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:issues": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:inline-comments": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:pulls": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:events": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:releases": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:discussions": {
-      "at": "2026-12-15T12:40:55.658Z",
+      "at": "2026-12-15T18:40:34.898Z",
       "ok": true,
       "detail": "Complete"
     }
@@ -20917,7 +20917,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
       "status": "open",
       "createdAt": "2026-10-31T14:20:58Z",
-      "updatedAt": "2026-12-15T05:08:33Z",
+      "updatedAt": "2026-12-15T18:05:18Z",
       "labels": [
         "Tuya",
         "bot: 2.0 migration done",
@@ -20928,7 +20928,7 @@
       "author": "davidswelt",
       "bot": false,
       "links": [],
-      "head": "7601820539824005bb8e905c2a0bb368c543afe5",
+      "head": "2761f6f59386127c218efd82d50896dcdd1e6620",
       "draft": false
     },
     {
@@ -62765,9 +62765,632 @@
       ],
       "head": "379aa295c7260fe5f440693cb88cfd9fe1a59b80",
       "draft": false
+    },
+    {
+      "id": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6008,
+      "type": "issue",
+      "title": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "status": "open",
+      "createdAt": "2026-12-15T13:30:30Z",
+      "updatedAt": "2026-12-15T16:28:05Z",
+      "labels": [
+        "Aqara",
+        "bot: confirmed bug",
+        "bot: needs maintainer"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/27374",
+        "https://github.com/zigpy/zha-device-handlers/issues/4423",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9523",
+        "https://github.com/zigpy/zha-device-handlers/issues/5203",
+        "https://github.com/zigpy/zha-device-handlers/issues/5213",
+        "https://github.com/zigpy/zha-device-handlers/issues/5228"
+      ]
+    },
+    {
+      "id": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6007,
+      "type": "pr",
+      "title": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+      "status": "open",
+      "createdAt": "2026-12-15T12:49:45Z",
+      "updatedAt": "2026-12-15T14:01:27Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "fredrik-stock",
+      "bot": false,
+      "links": [],
+      "head": "003adb58c2fb75a90198e3aa25240ef7a8aecf8f",
+      "draft": false
     }
   ],
   "events": [
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "added_to_project_v2",
+      "at": "2026-12-15T12:49:47Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39439284661",
+      "text": "{\"event\":\"added_to_project_v2\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "20eb7a3e67e0ccc8235c663923a15afac4114da50f33dd4664eb2db5c8da51f3",
+      "hash": "a67cd9895798f2e98d25bd6f65cb877d1994e17622f5bcc73d250495aaee5b59",
+      "sequence": 4633
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-15T12:49:49Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39439288894",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "161ae05bf7a326db59c1996cb0381ded70d45da3ca453cd5983593aa15df77ac",
+      "hash": "a2c5fbfb5922c80208a6a47b4a31dfdf1c564fb91fcd777cfb2b7d6eeab69248",
+      "sequence": 4632
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-15T12:51:55Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39439515806",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "3jam3",
+      "bot": false,
+      "id": "06e41431795244ba116df63db49151190e5eba3271a0f2010aed44f33814a82e",
+      "hash": "c9b220159924ec57f476fd7411e350d67ca5fdd96abf5e36c14a73c59af93a46",
+      "sequence": 4631
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-15T12:51:55Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39439516025",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "3jam3",
+      "bot": false,
+      "id": "85ad63b33d499e917bef29463f3c0393ad3aaabb2ff54fb112e6e2f2ad631149",
+      "hash": "8739de2096bb33a799f3426d01825952eb3864a4ab1c105a2e93fe3aa7acff40",
+      "sequence": 4630
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T13:30:31Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39443906054",
+      "text": "{\"event\":\"labeled\",\"label\":\"Aqara\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "83e07ec5ef97cf7a44b320d547199ae42c748e638bc656876a549a4308cb36d0",
+      "hash": "1fc5905e24a994e710db0a3d3e122236ba0334332dc6dec7cdcb92f020e7d7ff",
+      "sequence": 4629
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "added_to_project_v2",
+      "at": "2026-12-15T13:30:32Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39443909069",
+      "text": "{\"event\":\"added_to_project_v2\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "717bf6d3cefc38583dfd0f4faaf2a6a74b194593d9417061d5306b64a08c9ff6",
+      "hash": "3a5beb8b6d6cb277c08e7cf814b59fdf224b9e2322a11bdad3952895ce517458",
+      "sequence": 4628
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-15T13:30:32Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39443909849",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "82f52946d188973bbaab04a9713724fa485b58bfff5ee82d3b241ef2b71f0c3b",
+      "hash": "726edf44cca062fa448c22cdb5ff1633466572aa2431c46f4a899fec16f5f16d",
+      "sequence": 4627
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "issue_type_added",
+      "at": "2026-12-15T13:30:33Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39443910772",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "c70a4e6b374c50150618485018102c53ef53eb4dffb0a10312caf55839aad4fc",
+      "hash": "930fdc14bfaa692854ac00ba4edad3239989e626e83cd7a2cbdf50ee26e31275",
+      "sequence": 4626
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "head_ref_force_pushed",
+      "at": "2026-12-15T13:33:08Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39444199431",
+      "text": "{\"event\":\"head_ref_force_pushed\",\"commit_id\":\"003adb58c2fb75a90198e3aa25240ef7a8aecf8f\"}",
+      "author": "fredrik-stock",
+      "bot": false,
+      "id": "32d6bb4dcbad632a67fddabef3d45b09bedeeb42bd3be5c0c19f0c8a8627f96d",
+      "hash": "134ae9f7513590089e55c49d5cfdd34c53a235836b47d0d45333ff127866bd0d",
+      "sequence": 4625
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T13:38:07Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444771269",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "9155c0770176e7224c29ae3ab375c45c3aed90f21b7212ee7ba45c8e4e1e0be6",
+      "hash": "f0570be4f0514cb2c3861714aaf15902d5fa81d69556e6a2f2ddd2d2a33d45fe",
+      "sequence": 4624
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T13:39:16Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444907126",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "6f7145fa9a1c7088446155b97a2ffd35e73040d65c871d49270ca6d948aa0680",
+      "hash": "a9d4b9d4f2f0c03cc53a626cbae6d4a951750100ab96b71704b7b9a7360e0be6",
+      "sequence": 4623
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T13:39:18Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444911595",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "419546f5d661ea9f36185eaaf37395e69518b6bc05ccfa80ac3ff37bbbae2783",
+      "hash": "3fc0e8db7ef4a12221c6684eb4963dff39c0ea72070142a93f68b10f3fdf5346",
+      "sequence": 4622
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T13:39:22Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444917916",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: confirmed bug\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8aae414f0dc8c6ecc2cc4d7d6c2210c6f61390b227f8c6a7738c6d9dde08ee12",
+      "hash": "d8470db6f8f5b3220c51e4eda35af805f729522704fb07940730a0a9323e154c",
+      "sequence": 4621
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T13:39:22Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444918013",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: needs maintainer\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b8344db1905a1a659dd63d12631c3614f49b41b0c6538a9b3719892cf0466fdf",
+      "hash": "53e542eddeff8c4f008de3876fbf3d2ac98102fa60ffcebe68b4a7ca88477b24",
+      "sequence": 4620
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T13:39:37Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39444946240",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "53356e3f7d9db3de60cf9d46539176624cc7a5088ac1304ef41d23b46effd415",
+      "hash": "fec558495469fb7dcc5dcb354c68a72d1889e8e54b734f25d3d29023c77aab7d",
+      "sequence": 4619
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T14:01:23Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447484024",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b092b6c1e97221fe2f15483ca44ba30817965504d62922ebeeff2d1c5ad2a892",
+      "hash": "d18cd17079808ef5ae61f620cd3fbf68d981facf13fdfc86d10f09de8a80c73a",
+      "sequence": 4618
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447492155",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: needs changes\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "eef65920f6025c27fa33514ed17f038a5e581e647e613586aa861fc9cd8cabd2",
+      "hash": "28eea46f3bdddc7e78195192ab033b47a535d986f64a796d653a7475a4bf7582",
+      "sequence": 4617
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447492272",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: 2.0 migration done\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8ebdcaaf34a5dbaea3debcea78141f7758313d11b5ea34047dc4a8dafbb8cc6f",
+      "hash": "fb90f6a89f595046f88ba94b38c816e38045f84f4b224c7bcb3c735d0170534f",
+      "sequence": 4616
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447492363",
+      "text": "{\"event\":\"labeled\",\"label\":\"new quirk\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "7eaa507678c75383342ceb748d8d044599f8bb8a40f3ec6527549baf37f672d4",
+      "hash": "7f2c0d3bb9e5d085539de2a4e71654c4e243152ba85e2925af2e454bfd6b727a",
+      "sequence": 4615
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447492460",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: needs maintainer\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "a353d466d29eb0242ba621e487d308286c62c087747f1d1dedc45f9921119e69",
+      "hash": "8483deb0c11e4e5c12f317d2c15af4b54624e08ea475c468eef3d76fe44c256a",
+      "sequence": 4614
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447492569",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: huge PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "6961638ba17683e1b72fc2b1d9d41b300faa72aa8c3746e866d23cd7e224fc59",
+      "hash": "116064edc5fb81e596d04a4a596fa6b0c6a8d267154fad0f858ed4760b75c145",
+      "sequence": 4613
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-15T14:01:34Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#event-39447507636",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "7b4ea91b9ac6dabdc40cbe237015dccdb87c51f671cc6cfaae98d113ac23c487",
+      "hash": "61e3b860c246b3ed1d26e93d2d80740a5e0fd22132a5a299e7cec9ee7ac1f97d",
+      "sequence": 4612
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T14:05:11Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39447939088",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "1a2fc1f7309aafcbabca8b0db92845d3081aedc2ada3fa90b25744932419cec0",
+      "hash": "1fbfd8941c59bcbbc7bcdcf03d2ba6ee0add4fbb07c201609cb08a2978428887",
+      "sequence": 4611
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T16:21:48Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39465029152",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b78f731b2817862cc8273099ea969f39735cda8bc2d33ab478e818152e164485",
+      "hash": "079b4837b370b13ea6438dc060f7c97f926f6725ed4fe51511a991d8918140af",
+      "sequence": 4610
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T16:27:55Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39465766085",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "dd0085bf977d6cdc99eb2773709e85f6f527d10e0fd769e57ca9f070e0a0273a",
+      "hash": "04a7f07147be8b9093ae1098026e193c6053fd44a165cfd66b2feb43257f7dc5",
+      "sequence": 4609
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T16:28:15Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#event-39465804204",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "90577cadbb0d991355acdd672b6cbd8f488e201da4eee7262b4a9e430bcd561a",
+      "hash": "3c2d8362c6d5191aa615da32c0137076a34f59343fd1275e6ea9722532a7a9de",
+      "sequence": 4608
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-15T17:43:45Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39474753412",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b01a7b9216c3f61e20b7461f461f7f3955e42a3f954a31be6be36df470b7abc2",
+      "hash": "81dcc4797a5ca3a8e990d76b042f8f63a347a76b9eca94f22a098b8a7b5d3698",
+      "sequence": 4607
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-15T17:43:46Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39474753855",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "00de929ce13c3520cacdf1eae592f1c16d7f25c76ae0182843961e1264d138cc",
+      "hash": "b7d260182d556bdb07e716f9c6ded369eb6bff3f8c44bf0e69e1528680ab1dc9",
+      "sequence": 4606
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-15T17:50:01Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#event-39475444290",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "67dfb43be073127bbf8974a37ce1ded752927d9a69747cedb443d174b9861b94",
+      "hash": "06795bebf4b18b53228f9a19cb092b624fab6eb995c24ee974c62b4bdb13869e",
+      "sequence": 4605
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-15T13:33:04Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/003adb58c2fb75a90198e3aa25240ef7a8aecf8f",
+      "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+      "author": "fredrik-stock",
+      "bot": false,
+      "id": "50262732f5e19171d6de1a0fd81037d82d9570036d577fd826014365436e75f4",
+      "hash": "c505eea39ce8c2026eeaccf6ac12ffc82b868f57a58c55e0f8d9843f62e069cd",
+      "sequence": 4604
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "head_changed",
+      "at": "2026-12-15T14:01:27Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/003adb58c2fb75a90198e3aa25240ef7a8aecf8f",
+      "text": "\"003adb58c2fb75a90198e3aa25240ef7a8aecf8f\"",
+      "author": "fredrik-stock",
+      "bot": false,
+      "id": "722452d55823d3677e181e3da6ff240e0de8ca3ff122e4818fbcee82aa3b2898",
+      "hash": "72afb8997dd5655d449c185b9091de1721d690ff9713a36b4829418eafde9ddb",
+      "sequence": 4603
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-15T13:30:29Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2761f6f59386127c218efd82d50896dcdd1e6620",
+      "text": "Remove outdated threshold range comment",
+      "author": "davidswelt",
+      "bot": false,
+      "id": "eb6d608c9472ef3b492ac29c5bf66343f04848fc5285f50f3bd31d5a59b307db",
+      "hash": "0b72294b6dc69a3e71fb0a418b9ac4fdf852bd198ea99dfd471063acf3b4d187",
+      "sequence": 4602
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-15T13:00:41Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/917e4c2e6f9c3543b8f72a24a049146d4655cb08",
+      "text": "Clarify _write_virtual_verified docstring",
+      "author": "davidswelt",
+      "bot": false,
+      "id": "aab1c033de6ccd277f19f71454f9c73e3f44f210bf249d7632e33fc143746814",
+      "hash": "f5b67f909b680a5e0ac22476df52f857b3f5cc61320c3b07c85ab5d1225ca138",
+      "sequence": 4601
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "head_changed",
+      "at": "2026-12-15T18:05:18Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2761f6f59386127c218efd82d50896dcdd1e6620",
+      "text": "\"2761f6f59386127c218efd82d50896dcdd1e6620\"",
+      "author": "davidswelt",
+      "bot": false,
+      "id": "e59b0d2101d0f1bc03f4f76882431c3c8f5cc0b41ce108e8c1a081775842f8b6",
+      "hash": "96a09730a79ae425f2bb41fb508fd37d49484c53d763a074a3841db70f1e8cd2",
+      "sequence": 4600
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-15T18:05:18Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744229223",
+      "text": "@copilot\r\n\r\nPlease perform an independent technical review of the current implementation, focusing on the design decisions and reliability of `VerifiedCommandClusterMixin`.\r\n\r\nI would like you to evaluate both the author's implementation and the suggestions raised during the review discussion, rather than simply agreeing with either side.\r\n\r\nPlease specifically investigate:\r\n\r\n1. **Report completeness:** Whether partial or incomplete device reports can incorrectly be treated as successful responses or leave stale values in the attribute cache.\r\n\r\n2. **Write verification:** Whether the pre-write validation, companion attribute consistency checks, post-write confirmation and fallback read-back provide sufficient guarantees that the reported state matches the actual device state.\r\n\r\n3. **Timeout and concurrency handling:** Whether delayed responses, overlapping requests, pending report management and fallback queries can cause incorrect response correlation or false-positive write confirmations.\r\n\r\n4. **Cache consistency:** Whether the refresh cooldown and cache update mechanisms can expose stale or misleading values, particularly after failed queries or writes.\r\n\r\n5. **ZCL compatibility:** Whether the overridden `read_attributes()` and `write_attributes()` methods correctly preserve the expected ZHA/zigpy behaviour, including mixed virtual and standard attributes.\r\n\r\nPlease also examine whether the proposed safeguards introduce unnecessary complexity, additional race conditions or performance overhead.\r\n\r\n**Important:**\r\n- Conduct the review independently. Do not assume that ",
+      "author": "3jam3",
+      "bot": false,
+      "id": "8f853129140445dcfa1584e3649d92074bcfa18516cc9b8835250821b946e345",
+      "hash": "99d4a9903520d5f96a0f6a237d14bb407bec041d8ce6c152892c7be827e7f798",
+      "sequence": 4599
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-15T17:41:10Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744156973",
+      "text": "Thanks for the update. The refactoring into VerifiedCommandClusterMixin is a very good direction. Making the command-backed read/write verification logic reusable beyond this particular device family is a valuable improvement.\n\nI've reviewed the latest implementation and have two additional observations.\n\n1. Read-back verification\n\nI noticed that VERIFY_WITH_READBACK defaults to False. This means that, following a successful write response, the implementation normally accepts that report as confirmation without issuing an independent read-back query.\n\nMy original suggestion was to perform an explicit read-back after every write, not only when the write response times out. Is this an intentional trade-off to reduce Zigbee traffic, given that the write response already contains the updated setting?\n\n2. Late responses following a timeout\n\nThere may also be a potential race condition in the fallback read-back mechanism.\n\nAfter a write times out, _write_virtual_verified() immediately starts a new query and waits for a report using the same group_id and key.\n\nWhat happens if the original write confirmation arrives late, after the fallback query has already started? Could that report satisfy the new pending waiter and be mistaken for confirmation of the read-back?\n\nI realise that the protocol may not provide a transaction identifier that would allow these responses to be distinguished reliably, but I think this scenario is worth considering.\n\nOverall, the changes are a substantial improvement, and I appreciate the effort you've put into addressing the review suggestions and expand",
+      "author": "3jam3",
+      "bot": false,
+      "id": "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d",
+      "hash": "75c804d2e6b1e0b7840380fb1b065a45834a5e8c1d4fc0319cbde74b83f0a3e2",
+      "sequence": 4598
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-15T13:35:10Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007#issuecomment-7735536138",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6007?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:x: Patch coverage is `99.78992%` with `1 line` in your changes missing coverage. Please review.\n:white_check_mark: Project coverage is 95.19%. Comparing base ([`0365b80`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/0365b800f36201230e610abf53bb5c6340f48d26?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`003adb5`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/003adb58c2fb75a90198e3aa25240ef7a8aecf8f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n\n| [Files with missing lines](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6007?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) | Patch % | Lines |\n|---|---|---|\n| [zhaquirks/yale/ymzb100.py](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6007?src=pr&el=tree&filepath=zhaquirks%2Fyale%2Fymzb100.py&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy#diff-emhhcXVpcmtzL3lhbGUveW16YjEwMC5weQ==) | 99.78% | [1 Missing :warning: ](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6007?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "aa0b15bc34aee6af935781945f121faa2425630e982952866d5439df9654e666",
+      "hash": "841179d22f1e5359fc9ecd0cda83da738cc1f172517467c0d2d46498891d6ec7",
+      "sequence": 4597
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-15T13:32:44Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-6544642059",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5645?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 95.14%. Comparing base ([`0365b80`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/0365b800f36201230e610abf53bb5c6340f48d26?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`2761f6f`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/2761f6f59386127c218efd82d50896dcdd1e6620?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff             @@\n##              dev    #5645      +/-   ##\n==========================================\n+ Coverage   95.06%   95.14%   +0.07%     \n==========================================\n  Files         456      457       +1     \n  Lines       16312    16557     +245     \n==========================================\n+ Hits        15507    15753     +246     \n+ Misses        805      804       -1     \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5645?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_ter",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "8902792761cb39029b0a56d6b7e32d00bbbba6d067ef643a413abe95ccce8c1f",
+      "hash": "a4501c601d5a06fc33cd513e8cd40b20353aa694607de690a3f0e84055529a1b",
+      "sequence": 4596
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-15T12:51:53Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7735542322",
+      "text": "Thanks @3jam3 for the detailed review. I think this makes sense. The question is, how is this specific to this series of contactors? What we do have is some settings that could, in some applications, be safety-critical, even though we know that these devices aren't for primary protection, and HA isn't designed for safety-critical operations in the first place.\r\n\r\nAnyway, the latest changes accomplish the following.  (1) The source of truth is the devices' state. (2) We prevent enabling functionality on the device that depends on other parameters when these are out-of-sync. (3) We verify the write. _write_virtual_verified() does all of that. Incoming requests are validated (ID, bounds) as well (_validate_value()).\r\n\r\nI've updated the PR to address all four points, and factored the generic command-backed read/write/verification logic into a reusable `VerifiedCommandClusterMixin` on the cluster.\r\n\r\nExpanded unit and end-to-end `zha_gateway()` tests cover all of these paths (17 tests passing, 100% statement / 99% branch coverage).\r\n\r\nThat said, nothing about these protections is specific to these devices. VerifiedCommandClusterMixin should eventually live elsewhere.",
+      "author": "davidswelt",
+      "bot": false,
+      "id": "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b",
+      "hash": "cd6f38c2390e424c6d6c403f7255f44988fc19ebcb26c17c203b683663a51adb",
+      "sequence": 4595
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "new",
+      "at": "2026-12-15T12:49:45Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+      "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+      "author": "fredrik-stock",
+      "bot": false,
+      "id": "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1",
+      "hash": "4da544118b444c1699cb4def2344b06f881b480168960a19044fb5687800fb94",
+      "sequence": 4594
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "new",
+      "at": "2026-12-15T13:30:30Z",
+      "observedAt": "2026-12-15T18:40:34.898Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+      "hash": "78d833c90eea0bf3b9369abe998c071e6d5a4b95d8966964bd324f8f1daf5f85",
+      "sequence": 4593
+    },
     {
       "itemId": "I_kwDOOz5jyc8AAAABoorlDA",
       "repo": "zigpy/zigpy-ziggurat",
@@ -131916,54 +132539,52 @@
         ],
         "audience": "following",
         "context": {
-          "text": "The Tuya TS011F DIN-rail quirk proposes exposing device protection settings in ZHA.",
+          "text": "The Tuya TS011F DIN-rail contactor quirk proposes exposing device protection settings in ZHA.",
           "evidenceIds": [
-            "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b"
+            "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842"
           ]
         },
         "changed": {
-          "text": "New commits reject writes when other settings in the same group have changed and revise voltage threshold bounds based on testing of one hardware variant.",
+          "text": "The author moved command-backed reads and writes into a reusable mixin and reported expanded tests.",
           "evidenceIds": [
-            "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
-            "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+            "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b"
           ]
         },
         "why": {
-          "text": "The write check protects settings that share a record. The updated bounds reflect the values reported from the tested variant.",
+          "text": "The reviewer asks whether every write should get a separate read-back and raises a concern about delayed responses.",
           "evidenceIds": [
-            "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
-            "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+            "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d"
           ]
         }
       },
       "evidence": {
-        "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b": {
+        "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842": {
           "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
           "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-          "at": "2026-12-15T05:08:33Z",
+          "at": "2026-12-15T18:05:18Z",
           "kind": "snapshot",
           "excerpted": true
         },
-        "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198": {
+        "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b": {
           "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-          "url": "https://github.com/zigpy/zha-device-handlers/commit/9d23fee273c0f1915fc149d0b977fe74d65eeef7",
-          "text": "Simplify VerifiedCommandClusterMixin and refuse writes on companion drift\n\nReplace ambiguous _send_command/_query_group/_write_group wrappers with explicit _send_query, _send_write, and _await_report hooks. Move record completeness, companion-drift refusal, merging, and full-record post-write verification directly into _write_virtual_verified using _required_attr_ids so _encode_write only encodes bytes. Expand tests to cover companion drift refusal and incomplete pre/post-write reports.",
-          "at": "2026-12-15T04:35:38Z",
-          "kind": "commit",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7735542322",
+          "text": "Thanks @3jam3 for the detailed review. I think this makes sense. The question is, how is this specific to this series of contactors? What we do have is some settings that could, in some applications, be safety-critical, even though we know that these devices aren't for primary protection, and HA isn't designed for safety-critical operations in the first place.\r\n\r\nAnyway, the latest changes accomplish the following.  (1) The source of truth is the devices' state. (2) We prevent enabling functionality on the device that depends on other parameters when these are out-of-sync. (3) We verify the write. _write_virtual_verified() does all of that. Incoming requests are validated (ID, bounds) as well (_validate_value()).\r\n\r\nI've updated the PR to address all four points, and factored the generic command-backed read/write/verification logic into a reusable `VerifiedCommandClusterMixin` on the cluster.\r\n\r\nExpanded unit and end-to-end `zha_gateway()` tests cover all of these paths (17 tests passing, 100% statement / 99% branch coverage).\r\n\r\nThat said, nothing about these protections is specific to these devices. VerifiedCommandClusterMixin should eventually live elsewhere.",
+          "at": "2026-12-15T12:51:53Z",
+          "kind": "comment",
           "excerpted": false
         },
-        "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c": {
+        "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d": {
           "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-          "url": "https://github.com/zigpy/zha-device-handlers/commit/7601820539824005bb8e905c2a0bb368c543afe5",
-          "text": "Correct TS011F voltage threshold limits from hardware testing\n\nUpdate over_voltage_threshold to 220..265 V (was 90..265 V) and under_voltage_threshold to 76..240 V (was 75..220 V). These bounds were derived by systematic live binary-search testing against _TZ3000_zrm3oxsh hardware, which confirmed 220..265 V for over-voltage, 76..240 V for under-voltage, and 1..26 kW for power (with over-current and temperature intentionally capped to 1..65 A and 40..100 C within the looser firmware ranges).",
-          "at": "2026-12-15T05:06:10Z",
-          "kind": "commit",
-          "excerpted": false
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744156973",
+          "text": "Thanks for the update. The refactoring into VerifiedCommandClusterMixin is a very good direction. Making the command-backed read/write verification logic reusable beyond this particular device family is a valuable improvement.\n\nI've reviewed the latest implementation and have two additional observations.\n\n1. Read-back verification\n\nI noticed that VERIFY_WITH_READBACK defaults to False. This means that, following a successful write response, the implementation normally accepts that report as confirmation without issuing an independent read-back query.\n\nMy original suggestion was to perform an explicit read-back after every write, not only when the write response times out. Is this an intentional trade-off to reduce Zigbee traffic, given that the write response already contains the updated setting?\n\n2. Late responses following a timeout\n\nThere may also be a potential race condition in the fallback read-back mechanism.\n\nAfter a write times out, _write_virtual_verified() immediately starts a new query and waits for a report using the same group_id and key.\n\nWhat happens if the original write confirmation arrives late, after the fallback query has already started? Could that report satisfy the new pending waiter and be mistaken for confirmation of the read-back?\n\nI realise that the protocol may not provide a transaction identifier that would allow these responses to be distinguished reliably, but I think this scenario is worth considering.\n\nOverall, the changes are a substantial improvement, and I appreciate the effort you've put into addressing the review suggestions and expand",
+          "at": "2026-12-15T17:41:10Z",
+          "kind": "comment",
+          "excerpted": true
         }
       },
-      "generatedAt": "2026-12-15T06:47:51.753Z",
-      "throughSequence": 4557
+      "generatedAt": "2026-12-15T18:43:53.047Z",
+      "throughSequence": 4633
     },
     "PR_kwDOCWxUHM8AAAABIkH4Pg": {
       "summary": {
@@ -135072,6 +135693,97 @@
       },
       "generatedAt": "2026-12-15T12:44:09.983Z",
       "throughSequence": 4592
+    },
+    "I_kwDOCWxUHM8AAAABouGMQg": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOCWxUHM8AAAABouGMQg"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "The issue concerns ZHA’s battery percentage estimate for the Aqara smoke detector that uses a CR17450 cell.",
+          "evidenceIds": [
+            "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+            "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+          ]
+        },
+        "changed": {
+          "text": "The report questions the voltage-to-percentage estimate and proposes a separate low-battery sensor.",
+          "evidenceIds": [
+            "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+            "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+          ]
+        },
+        "why": {
+          "text": "The proposal would make a low-battery indication available separately from the estimated percentage.",
+          "evidenceIds": [
+            "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+          ]
+        },
+        "request": {
+          "text": "The report asks for the Zigbee field and encoding if the detector reports its own low-battery state.",
+          "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+          "evidenceId": "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+        }
+      },
+      "evidence": {
+        "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56": {
+          "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+          "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+          "at": "2026-12-15T13:30:30Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b": {
+          "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+          "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the device's own low-battery state if it reports one, otherwise from the reported voltage falling below Aqara's threshold. Quirks v2 can derive such an entity from an existing attribute with an `attribute_converter`, as [zhaquirks/ctm/water_sensor.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/ctm/water_sensor.py#L33-L41) does with the IAS Zone Battery bit. The smoke detector quirk is still a v1 quirk, so this needs it ported to v2 first.\n- Replace the linear mapping with a curve based on the data, so the percentage is clearly low by the time the battery has to be replaced.\n\n### Community measurements so far\n\n<details><summary>Bench results from Koenkk/zigbee2mqtt#27374 (one detector on a lab power supply, not manufacturer data)</summary>\n\nOne user powered a detector from a lab power supply in place of the CR17450 and posted the results ([setup](https://github.com/Koenkk/zigbee2mqtt/issues/27374#issuecomment-2982067963), [results](https://github.com/Koenkk/",
+          "at": "2026-12-15T16:28:05Z",
+          "kind": "snapshot",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-15T18:43:53.047Z",
+      "throughSequence": 4633
+    },
+    "PR_kwDOCWxUHM8AAAABXE4Trg": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOCWxUHM8AAAABXE4Trg"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "The Yale Doorman V2N lock uses the YMZB-100 Zigbee module.",
+          "evidenceIds": [
+            "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+          ]
+        },
+        "changed": {
+          "text": "A new pull request proposes a ZHA quirk for the module.",
+          "evidenceIds": [
+            "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+          ]
+        },
+        "why": {
+          "text": "The author says the quirk would expose the standard lock entity and a door-state sensor.",
+          "evidenceIds": [
+            "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+          ]
+        }
+      },
+      "evidence": {
+        "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1": {
+          "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+          "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+          "at": "2026-12-15T12:49:45Z",
+          "kind": "new",
+          "excerpted": false
+        }
+      },
+      "generatedAt": "2026-12-15T18:43:53.047Z",
+      "throughSequence": 4633
     }
   },
   "summaryHistory": {
@@ -140754,6 +141466,61 @@
           ],
           "audience": "following",
           "context": {
+            "text": "The Tuya TS011F DIN-rail contactor quirk proposes exposing device protection settings in ZHA.",
+            "evidenceIds": [
+              "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842"
+            ]
+          },
+          "changed": {
+            "text": "The author moved command-backed reads and writes into a reusable mixin and reported expanded tests.",
+            "evidenceIds": [
+              "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b"
+            ]
+          },
+          "why": {
+            "text": "The reviewer asks whether every write should get a separate read-back and raises a concern about delayed responses.",
+            "evidenceIds": [
+              "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842": {
+            "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+            "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+            "at": "2026-12-15T18:05:18Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b": {
+            "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7735542322",
+            "text": "Thanks @3jam3 for the detailed review. I think this makes sense. The question is, how is this specific to this series of contactors? What we do have is some settings that could, in some applications, be safety-critical, even though we know that these devices aren't for primary protection, and HA isn't designed for safety-critical operations in the first place.\r\n\r\nAnyway, the latest changes accomplish the following.  (1) The source of truth is the devices' state. (2) We prevent enabling functionality on the device that depends on other parameters when these are out-of-sync. (3) We verify the write. _write_virtual_verified() does all of that. Incoming requests are validated (ID, bounds) as well (_validate_value()).\r\n\r\nI've updated the PR to address all four points, and factored the generic command-backed read/write/verification logic into a reusable `VerifiedCommandClusterMixin` on the cluster.\r\n\r\nExpanded unit and end-to-end `zha_gateway()` tests cover all of these paths (17 tests passing, 100% statement / 99% branch coverage).\r\n\r\nThat said, nothing about these protections is specific to these devices. VerifiedCommandClusterMixin should eventually live elsewhere.",
+            "at": "2026-12-15T12:51:53Z",
+            "kind": "comment",
+            "excerpted": false
+          },
+          "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d": {
+            "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744156973",
+            "text": "Thanks for the update. The refactoring into VerifiedCommandClusterMixin is a very good direction. Making the command-backed read/write verification logic reusable beyond this particular device family is a valuable improvement.\n\nI've reviewed the latest implementation and have two additional observations.\n\n1. Read-back verification\n\nI noticed that VERIFY_WITH_READBACK defaults to False. This means that, following a successful write response, the implementation normally accepts that report as confirmation without issuing an independent read-back query.\n\nMy original suggestion was to perform an explicit read-back after every write, not only when the write response times out. Is this an intentional trade-off to reduce Zigbee traffic, given that the write response already contains the updated setting?\n\n2. Late responses following a timeout\n\nThere may also be a potential race condition in the fallback read-back mechanism.\n\nAfter a write times out, _write_virtual_verified() immediately starts a new query and waits for a report using the same group_id and key.\n\nWhat happens if the original write confirmation arrives late, after the fallback query has already started? Could that report satisfy the new pending waiter and be mistaken for confirmation of the read-back?\n\nI realise that the protocol may not provide a transaction identifier that would allow these responses to be distinguished reliably, but I think this scenario is worth considering.\n\nOverall, the changes are a substantial improvement, and I appreciate the effort you've put into addressing the review suggestions and expand",
+            "at": "2026-12-15T17:41:10Z",
+            "kind": "comment",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-15T18:43:53.047Z",
+        "throughSequence": 4633,
+        "editionId": "2026-12-15T18-43-53-054Z"
+      },
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOCWxUHM8AAAABL-Le7g"
+          ],
+          "audience": "following",
+          "context": {
             "text": "The Tuya TS011F DIN-rail quirk proposes exposing device protection settings in ZHA.",
             "evidenceIds": [
               "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b"
@@ -144603,6 +145370,103 @@
         "generatedAt": "2026-12-15T12:44:09.983Z",
         "throughSequence": 4592,
         "editionId": "2026-12-15T12-44-09-990Z"
+      }
+    ],
+    "I_kwDOCWxUHM8AAAABouGMQg": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOCWxUHM8AAAABouGMQg"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "The issue concerns ZHA’s battery percentage estimate for the Aqara smoke detector that uses a CR17450 cell.",
+            "evidenceIds": [
+              "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+              "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+            ]
+          },
+          "changed": {
+            "text": "The report questions the voltage-to-percentage estimate and proposes a separate low-battery sensor.",
+            "evidenceIds": [
+              "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+              "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+            ]
+          },
+          "why": {
+            "text": "The proposal would make a low-battery indication available separately from the estimated percentage.",
+            "evidenceIds": [
+              "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+            ]
+          },
+          "request": {
+            "text": "The report asks for the Zigbee field and encoding if the detector reports its own low-battery state.",
+            "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+            "evidenceId": "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+          }
+        },
+        "evidence": {
+          "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56": {
+            "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+            "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+            "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+            "at": "2026-12-15T13:30:30Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b": {
+            "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+            "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+            "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the device's own low-battery state if it reports one, otherwise from the reported voltage falling below Aqara's threshold. Quirks v2 can derive such an entity from an existing attribute with an `attribute_converter`, as [zhaquirks/ctm/water_sensor.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/ctm/water_sensor.py#L33-L41) does with the IAS Zone Battery bit. The smoke detector quirk is still a v1 quirk, so this needs it ported to v2 first.\n- Replace the linear mapping with a curve based on the data, so the percentage is clearly low by the time the battery has to be replaced.\n\n### Community measurements so far\n\n<details><summary>Bench results from Koenkk/zigbee2mqtt#27374 (one detector on a lab power supply, not manufacturer data)</summary>\n\nOne user powered a detector from a lab power supply in place of the CR17450 and posted the results ([setup](https://github.com/Koenkk/zigbee2mqtt/issues/27374#issuecomment-2982067963), [results](https://github.com/Koenkk/",
+            "at": "2026-12-15T16:28:05Z",
+            "kind": "snapshot",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-15T18:43:53.047Z",
+        "throughSequence": 4633,
+        "editionId": "2026-12-15T18-43-53-054Z"
+      }
+    ],
+    "PR_kwDOCWxUHM8AAAABXE4Trg": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOCWxUHM8AAAABXE4Trg"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "The Yale Doorman V2N lock uses the YMZB-100 Zigbee module.",
+            "evidenceIds": [
+              "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+            ]
+          },
+          "changed": {
+            "text": "A new pull request proposes a ZHA quirk for the module.",
+            "evidenceIds": [
+              "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+            ]
+          },
+          "why": {
+            "text": "The author says the quirk would expose the standard lock entity and a door-state sensor.",
+            "evidenceIds": [
+              "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+            ]
+          }
+        },
+        "evidence": {
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1": {
+            "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+            "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+            "at": "2026-12-15T12:49:45Z",
+            "kind": "new",
+            "excerpted": false
+          }
+        },
+        "generatedAt": "2026-12-15T18:43:53.047Z",
+        "throughSequence": 4633,
+        "editionId": "2026-12-15T18-43-53-054Z"
       }
     ]
   }

@@ -1,313 +1,211 @@
 {
-  "id": "2026-12-15T12-44-09-990Z",
-  "generatedAt": "2026-12-15T12:44:09.983Z",
-  "bundleHash": "7f9710b6431c260b4ce9174bded5de0c59b3307cb8b29e7461da093b936dc958",
-  "throughSequence": 4592,
-  "overview": "A new ZHA report describes light commands failing or using the device’s own transition behavior near the upper limit of the configured default transition. A linked zigpy-ziggurat issue and pull request cover packet captures that end before the first packet arrives.",
+  "id": "2026-12-15T18-43-53-054Z",
+  "generatedAt": "2026-12-15T18:43:53.047Z",
+  "bundleHash": "06dfc0526b5d3de7dc6e7b308fd1e6c74aa2eeadd231d350b559e389e847d5a1",
+  "throughSequence": 4633,
+  "overview": "A new ZHA issue questions the Aqara smoke detector’s battery percentage estimate. A pull request proposes ZHA support for the Yale Doorman V2N’s Zigbee lock module.",
   "summaries": [
     {
       "itemIds": [
-        "I_kwDOLeEdzc8AAAABopeo-Q"
+        "I_kwDOCWxUHM8AAAABouGMQg"
       ],
       "audience": "discover",
       "context": {
-        "text": "A ZHA report describes an upper-bound problem with the default light transition in Home Assistant.",
+        "text": "The issue concerns ZHA’s battery percentage estimate for the Aqara smoke detector that uses a CR17450 cell.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABopeo-Q:e5eece1034349abe7d11627e77c604f227304d3aac99257a8542e8383d0784ed"
+          "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
         ]
       },
       "changed": {
-        "text": "The report says values near the current limit can cause light commands to fail or use the device’s own transition behavior. It proposes clamping the setting to 6553 seconds.",
+        "text": "The report questions the voltage-to-percentage estimate and proposes a separate low-battery sensor.",
         "evidenceIds": [
-          "e8c11cb8b23a64f8a1723e09bf205964464f17a78fb477ed793a07d16eb76f4f",
-          "item:I_kwDOLeEdzc8AAAABopeo-Q:e5eece1034349abe7d11627e77c604f227304d3aac99257a8542e8383d0784ed"
+          "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
         ]
       },
       "why": {
-        "text": "Clamping would keep existing configurations loadable and prevent the default from reaching a reserved or unrepresentable Zigbee transition value.",
+        "text": "The proposal would make a low-battery indication available separately from the estimated percentage.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABopeo-Q:e5eece1034349abe7d11627e77c604f227304d3aac99257a8542e8383d0784ed"
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
         ]
+      },
+      "request": {
+        "text": "The report asks for the Zigbee field and encoding if the detector reports its own low-battery state.",
+        "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+        "evidenceId": "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABHrQrjg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "This pull request proposes a quirk for a three-gang Zemismart TS0601 dimmer.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABHrQrjg:ce436857121cee537aae071423bcd19ddfcff84dd7109bd858d50bab5edaef39"
-        ]
-      },
-      "changed": {
-        "text": "The author replaced the original v1 quirk with a v2 definition that uses the shared multi-gang dimmer helper.",
-        "evidenceIds": [
-          "149797fc3b8e674314e6e8ec34196363e7b10c9a62d7c162ff43222e604d7fe6"
-        ]
-      },
-      "why": {
-        "text": "The revised quirk exposes each gang as a child device and adds the model to existing multi-gang dimmer tests.",
-        "evidenceIds": [
-          "149797fc3b8e674314e6e8ec34196363e7b10c9a62d7c162ff43222e604d7fe6"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM7uhNZ7"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds support for the Zigbee KeepAlive cluster alongside power monitoring.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM7uhNZ7:b53f22944dabe6aaeae8fee802fe20d10c02c3ef60a80e36ce700057f84b6ae3"
-        ]
-      },
-      "changed": {
-        "text": "A commenter asked for the outcome of the device availability test with KeepAlive enabled.",
-        "evidenceIds": [
-          "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884"
-        ]
-      },
-      "why": {
-        "text": "The test is checking whether the device stays available through the several-hour window in which it had dropped off.",
-        "evidenceIds": [
-          "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOz5jyc8AAAABoorlDA",
-        "PR_kwDOOz5jyc8AAAABXA9v0Q"
+        "PR_kwDOCWxUHM8AAAABXE4Trg"
       ],
       "audience": "discover",
       "context": {
-        "text": "A zigpy-ziggurat report says packet capture ends when the firmware acknowledges it, before the first packet arrives.",
+        "text": "The Yale Doorman V2N lock uses the YMZB-100 Zigbee module.",
         "evidenceIds": [
-          "item:I_kwDOOz5jyc8AAAABoorlDA:825ada63f32c175fa0148f783ba732e33fcc2c66e438bb1b3f01e3314758cde8"
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
         ]
       },
       "changed": {
-        "text": "The linked pull request proposes keeping the stream open after the acknowledgment so the client can receive the packets that follow.",
+        "text": "A new pull request proposes a ZHA quirk for the module.",
         "evidenceIds": [
-          "a99ff889730b15b89984db2fac59b7e7ab24bfa89c90ef2da4d81dd1837fe421",
-          "4e44f88eaed15d861dcfe00b58d8091220da5298a95ae0bafb14d0d20062e70a",
-          "bb62e978a0ee34c8f3ea2be4e5e6a7832fcb9a2c056bd16193fbc3cc8782f73b"
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
         ]
       },
       "why": {
-        "text": "A review flagged an open design decision about how the client should close its stream when the firmware stops a capture silently.",
+        "text": "The author says the quirk would expose the standard lock entity and a door-state sensor.",
         "evidenceIds": [
-          "ad0e74e89a7879829dd4a6ea2c43db8ad41823b6c07f7b48774682365ef3255d"
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS011F DIN-rail contactor quirk proposes exposing device protection settings in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842"
+        ]
+      },
+      "changed": {
+        "text": "The author moved command-backed reads and writes into a reusable mixin and reported expanded tests.",
+        "evidenceIds": [
+          "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b"
+        ]
+      },
+      "why": {
+        "text": "The reviewer asks whether every write should get a separate read-back and raises a concern about delayed responses.",
+        "evidenceIds": [
+          "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d"
         ]
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOLeEdzc8AAAABopeo-Q:e5eece1034349abe7d11627e77c604f227304d3aac99257a8542e8383d0784ed": {
-      "itemId": "I_kwDOLeEdzc8AAAABopeo-Q",
-      "url": "https://github.com/zigpy/zha/issues/1147",
-      "text": "ZHA default light transition above 6553 seconds breaks light commands or sends 0xFFFF\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThe ZHA option \"Default light transition time\" in Home Assistant Core accepts values up to 6553.6 seconds, but the transition is sent to the light in tenths of a second as a uint16 (ZCL Level Control's Transition time field). With the option set to 6553.6, every light command that uses the default transition (for example `light.turn_on` with a brightness and no `transition`) fails with `ValueError: Failed to convert transition_time=65536 ... to uint16_t`. With 6553.5, the command goes out with a transition time of 0xFFFF, which ZCL R8 §3.10.2.3.1.2 (Move to Level, Effect on Receipt) defines as \"use the OnOffTransitionTime attribute\" (or move as fast as possible when the light has none), so the configured transition is silently not used.\n\nThe light platform itself clamps an explicit `transition` to 6553 seconds (`VALID_TRANSITION` in `homeassistant/components/light/const.py`), so only the ZHA default reaches these values.\n\nThe bound is in `CONF_ZHA_OPTIONS_SCHEMA` in `homeassistant/components/zha/helpers.py` of [home-assistant/core](https://github.com/home-assistant/core): https://github.com/home-assistant/core/blob/13fe56d3748c18d80ed3722da5f6b55c8b9d4834/homeassistant/components/zha/helpers.py#L1787-L1789\n\n### Evidence\n\nA probe with a dimmable light and the option set to each value, calling `light.turn_on` with a brightness and no transition, once against the real cluster request and once with the request mocked to show the command ZHA bu",
-      "at": "2026-12-15T09:25:53Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "e8c11cb8b23a64f8a1723e09bf205964464f17a78fb477ed793a07d16eb76f4f": {
-      "itemId": "I_kwDOLeEdzc8AAAABopeo-Q",
-      "url": "https://github.com/zigpy/zha/issues/1147",
-      "text": "ZHA default light transition above 6553 seconds breaks light commands or sends 0xFFFF",
-      "at": "2026-12-15T09:25:53Z",
+    "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56": {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+      "at": "2026-12-15T13:30:30Z",
       "kind": "new",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABHrQrjg:ce436857121cee537aae071423bcd19ddfcff84dd7109bd858d50bab5edaef39": {
-      "itemId": "PR_kwDOCWxUHM8AAAABHrQrjg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5432",
-      "text": "Add Tuya TS0601 _TZE204_znvwzxkq triple-channel dimmer\n## Proposed change\n\nAdds TS0601 `_TZE204_znvwzxkq` (Zemismart 3-gang dimmer, no Green Power endpoint) as a v2 three-gang dimmer. It uses the `_add_channels` helper from #5801 / #5843, so each gang is exposed as a child device.\n\nThis picks up #4343 by @roeemz and supersedes it. Their v1 `TuyaTripleSwitchDimmer` has been replaced by the v2 definition after merging `dev`.\n\n## Additional information\n\n- Same DP mapping as the other multi-gang dimmers: gang 1 is DP 1/2, gang 2 is DP 7/8, gang 3 is DP 15/16.\n- Uses `TuyaOnOff` / `TuyaInWallLevelControl` (not the NM variants), like the non-GP two-gang dimmers.\n- Added to the `test_multi_gang_dimmer` parametrization.\n- Lamp-type and other configuration DPs (DP4, DP18) are not exposed.\n\n## Device Diagnostics \n\n{\n  \"home_assistant\": {\n    \"arch\": \"aarch64\",\n    \"dev\": false,\n    \"docker\": true,\n    \"hassio\": true,\n    \"installation_type\": \"Home Assistant OS\",\n    \"os_name\": \"Linux\",\n    \"os_version\": \"6.18.34-haos-raspi\",\n    \"python_version\": \"3.14.6\",\n    \"timezone\": \"Europe/Paris\",\n    \"version\": \"2026.7.4\",\n    \"virtualenv\": false,\n    \"container_arch\": \"aarch64\",\n    \"supervisor\": \"2026.07.5\",\n    \"host_os\": \"Home Assistant OS 18.1\",\n    \"docker_version\": \"29.5.3\",\n    \"chassis\": \"embedded\",\n    \"run_as_root\": true\n  },\n  \"custom_components\": {\n    \"hacs\": {\n      \"documentation\": \"https://hacs.xyz/docs/use/\",\n      \"version\": \"2.0.5\",\n      \"requirements\": [\n        \"aiogithubapi>=22.10.1\"\n      ]\n    }\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"name\": \"Zigbe",
-      "at": "2026-12-15T10:34:28Z",
+    "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b": {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the device's own low-battery state if it reports one, otherwise from the reported voltage falling below Aqara's threshold. Quirks v2 can derive such an entity from an existing attribute with an `attribute_converter`, as [zhaquirks/ctm/water_sensor.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/ctm/water_sensor.py#L33-L41) does with the IAS Zone Battery bit. The smoke detector quirk is still a v1 quirk, so this needs it ported to v2 first.\n- Replace the linear mapping with a curve based on the data, so the percentage is clearly low by the time the battery has to be replaced.\n\n### Community measurements so far\n\n<details><summary>Bench results from Koenkk/zigbee2mqtt#27374 (one detector on a lab power supply, not manufacturer data)</summary>\n\nOne user powered a detector from a lab power supply in place of the CR17450 and posted the results ([setup](https://github.com/Koenkk/zigbee2mqtt/issues/27374#issuecomment-2982067963), [results](https://github.com/Koenkk/",
+      "at": "2026-12-15T16:28:05Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "149797fc3b8e674314e6e8ec34196363e7b10c9a62d7c162ff43222e604d7fe6": {
-      "itemId": "PR_kwDOCWxUHM8AAAABHrQrjg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5432#issuecomment-7731880661",
-      "text": "Updated after #5801 and #5843 landed: I merged `dev`, dropped the v1 `TuyaTripleSwitchDimmer` class, and added `_TZE204_znvwzxkq` as a v2 three-gang dimmer using the shared `_add_channels` helper. Each gang is now exposed as a child device.\n\nIt uses the non-NM `TuyaOnOff` / `TuyaInWallLevelControl` clusters, like the other non-GP dimmers, and is covered by the `test_multi_gang_dimmer` parametrization. The diff against `dev` is now 18 lines in `ts0601_dimmer.py` and `test_tuya_dimmer.py`.\n\nReady for another look whenever a maintainer has time. Thanks!",
-      "at": "2026-12-15T10:34:28Z",
+    "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+      "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+      "at": "2026-12-15T12:49:45Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-15T18:05:18Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7735542322",
+      "text": "Thanks @3jam3 for the detailed review. I think this makes sense. The question is, how is this specific to this series of contactors? What we do have is some settings that could, in some applications, be safety-critical, even though we know that these devices aren't for primary protection, and HA isn't designed for safety-critical operations in the first place.\r\n\r\nAnyway, the latest changes accomplish the following.  (1) The source of truth is the devices' state. (2) We prevent enabling functionality on the device that depends on other parameters when these are out-of-sync. (3) We verify the write. _write_virtual_verified() does all of that. Incoming requests are validated (ID, bounds) as well (_validate_value()).\r\n\r\nI've updated the PR to address all four points, and factored the generic command-backed read/write/verification logic into a reusable `VerifiedCommandClusterMixin` on the cluster.\r\n\r\nExpanded unit and end-to-end `zha_gateway()` tests cover all of these paths (17 tests passing, 100% statement / 99% branch coverage).\r\n\r\nThat said, nothing about these protections is specific to these devices. VerifiedCommandClusterMixin should eventually live elsewhere.",
+      "at": "2026-12-15T12:51:53Z",
       "kind": "comment",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM7uhNZ7:b53f22944dabe6aaeae8fee802fe20d10c02c3ef60a80e36ce700057f84b6ae3": {
-      "itemId": "PR_kwDOCWxUHM7uhNZ7",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
-      "text": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk\n## Proposed change\n\nFixes #5208\n\nAdd a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\nrelay-bearing MINI-ZB1GSP switch.\n\nBoth devices expose standard `ElectricalMeasurement` and `Metering` clusters,\nbut those clusters report sentinel or placeholder values. The usable data is\nreported by the SONOFF/eWeLink manufacturer cluster `0xFC11`.\n\nThe shared quirk:\n\n- exposes power, current, voltage, import/export energy, runtime, frequency,\n  and fault diagnostics from `0xFC11`\n- converts the raw milli-unit values to Home Assistant's native `A`, `V`, `W`,\n  and `kWh` units without overriding the devices' reporting intervals\n- decodes the composite `0x7016` protection configuration and exposes supported\n  thresholds and enable states as native-unit configuration controls\n- serializes protection writes, refreshes `0x7016` before each write, and sends\n  only the merged protection TLV so unrelated settings remain unchanged\n- adds the unadvertised `0x0025` KeepAlive client cluster so encrypted Trust\n  Center reads are answered instead of causing rejoins or network leaves\n- holds energy-counter decreases for 10 seconds and confirms them with an\n  uncached read, filtering transient startup values while accepting confirmed\n  resets and rollbacks\n- provides translated entity metadata\n\nModel-specific behavior:\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n  device is measurement-only; relay-specific protection states remain\n  read-only diagnostics\n- `MINI-ZB1GSP`: retains the standard relay entity w",
-      "at": "2026-12-15T11:12:33Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884": {
-      "itemId": "PR_kwDOCWxUHM7uhNZ7",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7732904486",
-      "text": "@bober2000 wrote:\r\n\r\n> **#5782 (becoming unavailable after a few hours):** I'm now monitoring this device with the quirk's client `KeepAlive` cluster in place. I'll report back in ~48 h with whether it dropped off, and when.\r\n\r\nI guess this quirk worked fine for you without drop off?",
-      "at": "2026-12-15T11:12:33Z",
+    "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744156973",
+      "text": "Thanks for the update. The refactoring into VerifiedCommandClusterMixin is a very good direction. Making the command-backed read/write verification logic reusable beyond this particular device family is a valuable improvement.\n\nI've reviewed the latest implementation and have two additional observations.\n\n1. Read-back verification\n\nI noticed that VERIFY_WITH_READBACK defaults to False. This means that, following a successful write response, the implementation normally accepts that report as confirmation without issuing an independent read-back query.\n\nMy original suggestion was to perform an explicit read-back after every write, not only when the write response times out. Is this an intentional trade-off to reduce Zigbee traffic, given that the write response already contains the updated setting?\n\n2. Late responses following a timeout\n\nThere may also be a potential race condition in the fallback read-back mechanism.\n\nAfter a write times out, _write_virtual_verified() immediately starts a new query and waits for a report using the same group_id and key.\n\nWhat happens if the original write confirmation arrives late, after the fallback query has already started? Could that report satisfy the new pending waiter and be mistaken for confirmation of the read-back?\n\nI realise that the protocol may not provide a transaction identifier that would allow these responses to be distinguished reliably, but I think this scenario is worth considering.\n\nOverall, the changes are a substantial improvement, and I appreciate the effort you've put into addressing the review suggestions and expand",
+      "at": "2026-12-15T17:41:10Z",
       "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOOz5jyc8AAAABoorlDA:825ada63f32c175fa0148f783ba732e33fcc2c66e438bb1b3f01e3314758cde8": {
-      "itemId": "I_kwDOOz5jyc8AAAABoorlDA",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/32",
-      "text": "Packet capture returns no packets: the capture's OK reply ends the stream before the first packet\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nPacket capture through zigpy-ziggurat returns no packets. `ControllerApplication.packet_capture()` (what `zigpy radio packet-capture` in zigpy-cli iterates) ends as soon as the firmware acknowledges the capture request, before the first captured packet arrives. The packets the firmware streams afterwards are dropped.\n\nThe firmware answers a `PacketCapture` request with an empty OK reply first and only then streams the captured packets as events under the same request id ([dispatch.rs](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-protocol/src/dispatch.rs#L832-L834): \"Captured packets follow the reply as events\", and [handle_frame](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-protocol/src/dispatch.rs#L294-L304) sends the reply before it hands the capture to the task that forwards the packets). Before zigpy/ziggurat#161 the firmware likewise replied with an empty OK right after starting its capture task.\n\n`ZigguratApi.request_stream()` treats every reply as the end of the stream: [_handle_response](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/api.py#L246-L247) puts the end marker on the event queue, and the [stream loop](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/api.py#L192) stops on it. That fits the",
-      "at": "2026-12-15T09:51:31Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "a99ff889730b15b89984db2fac59b7e7ab24bfa89c90ef2da4d81dd1837fe421": {
-      "itemId": "I_kwDOOz5jyc8AAAABoorlDA",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/32",
-      "text": "Packet capture returns no packets: the capture's OK reply ends the stream before the first packet",
-      "at": "2026-12-15T08:40:10Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "4e44f88eaed15d861dcfe00b58d8091220da5298a95ae0bafb14d0d20062e70a": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXA9v0Q",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/33",
-      "text": "Keep a packet capture open after its OK reply",
-      "at": "2026-12-15T08:40:20Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "bb62e978a0ee34c8f3ea2be4e5e6a7832fcb9a2c056bd16193fbc3cc8782f73b": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXA9v0Q",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/commit/2fd36cad737ebb748a8f4ec18622b1ef1c0799ce",
-      "text": "Keep a packet capture open after its OK reply\n\nThe firmware acknowledges a PacketCapture request with an empty OK reply and\nonly then streams the captured packets as events under the same request id.\nrequest_stream() took that reply as the end of the stream, so a capture\nyielded nothing and the packets that followed were dropped.\n\nMark PacketCapture as an open stream: its OK reply starts the stream, and the\nresponse stays pending so a disconnect still ends it with ConnectionError. The\ntest server now sends captured packets after the reply, like the firmware.",
-      "at": "2026-12-15T08:40:17Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "ad0e74e89a7879829dd4a6ea2c43db8ad41823b6c07f7b48774682365ef3255d": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXA9v0Q",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/33#pullrequestreview-6347496074",
-      "text": "Would-be verdict: ready to merge, with one behaviour change for a maintainer to decide on below (a COMMENT review, since the bot opened this PR).\n\n### Open item\n\n**A capture that the firmware stops for another request now waits forever.** The firmware stops the session's capture on `Reset` (soft or hard), `Shutdown`, `Leave`, `FactoryReset` and `Configure` ([dispatch.rs L545-L628](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-protocol/src/dispatch.rs#L545-L628)), and a successful new `PacketCapture` replaces it ([L834-L851](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-protocol/src/dispatch.rs#L834-L851)). Either way `forward_captures` just drops the old capture and sends nothing under its request id ([L224-L262](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-protocol/src/dispatch.rs#L224-L262)). With this PR an open stream's response stays pending after its OK reply, and after that nothing the firmware sends ends it: only `_connection_lost` puts the end marker in its queue (`zigpy_ziggurat/zigbee/api.py` lines 83-88 and 246-250). So a consumer still iterating that capture waits until it stops iterating or the connection drops. At dev the same stream ended at its OK reply, so this wait is new. The PR body said \"Both were the same at dev\" about it, which was wrong for this half; I corrected that paragraph.\n\nIt needs a second action on the same connection while a capture runs: a second `app.packet_capture()`, or `reset_network_in",
-      "at": "2026-12-15T08:57:30Z",
-      "kind": "review",
       "excerpted": true
     }
   },
   "items": {
-    "I_kwDOLeEdzc8AAAABopeo-Q": {
-      "id": "I_kwDOLeEdzc8AAAABopeo-Q",
-      "repo": "zigpy/zha",
-      "number": 1147,
+    "I_kwDOCWxUHM8AAAABouGMQg": {
+      "id": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6008,
       "type": "issue",
-      "title": "ZHA default light transition above 6553 seconds breaks light commands or sends 0xFFFF",
-      "url": "https://github.com/zigpy/zha/issues/1147",
+      "title": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
       "status": "open",
-      "createdAt": "2026-12-15T09:25:53Z",
-      "updatedAt": "2026-12-15T09:25:53Z",
+      "createdAt": "2026-12-15T13:30:30Z",
+      "updatedAt": "2026-12-15T16:28:05Z",
       "labels": [
-        "HA core",
-        "bot: code audit"
+        "Aqara",
+        "bot: confirmed bug",
+        "bot: needs maintainer"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
-      "links": []
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/27374",
+        "https://github.com/zigpy/zha-device-handlers/issues/4423",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9523",
+        "https://github.com/zigpy/zha-device-handlers/issues/5203",
+        "https://github.com/zigpy/zha-device-handlers/issues/5213",
+        "https://github.com/zigpy/zha-device-handlers/issues/5228"
+      ]
     },
-    "PR_kwDOCWxUHM8AAAABHrQrjg": {
-      "id": "PR_kwDOCWxUHM8AAAABHrQrjg",
+    "PR_kwDOCWxUHM8AAAABXE4Trg": {
+      "id": "PR_kwDOCWxUHM8AAAABXE4Trg",
       "repo": "zigpy/zha-device-handlers",
-      "number": 5432,
+      "number": 6007,
       "type": "pr",
-      "title": "Add Tuya TS0601 _TZE204_znvwzxkq triple-channel dimmer",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5432",
+      "title": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
       "status": "open",
-      "createdAt": "2026-10-10T09:07:52Z",
-      "updatedAt": "2026-12-15T10:34:28Z",
-      "labels": [
-        "Tuya",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "new quirk"
-      ],
-      "author": "garc33",
-      "bot": false,
-      "links": [],
-      "head": "e2c73b6031a1edd4da16010ffcba5fa10b3a1194",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM7uhNZ7": {
-      "id": "PR_kwDOCWxUHM7uhNZ7",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5155,
-      "type": "pr",
-      "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
-      "status": "open",
-      "createdAt": "2026-07-06T19:48:24Z",
-      "updatedAt": "2026-12-15T11:12:33Z",
+      "createdAt": "2026-12-15T12:49:45Z",
+      "updatedAt": "2026-12-15T14:01:27Z",
       "labels": [
         "bot: 2.0 migration done",
         "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "fredrik-stock",
+      "bot": false,
+      "links": [],
+      "head": "003adb58c2fb75a90198e3aa25240ef7a8aecf8f",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-15T18:05:18Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
         "bot: nearly ready",
         "bot: needs maintainer",
         "new quirk"
       ],
-      "author": "040medien",
+      "author": "davidswelt",
       "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/pull/5155",
-        "https://github.com/zigpy/zha-device-handlers/issues/5700",
-        "https://github.com/zigpy/zha-device-handlers/issues/5782"
-      ],
-      "head": "2b7cf9ba50eaf3ebd97541515484cc481eee268f",
-      "draft": false
-    },
-    "I_kwDOOz5jyc8AAAABoorlDA": {
-      "id": "I_kwDOOz5jyc8AAAABoorlDA",
-      "repo": "zigpy/zigpy-ziggurat",
-      "number": 32,
-      "type": "issue",
-      "title": "Packet capture returns no packets: the capture's OK reply ends the stream before the first packet",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/32",
-      "status": "open",
-      "createdAt": "2026-12-15T08:40:10Z",
-      "updatedAt": "2026-12-15T09:51:31Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/issues/161",
-        "https://github.com/zigpy/zigpy-ziggurat/issues/33"
-      ]
-    },
-    "PR_kwDOOz5jyc8AAAABXA9v0Q": {
-      "id": "PR_kwDOOz5jyc8AAAABXA9v0Q",
-      "repo": "zigpy/zigpy-ziggurat",
-      "number": 33,
-      "type": "pr",
-      "title": "Keep a packet capture open after its OK reply",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/33",
-      "status": "open",
-      "createdAt": "2026-12-15T08:40:20Z",
-      "updatedAt": "2026-12-15T08:57:30Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code audit",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zigpy-ziggurat/issues/23",
-        "https://github.com/zigpy/zigpy-ziggurat/issues/32"
-      ],
-      "head": "379aa295c7260fe5f440693cb88cfd9fe1a59b80",
+      "links": [],
+      "head": "2761f6f59386127c218efd82d50896dcdd1e6620",
       "draft": false
     }
   }

@@ -4857,54 +4857,52 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Tuya TS011F DIN-rail quirk proposes exposing device protection settings in ZHA.",
+        "text": "The Tuya TS011F DIN-rail contactor quirk proposes exposing device protection settings in ZHA.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b"
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842"
         ]
       },
       "changed": {
-        "text": "New commits reject writes when other settings in the same group have changed and revise voltage threshold bounds based on testing of one hardware variant.",
+        "text": "The author moved command-backed reads and writes into a reusable mixin and reported expanded tests.",
         "evidenceIds": [
-          "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
-          "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+          "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b"
         ]
       },
       "why": {
-        "text": "The write check protects settings that share a record. The updated bounds reflect the values reported from the tested variant.",
+        "text": "The reviewer asks whether every write should get a separate read-back and raises a concern about delayed responses.",
         "evidenceIds": [
-          "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198",
-          "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c"
+          "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABL-Le7g:796f48f52858e4976483dee2d4a0b2cb5b705e1f0634e3210f2c612e16560d7b": {
+      "item:PR_kwDOCWxUHM8AAAABL-Le7g:bdafe0c181c40dbf635936e00e1af572eee293b72255081f03543462c653d842": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
         "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-        "at": "2026-12-15T05:08:33Z",
+        "at": "2026-12-15T18:05:18Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "91c6241a768f37e9d61775afec578f61fe3b47d4071c57dd0d98e867a1e68198": {
+      "2a7445b6bda60e55b68ac7ffc22f689b991938b2a66f1a6de6088f4a64018b9b": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/9d23fee273c0f1915fc149d0b977fe74d65eeef7",
-        "text": "Simplify VerifiedCommandClusterMixin and refuse writes on companion drift\n\nReplace ambiguous _send_command/_query_group/_write_group wrappers with explicit _send_query, _send_write, and _await_report hooks. Move record completeness, companion-drift refusal, merging, and full-record post-write verification directly into _write_virtual_verified using _required_attr_ids so _encode_write only encodes bytes. Expand tests to cover companion drift refusal and incomplete pre/post-write reports.",
-        "at": "2026-12-15T04:35:38Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7735542322",
+        "text": "Thanks @3jam3 for the detailed review. I think this makes sense. The question is, how is this specific to this series of contactors? What we do have is some settings that could, in some applications, be safety-critical, even though we know that these devices aren't for primary protection, and HA isn't designed for safety-critical operations in the first place.\r\n\r\nAnyway, the latest changes accomplish the following.  (1) The source of truth is the devices' state. (2) We prevent enabling functionality on the device that depends on other parameters when these are out-of-sync. (3) We verify the write. _write_virtual_verified() does all of that. Incoming requests are validated (ID, bounds) as well (_validate_value()).\r\n\r\nI've updated the PR to address all four points, and factored the generic command-backed read/write/verification logic into a reusable `VerifiedCommandClusterMixin` on the cluster.\r\n\r\nExpanded unit and end-to-end `zha_gateway()` tests cover all of these paths (17 tests passing, 100% statement / 99% branch coverage).\r\n\r\nThat said, nothing about these protections is specific to these devices. VerifiedCommandClusterMixin should eventually live elsewhere.",
+        "at": "2026-12-15T12:51:53Z",
+        "kind": "comment",
         "excerpted": false
       },
-      "25efd1fa04f60d7d94bd1e05512a20c3693a9560f67b3af5ffb3b8d360ee1d7c": {
+      "ea730e73d804b707b799158fed7611265ac2b7f3dd38fd71051cb20b7317b16d": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/7601820539824005bb8e905c2a0bb368c543afe5",
-        "text": "Correct TS011F voltage threshold limits from hardware testing\n\nUpdate over_voltage_threshold to 220..265 V (was 90..265 V) and under_voltage_threshold to 76..240 V (was 75..220 V). These bounds were derived by systematic live binary-search testing against _TZ3000_zrm3oxsh hardware, which confirmed 220..265 V for over-voltage, 76..240 V for under-voltage, and 1..26 kW for power (with over-current and temperature intentionally capped to 1..65 A and 40..100 C within the looser firmware ranges).",
-        "at": "2026-12-15T05:06:10Z",
-        "kind": "commit",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7744156973",
+        "text": "Thanks for the update. The refactoring into VerifiedCommandClusterMixin is a very good direction. Making the command-backed read/write verification logic reusable beyond this particular device family is a valuable improvement.\n\nI've reviewed the latest implementation and have two additional observations.\n\n1. Read-back verification\n\nI noticed that VERIFY_WITH_READBACK defaults to False. This means that, following a successful write response, the implementation normally accepts that report as confirmation without issuing an independent read-back query.\n\nMy original suggestion was to perform an explicit read-back after every write, not only when the write response times out. Is this an intentional trade-off to reduce Zigbee traffic, given that the write response already contains the updated setting?\n\n2. Late responses following a timeout\n\nThere may also be a potential race condition in the fallback read-back mechanism.\n\nAfter a write times out, _write_virtual_verified() immediately starts a new query and waits for a report using the same group_id and key.\n\nWhat happens if the original write confirmation arrives late, after the fallback query has already started? Could that report satisfy the new pending waiter and be mistaken for confirmation of the read-back?\n\nI realise that the protocol may not provide a transaction identifier that would allow these responses to be distinguished reliably, but I think this scenario is worth considering.\n\nOverall, the changes are a substantial improvement, and I appreciate the effort you've put into addressing the review suggestions and expand",
+        "at": "2026-12-15T17:41:10Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-15T06:47:51.753Z",
-    "throughSequence": 4557
+    "generatedAt": "2026-12-15T18:43:53.047Z",
+    "throughSequence": 4633
   },
   "PR_kwDOCWxUHM8AAAABIkH4Pg": {
     "summary": {
@@ -8013,5 +8011,96 @@
     },
     "generatedAt": "2026-12-15T12:44:09.983Z",
     "throughSequence": 4592
+  },
+  "I_kwDOCWxUHM8AAAABouGMQg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABouGMQg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The issue concerns ZHA’s battery percentage estimate for the Aqara smoke detector that uses a CR17450 cell.",
+        "evidenceIds": [
+          "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+        ]
+      },
+      "changed": {
+        "text": "The report questions the voltage-to-percentage estimate and proposes a separate low-battery sensor.",
+        "evidenceIds": [
+          "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56",
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+        ]
+      },
+      "why": {
+        "text": "The proposal would make a low-battery indication available separately from the estimated percentage.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+        ]
+      },
+      "request": {
+        "text": "The report asks for the Zigbee field and encoding if the detector reports its own low-battery state.",
+        "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+        "evidenceId": "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b"
+      }
+    },
+    "evidence": {
+      "216f73eccad3ac01cdcbd68b7160121a795fc666e5f23b92c1690a6284662a56": {
+        "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+        "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+        "at": "2026-12-15T13:30:30Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOCWxUHM8AAAABouGMQg:4000fd1a29227cee2f153fdbfc3e0a7405e69ad9dc6e214adab4f78468cafd5b": {
+        "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+        "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the device's own low-battery state if it reports one, otherwise from the reported voltage falling below Aqara's threshold. Quirks v2 can derive such an entity from an existing attribute with an `attribute_converter`, as [zhaquirks/ctm/water_sensor.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/ctm/water_sensor.py#L33-L41) does with the IAS Zone Battery bit. The smoke detector quirk is still a v1 quirk, so this needs it ported to v2 first.\n- Replace the linear mapping with a curve based on the data, so the percentage is clearly low by the time the battery has to be replaced.\n\n### Community measurements so far\n\n<details><summary>Bench results from Koenkk/zigbee2mqtt#27374 (one detector on a lab power supply, not manufacturer data)</summary>\n\nOne user powered a detector from a lab power supply in place of the CR17450 and posted the results ([setup](https://github.com/Koenkk/zigbee2mqtt/issues/27374#issuecomment-2982067963), [results](https://github.com/Koenkk/",
+        "at": "2026-12-15T16:28:05Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-15T18:43:53.047Z",
+    "throughSequence": 4633
+  },
+  "PR_kwDOCWxUHM8AAAABXE4Trg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXE4Trg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Yale Doorman V2N lock uses the YMZB-100 Zigbee module.",
+        "evidenceIds": [
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+        ]
+      },
+      "changed": {
+        "text": "A new pull request proposes a ZHA quirk for the module.",
+        "evidenceIds": [
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+        ]
+      },
+      "why": {
+        "text": "The author says the quirk would expose the standard lock entity and a door-state sensor.",
+        "evidenceIds": [
+          "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1"
+        ]
+      }
+    },
+    "evidence": {
+      "83e34485e2ea8a4034f2c4a503b9e8daf1d80f2550323f4ac8875808706cf6e1": {
+        "itemId": "PR_kwDOCWxUHM8AAAABXE4Trg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6007",
+        "text": "Add Yale YMZB-100 Doorman V2N lock module quirk",
+        "at": "2026-12-15T12:49:45Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-15T18:43:53.047Z",
+    "throughSequence": 4633
   }
 }
