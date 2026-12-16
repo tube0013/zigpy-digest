@@ -1,0 +1,327 @@
+{
+  "id": "2026-12-16T00-42-30-541Z",
+  "generatedAt": "2026-12-16T00:42:30.532Z",
+  "bundleHash": "c454ac19a14b6681adc984ba9371c67b3a43d2cc1bce595850505543157bc455",
+  "throughSequence": 4691,
+  "overview": "A ZHA report describes light groups returning at full brightness during a fade-in. New pull requests propose a BITUO meter scaling fix and support for HOBEIAN rain sensors and Namron panel heaters.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABo38Ejw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA user reports that a dimmed light group comes back at full brightness after a normal switch-off when it is turned on with a transition and no brightness setting.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABo38Ejw:5bfee40a1ba4dc12eaee84b98336f975ce8fe7a9b059c1f2da74627dd58907c4"
+        ]
+      },
+      "changed": {
+        "text": "The new report traces the behavior to ZHA falling back to level 254 while the saved switch-off level is still available.",
+        "evidenceIds": [
+          "47d019056ea7ef4b4ca921e05401b84c57f93957615fff247975f4d7f8700ca2",
+          "item:I_kwDOLeEdzc8AAAABo38Ejw:5bfee40a1ba4dc12eaee84b98336f975ce8fe7a9b059c1f2da74627dd58907c4"
+        ]
+      },
+      "why": {
+        "text": "Reusing the saved level could let the group fade back to its previous brightness.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABo38Ejw:5bfee40a1ba4dc12eaee84b98336f975ce8fe7a9b059c1f2da74627dd58907c4"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABo4KuYA",
+        "PR_kwDOCWxUHM8AAAABXOIjuA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says ZHA displays active and apparent power from the BITUO SPM01X001 at one-thousandth of their expected values.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABo4KuYA:fe7bda5db24de5d6bad9ffc097e2647457973b7eb85f8dd8630f5638c55ba83d"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes a model-specific quirk with a power divisor of 1 and suppresses a placeholder total-power sensor.",
+        "evidenceIds": [
+          "bf17bf41283ad173c83d52583b14be450fb7d43c46e35953e243e58599758233",
+          "077ced0118acef434e403f9cb0f2ecb7c00ab7cbf60c1aeba783a33aec2af045",
+          "item:PR_kwDOCWxUHM8AAAABXOIjuA:bbaa0d61c0aec6bff27339feeb1cc83ea2ece7c43d5dc1f1449d786022b5366e",
+          "1bc0c137e88db7fa2d2f612bde710b09ae540ac681020e0f1b0c5601d5bdb300"
+        ]
+      },
+      "why": {
+        "text": "The proposed quirk would correct the displayed watts and volt-amperes for this model.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXOIjuA:bbaa0d61c0aec6bff27339feeb1cc83ea2ece7c43d5dc1f1449d786022b5366e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXMQmwg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new quirk proposes ZHA support for the HOBEIAN ZG-223Z rain sensor and several variants.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXMQmwg:17d5143c32db43d184c6a00a1f4d31b653b94314d815b5b7aecc5218641398d3"
+        ]
+      },
+      "changed": {
+        "text": "The pull request maps rain, illuminance and battery readings and adds controls for sensitivity and the illuminance sampling interval.",
+        "evidenceIds": [
+          "58bb548d9e81dda950a6ed4db048ce0cf94a8f59e907a907a8cba1727e549cba",
+          "68921b851ce86e58a3403e4751f182b8c084c9bfbdea11c4e09ad47f2cb7e70e"
+        ]
+      },
+      "why": {
+        "text": "In a hardware test, the author saw the device alternate between wet and dry readings while the sensor remained wet.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXMQmwg:17d5143c32db43d184c6a00a1f4d31b653b94314d815b5b7aecc5218641398d3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXMxs8A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new quirk proposes support for the Namron 540139X panel heaters.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXMxs8A:300520817b5dc96c289a568eb3bc0b9f59f766df0f3791aa2fc32fac3675a776"
+        ]
+      },
+      "changed": {
+        "text": "The pull request exposes settings including open-window detection, hysteresis and display brightness, and proposes a 5–35 °C setpoint range.",
+        "evidenceIds": [
+          "663e11ef9ae0906ff3f7bebf6f28fc02ed91d0bd41126673d7bfb6e50dcdc5cb",
+          "8dd55cd2f676d5591f03fa19e1db5a87717ed342c8e01762f57402cc64d1309a"
+        ]
+      },
+      "why": {
+        "text": "The author reports successful setting writes and readbacks on a 5401395 heater.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXMxs8A:300520817b5dc96c289a568eb3bc0b9f59f766df0f3791aa2fc32fac3675a776"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOLeEdzc8AAAABo38Ejw:5bfee40a1ba4dc12eaee84b98336f975ce8fe7a9b059c1f2da74627dd58907c4": {
+      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "url": "https://github.com/zigpy/zha/issues/1148",
+      "text": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off\n### Summary\n\nA ZHA light group that was switched off without a transition (dashboard, voice assistant, `light.turn_off` with no data) comes back at full brightness (level 254) when it is switched on with a transition and no brightness, for example `light.turn_on` with `transition: 1`. The level ZHA saved at the switch-off (`off_brightness`) is known, but it is not used.\n\n### Versions\n\n- Home Assistant 2026.12.2, zha 2.5.2\n- The same code is on `dev` (cf7ebc0)\n\n### Steps to reproduce\n\n1. A ZHA light group with two dimmable bulbs, on at brightness 64.\n2. `light.turn_off` on the group, with no data. The group now shows `off_with_transition: false` and `off_brightness: 64`.\n3. `light.turn_on` on the group with `transition: 1` and no brightness.\n\n**Expected:** the group comes back at 64, with a 1 s fade.\n**Actual:** ZHA sends `move_to_level_with_on_off` with level 254: the group comes on at full brightness.\n\nSwitched on without a transition, the same group resumes 64 (On command). A single ZHA light is not affected: it keeps its brightness while off.\n\n### Cause\n\nIn `_async_turn_on_impl` (`zha/application/platforms/light/__init__.py`):\n\n```python\nif (\n    brightness is None\n    and (self._off_with_transition or new_color_provided_while_off)\n    and self._off_brightness is not None\n):\n    brightness = self._off_brightness\n\nif brightness is not None:\n    level = min(254, brightness)\nelse:\n    level = self._brightness or 254\n```\n\n`move_to_level_with_on_off(level=level, ..",
+      "at": "2026-12-15T21:53:11Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "47d019056ea7ef4b4ca921e05401b84c57f93957615fff247975f4d7f8700ca2": {
+      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "url": "https://github.com/zigpy/zha/issues/1148",
+      "text": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off",
+      "at": "2026-12-15T21:51:18Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABo4KuYA:fe7bda5db24de5d6bad9ffc097e2647457973b7eb85f8dd8630f5638c55ba83d": {
+      "itemId": "I_kwDOCWxUHM8AAAABo4KuYA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6011",
+      "text": "BITUO SPM01X001 energy meter shows power 1000 times too low\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe BITUO TECHNIK SPM01X001 single-phase energy meter (sold as SPM01-D2TZ-U01) reports active power in W and apparent power in VA, but its Electrical Measurement cluster reports an AC power divisor (`ac_power_divisor`, 0x0605) of 1000 with a multiplier of 1. ZHA divides the power values by that divisor ([zha sensor](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/sensor/__init__.py#L1025-L1033)), so in Home Assistant a 1500 W load shows as 1.5 W, and the apparent power sensor is off by the same factor. No quirk matches this model: the SPM01X quirk ([bituo/spm01.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/bituo/spm01.py)) only applies to the model string `SPM01X`, whose current firmware reports a divisor of 1.\n\nThe SPM01X001 also reports `total_active_power` (0x0304) as a placeholder 0 (0 while `active_power` reads 1 in the Zigbee2MQTT report below), so ZHA adds a \"Total active power\" sensor next to the power sensor that never changes. The SPM01X quirk already hides this attribute and the phantom phase B/C ones for the SPM01X.\n\nThis was reported before in zigpy/zha-device-handlers#2958, which describes the power value as divided by 1000 and was closed as stale without a fix.\n\n### Evidence\n\n- ZHA's own diagnostics for this device ([bituo-technik-spm01x001.json](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/tests/data/device",
+      "at": "2026-12-15T22:38:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bf17bf41283ad173c83d52583b14be450fb7d43c46e35953e243e58599758233": {
+      "itemId": "I_kwDOCWxUHM8AAAABo4KuYA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6011",
+      "text": "BITUO SPM01X001 energy meter shows power 1000 times too low",
+      "at": "2026-12-15T22:04:49Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "077ced0118acef434e403f9cb0f2ecb7c00ab7cbf60c1aeba783a33aec2af045": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXOIjuA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6012",
+      "text": "Show BITUO SPM01X001 power in watts",
+      "at": "2026-12-15T22:05:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXOIjuA:bbaa0d61c0aec6bff27339feeb1cc83ea2ece7c43d5dc1f1449d786022b5366e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXOIjuA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6012",
+      "text": "Show BITUO SPM01X001 power in watts\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe BITUO TECHNIK SPM01X001 single-phase energy meter reports active and apparent power in W and VA but an AC power divisor of 1000, so ZHA showed a 1500 W load as 1.5 W. No quirk matched the model, so it also got a \"Total active power\" sensor that stays at 0. This adds a quirk for the SPM01X001 that fixes both.\n\n### Changes\n\n- `zhaquirks/bituo/spm01.py`: a `SPM01X001ElectricalMeasurement` cluster, based on the SPM01X's, that serves `ac_power_divisor` as the constant 1, and a quirk for `BITUO TECHNIK` / `SPM01X001` that replaces the Electrical Measurement cluster with it. The SPM01X001 has no On/Off cluster, so it gets no energy reset button.\n\n### Testing\n\nA test that joined the device from ZHA's diagnostics of it ([bituo-technik-spm01x001.json](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/tests/data/devices/bituo-technik-spm01x001.json)) and fed it a 1500 W report failed at 0365b800f36201230e610abf53bb5c6340f48d26 (`assert 1.5 == 1500` on the power sensor) and passed with the fix, which also removed the \"Total active power\" sensor. The test is not part of the PR: the quirk has no custom code of its own, and the repo's testing rules leave definitions to ZHA's diagnostics snapshots. That snapshot of the SPM01X001 changes once zha-quirks with this quirk is released (power divisor 1, no \"Total active power\" sensor) and is regenerated with the version bump. The full test suite passes (5444 passed, 2 xfailed), and the pre-commit hooks pass on the changed files.",
+      "at": "2026-12-15T22:13:54Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1bc0c137e88db7fa2d2f612bde710b09ae540ac681020e0f1b0c5601d5bdb300": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXOIjuA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/4e46c9ade0512b9602fb26e148b8524ce4cbb2da",
+      "text": "Show BITUO SPM01X001 power in watts\n\nThe SPM01X001 single-phase meter reports active and apparent power in\nW and VA, but an AC power divisor of 1000, so ZHA showed 1500 W as\n1.5 W. No quirk matched the model, so it also got a \"Total active\npower\" sensor that stays at 0.\n\nAdd a quirk for the SPM01X001 that serves an AC power divisor of 1 and\nreuses the SPM01X's phantom attribute handling. Add the device's\ndiagnostics from zha as test data, and the vendor name to the codespell\nignore list (it is in that data).",
+      "at": "2026-12-15T22:04:56Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXMQmwg:17d5143c32db43d184c6a00a1f4d31b653b94314d815b5b7aecc5218641398d3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMQmwg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6009",
+      "text": "Add HOBEIAN ZG-223Z rain sensor quirk\n## Proposed change\n\nAdds a quirk for the HOBEIAN ZG-223Z rain sensor. It also covers the whitelabels and TS0601 IDs that zigbee-herdsman-converters lists for the same device: HYSYIOT HS118Z, AOYAN AY-223Z, `_TZE200_jsaqgakf`, `_TZE200_u6x1zyv2`, `_TZE200_2pddnnrk`, `_TZE200_gt1gge3x` and `_TZD200_gt1gge3x`.\n\n| DP | Entity |\n|---|---|\n| 1 | Rain (binary sensor, moisture) |\n| 102 | Illuminance |\n| 104 | Battery |\n| 2 | Sensitivity, 0–9 (number) |\n| 101 | Illuminance sampling interval, 1–480 min (number) |\n\nThe device also has an IAS Zone that sends `Alarm_1` whenever DP 1 changes. Without a quirk change, ZHA creates a second, unnamed binary sensor for it, so the quirk removes that cluster.\n\n## Additional information\n\nTested on a real ZG-223Z paired to ZHA (HA 2026.12.2, ZBT-2 on EmberZNet 7.5.1.0). It reports `HOBEIAN` / `ZG-223Z`, and the quirk is applied.\n\n- Wetting the sensor turned rain on within a second. After drying it, rain stayed off.\n- Illuminance and battery matched what Zigbee2MQTT reported for the same device before I moved it.\n- Writing sensitivity worked. The device answered `SUCCESS` and reported the new value.\n\nDevice behaviour worth knowing:\n\n- While the sensor is wet, the device itself switches DP 1 between 1 and 0 every 1–3 s, and the IAS Zone does the same. The quirk passes the value through unchanged.\n- It is a sleepy device, so a written setting only arrives the next time it wakes up. One write in my test never arrived, and no error was raised.\n- It also sends standard ZCL reports for illuminance (0x0400) and batter",
+      "at": "2026-12-15T20:56:01Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "58bb548d9e81dda950a6ed4db048ce0cf94a8f59e907a907a8cba1727e549cba": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMQmwg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6009",
+      "text": "Add HOBEIAN ZG-223Z rain sensor quirk",
+      "at": "2026-12-15T20:00:56Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "68921b851ce86e58a3403e4751f182b8c084c9bfbdea11c4e09ad47f2cb7e70e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMQmwg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/f99d68453d8cec36359136b82798c25c2338e417",
+      "text": "Add HOBEIAN ZG-223Z rain sensor quirk\n\nAdds a TuyaQuirkBuilder quirk for the HOBEIAN ZG-223Z rain sensor and the\nwhitelabels listed in zigbee-herdsman-converters (HYSYIOT HS118Z, AOYAN\nAY-223Z and five TS0601 manufacturer IDs).\n\nExposes rain (DP 1), illuminance (DP 102), battery (DP 104), sensitivity\n(DP 2) and illuminance sampling interval (DP 101). The IAS Zone, which\nmirrors DP 1, is removed so rain is only exposed once.\n\nTested on a real ZG-223Z.\n\nBuilt with Claude Code.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "at": "2026-12-15T19:59:01Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXMxs8A:300520817b5dc96c289a568eb3bc0b9f59f766df0f3791aa2fc32fac3675a776": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMxs8A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6010",
+      "text": "Add Namron 540139X panel heater quirk\n## Proposed change\n\nAdds a quirk for the Namron panel heaters 400/600/800/1000 W (540139X), which report `NAMRON AS` and models `5401392` to `5401399`. The quirk replaces the Thermostat cluster with one that has the Sunricher attributes (manufacturer code `0x1224`) and adds these entities:\n\n| Attribute | Entity |\n|---|---|\n| `0x1009` | Open window detection (switch) |\n| `0x100B` | Open window (binary sensor, window) |\n| `0x100A` | Hysteresis, 0.5–2.0 °C (number, raw ×10) |\n| `0x1000` | Display brightness, 1–7 (number) |\n| `0x1001` | Display auto off (switch) |\n| `0x1004` | Power up status, Manual / Last state (select) |\n\nThe heater answers `UNSUPPORTED_ATTRIBUTE` for `abs_min_heat_setpoint_limit` and `abs_max_heat_setpoint_limit`, so ZHA falls back to 7–30 °C. The quirk sets them as constants (5–35 °C), which is the range the heater accepts. The control sequence is read from the heater, which reports `Heating_Only`.\n\n## Additional information\n\nTested on a real 5401395 paired to ZHA (HA 2026.12.2, ZBT-2 on EmberZNet 7.5.1.0). It reports `NAMRON AS` / `5401395` with manufacturer code 4644, and the quirk is applied.\n\n- Climate offers `off` and `heat`, 5–35 °C. Setting 14 °C returned `SUCCESS` and read back as 1400.\n- All six settings were written with the manufacturer code and returned `SUCCESS`. Reading them back from the heater gave the written values, and the display changed as expected (window icon, brightness, auto off after 30 s).\n- `0x1009` is written as `enum8`, and 1 means enabled. This matches zigbee-herdsman-converters. The Namr",
+      "at": "2026-12-15T20:48:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "663e11ef9ae0906ff3f7bebf6f28fc02ed91d0bd41126673d7bfb6e50dcdc5cb": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMxs8A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6010",
+      "text": "Add Namron 540139X panel heater quirk",
+      "at": "2026-12-15T20:34:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "8dd55cd2f676d5591f03fa19e1db5a87717ed342c8e01762f57402cc64d1309a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXMxs8A",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/edb313f4a7922fd39a5ef7d51313254d4e07de5b",
+      "text": "Add Namron 540139X panel heater quirk\n\nNamron panel heaters (5401392-5401399) expose the Sunricher settings in the\nThermostat cluster: open window detection and state, hysteresis, display\nbrightness, display auto off and power up status. They are read and written\nwith manufacturer code 0x1224.\n\nThe heaters answer UNSUPPORTED_ATTRIBUTE for the absolute setpoint limits,\nso these are set as constants (5-35 °C). The control sequence is reported\nby the heater (Heating_Only) and is read from it.\n\nTested on a 5401395 paired to ZHA. Attribute IDs follow\nzigbee-herdsman-converters and the Namron Zigbee manual.\n\nWritten with help from Claude Code; the test on the real heater was done by\nthe author.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "at": "2026-12-15T20:24:23Z",
+      "kind": "commit",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOLeEdzc8AAAABo38Ejw": {
+      "id": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "repo": "zigpy/zha",
+      "number": 1148,
+      "type": "issue",
+      "title": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off",
+      "url": "https://github.com/zigpy/zha/issues/1148",
+      "status": "open",
+      "createdAt": "2026-12-15T21:51:18Z",
+      "updatedAt": "2026-12-15T21:53:11Z",
+      "labels": [],
+      "author": "fbonelle",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOCWxUHM8AAAABo4KuYA": {
+      "id": "I_kwDOCWxUHM8AAAABo4KuYA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6011,
+      "type": "issue",
+      "title": "BITUO SPM01X001 energy meter shows power 1000 times too low",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6011",
+      "status": "open",
+      "createdAt": "2026-12-15T22:04:49Z",
+      "updatedAt": "2026-12-15T22:38:20Z",
+      "labels": [
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/2958",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/19705"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABXOIjuA": {
+      "id": "PR_kwDOCWxUHM8AAAABXOIjuA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6012,
+      "type": "pr",
+      "title": "Show BITUO SPM01X001 power in watts",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6012",
+      "status": "open",
+      "createdAt": "2026-12-15T22:05:00Z",
+      "updatedAt": "2026-12-15T22:13:54Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6011"
+      ],
+      "head": "5535ceba381b3b4bde9aef0dd4183b50e8728fd4",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXMQmwg": {
+      "id": "PR_kwDOCWxUHM8AAAABXMQmwg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6009,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-223Z rain sensor quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6009",
+      "status": "open",
+      "createdAt": "2026-12-15T20:00:56Z",
+      "updatedAt": "2026-12-15T20:56:01Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "hillmar",
+      "bot": false,
+      "links": [],
+      "head": "f99d68453d8cec36359136b82798c25c2338e417",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXMxs8A": {
+      "id": "PR_kwDOCWxUHM8AAAABXMxs8A",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6010,
+      "type": "pr",
+      "title": "Add Namron 540139X panel heater quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6010",
+      "status": "open",
+      "createdAt": "2026-12-15T20:34:00Z",
+      "updatedAt": "2026-12-15T20:48:41Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "hillmar",
+      "bot": false,
+      "links": [],
+      "head": "edb313f4a7922fd39a5ef7d51313254d4e07de5b",
+      "draft": false
+    }
+  }
+}
