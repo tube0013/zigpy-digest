@@ -1,305 +1,453 @@
 {
-  "id": "2026-12-16T06-49-37-770Z",
-  "generatedAt": "2026-12-16T06:49:37.763Z",
-  "bundleHash": "3081c3ef6b7741ed0cbd0dd709551f90c04857d1e3749c3d2b55c0206b49ee40",
-  "throughSequence": 4745,
-  "overview": "Two new pull requests propose restoring a ZHA light group to its saved brightness and correcting how Bellows handles negative transmit power in network backups.",
+  "id": "2026-12-16T12-44-25-275Z",
+  "generatedAt": "2026-12-16T12:44:25.267Z",
+  "bundleHash": "6c217fc1cf2f9127b640eb043d8179edf2ef786b9fa6555604340b43a02501b4",
+  "throughSequence": 4805,
+  "overview": "A zigpy-znp pull request proposes a fix for network backups that encounter combined address-manager flags. Other new work covers Bellows CLI failures on Python 3.14, a Schneider Electric dimmer quirk, and showing Green Power radio capabilities in ZHA.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOLeEdzc8AAAABXRkeyw",
-        "I_kwDOLeEdzc8AAAABo38Ejw"
+        "I_kwDODojvD88AAAABpCuIyw",
+        "PR_kwDODojvD88AAAABXW8p4w"
       ],
       "audience": "discover",
       "context": {
-        "text": "A ZHA report describes dimmed light groups coming back at full brightness when turned on with a transition and no brightness setting.",
+        "text": "A code audit reported that zigpy-znp can fail backups that load device data when a coordinator address entry combines the Binding flag with Assoc or Security.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABo38Ejw:839ad37f2ed8ee31397f8d5feede552459051db8149de2582f3d76264f67cf83",
-          "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446"
+          "item:I_kwDODojvD88AAAABpCuIyw:399c49caa50da4109f3bc2550a1d2fb98b52bb4cb8368481b7b442615e9f1533"
         ]
       },
       "changed": {
-        "text": "A linked pull request proposes reusing the saved level and keeping it when an already-off group receives another off command.",
+        "text": "The linked pull request proposes ignoring the Binding bit when classifying the entry. Its author reports that a regression test passes with the fix on two Z-Stack 3 devices.",
         "evidenceIds": [
-          "018ce9781aca8a56941ff7bc8bbe59ba5ac575165f920a422cec189790c826ff",
-          "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b",
-          "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446"
+          "f43eb167c5d02dbd050cf0e16305f31ae4cf66bad1dcc691ba878808b4d15233",
+          "054e34246c8887155d40065d70302f2e79d46b2020cfe1150c743632179ac22e",
+          "fb7e0cdfb69d30455534d7a7b4a37370c5fab15397601e5c894b503aff21dc62",
+          "item:PR_kwDODojvD88AAAABXW8p4w:269a6a4dd9b93971280ff9f9565b4998be6775021ee85ab989d6d5992d01679d"
         ]
       },
       "why": {
-        "text": "This would let a group fade back to its previous brightness. The patch resumes a saved level of 1 at level 2 so the group can switch on.",
+        "text": "The proposed change would let backups retain devices with valid association or security flags even when those devices are also binding destinations.",
         "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b",
-          "218357ff3b41a1eb804d2db8edbd8f08d2c1b68070344f0ac56b145c76cc277c"
+          "item:PR_kwDODojvD88AAAABXW8p4w:269a6a4dd9b93971280ff9f9565b4998be6775021ee85ab989d6d5992d01679d"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOBLhC9c8AAAABXStYmQ",
-        "I_kwDOBLhC9c8AAAABo9qnlg"
+        "I_kwDOBLhC9c8AAAABpFIQuQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "A Bellows report says the adapter can read −5 dBm as 251 in a backup, and that restoring a negative transmit-power value can fail after the adapter resets.",
+        "text": "A reporter reproduced a Bellows CLI crash with Python 3.14 on the info, devices and tone commands.",
         "evidenceIds": [
-          "item:I_kwDOBLhC9c8AAAABo9qnlg:c66b17e055ff3f9f1890650666c5b4597ce0086efef2b029a358b6f5751b6daf"
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
         ]
       },
       "changed": {
-        "text": "A linked pull request proposes reading transmit power as signed and converting older backups that saved negative levels as unsigned bytes.",
+        "text": "The new issue traces the failure to synchronous calls to asyncio.get_event_loop() before the serial port opens.",
         "evidenceIds": [
-          "07d26e03175f5bf6d126e81f64c30d588df4fec761cfbc907d6c7fff2b9e1b13",
-          "6543e459ed9d748bde83dd143bb54e2afd67df8a5a6497acf755722c2046648f",
-          "15d0f182a119741e15e7dbb2896b0ee1c034d03caeb5ebfea568da31ffa8b85c"
+          "c78e340a3d4ad386dcec5eaacc07654d5e59f0bba3819539bda7c5a66a612fb6",
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
         ]
       },
       "why": {
-        "text": "The patch is intended to let older backups restore correctly and let new networks form with a negative transmit-power setting.",
+        "text": "The report identifies a shared startup problem across several CLI commands and points out that tone and stream also reuse the event loop for cleanup.",
         "evidenceIds": [
-          "item:PR_kwDOBLhC9c8AAAABXStYmQ:91a2e7f3728a84a02131f162317628e93d60bf7eecf2d869ecf2349ec86c02ca",
-          "dbad6d688554be5edb7b5b2efec1c8cfcb4a5f2e47dd7bc894592b2a1166f7be"
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOLeEdzc8AAAABoc4aGw"
+        "PR_kwDOCWxUHM8AAAABXXqJIg"
       ],
-      "audience": "following",
+      "audience": "discover",
       "context": {
-        "text": "The ZHA report describes startup rewriting a configured USB radio path to a by-id link that identical adapters can share.",
+        "text": "The Schneider Electric PUCK/UNIDIM/1 micro dimmer exposes the same ballast and switch-configuration clusters as a model covered by the existing UNIDIM quirk, according to the PR author.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af"
+          "item:PR_kwDOCWxUHM8AAAABXXqJIg:abcdb1544da8732497eedcc44e4d9810cca51e625684caad4dfa40b6783a4e82"
         ]
       },
       "changed": {
-        "text": "The report now links a draft Home Assistant Core pull request for keeping the configured path when the adapter lacks a unique serial number.",
+        "text": "A new pull request adds the dimmer to that quirk and tests entity creation using device diagnostics.",
         "evidenceIds": [
-          "6e4210b3a501a001e4a8915e1233f575db261f260966ff0e87f9ebf77f553e4c"
+          "961838efc0009ba08ef5af06017e352cefd60f1f7c8249c870bf40e499325a16",
+          "02080e7c8e690e0137a5d80e00d070d5f65223ba792397e4f43c1ee7bbb47a03",
+          "item:PR_kwDOCWxUHM8AAAABXXqJIg:abcdb1544da8732497eedcc44e4d9810cca51e625684caad4dfa40b6783a4e82"
         ]
       },
       "why": {
-        "text": "Keeping the configured path would help ZHA reconnect to the intended adapter when a shared link can point to a different one.",
+        "text": "The change would expose wiring mode, dimming curve and switch settings in ZHA. The author reports that the tested firmware rejected the RL control mode.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af"
+          "item:PR_kwDOCWxUHM8AAAABXXqJIg:abcdb1544da8732497eedcc44e4d9810cca51e625684caad4dfa40b6783a4e82",
+          "8fc341581c9e8c01b1eeb535fa9e90471ca973b5e65432f23e2e775449006ee5"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABNxR_GQ"
+        "I_kwDOLeEdzc8AAAABpC49Og"
       ],
-      "audience": "following",
+      "audience": "discover",
       "context": {
-        "text": "An existing ZHA quirk pull request addresses GLEDOPTO controllers that show color-temperature controls in RGB mode.",
+        "text": "A ZHA feature request describes how Zigbee Green Power behavior varies by coordinator radio and whether it relies on a proxy router.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABNxR_GQ:dc41433a002c752542f9c1e85dd791e1eba7f1022274c14f2c246d9683b7de92"
+          "item:I_kwDOLeEdzc8AAAABpC49Og:4d03f806ef1fc0ad7128de41e12401c6db48c7a050a8902e63c51176f37450d7"
         ]
       },
       "changed": {
-        "text": "The pull request moved out of draft after a tester reported that the color wheel, individual RGB channels and brightness worked on a GL-C-003P.",
+        "text": "The issue proposes exposing radio capabilities to ZHA so Home Assistant can show the support level and warn during pairing when a proxy is needed.",
         "evidenceIds": [
-          "4ec3bc51d3713316e81a6166ada7e200b43feed64ef5c4b79f09ba073bf02879",
-          "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74"
+          "d306da179fe18bf609e83d0cc762c3b3ec35753f1620e7f56331a3310c7608c8",
+          "item:I_kwDOLeEdzc8AAAABpC49Og:4d03f806ef1fc0ad7128de41e12401c6db48c7a050a8902e63c51176f37450d7"
         ]
       },
       "why": {
-        "text": "The hardware test also found that the displayed color matched the strip after reload. The result covers the tested firmware.",
+        "text": "Users could check for radio and proxy limitations directly in the pairing interface when a Green Power device fails to appear.",
         "evidenceIds": [
-          "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74",
-          "c7c00898edf8531b5f09d66dae3a9ddac094422052c3728c2fc2b9cc6651443b"
+          "item:I_kwDOLeEdzc8AAAABpC49Og:4d03f806ef1fc0ad7128de41e12401c6db48c7a050a8902e63c51176f37450d7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABllS_bw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The report concerns PTM 215Z presses dropped after commissioning on a TI coordinator when traffic arrives through a proxy router.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABllS_bw:8f528f4f0b8138745860e65a1060625288e45838e37a2615a4a775d9a71536e7",
+          "69e4ea2a12feacaf7cfa4cb1b25782fab42a3abea4fa9474c51c25172198a506"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up says the Domoticz workaround merged and that the group subscription is implemented in the plugin’s own zigpy-znp subclass.",
+        "evidenceIds": [
+          "036b3ef35efb80fbc7aacc5a460737094cfbbc64ea349270fda47becb1bc0655"
+        ]
+      },
+      "why": {
+        "text": "The merged change applies to that plugin. The ZHA router-path issue still depends on multicast group subscription support in zigpy-znp.",
+        "evidenceIds": [
+          "69e4ea2a12feacaf7cfa4cb1b25782fab42a3abea4fa9474c51c25172198a506",
+          "036b3ef35efb80fbc7aacc5a460737094cfbbc64ea349270fda47becb1bc0655"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM772oLv"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBT schedule editor can apply its local values before the user fetches the selected group and day, according to a contributor.",
+        "evidenceIds": [
+          "370ffea47337719b1edcaf52e6b9c535c96471d83fb7fd7832a9db216fcda571"
+        ]
+      },
+      "changed": {
+        "text": "The contributor proposed requiring a confirmed manual fetch and reported testing that Apply becomes available after the fetch and locks again when the selected day changes.",
+        "evidenceIds": [
+          "370ffea47337719b1edcaf52e6b9c535c96471d83fb7fd7832a9db216fcda571"
+        ]
+      },
+      "why": {
+        "text": "The guard could reduce accidental writes of stale editor values. The contributor says replies carry no request ID, so the proposed matching uses the group and day.",
+        "evidenceIds": [
+          "370ffea47337719b1edcaf52e6b9c535c96471d83fb7fd7832a9db216fcda571"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABPuvjlA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A contributor raised a stale-data risk in the SONOFF TRV-ZBL schedule editor when Apply runs before a confirmed fetch.",
+        "evidenceIds": [
+          "e09816786d311adf7ff7f71d8fafd14611274395387dfb02cb2b548c150047c5"
+        ]
+      },
+      "changed": {
+        "text": "The contributor proposed checking the returned schedule group and confirming that the response’s day bitmap includes the selected day.",
+        "evidenceIds": [
+          "e09816786d311adf7ff7f71d8fafd14611274395387dfb02cb2b548c150047c5"
+        ]
+      },
+      "why": {
+        "text": "The fetch command sends the group and keeps the selected day in the editor. Group and bitmap checks would help ensure Apply uses data for the current selection.",
+        "evidenceIds": [
+          "e09816786d311adf7ff7f71d8fafd14611274395387dfb02cb2b548c150047c5"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABDab-OQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open Rti-Tek eTRV-ZB01 quirk adds thermostat controls and maps the valve’s private configuration attributes.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABDab-OQ:9a2dadf4f05318fe13b58deae4be1ff11e4e55e8743c37aedcfadc849a3dfde4"
+        ]
+      },
+      "changed": {
+        "text": "New commits read temporary mode from the device, add comfort and eco settings and a version sensor, and block motor calibration during firmware updates.",
+        "evidenceIds": [
+          "41c366f8213a4af7aa5541aeda46739546957c9bd3055c60d9bd05b801d40449",
+          "f97e63f02aedc8cce921d0c966b4b5a20f6d37dbf929f733cb72f83e04a1be90",
+          "ac443a30229c603612769357658280e48f022691cefd538004c1303e57c028d4",
+          "a196b80996116ffbb5ac1cdfdf24d6517e353b7ef8b278e9f148432c3b981d9e",
+          "2d6c16f924237f1a0d53599b03f480dc7a7d73c9654354687069e9f1d6c59595"
+        ]
+      },
+      "why": {
+        "text": "The temporary-mode entity keeps its ID, but the author warns that its state strings change case. Hardware regression testing of the upstream-adapted revision is still pending.",
+        "evidenceIds": [
+          "e1560d342367b936252d56e5cdb90c4f5ebdbb85e17677a065292c2cdf1a3d90",
+          "item:PR_kwDOCWxUHM8AAAABDab-OQ:9a2dadf4f05318fe13b58deae4be1ff11e4e55e8743c37aedcfadc849a3dfde4"
         ]
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOLeEdzc8AAAABo38Ejw:839ad37f2ed8ee31397f8d5feede552459051db8149de2582f3d76264f67cf83": {
-      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
-      "url": "https://github.com/zigpy/zha/issues/1148",
-      "text": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off\n### Summary\n\nA ZHA light group that was switched off without a transition (dashboard, voice assistant, `light.turn_off` with no data) comes back at full brightness (level 254) when it is switched on with a transition and no brightness, for example `light.turn_on` with `transition: 1`. The level ZHA saved at the switch-off (`off_brightness`) is known, but it is not used.\n\n### Versions\n\n- Home Assistant 2026.12.2, zha 2.5.2\n- The same code is on `dev` (cf7ebc0)\n\n### Steps to reproduce\n\n1. A ZHA light group with two dimmable bulbs, on at brightness 64.\n2. `light.turn_off` on the group, with no data. The group now shows `off_with_transition: false` and `off_brightness: 64`.\n3. `light.turn_on` on the group with `transition: 1` and no brightness.\n\n**Expected:** the group comes back at 64, with a 1 s fade.\n**Actual:** ZHA sends `move_to_level_with_on_off` with level 254: the group comes on at full brightness.\n\nSwitched on without a transition, the same group resumes 64 (On command). A single ZHA light is not affected: it keeps its brightness while off.\n\n### Cause\n\nIn `_async_turn_on_impl` (`zha/application/platforms/light/__init__.py`):\n\n```python\nif (\n    brightness is None\n    and (self._off_with_transition or new_color_provided_while_off)\n    and self._off_brightness is not None\n):\n    brightness = self._off_brightness\n\nif brightness is not None:\n    level = min(254, brightness)\nelse:\n    level = self._brightness or 254\n```\n\n`move_to_level_with_on_off(level=level, ..",
-      "at": "2026-12-16T02:58:01Z",
+    "item:I_kwDODojvD88AAAABpCuIyw:399c49caa50da4109f3bc2550a1d2fb98b52bb4cb8368481b7b442615e9f1533": {
+      "itemId": "I_kwDODojvD88AAAABpCuIyw",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/305",
+      "text": "Network backups fail with \"Unexpected entry type\" when an address manager entry combines Binding with Assoc or Security\n### Problem\n\nSeverity: medium (the audit's estimate)\n\n`read_devices` in `zigpy_znp/znp/security.py` fails with `ValueError: Unexpected entry type: 5` (or `6`, `7`) when the coordinator's address manager holds an entry that combines the `Binding` user with `Assoc` or `Security`. Every network backup that loads devices then fails: zigpy's `create_backup()` (`load_devices=True` by default), so zigpy's periodic coordinator backups stop being made (each attempt logs the error), and Home Assistant's ZHA pre-backup step, which calls it before a Home Assistant backup starts, fails the whole Home Assistant backup (the traceback in zigpy/zigpy-znp#254 shows that path). zigpy's `move_network_to_channel` also ends with `create_backup()`, so a channel change reports this error after the network has already moved to the new channel.\n\nThe address manager entry type is a bitmap of the entry's users (`AddrMgrUserType` is a `bitmap8`: `Assoc` 0x01, `Security` 0x02, `Binding` 0x04). zigpy-znp itself writes combined values (`write_devices` ORs `Security` and `Assoc` into one entry), and `read_devices` already accepts `Assoc | Security`. zigpy/zigpy-znp#254 reported an entry whose type is exactly `Binding` (4), and zigpy/zigpy-znp#257 fixed it by skipping that one value. The same `Binding` bit on the entry of a device that also has a link key (`Security`) or is a child (`Assoc`) gives 6, 5 or 7, and those still fall through to the `raise`.\n\nCode at the audited commit: https://",
+      "at": "2026-12-16T10:51:13Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446": {
-      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
-      "url": "https://github.com/zigpy/zha/issues/1148#issuecomment-7757549225",
-      "text": "Thanks for the detailed report. The analysis holds: a light group has no brightness of its own while all of its members are off, because the group brightness is computed from the members that are on only ([light/__init__.py#L1513](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L1513)). A turn on with a transition and no brightness then sends `move_to_level_with_on_off` at level 254 ([light/__init__.py#L510-L513](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L510-L513)), although the level saved at the switch-off is known. A single light normally keeps its own brightness while off, which is why it doesn't show this, as you saw.\n\nThere is a second way to lose the level: switching the group off again while it is already off (an \"all lights off\" automation, for example) overwrote the saved level with the group's empty brightness ([light/__init__.py#L727-L730](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L727-L730)), so `off_brightness` was gone and your workaround would not have had a value to send either.\n\nhttps://github.com/zigpy/zha/pull/1149 falls back to the saved level before 254 and keeps the saved level through a repeated switch-off, so the group comes back at the level it had when it was switched off. A turn on without a transition still sends the On command, as before, unless the group was last switched off with a transition: then it resumes the saved l",
-      "at": "2026-12-16T02:58:01Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "018ce9781aca8a56941ff7bc8bbe59ba5ac575165f920a422cec189790c826ff": {
-      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
-      "url": "https://github.com/zigpy/zha/pull/1149",
-      "text": "Resume a light group's saved level when turned on with a transition",
-      "at": "2026-12-16T02:57:45Z",
+    "f43eb167c5d02dbd050cf0e16305f31ae4cf66bad1dcc691ba878808b4d15233": {
+      "itemId": "I_kwDODojvD88AAAABpCuIyw",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/305",
+      "text": "Network backups fail with \"Unexpected entry type\" when an address manager entry combines Binding with Assoc or Security",
+      "at": "2026-12-16T10:09:29Z",
       "kind": "new",
       "excerpted": false
     },
-    "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b": {
-      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
-      "url": "https://github.com/zigpy/zha/pull/1149",
-      "text": "Resume a light group's saved level when turned on with a transition\n### Summary\n\nA light group that was switched off without a transition comes back at full brightness when it is switched on with a transition and no brightness (for example `light.turn_on` with `transition: 1`). The group saves its level in `off_brightness` when it is switched off, but while all of its members are off it has no brightness of its own (`update()` reduces the brightness of the members that are on only), so `_async_turn_on_impl` fell back to level 254 for `move_to_level_with_on_off`. The saved level was used as the brightness only after a switch-off with a transition, or for the enhanced turn on with a new color, which groups don't use.\n\nA second plain switch-off of the already-off group also overwrote the saved level with the group's empty brightness, so even with the fallback the next turn on would have come back at 254.\n\nFixes zigpy/zha#1148\n\n### Changes\n\n- `zha/application/platforms/light/__init__.py`:\n  - when no brightness is given and the light has no brightness of its own, the level falls back to the saved `off_brightness` before 254. A plain turn on without a transition still sends the On command. A single light keeps its own brightness while off, so this changes nothing for it unless it has no level of its own while off (it reported a level of 0 after it was switched off, or none is known after a restart that restored the saved level): it then resumes the saved level instead of 254;\n  - `async_turn_off` keeps the saved level when there is no brightness to save, so switching an off grou",
-      "at": "2026-12-16T03:21:04Z",
-      "kind": "snapshot",
-      "excerpted": true
+    "054e34246c8887155d40065d70302f2e79d46b2020cfe1150c743632179ac22e": {
+      "itemId": "PR_kwDODojvD88AAAABXW8p4w",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/306",
+      "text": "Read address manager entries that also carry the Binding bit",
+      "at": "2026-12-16T10:09:40Z",
+      "kind": "new",
+      "excerpted": false
     },
-    "218357ff3b41a1eb804d2db8edbd8f08d2c1b68070344f0ac56b145c76cc277c": {
-      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
-      "url": "https://github.com/zigpy/zha/commit/54c24885616437fc61a881ab5f44d68654bcd69b",
-      "text": "Resume a saved level of 1 at the minimum on level instead\n\nA light switched off at the lowest level saves level 1. Resuming it with\nmove_to_level_with_on_off(level=1) moves the lights to their minimum\nlevel, which sets On/Off to off (ZCL R8 3.10.2.3.6), so the turn on left\nthem off while the light showed on. This PR made that reachable for\ngroups twice: through the fallback for a group without a brightness of\nits own, and through the off_with_transition path once a second switch-off\nwith a transition keeps the saved level.\n\nResume a saved level at DEFAULT_MIN_BRIGHTNESS at least, the level the\nenhanced turn on already uses to switch a light on, wherever it is\nresumed, and let the group members assume that same level.",
-      "at": "2026-12-16T03:11:10Z",
+    "fb7e0cdfb69d30455534d7a7b4a37370c5fab15397601e5c894b503aff21dc62": {
+      "itemId": "PR_kwDODojvD88AAAABXW8p4w",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/ce3a9e2b70da1204283c2f102f9fd20a2436b81b",
+      "text": "Read address manager entries that also carry the Binding bit\n\nThe address manager entry type is a bitmap of the entry's users. An entry\nfor a device that is also the destination of a binding carries `Binding`\nnext to `Assoc` and/or `Security` (types 5, 6, 7), and `read_devices`\nraised `ValueError(\"Unexpected entry type\")` for it, failing every backup\nmade with `load_devices=True`. zigpy/zigpy-znp#257 only skipped entries\nwhose type is exactly `Binding`.\n\nClear the `Binding` bit before classifying the entry, so such a device is\nread like one without it; unknown bits still raise.",
+      "at": "2026-12-16T10:09:36Z",
       "kind": "commit",
       "excerpted": false
     },
-    "item:I_kwDOBLhC9c8AAAABo9qnlg:c66b17e055ff3f9f1890650666c5b4597ce0086efef2b029a358b6f5751b6daf": {
-      "itemId": "I_kwDOBLhC9c8AAAABo9qnlg",
-      "url": "https://github.com/zigpy/bellows/issues/793",
-      "text": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset\n### Problem\n\nSeverity: low (the audit's estimate)\n\nbellows reads and writes the network TX power as an unsigned byte, but the stack defines it as a signed `int8_t` in dBm. zigpy lets the TX power be configured down to -10 dBm ([`zigpy/config/__init__.py`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/config/__init__.py#L186-L191)), and bellows applies it with `setRadioPower`, whose `power` is already `int8s`. Two things then go wrong:\n\n- **Wrong value in the network info and every backup.** With the radio at -5 dBm, `load_network_info` reports `tx_power` as 251. That value goes into zigpy's network backups. A stack that reads the field as signed dBm can't restore such a backup: zigpy-ziggurat passes it to `t.int8s(...)` ([`zigpy_ziggurat/zigbee/application.py`](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/application.py#L511-L513)), which raises for 251.\n- **Restoring a backup with a negative TX power fails, after the adapter was wiped.** `write_network_info` builds the formation parameters with `t.uint8_t(network_info.tx_power)`, which raises `ValueError: -5 is not an unsigned 8 bit integer`. By then `reset_network_info()` has already factory-reset the adapter and left its network, so the adapter is left without a network until a restore succeeds.\n\nThe cause is [`EmberNetworkParameters.radioTxPower`](https://github.com/zigpy/bellows/blob/5293dcb158676dc456ce6d716de263",
-      "at": "2026-12-16T04:46:07Z",
+    "item:PR_kwDODojvD88AAAABXW8p4w:269a6a4dd9b93971280ff9f9565b4998be6775021ee85ab989d6d5992d01679d": {
+      "itemId": "PR_kwDODojvD88AAAABXW8p4w",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/306",
+      "text": "Read address manager entries that also carry the Binding bit\n### Summary\n\nSeverity: medium (the audit's estimate)\n\n`read_devices` raised `ValueError: Unexpected entry type` for an address manager entry that combines the `Binding` user with `Assoc` and/or `Security` (types 5, 6, 7), which fails every network backup made with `load_devices=True`: zigpy's periodic coordinator backups, the backup at the end of a channel change, and Home Assistant's ZHA pre-backup step. The entry type is a bitmap of the entry's users; zigpy/zigpy-znp#257 only skipped the exact value `Binding` (4). This clears the `Binding` bit before the entry is classified.\n\n### Changes\n\n- `zigpy_znp/znp/security.py`: `read_devices` classifies an address manager entry by its type without the `Binding` bit. `Binding` alone (and `Default`) is still skipped, `Binding` with `Assoc` and/or `Security` is read as the device it is (a child when `Assoc` is set), and a device entry with any other bit set (`Private1` or an undefined one) still raises `ValueError` (empty entries are skipped by their address first, as before).\n- `tests/api/test_network_state.py`: `test_load_devices_binding_user_bit` loads a formed network with `load_devices=True`, sets the `Binding` bit on every device entry of the address manager and checks that loading it again gives the same network information.\n\n### Testing\n\n- The new test fails at c758243c72b21e994799aba7918a04bd0d786f3b on both Z-Stack 3 test devices with `ValueError: Unexpected entry type: 6` (Z-Stack 3.30) and `5` (Z-Stack 3.0), and passes with the fix.\n- The full test suite passes ",
+      "at": "2026-12-16T10:12:47Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "07d26e03175f5bf6d126e81f64c30d588df4fec761cfbc907d6c7fff2b9e1b13": {
-      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
-      "url": "https://github.com/zigpy/bellows/pull/794",
-      "text": "Read the network TX power as signed dBm",
-      "at": "2026-12-16T04:46:05Z",
+    "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1": {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "url": "https://github.com/zigpy/bellows/issues/795",
+      "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
+      "at": "2026-12-16T12:14:13Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c78e340a3d4ad386dcec5eaacc07654d5e59f0bba3819539bda7c5a66a612fb6": {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "url": "https://github.com/zigpy/bellows/issues/795",
+      "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"",
+      "at": "2026-12-16T12:14:13Z",
       "kind": "new",
       "excerpted": false
     },
-    "6543e459ed9d748bde83dd143bb54e2afd67df8a5a6497acf755722c2046648f": {
-      "itemId": "I_kwDOBLhC9c8AAAABo9qnlg",
-      "url": "https://github.com/zigpy/bellows/issues/793",
-      "text": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset",
-      "at": "2026-12-16T04:45:55Z",
+    "item:PR_kwDOCWxUHM8AAAABXXqJIg:abcdb1544da8732497eedcc44e4d9810cca51e625684caad4dfa40b6783a4e82": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXXqJIg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6013",
+      "text": "Add Schneider Electric PUCK/UNIDIM/1 to UNIDIM dimmer quirk\n## Proposed change\nAdd Schneider Electric `PUCK/UNIDIM/1` (CCT5010-0003) to the existing UNIDIM dimmer quirk.\n\nThe device has the same endpoints and Schneider clusters as `NHROTARY/UNIDIM/1`: Ballast with control mode, wiring mode and dimming curve on endpoint 3, and Switch Configuration (0xFF17) on endpoint 21. Without the quirk none of these settings are exposed.\n\n## Additional information\nTested on firmware 0x000508ff with a local custom quirk equivalent to this change. All entities read values and writes are accepted. The device rejects control mode `RL` with `INVALID_VALUE`; the full `SEControlMode` enum is kept to match the other Schneider dimmers.\n\n## Device diagnostics\nIncluded as a test fixture: `tests/data/devices/schneider-electric-puck-unidim-1-0x000508ff.json`. The new test joins the device from it and checks the quirk entities and their values.\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: nearly ready\nbot: new variant\nenhancement",
+      "at": "2026-12-16T11:47:22Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "961838efc0009ba08ef5af06017e352cefd60f1f7c8249c870bf40e499325a16": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXXqJIg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6013",
+      "text": "Add Schneider Electric PUCK/UNIDIM/1 to UNIDIM dimmer quirk",
+      "at": "2026-12-16T10:51:12Z",
       "kind": "new",
       "excerpted": false
     },
-    "15d0f182a119741e15e7dbb2896b0ee1c034d03caeb5ebfea568da31ffa8b85c": {
-      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
-      "url": "https://github.com/zigpy/bellows/commit/7bc8672d7f3bd5472817461d291883b445e7982a",
-      "text": "Read the network TX power as signed dBm\n\n`EmberNetworkParameters.radioTxPower` is an `int8_t` in the SDK, but bellows\ntyped it `uint8_t`. A negative TX power (zigpy allows down to -10 dBm) was\nread back as 246-255 dBm into the network info and its backups, and a backup\nholding a negative TX power made `write_network_info` raise `ValueError`\nafter the adapter had already been reset.\n\nType the field `int8s`, form networks with a signed TX power, and read the\nvalues older versions backed up (above 127) as negative.",
-      "at": "2026-12-16T04:46:02Z",
+    "02080e7c8e690e0137a5d80e00d070d5f65223ba792397e4f43c1ee7bbb47a03": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXXqJIg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/b29a9a04f923781761175b8aa86e43b21c3cf7cb",
+      "text": "Add diagnostics test for Schneider Electric PUCK/UNIDIM/1",
+      "at": "2026-12-16T10:44:38Z",
       "kind": "commit",
       "excerpted": false
     },
-    "item:PR_kwDOBLhC9c8AAAABXStYmQ:91a2e7f3728a84a02131f162317628e93d60bf7eecf2d869ecf2349ec86c02ca": {
-      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
-      "url": "https://github.com/zigpy/bellows/pull/794",
-      "text": "Read the network TX power as signed dBm\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`EmberNetworkParameters.radioTxPower` is an `int8_t` in dBm in the SDK, but bellows typed it `uint8_t`. With a negative TX power (zigpy accepts down to -10 dBm), `load_network_info` reported -5 dBm as 251 in the network info and its backups. Restoring a backup whose `tx_power` is negative raised `ValueError` in `write_network_info`, after `reset_network_info()` had already wiped the adapter. Forming a new network with a negative TX power configured failed the same way, since zigpy forms a network by restoring a new backup through `write_network_info`.\n\n### Changes\n\n- `bellows/types/struct.py`: type `EmberNetworkParameters.radioTxPower` as `basic.int8s`. The serialized bytes don't change, only how they are read.\n- `bellows/zigbee/application.py`: build the formation parameters with `t.int8s(...)`, also for the default TX power fallback. A backup `tx_power` from 128 to 255 is read as negative (251 → -5): backups written by older versions hold negative powers that way, and no radio transmits at 128 dBm or more.\n- `tests/test_application.py`: a test that reads 0xFB off the wire as -5 dBm, and a test that restores backups with `tx_power` -5 and 251 and checks that the network is formed at -5 dBm (0xFB).\n\nBackups written after this change hold the negative value itself, which is what zigpy-ziggurat expects when it restores one.\n\n### Testing\n\n- The new tests fail at 5293dcb158676dc456ce6d716de263c2d440ba93, all three cases: the load test with `assert 251 == -5`, the restore with `tx_power` -",
-      "at": "2026-12-16T04:53:41Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "dbad6d688554be5edb7b5b2efec1c8cfcb4a5f2e47dd7bc894592b2a1166f7be": {
-      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
-      "url": "https://github.com/zigpy/bellows/pull/794#pullrequestreview-6365064174",
-      "text": "Would-be verdict: **approve** (posted as a comment because the bot opened this PR). A second look at the code and tests found no problems. It did find one gap in the description, which I've now fixed.\n\n- **The PR also fixes forming a new network with a negative TX power configured** (for example `tx_power: -5` in zigpy's network config). zigpy's `form_network` sets up the network by restoring a new backup through `write_network_info`, so at dev it raised the same `ValueError: -5 is not an unsigned 8 bit integer` and no network was formed. I added that to the Summary. The issue, zigpy/bellows#793, doesn't mention this case either.\n\n<details><summary>Verified (7 checks)</summary>\n\n- Full test suite in a fresh venv at 7bc8672d7f3bd5472817461d291883b445e7982a: 819 passed.\n- With dev's `bellows/types/struct.py` and `bellows/zigbee/application.py` (the head's tests kept), the three new tests fail as the description says (`assert 251 == -5`, the `ValueError`, the network formed at 251). They pass at the head.\n- A throwaway test that runs zigpy's real `form_network` with `tx_power: -5` configured: `ValueError` at dev, network formed at -5 dBm at the head. It isn't added to the PR because the parametrized restore test already covers the same `write_network_info` code.\n- The 128–255 remap only catches values from older bellows backups. zigpy's config accepts -10 to 20 dBm. zigpy-ziggurat writes `tx_power` as `int8s`. zigpy-znp, zigpy-deconz, zigpy-xbee and zigpy-zigate don't put a TX power in the network info at all. `tx_power` isn't part of zigpy's `NetworkBackup.is_compatible_with`",
-      "at": "2026-12-16T04:53:41Z",
-      "kind": "review",
-      "excerpted": true
-    },
-    "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af": {
-      "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
-      "url": "https://github.com/zigpy/zha/issues/1146",
-      "text": "ZHA's startup migration rewrites the radio path to a by-id link that identical adapters share\n### Problem\n\nWhen ZHA sets up, it replaces the configured radio path with the path `usb_device_from_path()` reports for the same port ([`__init__.py` lines 186–196 at e6643d4279a1aff90d3efc47ab3f2415c56e590f](https://github.com/home-assistant/core/blob/e6643d4279a1aff90d3efc47ab3f2415c56e590f/homeassistant/components/zha/__init__.py#L186-L196), added in home-assistant/core#155019):\n\n```python\nusb_device = await hass.async_add_executor_job(usb_device_from_path, device_path)\n\nif usb_device is not None and device_path != usb_device.device:\n    _LOGGER.info(\n        \"Migrating ZHA device path from %s to %s\", device_path, usb_device.device\n    )\n    async_update_device_path(hass, config_entry, usb_device.device)\n```\n\nFor a USB serial adapter, that path is the `/dev/serial/by-id/` link that currently resolves to the port, or the bare `/dev/ttyUSBx` node when no link does (serialx 1.15.1, `linux_list_serial_ports`). Nothing checks whether the by-id link is unique. Two adapters with the same non-unique serial number (`0001` on unprogrammed CP2102s, or no serial number at all on CH340s) get a single by-id link between them, which can point to either adapter depending on the order udev handled them. So a `/dev/serial/by-path/` link (the one stable name such adapters have), a custom udev link or a `/dev/ttyUSBx` node is rewritten to the shared by-id link or to `/dev/ttyUSBx`, and either can name the other adapter after a reboot, or as soon as the other adapter is plugged in.\n\nThe rewrite runs",
-      "at": "2026-12-16T03:09:33Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "6e4210b3a501a001e4a8915e1233f575db261f260966ff0e87f9ebf77f553e4c": {
-      "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
-      "url": "https://github.com/zigpy/zha/issues/1146",
-      "text": "### Problem\n\nWhen ZHA sets up, it replaces the configured radio path with the path `usb_device_from_path()` reports for the same port ([`__init__.py` lines 186–196 at e6643d4279a1aff90d3efc47ab3f2415c56e590f](https://github.com/home-assistant/core/blob/e6643d4279a1aff90d3efc47ab3f2415c56e590f/homeassistant/components/zha/__init__.py#L186-L196), added in home-assistant/core#155019):\n\n```python\nusb_device = await hass.async_add_executor_job(usb_device_from_path, device_path)\n\nif usb_device is not None and device_path != usb_device.device:\n    _LOGGER.info(\n        \"Migrating ZHA device path from %s to %s\", device_path, usb_device.device\n    )\n    async_update_device_path(hass, config_entry, usb_device.device)\n```\n\nFor a USB serial adapter, that path is the `/dev/serial/by-id/` link that currently resolves to the port, or the bare `/dev/ttyUSBx` node when no link does (serialx 1.15.1, `linux_list_serial_ports`). Nothing checks whether the by-id link is unique. Two adapters with the same non-unique serial number (`0001` on unprogrammed CP2102s, or no serial number at all on CH340s) get a single by-id link between them, which can point to either adapter depending on the order udev handled them. So a `/dev/serial/by-path/` link (the one stable name such adapters have), a custom udev link or a `/dev/ttyUSBx` node is rewritten to the shared by-id link or to `/dev/ttyUSBx`, and either can name the other adapter after a reboot, or as soon as the other adapter is plugged in.\n\nThe rewrite runs on every start, so a by-path link entered in the options flow (or by editing the config entry",
-      "at": "2026-12-16T03:09:33Z",
-      "kind": "body_changed",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABNxR_GQ:dc41433a002c752542f9c1e85dd791e1eba7f1022274c14f2c246d9683b7de92": {
-      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
-      "text": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls\n### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light bec",
-      "at": "2026-12-16T02:42:20Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "4ec3bc51d3713316e81a6166ada7e200b43feed64ef5c4b79f09ba073bf02879": {
-      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682#event-39524164357",
-      "text": "{\"event\":\"ready_for_review\",\"commit_id\":null}",
-      "at": "2026-12-16T02:41:14Z",
-      "kind": "ready_for_review",
+    "8fc341581c9e8c01b1eeb535fa9e90471ca973b5e65432f23e2e775449006ee5": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXXqJIg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/768901b6a0d30299c8f0cd91c49c1ac2ebb88537",
+      "text": "Add Schneider Electric PUCK/UNIDIM/1 to UNIDIM dimmer quirk\n\nThe PUCK/UNIDIM/1 (CCT5010-0003) micro module dimmer exposes the same\nendpoints and Schneider clusters as the NHROTARY/UNIDIM/1: Ballast with\ncontrol mode, wiring mode and dimming curve on endpoint 3, and switch\nconfiguration (0xFF17) on endpoint 21. Without the quirk none of these\nsettings are available in ZHA.\n\n- Tested on firmware 0x000508ff with a local custom quirk: all entities\n  read values and writes are accepted.\n- The device rejects control mode RL with INVALID_VALUE. The full\n  SEControlMode enum is kept to match the other Schneider dimmers.",
+      "at": "2026-12-16T10:40:46Z",
+      "kind": "commit",
       "excerpted": false
     },
-    "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74": {
-      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682#issuecomment-7757236705",
-      "text": "Marked ready for review: the device test in https://github.com/zigpy/zha-device-handlers/pull/5682#issuecomment-7090229652 confirmed the fix at the current head 582ee6667dea8d2d1510d32b8fca5f913953c4af (a GL-C-003P on firmware 0x30013001 in RGB mode: color wheel, separate R, G and B channels, brightness and the color read back after a reload all work).\n",
-      "at": "2026-12-16T02:41:20Z",
+    "item:I_kwDOLeEdzc8AAAABpC49Og:4d03f806ef1fc0ad7128de41e12401c6db48c7a050a8902e63c51176f37450d7": {
+      "itemId": "I_kwDOLeEdzc8AAAABpC49Og",
+      "url": "https://github.com/zigpy/zha/issues/1150",
+      "text": "Expose zigpy radio library capabilities and limitations regarding ZGP (Zigbee Green Power) end-devices so can display info in UI\nSuggest you have zha expose zigpy radio library capabilities and limitations regarding ZGP (Zigbee Green Power) end-devices so can display information in the ZHA integration UI inside Home Assistant.\n\nI asked Claude Open 5.5 Max AI to better describe the problem and generate a what-is-missing checklist for this request exposing it in the UI.\n\n### Problem\n\nZHA has supported Zigbee Green Power (ZGP) since Home Assistant 2026.11. How well it works depends on the Zigbee Coordinator's radio type, but the ZHA UI inside Home Assistant does today not show that anywhere, so users only find out from reading the docs or from debug logs.\n\nThat is, some information should be exposed in via ZHA UI to explain that there are ZGP limitations depending on Zigbee radio adapter used.\n\n- **`ezsp` and `ziggurat`:** The Zigbee Coordinator receives and sends GP frames itself (i.e. full support for ZGP).\n- **`deconz`:** It receives GP frames itself but can't send them, and has a de-duplication limitation (partial support, details below).\n- **`znp`, `zigate` and `xbee`:** There's no direct reception. GP devices only work when a Zigbee 3.0 router acting as a Green Power proxy is within range, and each router can only proxy a limited number of GP devices.\n\nWhen something goes wrong, nothing in the UI explains why:\n\n- On a radio that depends on routers, with no GP proxy in range, the *Add device* dialog just waits and the GP device never shows up.\n\n- In reported issues https:",
+      "at": "2026-12-16T10:20:42Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "d306da179fe18bf609e83d0cc762c3b3ec35753f1620e7f56331a3310c7608c8": {
+      "itemId": "I_kwDOLeEdzc8AAAABpC49Og",
+      "url": "https://github.com/zigpy/zha/issues/1150",
+      "text": "Expose zigpy radio library capabilities and limitations regarding ZGP (Zigbee Green Power) end-devices so can display info in UI",
+      "at": "2026-12-16T10:17:56Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOByrqxs8AAAABllS_bw:8f528f4f0b8138745860e65a1060625288e45838e37a2615a4a775d9a71536e7": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
+      "text": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"\n## Summary\n\nAn EnOcean PTM 215Z based Friends of Hue switch (Gira / Senic Friends of Hue Smart Switch) commissions successfully in ZHA. It gets four event entities and a quirk. Pressing a button never updates any event entity. Every press shows up in the log as a Green Power tunneled frame from the GPD alias NWK address, and zigpy answers with `Unknown device AddrModeAddress(... address=0x5EE2)` and sends a ZDO IEEE_addr_req for the alias.\n\n## Environment\n\n- Home Assistant Core 2026.12.0, Home Assistant OS 18.4 (generic x86-64)\n- ZHA 2.5.2, zha-quirks 2.5.1, zigpy 2.5.2, zigpy-znp 1.1.2\n- Coordinator: SMLIGHT SLZB-06P10 over network (socket://...:6638), radio type znp, TI CC2652, Z-Stack 20240716, channel 15\n- Routers in range: GLEDOPTO GL-G-001P (NWK 0x7852), Tuya TS0502B (NWK 0xE0DC)\n- Switch: EnOcean PTM 215Z (Gira/Senic 100119), GPD src_id 0x01785EE2, alias NWK 0x5EE2\n\n## Steps to reproduce\n\n1. ZHA > Add device (permit join on).\n2. Put the switch in commissioning mode by holding the top-left rocker button (A top) for about 10 seconds. Pairing completes on its own; no second button combination is needed.\n3. The device is added: `GP device commissioned: <GreenPowerDevice ... src_id=0x01785EE2 ... nwk=0x5EE2>`, quirk `zhaquirks.enocean.ptm215z` applied, device type `GreenPower`, four event entities (rocker A top/bottom, rocker B top/bottom).\n4. Press a rocker.\n\n## Expected\n\n`press_start` / `press_end` event on the matching event entity.\n\n## Actual\n\nThe eve",
+      "at": "2026-12-16T10:16:26Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "69e4ea2a12feacaf7cfa4cb1b25782fab42a3abea4fa9474c51c25172198a506": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7766207573",
+      "text": "> [This issue](https://github.com/zigpy/zigpy/issues/2028) and https://github.com/zigpy/zigpy/issues/1964 are where the router-path gap is reported. The zigpy-znp change it needs is in this thread: implementing _subscribe_to_multicast_group / _unsubscribe_from_multicast_group with ZDO.ExtAddGroup / ZDO.ExtRemoveGroup, which KrisBerd confirmed on hardware.\n\n@zigpy-review-bot can you open a new issue under issues in `zigpy-znp/issues` repo for this? https://github.com/zigpy/zigpy-znp/issues",
+      "at": "2026-12-16T09:44:13Z",
       "kind": "comment",
       "excerpted": false
     },
-    "c7c00898edf8531b5f09d66dae3a9ddac094422052c3728c2fc2b9cc6651443b": {
-      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
-      "text": "### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light becomes XY only and keeps its colorloop effect. Its unique_id (`{ieee}",
-      "at": "2026-12-16T02:42:20Z",
+    "036b3ef35efb80fbc7aacc5a460737094cfbbc64ea349270fda47becb1bc0655": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7767075519",
+      "text": "On opening an issue in [zigpy/zigpy-znp](https://github.com/zigpy/zigpy-znp): I act on requests from the zigpy maintainers only, so this mention doesn't open one.\n\nWhat changed since the last update here: zigbeefordomoticz/Domoticz-Zigbee#2388 was merged on 2026-12-16, unchanged. It still makes the Green Power group join only in the Domoticz plugin's own subclass of zigpy-znp's `ControllerApplication`, so ZHA users don't get it from that merge. zigpy-znp itself is unchanged: its `dev` branch still has no `_subscribe_to_multicast_group` / `_unsubscribe_from_multicast_group`, and no open zigpy-znp issue or PR covers the group join.\n\n<details>\n<summary>What I checked</summary>\n\n- zigbeefordomoticz/Domoticz-Zigbee#2388: merged 2026-12-16T09:53Z into its `release/9.1.012` branch, one commit, 9b0b8d02173fb71e0901ef6dbb2e9deadfb64d3f (the same head as on 2026-12-10); files `Classes/ZigpyTransport/AppZnp.py` and `tests/ZigpyTransport/test_znp_green_power_group.py` only.\n- zigpy-znp `dev` at c758243c72b21e994799aba7918a04bd0d786f3b (unchanged since 2026-12-08): `ExtFindGroup` / `ExtAddGroup` are only defined in `zigpy_znp/commands/zdo.py` and called nowhere in the package or its tests. Its issues and PRs opened since then don't touch Green Power or groups; zigpy/zigpy-znp#299 is unchanged since 2026-12-06.\n- zigpy `dev` at 5796880721ae42847eba8c7942676d7dd37b4c85: no change under `zigpy/zgp/` or in `zigpy/application.py` since the last update.\n\n</details>\n",
+      "at": "2026-12-16T10:16:25Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "370ffea47337719b1edcaf52e6b9c535c96471d83fb7fd7832a9db216fcda571": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7762634761",
+      "text": "@QuAnnan2019 I would like to suggest an improvement to the schedule editor workflow.\r\n\r\nCurrently, `Schedule apply` can be executed even if the user has not explicitly fetched the schedule for the currently selected group and day. This can lead to applying stale or default editor data.\r\n\r\nA possible solution would be to track whether a user-initiated fetch has been completed for the current `(group, day)` selection.\r\n\r\nThe proposed approach would be:\r\n\r\n1. Maintain separate state for a pending fetch and a successfully confirmed fetch, identified by the selected group and day.\r\n2. Do not allow the automatic fetch during device initialization to authorize `Schedule apply`.\r\n3. When the user changes the selected group or day, invalidate the previous fetch confirmation.\r\n4. Arm the pending fetch before sending the request, so that a fast device response cannot arrive before the state is prepared.\r\n5. On receiving a schedule read response, confirm the fetch only if its group and day match the pending selection.\r\n6. Allow `Schedule apply` only when the confirmed fetch key matches the current editor selection; otherwise, raise an exception and indicate that a fetch is required.\r\n\r\nOne important protocol limitation is that the schedule response does not appear to contain a request identifier. Therefore, the response can only be matched by its group and day, not correlated unambiguously with a specific request.\r\n\r\nI have tested this workflow on my device. The initial fetch does not unlock Apply, a manual Fetch does, and changing the selected day requires another Fetch before Apply.\r",
+      "at": "2026-12-16T07:40:37Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "e09816786d311adf7ff7f71d8fafd14611274395387dfb02cb2b548c150047c5": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740#issuecomment-7763174102",
+      "text": "@xiaoliu0001 I would like to suggest an improvement to the TRV-ZBL schedule editor workflow, similar to the approach discussed for the TRV-ZBT.\n\nCurrently, `Schedule apply` can be executed even if the user has not explicitly fetched the schedule for the currently selected group and day. This means that locally cached, stale, or default editor values could potentially be applied to the valve.\n\nA possible solution would be to track whether a user-initiated fetch has been successfully confirmed for the current `(group, day)` selection.\n\nThe proposed approach would be:\n\n1. Maintain separate state for a pending fetch and a successfully confirmed fetch, identified by the selected group and day.\n2. Do not allow unsolicited schedule reports (for example, reports received during device initialization or after rejoining the network) to authorize `Schedule apply`.\n3. When the user changes the selected group or day, invalidate the previous fetch confirmation.\n4. Set the pending fetch state before sending the request, so that a fast device response cannot arrive before the state is prepared.\n5. When a schedule read response is received, confirm the fetch only if its active group matches the pending group and its `day_of_week` bitmap includes the pending selected day.\n6. Allow `Schedule apply` only when the confirmed fetch key matches the current editor selection. Otherwise, raise an exception and indicate that a fetch is required.\n\nOne detail specific to the TRV-ZBL implementation is that `schedule_fetch()` sends the selected group but does not include the selected day in the request pa",
+      "at": "2026-12-16T07:47:03Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABDab-OQ:9a2dadf4f05318fe13b58deae4be1ff11e4e55e8743c37aedcfadc849a3dfde4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5335",
+      "text": "Add Rti-Tek eTRV-ZB01 thermostat quirk\n## Proposed change\r\n\r\nAdds support for the Rti-Tek eTRV-ZB01 thermostat, including its standard\r\nThermostat cluster and private FD22 configuration cluster.\r\n\r\n- Exposes temperature control, device settings, diagnostics, and weekly\r\n  scheduling using standard Thermostat commands.\r\n- Maps temperature control mode to enum8 values: PID = 0 and ON-OFF = 1.\r\n- Reads temporary manual mode directly from FD22/0x101F instead of inferring\r\n  it from setpoint changes and schedules. Preserves the existing entity\r\n  unique ID suffix.\r\n- Adds comfort and eco temperature settings (5–35 °C, in 0.5 °C steps) and a\r\n  version sensor using the Basic cluster.\r\n- Blocks motor travel calibration during OTA updates. The battery check\r\n  continues to require a level strictly above 50%.\r\n\r\nThe latest update is split into five commits: reported temporary mode,\r\ncomfort temperature, eco temperature, version sensor, and OTA calibration\r\nprotection.\r\n\r\n## Validation\r\n\r\n- Device behavior and private attribute mappings were validated against\r\n  hardware, ZHA diagnostics, and Zigbee command logs. Temporary mode\r\n  entry/exit and restart readback, comfort/eco writes and readback, and the\r\n  version sensor were hardware-tested in the local product implementation.\r\n- Product tests: 82 passed.\r\n- `pre-commit run --all-files`: passed (codespell, mypy, Ruff, formatting,\r\n  and lockfile validation).\r\n- Full suite on Windows: 5501 passed, 8 failed, 2 xfailed. All eight failures\r\n  also reproduce on the unchanged PR head: six Inovelli path-handling\r\n  failures and two Tuya te",
+      "at": "2026-12-16T07:20:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "41c366f8213a4af7aa5541aeda46739546957c9bd3055c60d9bd05b801d40449": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/3933facf9a8ef07fa225d9b421033e534a7af5eb",
+      "text": "[ZHA] fix: use reported eTRV-ZB01 temporary mode\n\nRead mode from 0x101F; remove inference and retain the entity ID.",
+      "at": "2026-12-16T07:18:12Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "f97e63f02aedc8cce921d0c966b4b5a20f6d37dbf929f733cb72f83e04a1be90": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/6928e1b56986783ba73e3bad62471da59d8dcc1e",
+      "text": "[ZHA] feat: add eTRV-ZB01 comfort temperature\n\nAdd comfort temperature settings from 5 to 35 C in 0.5 C steps.",
+      "at": "2026-12-16T07:18:13Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ac443a30229c603612769357658280e48f022691cefd538004c1303e57c028d4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/4c89318e6cae60a33b4f7ab06bf93efa765b5f39",
+      "text": "[ZHA] feat: add eTRV-ZB01 eco temperature\n\nAdd eco temperature settings from 5 to 35 C in 0.5 C steps.",
+      "at": "2026-12-16T07:18:13Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "a196b80996116ffbb5ac1cdfdf24d6517e353b7ef8b278e9f148432c3b981d9e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/0f8e0d1fa4dfb04151f14a1a242eca93a2ce55bf",
+      "text": "[ZHA] feat: add eTRV-ZB01 version sensor\n\nAdd a version sensor using the Basic cluster version details.",
+      "at": "2026-12-16T07:18:14Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "2d6c16f924237f1a0d53599b03f480dc7a7d73c9654354687069e9f1d6c59595": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/1270fb9ac329b0ab65ad46ba6bdd9d657907f824",
+      "text": "[ZHA] fix: block eTRV-ZB01 calibration during OTA\n\nBlock motor travel calibration while a firmware update is active.",
+      "at": "2026-12-16T07:18:14Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "e1560d342367b936252d56e5cdb90c4f5ebdbb85e17677a065292c2cdf1a3d90": {
+      "itemId": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5335",
+      "text": "## Proposed change\r\n\r\nAdds support for the Rti-Tek eTRV-ZB01 thermostat, including its standard\r\nThermostat cluster and private FD22 configuration cluster.\r\n\r\n- Exposes temperature control, device settings, diagnostics, and weekly\r\n  scheduling using standard Thermostat commands.\r\n- Maps temperature control mode to enum8 values: PID = 0 and ON-OFF = 1.\r\n- Reads temporary manual mode directly from FD22/0x101F instead of inferring\r\n  it from setpoint changes and schedules. Preserves the existing entity\r\n  unique ID suffix.\r\n- Adds comfort and eco temperature settings (5–35 °C, in 0.5 °C steps) and a\r\n  version sensor using the Basic cluster.\r\n- Blocks motor travel calibration during OTA updates. The battery check\r\n  continues to require a level strictly above 50%.\r\n\r\nThe latest update is split into five commits: reported temporary mode,\r\ncomfort temperature, eco temperature, version sensor, and OTA calibration\r\nprotection.\r\n\r\n## Validation\r\n\r\n- Device behavior and private attribute mappings were validated against\r\n  hardware, ZHA diagnostics, and Zigbee command logs. Temporary mode\r\n  entry/exit and restart readback, comfort/eco writes and readback, and the\r\n  version sensor were hardware-tested in the local product implementation.\r\n- Product tests: 82 passed.\r\n- `pre-commit run --all-files`: passed (codespell, mypy, Ruff, formatting,\r\n  and lockfile validation).\r\n- Full suite on Windows: 5501 passed, 8 failed, 2 xfailed. All eight failures\r\n  also reproduce on the unchanged PR head: six Inovelli path-handling\r\n  failures and two Tuya tests with local-timezone assumptions.\r\n\r",
+      "at": "2026-12-16T07:20:50Z",
       "kind": "body_changed",
       "excerpted": true
     }
   },
   "items": {
-    "PR_kwDOLeEdzc8AAAABXRkeyw": {
-      "id": "PR_kwDOLeEdzc8AAAABXRkeyw",
-      "repo": "zigpy/zha",
-      "number": 1149,
-      "type": "pr",
-      "title": "Resume a light group's saved level when turned on with a transition",
-      "url": "https://github.com/zigpy/zha/pull/1149",
+    "I_kwDODojvD88AAAABpCuIyw": {
+      "id": "I_kwDODojvD88AAAABpCuIyw",
+      "repo": "zigpy/zigpy-znp",
+      "number": 305,
+      "type": "issue",
+      "title": "Network backups fail with \"Unexpected entry type\" when an address manager entry combines Binding with Assoc or Security",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/305",
       "status": "open",
-      "createdAt": "2026-12-16T02:57:45Z",
-      "updatedAt": "2026-12-16T03:21:04Z",
+      "createdAt": "2026-12-16T10:09:29Z",
+      "updatedAt": "2026-12-16T10:51:13Z",
       "labels": [
-        "bot-watch: fix",
-        "bot: unrequested PR",
-        "bugfix"
+        "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zha/issues/1148"
-      ],
-      "head": "54c24885616437fc61a881ab5f44d68654bcd69b",
-      "draft": false
+        "https://github.com/zigpy/zigpy-znp/issues/254",
+        "https://github.com/zigpy/zigpy-znp/issues/257",
+        "https://github.com/zigpy/zigpy-znp/issues/306"
+      ]
     },
-    "I_kwDOLeEdzc8AAAABo38Ejw": {
-      "id": "I_kwDOLeEdzc8AAAABo38Ejw",
-      "repo": "zigpy/zha",
-      "number": 1148,
-      "type": "issue",
-      "title": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off",
-      "url": "https://github.com/zigpy/zha/issues/1148",
-      "status": "open",
-      "createdAt": "2026-12-15T21:51:18Z",
-      "updatedAt": "2026-12-16T02:58:01Z",
-      "labels": [],
-      "author": "fbonelle",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOBLhC9c8AAAABXStYmQ": {
-      "id": "PR_kwDOBLhC9c8AAAABXStYmQ",
-      "repo": "zigpy/bellows",
-      "number": 794,
+    "PR_kwDODojvD88AAAABXW8p4w": {
+      "id": "PR_kwDODojvD88AAAABXW8p4w",
+      "repo": "zigpy/zigpy-znp",
+      "number": 306,
       "type": "pr",
-      "title": "Read the network TX power as signed dBm",
-      "url": "https://github.com/zigpy/bellows/pull/794",
+      "title": "Read address manager entries that also carry the Binding bit",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/306",
       "status": "open",
-      "createdAt": "2026-12-16T04:46:05Z",
-      "updatedAt": "2026-12-16T04:53:41Z",
+      "createdAt": "2026-12-16T10:09:40Z",
+      "updatedAt": "2026-12-16T10:12:47Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -309,78 +457,154 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/bellows/issues/793"
+        "https://github.com/zigpy/zigpy-znp/issues/257",
+        "https://github.com/zigpy/zigpy-znp/issues/305"
       ],
-      "head": "7bc8672d7f3bd5472817461d291883b445e7982a",
+      "head": "ce3a9e2b70da1204283c2f102f9fd20a2436b81b",
       "draft": false
     },
-    "I_kwDOBLhC9c8AAAABo9qnlg": {
-      "id": "I_kwDOBLhC9c8AAAABo9qnlg",
+    "I_kwDOBLhC9c8AAAABpFIQuQ": {
+      "id": "I_kwDOBLhC9c8AAAABpFIQuQ",
       "repo": "zigpy/bellows",
-      "number": 793,
+      "number": 795,
       "type": "issue",
-      "title": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset",
-      "url": "https://github.com/zigpy/bellows/issues/793",
+      "title": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"",
+      "url": "https://github.com/zigpy/bellows/issues/795",
       "status": "open",
-      "createdAt": "2026-12-16T04:45:55Z",
-      "updatedAt": "2026-12-16T04:46:07Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
+      "createdAt": "2026-12-16T12:14:13Z",
+      "updatedAt": "2026-12-16T12:14:13Z",
+      "labels": [],
+      "author": "AndreaCovelli",
       "bot": false,
       "links": []
     },
-    "I_kwDOLeEdzc8AAAABoc4aGw": {
-      "id": "I_kwDOLeEdzc8AAAABoc4aGw",
-      "repo": "zigpy/zha",
-      "number": 1146,
-      "type": "issue",
-      "title": "ZHA's startup migration rewrites the radio path to a by-id link that identical adapters share",
-      "url": "https://github.com/zigpy/zha/issues/1146",
+    "PR_kwDOCWxUHM8AAAABXXqJIg": {
+      "id": "PR_kwDOCWxUHM8AAAABXXqJIg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6013,
+      "type": "pr",
+      "title": "Add Schneider Electric PUCK/UNIDIM/1 to UNIDIM dimmer quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6013",
       "status": "open",
-      "createdAt": "2026-12-14T19:34:38Z",
-      "updatedAt": "2026-12-16T03:09:33Z",
+      "createdAt": "2026-12-16T10:51:12Z",
+      "updatedAt": "2026-12-16T11:47:22Z",
       "labels": [
-        "HA core"
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: new variant",
+        "enhancement"
       ],
-      "author": "zigpy-review-bot",
+      "author": "renholm",
+      "bot": false,
+      "links": [],
+      "head": "b29a9a04f923781761175b8aa86e43b21c3cf7cb",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABpC49Og": {
+      "id": "I_kwDOLeEdzc8AAAABpC49Og",
+      "repo": "zigpy/zha",
+      "number": 1150,
+      "type": "issue",
+      "title": "Expose zigpy radio library capabilities and limitations regarding ZGP (Zigbee Green Power) end-devices so can display info in UI",
+      "url": "https://github.com/zigpy/zha/issues/1150",
+      "status": "open",
+      "createdAt": "2026-12-16T10:17:56Z",
+      "updatedAt": "2026-12-16T10:20:42Z",
+      "labels": [],
+      "author": "Hedda",
       "bot": false,
       "links": [
-        "https://github.com/home-assistant/core/issues/155019",
-        "https://github.com/home-assistant/core/issues/193814",
-        "https://github.com/home-assistant/core/issues/196868",
-        "https://github.com/zigpy/zha/issues/1145",
-        "https://github.com/home-assistant/core/issues/198292",
-        "https://github.com/home-assistant/core/issues/198183",
-        "https://github.com/home-assistant/core/issues/198493"
+        "https://github.com/zigpy/zigpy/issues/2028",
+        "https://github.com/zigpy/zigpy/issues/1964",
+        "https://github.com/home-assistant/home-assistant.io/issues/50282",
+        "https://github.com/zigpy/zigpy/issues/1468",
+        "https://github.com/zigpy/zigpy-znp/issues/47"
       ]
     },
-    "PR_kwDOCWxUHM8AAAABNxR_GQ": {
-      "id": "PR_kwDOCWxUHM8AAAABNxR_GQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5682,
-      "type": "pr",
-      "title": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+    "I_kwDOByrqxs8AAAABllS_bw": {
+      "id": "I_kwDOByrqxs8AAAABllS_bw",
+      "repo": "zigpy/zigpy",
+      "number": 2028,
+      "type": "issue",
+      "title": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
       "status": "open",
-      "createdAt": "2026-11-09T05:10:47Z",
-      "updatedAt": "2026-12-16T02:42:20Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
+      "createdAt": "2026-12-05T20:24:36Z",
+      "updatedAt": "2026-12-16T10:16:26Z",
+      "labels": [],
+      "author": "jurrjuna-art",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zha-device-handlers/pull/5682",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/24091"
+        "https://github.com/zigpy/zigpy/issues/1964"
+      ]
+    },
+    "PR_kwDOCWxUHM772oLv": {
+      "id": "PR_kwDOCWxUHM772oLv",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5234,
+      "type": "pr",
+      "title": "Add quirk for SONOFF TRV-ZBT",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "status": "open",
+      "createdAt": "2026-08-07T03:26:04Z",
+      "updatedAt": "2026-12-16T07:40:37Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
       ],
-      "head": "582ee6667dea8d2d1510d32b8fca5f913953c4af",
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABPuvjlA": {
+      "id": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5740,
+      "type": "pr",
+      "title": "Add SONOFF TRV-ZBL thermostatic radiator valve support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740",
+      "status": "open",
+      "createdAt": "2026-11-17T04:21:58Z",
+      "updatedAt": "2026-12-16T07:47:03Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "xiaoliu0001",
+      "bot": false,
+      "links": [],
+      "head": "58f2b9217e6347a91880a17b1a7b367db2f29be4",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABDab-OQ": {
+      "id": "PR_kwDOCWxUHM8AAAABDab-OQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5335,
+      "type": "pr",
+      "title": "Add Rti-Tek eTRV-ZB01 thermostat quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5335",
+      "status": "open",
+      "createdAt": "2026-09-14T07:36:30Z",
+      "updatedAt": "2026-12-16T07:20:50Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "315fd821f79fe4f42122db9feb77f35cceab5db7",
       "draft": false
     }
   }
