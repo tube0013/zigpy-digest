@@ -1,411 +1,411 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T12:44:25.267Z",
-  "retainedFrom": "2026-11-16T12:44:25.267Z",
+  "generatedAt": "2026-12-16T18:40:59.022Z",
+  "retainedFrom": "2026-11-16T18:40:59.022Z",
   "retention": {
     "rawEventDays": 30,
     "closedBodyDays": 30,
     "liveActivityDays": 30
   },
-  "throughSequence": 4805,
+  "throughSequence": 4867,
   "coverage": {
     "zigpy/zigpy-ziggurat:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-znp:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-zigate:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-xbee:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:availability": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:issues": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:inline-comments": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:pulls": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:events": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:releases": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:discussions": {
-      "at": "2026-12-16T12:40:42.680Z",
+      "at": "2026-12-16T18:37:49.985Z",
       "ok": true,
       "detail": "Complete"
     }
@@ -21514,7 +21514,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
       "status": "open",
       "createdAt": "2026-07-06T19:48:24Z",
-      "updatedAt": "2026-12-15T11:12:33Z",
+      "updatedAt": "2026-12-16T15:48:18Z",
       "labels": [
         "bot: 2.0 migration done",
         "bot: huge PR",
@@ -25890,7 +25890,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
       "status": "open",
       "createdAt": "2026-02-02T02:40:18Z",
-      "updatedAt": "2026-11-30T10:33:46Z",
+      "updatedAt": "2026-12-16T15:31:39Z",
       "labels": [
         "bot: 2.0 migration done",
         "bot: nearly ready",
@@ -26169,7 +26169,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5759",
       "status": "open",
       "createdAt": "2026-11-20T03:42:11Z",
-      "updatedAt": "2026-12-15T02:29:44Z",
+      "updatedAt": "2026-12-16T14:59:06Z",
       "labels": [
         "bot: 2.0 migration needed",
         "bot: needs changes",
@@ -26258,7 +26258,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5376",
       "status": "open",
       "createdAt": "2026-09-25T02:32:38Z",
-      "updatedAt": "2026-11-28T23:58:29Z",
+      "updatedAt": "2026-12-16T17:30:47Z",
       "labels": [
         "Tuya",
         "bot: 2.0 migration done",
@@ -63039,7 +63039,7 @@
       "url": "https://github.com/zigpy/bellows/issues/795",
       "status": "open",
       "createdAt": "2026-12-16T12:14:13Z",
-      "updatedAt": "2026-12-16T12:14:13Z",
+      "updatedAt": "2026-12-16T12:58:58Z",
       "labels": [],
       "author": "AndreaCovelli",
       "bot": false,
@@ -63090,9 +63090,963 @@
       ],
       "head": "ce3a9e2b70da1204283c2f102f9fd20a2436b81b",
       "draft": false
+    },
+    {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-16T17:54:23Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "8a371c0356bb424d140e00712e4c79ea6f636aef",
+      "draft": false
+    },
+    {
+      "id": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6014,
+      "type": "issue",
+      "title": "[BUG] README Typo",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014",
+      "status": "open",
+      "createdAt": "2026-12-16T12:45:16Z",
+      "updatedAt": "2026-12-16T13:23:41Z",
+      "labels": [
+        "possible bug"
+      ],
+      "author": "webmahi",
+      "bot": false,
+      "links": []
+    },
+    {
+      "id": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "number": 797,
+      "type": "pr",
+      "title": "Replace click-log with colorlog for CLI logging",
+      "url": "https://github.com/zigpy/bellows/pull/797",
+      "status": "open",
+      "createdAt": "2026-12-16T16:52:21Z",
+      "updatedAt": "2026-12-16T17:56:21Z",
+      "labels": [
+        "code quality"
+      ],
+      "author": "BookCatKid",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/300",
+        "https://github.com/zigpy/zigpy-cli/issues/67",
+        "https://github.com/zigpy/zigpy-cli/issues/66"
+      ],
+      "head": "ed1cfba30ce2178ab95046dd7d8cd62db2fc1b53",
+      "draft": false
+    },
+    {
+      "id": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "number": 796,
+      "type": "pr",
+      "title": "Fix CLI commands crashing on Python 3.14",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "status": "open",
+      "createdAt": "2026-12-16T12:58:41Z",
+      "updatedAt": "2026-12-16T13:00:29Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/795"
+      ],
+      "head": "0b0060eb737555dc141d3a70035e343a52a0ad3c",
+      "draft": false
     }
   ],
   "events": [
+    {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T12:58:31Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/issues/795#event-39580175948",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "4fbc250a967eeea73e5d7dec124cd35721ef91120113d1981ecb774d3c5283eb",
+      "hash": "ddafc6d98f55c9a173f67e3d74f5830ed0fb61be37e382d5ef663191bd532aaf",
+      "sequence": 4867
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "labeled",
+      "at": "2026-12-16T12:58:42Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580195561",
+      "text": "{\"event\":\"labeled\",\"label\":\"bugfix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "bd6d798f02d082eb57f42eec162bc7ba31fa57e8b3503430d1a80c2c15184ccc",
+      "hash": "6ea2ba1b11af9354c45dd53bc61618332a7e0de84bbecc9a6c56b3c8c57dd1c2",
+      "sequence": 4866
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "labeled",
+      "at": "2026-12-16T12:58:42Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580195639",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: unrequested PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "16eef1669878de2da1814664ca092ab832de38bb43f1c8b93a5f907b618d7f7d",
+      "hash": "9b812b10399d83d4426b3ab0d7747d611dd5f7982d69636eb618c9c1fb016fb5",
+      "sequence": 4865
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "labeled",
+      "at": "2026-12-16T12:58:45Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580200810",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot-watch: fix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "57e623a298989d74c16a671953dd7d0540c22c50bf7a74d7c12a31a9583e1053",
+      "hash": "169db98b00fb9a283178a4e68e6d7f91997ce17ca97cf624ca5fd5abea879ec2",
+      "sequence": 4864
+    },
+    {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T12:58:52Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/issues/795#event-39580214834",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "426e89681356ac705cad9a37df0083c3d0bed4d58762340864d2d8cdfc2945b8",
+      "hash": "2f8aac6328239b094fc58f3c690eccf297b12510fd39b6e43c825b3a5fd2145a",
+      "sequence": 4863
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T12:58:52Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580215048",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "4bdb382c2f6fc80160001c72975fafab7b627606c1269bddd1351412a719f956",
+      "hash": "255b51dc7783f353dcdfdd75de7ba77fcb5c178542b73a3b15fe7b6ae0a74e7d",
+      "sequence": 4862
+    },
+    {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "kind": "issue_type_added",
+      "at": "2026-12-16T12:58:56Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/issues/795#event-39580221457",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "20ffd49c547b109db6bc43d412ae729636f8e28230faa3f6270779f9ad7ff243",
+      "hash": "34b4da9395115f02fd53874de79c45e7d044ea14075f2f622848578ffdc0a46a",
+      "sequence": 4861
+    },
+    {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T12:59:04Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/issues/795#event-39580237932",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "de7b2f2d0ee5a5f840a947e516ee2a4e91656f131cdf0820beac55b337ffbb99",
+      "hash": "433fe1fad75f2664a04a7975524252488e9ac585e3f20233007577660fe95493",
+      "sequence": 4860
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T13:01:46Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580531517",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "9e7a18df01b8eef371b471226cb6df5c96428796064cb58f0d63b37c98b305c4",
+      "hash": "00b3dffd76e011ee8fb3bf55e696b978313351ce13f1b6126bcca309c1de87ff",
+      "sequence": 4859
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "referenced",
+      "at": "2026-12-16T13:04:44Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#event-39580873018",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "bb34f7fe83f67da86e91874518452813e1ef2351134d82fd7c2d05edb5e3dec3",
+      "hash": "f83f6e7e08406cf28a19c23f8f4a9db67f31ccde6beee7b7f2628f5cb1cd0926",
+      "sequence": 4858
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "review_requested",
+      "at": "2026-12-16T16:52:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/797#event-39608430984",
+      "text": "{\"event\":\"review_requested\",\"commit_id\":null}",
+      "author": "BookCatKid",
+      "bot": false,
+      "id": "a15de1bc8289703c963fd9f8d4448feed46f8651a182feee0d53697dfa4000bf",
+      "hash": "0a16b7935a5836a9190e886d892083d2bc0e78a0acb2b5dd639cab9439456e5e",
+      "sequence": 4857
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "labeled",
+      "at": "2026-12-16T17:56:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/797#event-39615619416",
+      "text": "{\"event\":\"labeled\",\"label\":\"code quality\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "dc181bd886d8e926f900d84355bf7bbaff1fdd0c1aff8f6f87608e2734f2ba63",
+      "hash": "4c8bb1bbc42796ff5625ba30e7aba61e8b392d367daf805a4a8b6084a4b0d6be",
+      "sequence": 4856
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "commit",
+      "at": "2026-12-16T12:50:12Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/commit/0b0060eb737555dc141d3a70035e343a52a0ad3c",
+      "text": "Run the CLI commands with asyncio.run\n\nPython 3.14 no longer creates an event loop in asyncio.get_event_loop()\nwhen none is set, so every CLI command that started one that way failed\nwith \"There is no current event loop\" before opening the port.\n\nThe background() and app() wrappers and `devices` now use asyncio.run().\n`tone` and `stream` move their mfglib cleanup into the coroutine: under\nasyncio.run, Ctrl-C cancels the task, so the cleanup runs in the loop\nbefore KeyboardInterrupt reaches the command.\n\n`devices` also stops validating its config before passing it to\nControllerApplication.new(), which validates it again (the second pass\nfailed on the already-built OTA provider objects), and shuts the\napplication down so the database thread exits.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "59f0950233e16e9f8e94bb08c4d6846ac5c106c5875178f0505e25b3b2453ae8",
+      "hash": "bfd449f250ba8cb27d3c547f3e4653642fb7c6d4e7639c3a598d60df7f8c216e",
+      "sequence": 4855
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "head_changed",
+      "at": "2026-12-16T13:00:29Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/commit/0b0060eb737555dc141d3a70035e343a52a0ad3c",
+      "text": "\"0b0060eb737555dc141d3a70035e343a52a0ad3c\"",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "ad33db561b9d22b3fc134ed1f7f5fe318f14624c015dd59aeeaf1e16361dee0e",
+      "hash": "58de28ce6b71eadabd2570fe5fa4ae2ea1fc077d8494ea883a4f7acbba9d5e6d",
+      "sequence": 4854
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "commit",
+      "at": "2026-12-16T16:52:02Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/commit/ed1cfba30ce2178ab95046dd7d8cd62db2fc1b53",
+      "text": "Replace click-log with colorlog for CLI logging",
+      "author": "BookCatKid",
+      "bot": false,
+      "id": "32d37fbe1c81899aaea696afcd270789c3b5a4c4a57ff41045556c9c491ce06b",
+      "hash": "baed8108dbc947897098847a1a0e428bb9bf2a85cf889040a1f8c449cc882d55",
+      "sequence": 4853
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "review",
+      "at": "2026-12-16T16:52:31Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/797#pullrequestreview-6376015845",
+      "text": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota.\n\nAn organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. [Learn about Copilot code review billing](https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage).\nReview state: COMMENTED",
+      "author": "copilot-pull-request-reviewer[bot]",
+      "bot": true,
+      "id": "4dc719cf48d2d08d8e34931fe6ed89b089a4f3349b3f10c1c491893296dfb0c4",
+      "hash": "6ac7c43d02480f0a50e8ceba52a1efab354d2016533f3c659385c6e8002a0e8c",
+      "sequence": 4852
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "head_changed",
+      "at": "2026-12-16T17:56:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/commit/ed1cfba30ce2178ab95046dd7d8cd62db2fc1b53",
+      "text": "\"ed1cfba30ce2178ab95046dd7d8cd62db2fc1b53\"",
+      "author": "BookCatKid",
+      "bot": false,
+      "id": "07cbdd847b829ff595d468630605965a6c0fed629c8a2e088841b712acc5f787",
+      "hash": "8176a0d958a6edb09d6377786f6f541e907879ee90d525ad05b35134122775b2",
+      "sequence": 4851
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "comment",
+      "at": "2026-12-16T13:00:29Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796#issuecomment-7771482289",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/bellows/pull/796?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 99.60%. Comparing base ([`5293dcb`](https://app.codecov.io/gh/zigpy/bellows/commit/5293dcb158676dc456ce6d716de263c2d440ba93?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`0b0060e`](https://app.codecov.io/gh/zigpy/bellows/commit/0b0060eb737555dc141d3a70035e343a52a0ad3c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@           Coverage Diff           @@\n##              dev     #796   +/-   ##\n=======================================\n  Coverage   99.60%   99.60%           \n=======================================\n  Files          64       64           \n  Lines        4537     4537           \n=======================================\n  Hits         4519     4519           \n  Misses         18       18           \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/zigpy/bellows/pull/796?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy).   \n:loudspeaker: Have feedback on the report? [Share it here](https://",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "3f362592df7ee3d4409e05a271f1314b5e3c33796e1c601fbbbcd15ebed9dd14",
+      "hash": "092174929fde03f3ab75d08dea38eb895da6608e21c7625c829d660fb83b0ded",
+      "sequence": 4850
+    },
+    {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "kind": "comment",
+      "at": "2026-12-16T12:58:57Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+      "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da",
+      "hash": "913678cfefbfce1f8d2fa245d92bd4160601da76e03e5fdd326ec40cb7b0b238",
+      "sequence": 4849
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "kind": "new",
+      "at": "2026-12-16T12:58:41Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "text": "Fix CLI commands crashing on Python 3.14",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+      "hash": "9830163e9813866b46919aecc5a63d82ca2af6f69f5edcf434b295ef0fbbc3a7",
+      "sequence": 4848
+    },
+    {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "kind": "new",
+      "at": "2026-12-16T16:52:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/bellows/pull/797",
+      "text": "Replace click-log with colorlog for CLI logging",
+      "author": "BookCatKid",
+      "bot": false,
+      "id": "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb",
+      "hash": "1f0d86a9cc6c8af192aee70ffc83adafdf659597580f72ca62d06b67f00a32fe",
+      "sequence": 4847
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T12:45:18Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39578697706",
+      "text": "{\"event\":\"labeled\",\"label\":\"possible bug\",\"commit_id\":null}",
+      "author": "webmahi",
+      "bot": false,
+      "id": "222d3acc679352da02c913b3917397c1f11808e3c8fcbe7011d75dfdebb02d37",
+      "hash": "5433052b38341dbec43276f23e849f97d4fa6cb6d826f8483aa9c0fcd7aba3ec",
+      "sequence": 4846
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "added_to_project_v2",
+      "at": "2026-12-16T12:45:19Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39578700743",
+      "text": "{\"event\":\"added_to_project_v2\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "7dcbd039d3fd00b9cf820ffcc29bd4296e45f484e1fcc08cf473c7114e0b7a8e",
+      "hash": "fe699fff373ada10fcee91449d312e9693447f19f5f58650ddc390ac15e05d87",
+      "sequence": 4845
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-16T12:45:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39578705425",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "8eaa7b53bcc27c178ccb933337f2ef924c10dc4740b6e51eeb4b841251873bdd",
+      "hash": "ee52aea5a8e8695be3e05fdd8653587525eb0fec61a1f7e8adb3001ae195db07",
+      "sequence": 4844
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "issue_type_added",
+      "at": "2026-12-16T12:46:25Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39578823716",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "webmahi",
+      "bot": false,
+      "id": "3c6e1a3bc1396cfacf069d2565691d3a9fc1197e26592c4baa6e7a372ee7a530",
+      "hash": "f05f34d679955cdc93629d5dcdb634fd9f306bd0f81bc544e39a7a3c1635c679",
+      "sequence": 4843
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T13:23:38Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39583063282",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d8cb6fb1b46d2db7eb7852d7bd27859d96ddde8dbbdbb5a3ca55e7fbf81d74eb",
+      "hash": "f7e7102fa8ce3877c828a13f7c842e71ef5d5e7575a75eb580b3105afa1f8af1",
+      "sequence": 4842
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "issue_type_changed",
+      "at": "2026-12-16T13:23:44Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014#event-39583074093",
+      "text": "{\"event\":\"issue_type_changed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "bb0771d0fb56b29f7f837968a9ea9970b17c85831b7830b123c44094d9ee42b2",
+      "hash": "22728b9b5b7427e6c3168f997a66f3f365f7a14431cef0d56f2722968db71f9d",
+      "sequence": 4841
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABQk0EDw",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T15:46:04Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5759#event-39600406916",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "2e4a5195da74b919365c6287dc9dface4e96f061b0079170743b0861a26b555d",
+      "hash": "88bf1b144be1f5a2b50e7bd3606055e19df8246ecc4cdec9fc58b1b69b403e9e",
+      "sequence": 4840
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7Ay3OG",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T15:47:20Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#event-39600558249",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "f7c77ae14ec0ae8ef9e5801013face000999e0bfc456f8f3471d35c1121515f1",
+      "hash": "3690956c8011ba6fdd41adf962e16abc74b1a4d6a8edd03904ccef1c8bd5a62d",
+      "sequence": 4839
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-16T15:48:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#event-39600679572",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "040medien",
+      "bot": false,
+      "id": "01a230ea530f90f788bf105c6a6cb527a869f0bcc97a22376adac7032347a071",
+      "hash": "fde4f8f12b8d1eeafc33621d56c26e75c145ff12310efaf2b813a2d1609aeb24",
+      "sequence": 4838
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-16T15:48:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#event-39600679813",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "040medien",
+      "bot": false,
+      "id": "29aa4861df9b4c285ca7188a821c0fb42ef9c2ec5404f7c7402cda321dac38f8",
+      "hash": "f2736dd01a060def4cc2a2d65f34cbfe84bbc9ab8d51b2853ae85e9ca708f583",
+      "sequence": 4837
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-16T15:48:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#event-39600679958",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "GitMensch",
+      "bot": false,
+      "id": "6bf2bad81c5b17ca0629fd54242ddb2dc41e4475e74382eabd80076e51e9a013",
+      "hash": "14cd62d96288c5a508029bd70bb03dadf29127f8f00bf699f85238aef23c975a",
+      "sequence": 4836
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-16T15:48:21Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#event-39600680137",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "GitMensch",
+      "bot": false,
+      "id": "c758e739e33b7d9d9e75edff17f9fc7d5c996eeac5bf24dd4c8d37a3a025e705",
+      "hash": "8aea8f5524d708cb5c8310601189497e2849c4b3d3af3b2269a0cfbb18755f53",
+      "sequence": 4835
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T16:45:45Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#event-39607654284",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "1882d51581f35f540ad84ab5da95328c660e8964a432c73aec2191bbfeaa6b46",
+      "hash": "b02886c1dd245eb4d0e006ab3446844420133bc56bacbe7e9c1dafa9f4818ca4",
+      "sequence": 4834
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "added_to_project_v2",
+      "at": "2026-12-16T16:47:37Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39607874846",
+      "text": "{\"event\":\"added_to_project_v2\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "43a8b16683fca03306fac81dece29d10778a8b160bf707b3652067580c3b394f",
+      "hash": "983e71e7a9f80e26d562aa8f86719cd9c258c35f4b4ffa998206df4f017513c3",
+      "sequence": 4833
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-16T16:47:40Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39607880388",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "github-project-automation[bot]",
+      "bot": false,
+      "id": "0f8b26b5da87c3503c8b356ed472fda4e015d060749ef8673054bd2472d24a2e",
+      "hash": "3ce7c4620682eb5460f46fb7045e1acb79c6025bf13b093df58cf0381b9271f1",
+      "sequence": 4832
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-16T17:28:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39612511749",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "cda8db84087636c3ed56af4892e1a7177d7c74db06022681b7d4ca329d3531cc",
+      "hash": "6afbaf5c2709ed304bbf2452b05fec6a980df38c1904d33ce436f1105c7f28cf",
+      "sequence": 4831
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-16T17:28:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39612511954",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "459480f5383131db124a1227c7f919d8013aceafa0295706d46659985cda38d7",
+      "hash": "54a19ec8c518878920d0c775d2474e85a00f076a8c0aaba1fa2aa9d1ed01b2c1",
+      "sequence": 4830
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-16T17:41:20Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39613953387",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "75fc0fb4605cbcb6743ffe09f0992d9e5b066466bdba602778a15f8e45e258fe",
+      "hash": "e9329b82ab16e36833a21200affe4de02459ab570fa17f7abe681a4b457f1a98",
+      "sequence": 4829
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-16T17:41:20Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39613953574",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "302c4b7d0f7e10d607ca3e9454694dd01d03e3003e5a20197486bb1fa56950ed",
+      "hash": "1ab3f0b168fc9c73445274b1e6e87e178b0c9a1d3e5423ad219008f31e7194c1",
+      "sequence": 4828
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T17:54:11Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615379026",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "12b04e2349a85b21bdb17b56435f356f6e622e682a4d1828ff94758a3e331540",
+      "hash": "2dd97a413d70528500db89aca0d76aa152c5cf857ae2bab4cb39ac7a33ebb53c",
+      "sequence": 4827
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-16T17:54:19Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740#event-39615393292",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "7189a3bb7b82638282088f600658772d8a2c2dff30235372c40ab449685d2d91",
+      "hash": "64706d5f09f151f77dbf8dd1fe7bf678e56e8f784df2ed2556d4220853cc9016",
+      "sequence": 4826
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615400357",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: needs changes\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d7cbf3b73e87334bfa438c42e1e14e498fbe92f5ad0fe513b7cbf0270b2fe9d0",
+      "hash": "de2b891cc817869973860bdf66374788a507e2a99f7942e870535fe5ea8e8e23",
+      "sequence": 4825
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615400467",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: 2.0 migration needed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "ab30907d2b7e9bd0693242dd1ab50ab9538a7bca5cb9413e9456fbac5594174e",
+      "hash": "48e78ef0a95abde4b904c681097da0b278cc1b8a8e600f2dd7570b66e54fa174",
+      "sequence": 4824
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615400563",
+      "text": "{\"event\":\"labeled\",\"label\":\"new quirk\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "0c3beea38d5cbdf85374c238a891bfe6585a29c55ad4c488edbfa899dee3a5c1",
+      "hash": "0ed7cad126f64051cce71e5fbc5baeee5a05881028cfb9ef1fb763af2efcccec",
+      "sequence": 4823
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615400665",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: huge PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "14c3d073de4290cb413c46338f91311cbef6a569f5e2b76109c541b364134bbb",
+      "hash": "f9d12ff55be96a366a9b98f0118761fca4773ea5f3c79803d6ada6ac2c367402",
+      "sequence": 4822
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "labeled",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615400773",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: needs maintainer\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d99ef4284730525b8baed971724d6cc6bb57d5de5e2b8c577f5cab64fd2cbfc4",
+      "hash": "738a68f10e06e71e069ff3c868bd95e0bcf63a27338b55b85689b607ce40e600",
+      "sequence": 4821
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "project_v2_item_status_changed",
+      "at": "2026-12-16T17:54:28Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#event-39615410853",
+      "text": "{\"event\":\"project_v2_item_status_changed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "f85c3b81c4fdd713df78795aefd1ada09184027586d3ffb0937c4fb97b479173",
+      "hash": "c76579fb74ca96f09e66054845bdab81ce51f1f26cc3326c1e7460411a081a3f",
+      "sequence": 4820
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-16T16:58:06Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/8a371c0356bb424d140e00712e4c79ea6f636aef",
+      "text": "Fix casing in fallback name for calibration",
+      "author": "3jam3",
+      "bot": false,
+      "id": "5bfd83afd3664fd8e553046089208fb517bbb717cc2b07fec80174e2383af34c",
+      "hash": "1d86059304763b7fcf86d073b3b0897ae9643ca2ec14d8fdb55b365b2a649bfb",
+      "sequence": 4819
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-16T16:53:54Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/145de2f2ca859016e339a8b3523f51b4d1a030b3",
+      "text": "Add type ignore to ControllerException class\n\nAdd type ignore comment to prevent redefinition error.",
+      "author": "3jam3",
+      "bot": false,
+      "id": "a7ce5c5e7156cb2414d0779ecfa369ec9a9127884d68102d0203b441cbd3fc19",
+      "hash": "86a843d0304f033291544e06cdeecee71fbf2bc9f2a8e3c4c3f8e90ea40ab2e5",
+      "sequence": 4818
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-16T16:47:47Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/86a798eccdb29ca1fc3f45959bf51d1288b13710",
+      "text": "Apply pre-commit auto fixes",
+      "author": "pre-commit-ci[bot]",
+      "bot": false,
+      "id": "9228fbf80adb6a65dfcf1496ea67d52f0486f00add3a65618a11b146aa12d817",
+      "hash": "5f1152069b0e761115e3677dbd17fc30daa38818c298c56e4983c21066498161",
+      "sequence": 4817
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "commit",
+      "at": "2026-12-16T16:37:59Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/9ef2b693fcc602fdcbb7bbea2e380ff9d7d0fa0a",
+      "text": "Add Sonoff TRV-ZBL quirk support",
+      "author": "3jam3",
+      "bot": false,
+      "id": "058e7bd776799eafbdfe51a51310086e32fb6a795b38307c548d7a94782bc79f",
+      "hash": "e9e57c53f5c2c1c501eceeeaade655a0a1de4332d66dec60ee761aa84b41dc22",
+      "sequence": 4816
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "head_changed",
+      "at": "2026-12-16T17:54:23Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/8a371c0356bb424d140e00712e4c79ea6f636aef",
+      "text": "\"8a371c0356bb424d140e00712e4c79ea6f636aef\"",
+      "author": "3jam3",
+      "bot": false,
+      "id": "850d09820f0f3b3afa4f0e5585fb1f973a3f13c8e07e1f056a66af77b1a90d8b",
+      "hash": "a64145d8ac184aa368c646b8881030cb7fd7f9e2e28dfaecdb226d03e6fbf19a",
+      "sequence": 4815
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T17:41:00Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7779700199",
+      "text": "@zigpy-review-bot  Could you independently review the Codecov results for this PR?\r\n\r\nCodecov reports that all modified and coverable lines are covered by tests, while overall project coverage decreased from 95.06% to 90.70% after adding the 1,283-line TRV-ZBL implementation.\r\n\r\nPlease assess:\r\n\r\n1. Whether the `codecov/project` failure is caused solely by the decrease in overall project coverage.\r\n2. Whether the current patch coverage indicates adequate test coverage of the changes introduced by this PR.\r\n3. Whether any actual testing gaps or CI issues warrant attention, rather than simply increasing the overall coverage percentage.\r\n\r\nPlease base your assessment on the repository's CI configuration, the PR changes and the available coverage report.\r\n\r\nDo not modify any files or propose adding tests solely to improve the overall coverage metric. I am looking for a recommendation.",
+      "author": "3jam3",
+      "bot": false,
+      "id": "050c803ef620ca509f50880ac620f55415125a1241575bc6110344eaa9a7c934",
+      "hash": "cde21edc4a1e6f24bbfb76ae46f76b320cc39377c8a76765ee4240df9915cabf",
+      "sequence": 4814
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABFCsSPA",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T17:30:47Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5376#issuecomment-5825741855",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5376?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:x: Patch coverage is `95.13889%` with `21 lines` in your changes missing coverage. Please review.\n:white_check_mark: Project coverage is 92.67%. Comparing base ([`8c8e861`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/8c8e861c9bf8e4eb389fb42ecdc00cfe3a893452?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`5e32657`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/5e32657a1538257fe5093340b11988ff524cd3d9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n:warning: Report is 170 commits behind head on dev.\n\n| [Files with missing lines](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5376?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) | Patch % | Lines |\n|---|---|---|\n| [zhaquirks/tuya/zg\\_ir01.py](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5376?src=pr&el=tree&filepath=zhaquirks%2Ftuya%2Fzg_ir01.py&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy#diff-emhhcXVpcmtzL3R1eWEvemdfaXIwMS5weQ==) | 95.13% | [21 Missing :warning: ](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/5376?src=pr&el=tree&utm_medium=referral&utm_source",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "cecfdd7f265293dc8092efe447d165619eccc3e841eea7c891cdf750e37e208c",
+      "hash": "2436d004ad036ed14a0e54de7a58c17ada5971030038e19c2c43667f9999b13b",
+      "sequence": 4813
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T17:01:36Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7778923439",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6015?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 90.70%. Comparing base ([`0365b80`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/0365b800f36201230e610abf53bb5c6340f48d26?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`8a371c0`](https://app.codecov.io/gh/zigpy/zha-device-handlers/commit/8a371c0356bb424d140e00712e4c79ea6f636aef?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff             @@\n##              dev    #6015      +/-   ##\n==========================================\n- Coverage   95.06%   90.70%   -4.36%     \n==========================================\n  Files         456      457       +1     \n  Lines       16312    17595    +1283     \n==========================================\n+ Hits        15507    15960     +453     \n- Misses        805     1635     +830     \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/zigpy/zha-device-handlers/pull/6015?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_ter",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "fc839d31469820c49a01cbad38aa12e48707dd9668425f09efe25107119b567a",
+      "hash": "4823886e99da65e259f8c46144e408d6fc57597a295361df6bd2f1569915572d",
+      "sequence": 4812
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T15:48:18Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7776742441",
+      "text": "@040medien @GitMensch sorry for the late follow-up!\n\n**Protection thresholds:** they did populate after the device reported in: over-current 16 A, overload 3840 W, over-voltage 277 V, under-voltage 165 V (the device maximums); over/under-voltage protection is disabled. I haven't written any of them.\n\n**Availability with KeepAlive:** the quirk has been running since Dec 1 (~15 days, no HA restart since). Recorder history (default 10-day retention, Dec 6–16) shows no `unavailable` state for any of the relay's entities: voltage and LQI histories are continuous. LQI 68–136 (avg ~107), RSSI −72 dBm, and the device is still checking in. Dec 1–6 is outside retention and I didn't have ZHA debug logging enabled, so I can't prove that window from data, but I noticed nothing unusual.\n\nOne caveat: this unit only ran ~2 days without the quirk (Nov 29 – Dec 1) and didn't drop off in that time either, so I can't say for sure that `KeepAlive` is what prevents the #5782 behaviour. All I can report is that with the quirk it's been stable.\n",
+      "author": "bober2000",
+      "bot": false,
+      "id": "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf",
+      "hash": "ed777f1de09d79633befebbb1dfdf88bbe0473a88412e24daf228921cd6e3784",
+      "sequence": 4811
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7Ay3OG",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T15:31:39Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#issuecomment-7776169016",
+      "text": "Hello,\r\n\r\nFor the time being, please refer to SONOFF's official SNZB-03PR2 documentation. Under **For Home Assistant Users**, SONOFF already provides a downloadable ZHA script:\r\n\r\n[SNZB-03PR2_ZHA_Script.zip](https://resource-wangsu.helplook.net/docker_production/a4j0b0/article/YSfmUlLa/attachments/SNZB-03PR2_ZHA_Script.zip)\r\n\r\nPlease note that this PR is still a work in progress. The code is under review and may change before being merged. Pull requests are intended for discussing, reviewing and improving code contributions. They are not a distribution channel for ready-to-install packages, nor a substitute for Home Assistant user support forums --> https://community.home-assistant.io/\r\n\r\nIf you would like to test the implementation before it is merged, Home Assistant documents support for local custom quirks, including `custom_quirks_path`:\r\n\r\nhttps://www.home-assistant.io/integrations/zha#configuration\r\n\r\nA detailed installation guide is also available here:\r\n\r\nhttps://community.home-assistant.io/t/zigbee-guide-how-to-add-setup-local-custom-zha-device-handlers-also-known-as-quirks-in-the-zha-integration/683473\r\n\r\nThe information required to test a local custom quirk is already publicly available in the documentation linked above. Anyone wishing to test a work-in-progress contribution is generally expected to be able to follow the available documentation independently.\r\n\r\nIf you would prefer an officially packaged and supported solution, please wait until the PR has been reviewed, merged and included in a future release of ZHA Device Handlers.\r\n\r\nThank you for your underst",
+      "author": "3jam3",
+      "bot": false,
+      "id": "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd",
+      "hash": "dd7da1272093d2099d2143fa32345ff5565e741fde090c9cc5276e645980ce9a",
+      "sequence": 4810
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM7Ay3OG",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T15:03:49Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#issuecomment-7775236336",
+      "text": "Hello! I am trying to use the SONOFF SNZB-03PR2 motion sensor with Home Assistant OS and ZHA. I can see the quirk code in this PR, but could you please share a ready-to-download standalone `.py` file (or a direct raw-file link) and the exact installation steps for a current Home Assistant / ZHA 2.0 setup? In particular, should the file be copied into `/config/custom_zha_quirks/`, and is a Home Assistant restart plus device reconfigure required for an already-paired sensor? I would appreciate a simple tested file rather than having to reconstruct it from the PR diff. Thank you!",
+      "author": "andriyalbin-art",
+      "bot": false,
+      "id": "f32594cce774cad7e2437374d04a403ad59fa6d37f0f4374d1010577f5cf5d6b",
+      "hash": "4b96da69c2e0ba92f41170caf6915d05f5f6080dd88a1c18511f622dca0c0a62",
+      "sequence": 4809
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABQk0EDw",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-16T14:59:06Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5759#issuecomment-7775078025",
+      "text": "Hello, what is the ETC for this pull request? Thanks!",
+      "author": "stepad10",
+      "bot": false,
+      "id": "be6a9f0963c30fff5f4c89768244c467e160c72b98f7d7a5171d16094d4db4bb",
+      "hash": "4ee3c1b8e71bfb77b93868a2b0100700755969ff2ffd50a53a30b38b9ee8db0e",
+      "sequence": 4808
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABpFu2Jg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "new",
+      "at": "2026-12-16T12:45:16Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6014",
+      "text": "[BUG] README Typo",
+      "author": "webmahi",
+      "bot": false,
+      "id": "ecf44813e6b64e1a248c7bf71061fb15d04839027d05923da4f828f4d0461200",
+      "hash": "924ce0fc3e8d655b6c0d15d570aec1690f88b15c9d63190c3cd34d652597ba6c",
+      "sequence": 4807
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "new",
+      "at": "2026-12-16T16:47:36Z",
+      "observedAt": "2026-12-16T18:37:49.985Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support",
+      "author": "3jam3",
+      "bot": false,
+      "id": "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f",
+      "hash": "2fe3a6384b325115a7759b24648d97d94eef9878ef990e2a962dabff0b9506c8",
+      "sequence": 4806
+    },
     {
       "itemId": "I_kwDODojvD88AAAABpCuIyw",
       "repo": "zigpy/zigpy-znp",
@@ -138147,44 +139101,44 @@
         ],
         "audience": "following",
         "context": {
-          "text": "The SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds support for the Zigbee KeepAlive cluster alongside power monitoring.",
+          "text": "The proposed SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds handling for Zigbee KeepAlive reads alongside power monitoring.",
           "evidenceIds": [
-            "item:PR_kwDOCWxUHM7uhNZ7:b53f22944dabe6aaeae8fee802fe20d10c02c3ef60a80e36ce700057f84b6ae3"
+            "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738"
           ]
         },
         "changed": {
-          "text": "A commenter asked for the outcome of the device availability test with KeepAlive enabled.",
+          "text": "A tester reported ten days of retained history with no unavailable states on the relay while running the quirk. The protection thresholds also populated after the device reported in.",
           "evidenceIds": [
-            "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884"
+            "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
           ]
         },
         "why": {
-          "text": "The test is checking whether the device stays available through the several-hour window in which it had dropped off.",
+          "text": "The result covers one unit, which also stayed available during a shorter period before the quirk was installed. More baseline data would be needed to attribute the result to KeepAlive.",
           "evidenceIds": [
-            "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884"
+            "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
           ]
         }
       },
       "evidence": {
-        "item:PR_kwDOCWxUHM7uhNZ7:b53f22944dabe6aaeae8fee802fe20d10c02c3ef60a80e36ce700057f84b6ae3": {
+        "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738": {
           "itemId": "PR_kwDOCWxUHM7uhNZ7",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
           "text": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk\n## Proposed change\n\nFixes #5208\n\nAdd a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\nrelay-bearing MINI-ZB1GSP switch.\n\nBoth devices expose standard `ElectricalMeasurement` and `Metering` clusters,\nbut those clusters report sentinel or placeholder values. The usable data is\nreported by the SONOFF/eWeLink manufacturer cluster `0xFC11`.\n\nThe shared quirk:\n\n- exposes power, current, voltage, import/export energy, runtime, frequency,\n  and fault diagnostics from `0xFC11`\n- converts the raw milli-unit values to Home Assistant's native `A`, `V`, `W`,\n  and `kWh` units without overriding the devices' reporting intervals\n- decodes the composite `0x7016` protection configuration and exposes supported\n  thresholds and enable states as native-unit configuration controls\n- serializes protection writes, refreshes `0x7016` before each write, and sends\n  only the merged protection TLV so unrelated settings remain unchanged\n- adds the unadvertised `0x0025` KeepAlive client cluster so encrypted Trust\n  Center reads are answered instead of causing rejoins or network leaves\n- holds energy-counter decreases for 10 seconds and confirms them with an\n  uncached read, filtering transient startup values while accepting confirmed\n  resets and rollbacks\n- provides translated entity metadata\n\nModel-specific behavior:\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n  device is measurement-only; relay-specific protection states remain\n  read-only diagnostics\n- `MINI-ZB1GSP`: retains the standard relay entity w",
-          "at": "2026-12-15T11:12:33Z",
+          "at": "2026-12-16T15:48:18Z",
           "kind": "snapshot",
           "excerpted": true
         },
-        "a09b4d2d71142468a8d4022f4c97865c523e82bc40c0aa7f4e15fd87d3fee884": {
+        "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf": {
           "itemId": "PR_kwDOCWxUHM7uhNZ7",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7732904486",
-          "text": "@bober2000 wrote:\r\n\r\n> **#5782 (becoming unavailable after a few hours):** I'm now monitoring this device with the quirk's client `KeepAlive` cluster in place. I'll report back in ~48 h with whether it dropped off, and when.\r\n\r\nI guess this quirk worked fine for you without drop off?",
-          "at": "2026-12-15T11:12:33Z",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7776742441",
+          "text": "@040medien @GitMensch sorry for the late follow-up!\n\n**Protection thresholds:** they did populate after the device reported in: over-current 16 A, overload 3840 W, over-voltage 277 V, under-voltage 165 V (the device maximums); over/under-voltage protection is disabled. I haven't written any of them.\n\n**Availability with KeepAlive:** the quirk has been running since Dec 1 (~15 days, no HA restart since). Recorder history (default 10-day retention, Dec 6–16) shows no `unavailable` state for any of the relay's entities: voltage and LQI histories are continuous. LQI 68–136 (avg ~107), RSSI −72 dBm, and the device is still checking in. Dec 1–6 is outside retention and I didn't have ZHA debug logging enabled, so I can't prove that window from data, but I noticed nothing unusual.\n\nOne caveat: this unit only ran ~2 days without the quirk (Nov 29 – Dec 1) and didn't drop off in that time either, so I can't say for sure that `KeepAlive` is what prevents the #5782 behaviour. All I can report is that with the quirk it's been stable.\n",
+          "at": "2026-12-16T15:48:18Z",
           "kind": "comment",
           "excerpted": false
         }
       },
-      "generatedAt": "2026-12-15T12:44:09.983Z",
-      "throughSequence": 4592
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
     },
     "I_kwDOOz5jyc8AAAABoorlDA": {
       "summary": {
@@ -139210,49 +140164,67 @@
     "I_kwDOBLhC9c8AAAABpFIQuQ": {
       "summary": {
         "itemIds": [
+          "PR_kwDOBLhC9c8AAAABXZuN5w",
           "I_kwDOBLhC9c8AAAABpFIQuQ"
         ],
         "audience": "discover",
         "context": {
-          "text": "A reporter reproduced a Bellows CLI crash with Python 3.14 on the info, devices and tone commands.",
+          "text": "Several Bellows CLI commands fail on Python 3.14 when they ask for an event loop before one exists.",
           "evidenceIds": [
-            "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
+            "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43"
           ]
         },
         "changed": {
-          "text": "The new issue traces the failure to synchronous calls to asyncio.get_event_loop() before the serial port opens.",
+          "text": "The linked pull request proposes running these commands with asyncio.run() and moving tone and stream cleanup inside the coroutine.",
           "evidenceIds": [
-            "c78e340a3d4ad386dcec5eaacc07654d5e59f0bba3819539bda7c5a66a612fb6",
-            "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
+            "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+            "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7"
           ]
         },
         "why": {
-          "text": "The report identifies a shared startup problem across several CLI commands and points out that tone and stream also reuse the event loop for cleanup.",
+          "text": "The author reports regression tests for command startup and Ctrl-C cleanup, plus a separate fix for double validation in the devices command.",
           "evidenceIds": [
-            "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1"
+            "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7",
+            "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da"
           ]
         }
       },
       "evidence": {
-        "item:I_kwDOBLhC9c8AAAABpFIQuQ:a28ebc933d59fe3dd51e655ded4af9734aec778f8426e1ef2b27040c2f78f0b1": {
+        "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43": {
           "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
           "url": "https://github.com/zigpy/bellows/issues/795",
           "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
-          "at": "2026-12-16T12:14:13Z",
+          "at": "2026-12-16T12:58:58Z",
           "kind": "snapshot",
           "excerpted": true
         },
-        "c78e340a3d4ad386dcec5eaacc07654d5e59f0bba3819539bda7c5a66a612fb6": {
-          "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
-          "url": "https://github.com/zigpy/bellows/issues/795",
-          "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"",
-          "at": "2026-12-16T12:14:13Z",
+        "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+          "url": "https://github.com/zigpy/bellows/pull/796",
+          "text": "Fix CLI commands crashing on Python 3.14",
+          "at": "2026-12-16T12:58:41Z",
           "kind": "new",
           "excerpted": false
+        },
+        "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+          "url": "https://github.com/zigpy/bellows/pull/796",
+          "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. It also stops running `CONFIG_SCHEMA` on the config before handing it to `ControllerApplication.new()`, which validates it again: with zigpy 2.5.2 that second pass fails on the already-built OTA provider objects (`AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'`), so `devices` crashed on every Python version even before this change.\n- `bellows/cli/tone.py`, `bellows/cli/stream.py`: run with `asyncio.run()`, and the mfglib cleanup (`mfglibStopTone` / `mfglibStopStream`, `mfglibEnd`, `disconnect`) moves into the coroutine's `finally`. Under `asyncio.run()`, Ctrl-C cancels the running task, so the cleanup runs inside the loop before `KeyboardInterrupt` reaches the comma",
+          "at": "2026-12-16T13:00:29Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da": {
+          "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+          "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+          "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+          "at": "2026-12-16T12:58:57Z",
+          "kind": "comment",
+          "excerpted": true
         }
       },
-      "generatedAt": "2026-12-16T12:44:25.267Z",
-      "throughSequence": 4805
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
     },
     "PR_kwDOCWxUHM8AAAABXXqJIg": {
       "summary": {
@@ -139494,6 +140466,211 @@
       },
       "generatedAt": "2026-12-16T12:44:25.267Z",
       "throughSequence": 4805
+    },
+    "PR_kwDOBLhC9c8AAAABXZuN5w": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOBLhC9c8AAAABXZuN5w",
+          "I_kwDOBLhC9c8AAAABpFIQuQ"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "Several Bellows CLI commands fail on Python 3.14 when they ask for an event loop before one exists.",
+          "evidenceIds": [
+            "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43"
+          ]
+        },
+        "changed": {
+          "text": "The linked pull request proposes running these commands with asyncio.run() and moving tone and stream cleanup inside the coroutine.",
+          "evidenceIds": [
+            "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+            "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7"
+          ]
+        },
+        "why": {
+          "text": "The author reports regression tests for command startup and Ctrl-C cleanup, plus a separate fix for double validation in the devices command.",
+          "evidenceIds": [
+            "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7",
+            "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43": {
+          "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+          "url": "https://github.com/zigpy/bellows/issues/795",
+          "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
+          "at": "2026-12-16T12:58:58Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+          "url": "https://github.com/zigpy/bellows/pull/796",
+          "text": "Fix CLI commands crashing on Python 3.14",
+          "at": "2026-12-16T12:58:41Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+          "url": "https://github.com/zigpy/bellows/pull/796",
+          "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. It also stops running `CONFIG_SCHEMA` on the config before handing it to `ControllerApplication.new()`, which validates it again: with zigpy 2.5.2 that second pass fails on the already-built OTA provider objects (`AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'`), so `devices` crashed on every Python version even before this change.\n- `bellows/cli/tone.py`, `bellows/cli/stream.py`: run with `asyncio.run()`, and the mfglib cleanup (`mfglibStopTone` / `mfglibStopStream`, `mfglibEnd`, `disconnect`) moves into the coroutine's `finally`. Under `asyncio.run()`, Ctrl-C cancels the running task, so the cleanup runs inside the loop before `KeyboardInterrupt` reaches the comma",
+          "at": "2026-12-16T13:00:29Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da": {
+          "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+          "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+          "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+          "at": "2026-12-16T12:58:57Z",
+          "kind": "comment",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
+    },
+    "PR_kwDOBLhC9c8AAAABXd5aWg": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOBLhC9c8AAAABXd5aWg"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "Bellows CLI logging currently uses click-log. A new pull request aims to align its output with zigpy-znp.",
+          "evidenceIds": [
+            "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+          ]
+        },
+        "changed": {
+          "text": "The proposal switches to colorlog while preserving the existing verbosity flags and reusing an existing stderr handler.",
+          "evidenceIds": [
+            "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb",
+            "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+          ]
+        },
+        "why": {
+          "text": "Interactive output would use consistent colors and timestamps across the two tools, and redirected logs would stay plain.",
+          "evidenceIds": [
+            "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+          ]
+        }
+      },
+      "evidence": {
+        "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+          "url": "https://github.com/zigpy/bellows/pull/797",
+          "text": "Replace click-log with colorlog for CLI logging\n### Summary\n\nReplace `click-log` with `colorlog` in the command-line interface, matching the logging configuration in zigpy/zigpy-znp#300 and zigpy/zigpy-cli#67. This also follows the suggestion in zigpy/zigpy-cli#66 to make CLI logging consistent across the radio libraries.\n\n### Changes\n\n- Use the same `colorlog.ColoredFormatter` configuration as zigpy-znp, with timestamps, hostname, logger name and level-specific colors.\n- Reuse an existing stderr stream handler rather than replacing all root logger handlers or adding duplicate handlers. Pass the stream to the formatter so redirected output remains uncolored.\n- Replace the `click-log` verbosity decorator with a Click option while retaining the existing `-v` / `--verbosity` syntax, default level and case-insensitive level names.\n- Add tests for verbosity, invalid values, plain output, colored output and handler reuse.\n\n### Testing\n\n- Full test suite passed on Python 3.14.\n- Ruff lint and formatter checks passed for the changes.\n- Built the wheel and verified that its metadata requires `colorlog` instead of `click-log`.\n\ncode quality",
+          "at": "2026-12-16T17:56:21Z",
+          "kind": "snapshot",
+          "excerpted": false
+        },
+        "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb": {
+          "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+          "url": "https://github.com/zigpy/bellows/pull/797",
+          "text": "Replace click-log with colorlog for CLI logging",
+          "at": "2026-12-16T16:52:21Z",
+          "kind": "new",
+          "excerpted": false
+        }
+      },
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOCWxUHM8AAAABXd0Idg"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "The SONOFF TRV-ZBL is a Zigbee radiator valve with a built-in scheduler.",
+          "evidenceIds": [
+            "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+          ]
+        },
+        "changed": {
+          "text": "A new quirk proposal adds schedule retrieval and editing, temporary modes, and temperature calibration in ZHA. The author reports testing it on a physical valve.",
+          "evidenceIds": [
+            "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f",
+            "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+          ]
+        },
+        "why": {
+          "text": "The valve would continue to run saved schedules on its own firmware when Home Assistant is unavailable.",
+          "evidenceIds": [
+            "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+          ]
+        }
+      },
+      "evidence": {
+        "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2": {
+          "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+          "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for the TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee communication for normal schedule operation.\n\n## Hardware validation\n\nThe quirk has been tested",
+          "at": "2026-12-16T17:54:23Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f": {
+          "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+          "text": "Add Sonoff TRV-ZBL quirk support",
+          "at": "2026-12-16T16:47:36Z",
+          "kind": "new",
+          "excerpted": false
+        }
+      },
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
+    },
+    "PR_kwDOCWxUHM7Ay3OG": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOCWxUHM7Ay3OG"
+        ],
+        "audience": "following",
+        "context": {
+          "text": "The open SONOFF SNZB-03PR2 quirk adds occupancy and illuminance handling in ZHA.",
+          "evidenceIds": [
+            "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0"
+          ]
+        },
+        "changed": {
+          "text": "A reply to an installation question pointed to SONOFF’s downloadable ZHA script and Home Assistant’s custom-quirk documentation while review continues.",
+          "evidenceIds": [
+            "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+          ]
+        },
+        "why": {
+          "text": "People trying the sensor now have a vendor-provided option while the proposed quirk is under review.",
+          "evidenceIds": [
+            "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+          ]
+        }
+      },
+      "evidence": {
+        "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0": {
+          "itemId": "PR_kwDOCWxUHM7Ay3OG",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
+          "text": "Add quirk for SONOFF SNZB-03PR2 motion sensor\n* Add support for SONOFF SNZB-03PR2 occupancy and illuminance reporting\r\n* Implement custom cluster for illuminance compensation\r\n\r\n## Proposed change\r\nThis PR adds a new quirk for the **SONOFF SNZB-03PR2** motion sensor.\r\n\r\nWhile the device identifies as a standard motion sensor, it requires specific cluster handling for:\r\n\r\n- **Occupancy (Motion) Reporting**: Proper mapping of the occupancy cluster to ensure consistent state updates in Home Assistant.\r\n- **Illuminance Reporting**: Implementation of the `IlluminanceMeasurement` cluster to provide real-time light level data.\r\n- **Custom Attributes**: Added support for local configuration of **Detection Interval** and **Illumination Offset**.\r\n- **Attribute Synchronization**: Implemented logic to ensure that when these values are adjusted physically or via other local methods, the ZHA UI (and underlying attributes) stay synchronized with the device's actual state.\r\n\r\n\r\n## Additional information\r\n**Device Type**: Zigbee End Device (Motion & Light Sensor).\r\n\r\n**Testing**: Verified that the motion entity resets correctly according to the defined \"Detection Interval\" and that the illuminance values reflect the \"Illumination Offset\" set in the attributes.\r\n\r\n**Dependencies**: This quirk is compatible with recent `zigpy` versions (tested with 0.91.5+ style method signatures).\r\n\r\n\r\n## Device diagnostics\r\n[sonoff_snzb03pr2_diagnostics.json](https://github.com/user-attachments/files/24998829/sonoff_snzb03pr2_diagnostics.json)\r\n\r\n\r\n\r\n## Checklist\r\n- [x] The changes are tested and work corr",
+          "at": "2026-12-16T15:31:39Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd": {
+          "itemId": "PR_kwDOCWxUHM7Ay3OG",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#issuecomment-7776169016",
+          "text": "Hello,\r\n\r\nFor the time being, please refer to SONOFF's official SNZB-03PR2 documentation. Under **For Home Assistant Users**, SONOFF already provides a downloadable ZHA script:\r\n\r\n[SNZB-03PR2_ZHA_Script.zip](https://resource-wangsu.helplook.net/docker_production/a4j0b0/article/YSfmUlLa/attachments/SNZB-03PR2_ZHA_Script.zip)\r\n\r\nPlease note that this PR is still a work in progress. The code is under review and may change before being merged. Pull requests are intended for discussing, reviewing and improving code contributions. They are not a distribution channel for ready-to-install packages, nor a substitute for Home Assistant user support forums --> https://community.home-assistant.io/\r\n\r\nIf you would like to test the implementation before it is merged, Home Assistant documents support for local custom quirks, including `custom_quirks_path`:\r\n\r\nhttps://www.home-assistant.io/integrations/zha#configuration\r\n\r\nA detailed installation guide is also available here:\r\n\r\nhttps://community.home-assistant.io/t/zigbee-guide-how-to-add-setup-local-custom-zha-device-handlers-also-known-as-quirks-in-the-zha-integration/683473\r\n\r\nThe information required to test a local custom quirk is already publicly available in the documentation linked above. Anyone wishing to test a work-in-progress contribution is generally expected to be able to follow the available documentation independently.\r\n\r\nIf you would prefer an officially packaged and supported solution, please wait until the PR has been reviewed, merged and included in a future release of ZHA Device Handlers.\r\n\r\nThank you for your underst",
+          "at": "2026-12-16T15:31:39Z",
+          "kind": "comment",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-16T18:40:59.022Z",
+      "throughSequence": 4867
     }
   },
   "summaryHistory": {
@@ -149032,6 +150209,53 @@
           ],
           "audience": "following",
           "context": {
+            "text": "The proposed SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds handling for Zigbee KeepAlive reads alongside power monitoring.",
+            "evidenceIds": [
+              "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738"
+            ]
+          },
+          "changed": {
+            "text": "A tester reported ten days of retained history with no unavailable states on the relay while running the quirk. The protection thresholds also populated after the device reported in.",
+            "evidenceIds": [
+              "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
+            ]
+          },
+          "why": {
+            "text": "The result covers one unit, which also stayed available during a shorter period before the quirk was installed. More baseline data would be needed to attribute the result to KeepAlive.",
+            "evidenceIds": [
+              "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738": {
+            "itemId": "PR_kwDOCWxUHM7uhNZ7",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+            "text": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk\n## Proposed change\n\nFixes #5208\n\nAdd a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\nrelay-bearing MINI-ZB1GSP switch.\n\nBoth devices expose standard `ElectricalMeasurement` and `Metering` clusters,\nbut those clusters report sentinel or placeholder values. The usable data is\nreported by the SONOFF/eWeLink manufacturer cluster `0xFC11`.\n\nThe shared quirk:\n\n- exposes power, current, voltage, import/export energy, runtime, frequency,\n  and fault diagnostics from `0xFC11`\n- converts the raw milli-unit values to Home Assistant's native `A`, `V`, `W`,\n  and `kWh` units without overriding the devices' reporting intervals\n- decodes the composite `0x7016` protection configuration and exposes supported\n  thresholds and enable states as native-unit configuration controls\n- serializes protection writes, refreshes `0x7016` before each write, and sends\n  only the merged protection TLV so unrelated settings remain unchanged\n- adds the unadvertised `0x0025` KeepAlive client cluster so encrypted Trust\n  Center reads are answered instead of causing rejoins or network leaves\n- holds energy-counter decreases for 10 seconds and confirms them with an\n  uncached read, filtering transient startup values while accepting confirmed\n  resets and rollbacks\n- provides translated entity metadata\n\nModel-specific behavior:\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n  device is measurement-only; relay-specific protection states remain\n  read-only diagnostics\n- `MINI-ZB1GSP`: retains the standard relay entity w",
+            "at": "2026-12-16T15:48:18Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf": {
+            "itemId": "PR_kwDOCWxUHM7uhNZ7",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7776742441",
+            "text": "@040medien @GitMensch sorry for the late follow-up!\n\n**Protection thresholds:** they did populate after the device reported in: over-current 16 A, overload 3840 W, over-voltage 277 V, under-voltage 165 V (the device maximums); over/under-voltage protection is disabled. I haven't written any of them.\n\n**Availability with KeepAlive:** the quirk has been running since Dec 1 (~15 days, no HA restart since). Recorder history (default 10-day retention, Dec 6–16) shows no `unavailable` state for any of the relay's entities: voltage and LQI histories are continuous. LQI 68–136 (avg ~107), RSSI −72 dBm, and the device is still checking in. Dec 1–6 is outside retention and I didn't have ZHA debug logging enabled, so I can't prove that window from data, but I noticed nothing unusual.\n\nOne caveat: this unit only ran ~2 days without the quirk (Nov 29 – Dec 1) and didn't drop off in that time either, so I can't say for sure that `KeepAlive` is what prevents the #5782 behaviour. All I can report is that with the quirk it's been stable.\n",
+            "at": "2026-12-16T15:48:18Z",
+            "kind": "comment",
+            "excerpted": false
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
+      },
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOCWxUHM7uhNZ7"
+          ],
+          "audience": "following",
+          "context": {
             "text": "The SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds support for the Zigbee KeepAlive cluster alongside power monitoring.",
             "evidenceIds": [
               "item:PR_kwDOCWxUHM7uhNZ7:b53f22944dabe6aaeae8fee802fe20d10c02c3ef60a80e36ce700057f84b6ae3"
@@ -150191,6 +151415,72 @@
       {
         "summary": {
           "itemIds": [
+            "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "I_kwDOBLhC9c8AAAABpFIQuQ"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "Several Bellows CLI commands fail on Python 3.14 when they ask for an event loop before one exists.",
+            "evidenceIds": [
+              "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43"
+            ]
+          },
+          "changed": {
+            "text": "The linked pull request proposes running these commands with asyncio.run() and moving tone and stream cleanup inside the coroutine.",
+            "evidenceIds": [
+              "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+              "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7"
+            ]
+          },
+          "why": {
+            "text": "The author reports regression tests for command startup and Ctrl-C cleanup, plus a separate fix for double validation in the devices command.",
+            "evidenceIds": [
+              "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7",
+              "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43": {
+            "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+            "url": "https://github.com/zigpy/bellows/issues/795",
+            "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
+            "at": "2026-12-16T12:58:58Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "url": "https://github.com/zigpy/bellows/pull/796",
+            "text": "Fix CLI commands crashing on Python 3.14",
+            "at": "2026-12-16T12:58:41Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "url": "https://github.com/zigpy/bellows/pull/796",
+            "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. It also stops running `CONFIG_SCHEMA` on the config before handing it to `ControllerApplication.new()`, which validates it again: with zigpy 2.5.2 that second pass fails on the already-built OTA provider objects (`AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'`), so `devices` crashed on every Python version even before this change.\n- `bellows/cli/tone.py`, `bellows/cli/stream.py`: run with `asyncio.run()`, and the mfglib cleanup (`mfglibStopTone` / `mfglibStopStream`, `mfglibEnd`, `disconnect`) moves into the coroutine's `finally`. Under `asyncio.run()`, Ctrl-C cancels the running task, so the cleanup runs inside the loop before `KeyboardInterrupt` reaches the comma",
+            "at": "2026-12-16T13:00:29Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da": {
+            "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+            "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+            "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+            "at": "2026-12-16T12:58:57Z",
+            "kind": "comment",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
+      },
+      {
+        "summary": {
+          "itemIds": [
             "I_kwDOBLhC9c8AAAABpFIQuQ"
           ],
           "audience": "discover",
@@ -150488,6 +151778,223 @@
         "generatedAt": "2026-12-16T12:44:25.267Z",
         "throughSequence": 4805,
         "editionId": "2026-12-16T12-44-25-275Z"
+      }
+    ],
+    "PR_kwDOBLhC9c8AAAABXZuN5w": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "I_kwDOBLhC9c8AAAABpFIQuQ"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "Several Bellows CLI commands fail on Python 3.14 when they ask for an event loop before one exists.",
+            "evidenceIds": [
+              "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43"
+            ]
+          },
+          "changed": {
+            "text": "The linked pull request proposes running these commands with asyncio.run() and moving tone and stream cleanup inside the coroutine.",
+            "evidenceIds": [
+              "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+              "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7"
+            ]
+          },
+          "why": {
+            "text": "The author reports regression tests for command startup and Ctrl-C cleanup, plus a separate fix for double validation in the devices command.",
+            "evidenceIds": [
+              "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7",
+              "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43": {
+            "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+            "url": "https://github.com/zigpy/bellows/issues/795",
+            "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
+            "at": "2026-12-16T12:58:58Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "url": "https://github.com/zigpy/bellows/pull/796",
+            "text": "Fix CLI commands crashing on Python 3.14",
+            "at": "2026-12-16T12:58:41Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+            "url": "https://github.com/zigpy/bellows/pull/796",
+            "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. It also stops running `CONFIG_SCHEMA` on the config before handing it to `ControllerApplication.new()`, which validates it again: with zigpy 2.5.2 that second pass fails on the already-built OTA provider objects (`AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'`), so `devices` crashed on every Python version even before this change.\n- `bellows/cli/tone.py`, `bellows/cli/stream.py`: run with `asyncio.run()`, and the mfglib cleanup (`mfglibStopTone` / `mfglibStopStream`, `mfglibEnd`, `disconnect`) moves into the coroutine's `finally`. Under `asyncio.run()`, Ctrl-C cancels the running task, so the cleanup runs inside the loop before `KeyboardInterrupt` reaches the comma",
+            "at": "2026-12-16T13:00:29Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da": {
+            "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+            "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+            "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+            "at": "2026-12-16T12:58:57Z",
+            "kind": "comment",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
+      }
+    ],
+    "PR_kwDOBLhC9c8AAAABXd5aWg": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOBLhC9c8AAAABXd5aWg"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "Bellows CLI logging currently uses click-log. A new pull request aims to align its output with zigpy-znp.",
+            "evidenceIds": [
+              "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+            ]
+          },
+          "changed": {
+            "text": "The proposal switches to colorlog while preserving the existing verbosity flags and reusing an existing stderr handler.",
+            "evidenceIds": [
+              "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb",
+              "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+            ]
+          },
+          "why": {
+            "text": "Interactive output would use consistent colors and timestamps across the two tools, and redirected logs would stay plain.",
+            "evidenceIds": [
+              "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+            "url": "https://github.com/zigpy/bellows/pull/797",
+            "text": "Replace click-log with colorlog for CLI logging\n### Summary\n\nReplace `click-log` with `colorlog` in the command-line interface, matching the logging configuration in zigpy/zigpy-znp#300 and zigpy/zigpy-cli#67. This also follows the suggestion in zigpy/zigpy-cli#66 to make CLI logging consistent across the radio libraries.\n\n### Changes\n\n- Use the same `colorlog.ColoredFormatter` configuration as zigpy-znp, with timestamps, hostname, logger name and level-specific colors.\n- Reuse an existing stderr stream handler rather than replacing all root logger handlers or adding duplicate handlers. Pass the stream to the formatter so redirected output remains uncolored.\n- Replace the `click-log` verbosity decorator with a Click option while retaining the existing `-v` / `--verbosity` syntax, default level and case-insensitive level names.\n- Add tests for verbosity, invalid values, plain output, colored output and handler reuse.\n\n### Testing\n\n- Full test suite passed on Python 3.14.\n- Ruff lint and formatter checks passed for the changes.\n- Built the wheel and verified that its metadata requires `colorlog` instead of `click-log`.\n\ncode quality",
+            "at": "2026-12-16T17:56:21Z",
+            "kind": "snapshot",
+            "excerpted": false
+          },
+          "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb": {
+            "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+            "url": "https://github.com/zigpy/bellows/pull/797",
+            "text": "Replace click-log with colorlog for CLI logging",
+            "at": "2026-12-16T16:52:21Z",
+            "kind": "new",
+            "excerpted": false
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
+      }
+    ],
+    "PR_kwDOCWxUHM8AAAABXd0Idg": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOCWxUHM8AAAABXd0Idg"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "The SONOFF TRV-ZBL is a Zigbee radiator valve with a built-in scheduler.",
+            "evidenceIds": [
+              "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+            ]
+          },
+          "changed": {
+            "text": "A new quirk proposal adds schedule retrieval and editing, temporary modes, and temperature calibration in ZHA. The author reports testing it on a physical valve.",
+            "evidenceIds": [
+              "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f",
+              "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+            ]
+          },
+          "why": {
+            "text": "The valve would continue to run saved schedules on its own firmware when Home Assistant is unavailable.",
+            "evidenceIds": [
+              "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2": {
+            "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+            "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for the TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee communication for normal schedule operation.\n\n## Hardware validation\n\nThe quirk has been tested",
+            "at": "2026-12-16T17:54:23Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f": {
+            "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+            "text": "Add Sonoff TRV-ZBL quirk support",
+            "at": "2026-12-16T16:47:36Z",
+            "kind": "new",
+            "excerpted": false
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
+      }
+    ],
+    "PR_kwDOCWxUHM7Ay3OG": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOCWxUHM7Ay3OG"
+          ],
+          "audience": "following",
+          "context": {
+            "text": "The open SONOFF SNZB-03PR2 quirk adds occupancy and illuminance handling in ZHA.",
+            "evidenceIds": [
+              "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0"
+            ]
+          },
+          "changed": {
+            "text": "A reply to an installation question pointed to SONOFF’s downloadable ZHA script and Home Assistant’s custom-quirk documentation while review continues.",
+            "evidenceIds": [
+              "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+            ]
+          },
+          "why": {
+            "text": "People trying the sensor now have a vendor-provided option while the proposed quirk is under review.",
+            "evidenceIds": [
+              "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0": {
+            "itemId": "PR_kwDOCWxUHM7Ay3OG",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
+            "text": "Add quirk for SONOFF SNZB-03PR2 motion sensor\n* Add support for SONOFF SNZB-03PR2 occupancy and illuminance reporting\r\n* Implement custom cluster for illuminance compensation\r\n\r\n## Proposed change\r\nThis PR adds a new quirk for the **SONOFF SNZB-03PR2** motion sensor.\r\n\r\nWhile the device identifies as a standard motion sensor, it requires specific cluster handling for:\r\n\r\n- **Occupancy (Motion) Reporting**: Proper mapping of the occupancy cluster to ensure consistent state updates in Home Assistant.\r\n- **Illuminance Reporting**: Implementation of the `IlluminanceMeasurement` cluster to provide real-time light level data.\r\n- **Custom Attributes**: Added support for local configuration of **Detection Interval** and **Illumination Offset**.\r\n- **Attribute Synchronization**: Implemented logic to ensure that when these values are adjusted physically or via other local methods, the ZHA UI (and underlying attributes) stay synchronized with the device's actual state.\r\n\r\n\r\n## Additional information\r\n**Device Type**: Zigbee End Device (Motion & Light Sensor).\r\n\r\n**Testing**: Verified that the motion entity resets correctly according to the defined \"Detection Interval\" and that the illuminance values reflect the \"Illumination Offset\" set in the attributes.\r\n\r\n**Dependencies**: This quirk is compatible with recent `zigpy` versions (tested with 0.91.5+ style method signatures).\r\n\r\n\r\n## Device diagnostics\r\n[sonoff_snzb03pr2_diagnostics.json](https://github.com/user-attachments/files/24998829/sonoff_snzb03pr2_diagnostics.json)\r\n\r\n\r\n\r\n## Checklist\r\n- [x] The changes are tested and work corr",
+            "at": "2026-12-16T15:31:39Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd": {
+            "itemId": "PR_kwDOCWxUHM7Ay3OG",
+            "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#issuecomment-7776169016",
+            "text": "Hello,\r\n\r\nFor the time being, please refer to SONOFF's official SNZB-03PR2 documentation. Under **For Home Assistant Users**, SONOFF already provides a downloadable ZHA script:\r\n\r\n[SNZB-03PR2_ZHA_Script.zip](https://resource-wangsu.helplook.net/docker_production/a4j0b0/article/YSfmUlLa/attachments/SNZB-03PR2_ZHA_Script.zip)\r\n\r\nPlease note that this PR is still a work in progress. The code is under review and may change before being merged. Pull requests are intended for discussing, reviewing and improving code contributions. They are not a distribution channel for ready-to-install packages, nor a substitute for Home Assistant user support forums --> https://community.home-assistant.io/\r\n\r\nIf you would like to test the implementation before it is merged, Home Assistant documents support for local custom quirks, including `custom_quirks_path`:\r\n\r\nhttps://www.home-assistant.io/integrations/zha#configuration\r\n\r\nA detailed installation guide is also available here:\r\n\r\nhttps://community.home-assistant.io/t/zigbee-guide-how-to-add-setup-local-custom-zha-device-handlers-also-known-as-quirks-in-the-zha-integration/683473\r\n\r\nThe information required to test a local custom quirk is already publicly available in the documentation linked above. Anyone wishing to test a work-in-progress contribution is generally expected to be able to follow the available documentation independently.\r\n\r\nIf you would prefer an officially packaged and supported solution, please wait until the PR has been reviewed, merged and included in a future release of ZHA Device Handlers.\r\n\r\nThank you for your underst",
+            "at": "2026-12-16T15:31:39Z",
+            "kind": "comment",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-16T18:40:59.022Z",
+        "throughSequence": 4867,
+        "editionId": "2026-12-16T18-40-59-029Z"
       }
     ]
   }

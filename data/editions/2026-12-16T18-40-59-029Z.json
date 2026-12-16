@@ -1,0 +1,369 @@
+{
+  "id": "2026-12-16T18-40-59-029Z",
+  "generatedAt": "2026-12-16T18:40:59.022Z",
+  "bundleHash": "22b233ce5f69a0ccdde19974ce44c87af4bffe9263bfedea7b128a857c10c19c",
+  "throughSequence": 4867,
+  "overview": "Two Bellows pull requests address Python 3.14 CLI crashes and align log formatting with zigpy-znp. A new ZHA quirk proposal exposes the SONOFF TRV-ZBL radiator valve’s built-in scheduler.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABXZuN5w",
+        "I_kwDOBLhC9c8AAAABpFIQuQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Several Bellows CLI commands fail on Python 3.14 when they ask for an event loop before one exists.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43"
+        ]
+      },
+      "changed": {
+        "text": "The linked pull request proposes running these commands with asyncio.run() and moving tone and stream cleanup inside the coroutine.",
+        "evidenceIds": [
+          "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a",
+          "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7"
+        ]
+      },
+      "why": {
+        "text": "The author reports regression tests for command startup and Ctrl-C cleanup, plus a separate fix for double validation in the devices command.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7",
+          "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABXd5aWg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Bellows CLI logging currently uses click-log. A new pull request aims to align its output with zigpy-znp.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+        ]
+      },
+      "changed": {
+        "text": "The proposal switches to colorlog while preserving the existing verbosity flags and reusing an existing stderr handler.",
+        "evidenceIds": [
+          "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb",
+          "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+        ]
+      },
+      "why": {
+        "text": "Interactive output would use consistent colors and timestamps across the two tools, and redirected logs would stay plain.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXd0Idg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The SONOFF TRV-ZBL is a Zigbee radiator valve with a built-in scheduler.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposal adds schedule retrieval and editing, temporary modes, and temperature calibration in ZHA. The author reports testing it on a physical valve.",
+        "evidenceIds": [
+          "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f",
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+        ]
+      },
+      "why": {
+        "text": "The valve would continue to run saved schedules on its own firmware when Home Assistant is unavailable.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7uhNZ7"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk adds handling for Zigbee KeepAlive reads alongside power monitoring.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738"
+        ]
+      },
+      "changed": {
+        "text": "A tester reported ten days of retained history with no unavailable states on the relay while running the quirk. The protection thresholds also populated after the device reported in.",
+        "evidenceIds": [
+          "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
+        ]
+      },
+      "why": {
+        "text": "The result covers one unit, which also stayed available during a shorter period before the quirk was installed. More baseline data would be needed to attribute the result to KeepAlive.",
+        "evidenceIds": [
+          "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7Ay3OG"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open SONOFF SNZB-03PR2 quirk adds occupancy and illuminance handling in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0"
+        ]
+      },
+      "changed": {
+        "text": "A reply to an installation question pointed to SONOFF’s downloadable ZHA script and Home Assistant’s custom-quirk documentation while review continues.",
+        "evidenceIds": [
+          "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+        ]
+      },
+      "why": {
+        "text": "People trying the sensor now have a vendor-provided option while the proposed quirk is under review.",
+        "evidenceIds": [
+          "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOBLhC9c8AAAABpFIQuQ:76fabda0fcabf85bdab687d35b27f3725928a9c38bb47f0cc8976135737e2d43": {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "url": "https://github.com/zigpy/bellows/issues/795",
+      "text": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"\nOn Python 3.14, the bellows CLI commands that start an event loop crash before opening the serial port:\n\n```\n$ bellows -d /dev/ttyUSB0 info\nTraceback (most recent call last):\n  ...\n  File \".../site-packages/bellows/cli/util.py\", line 38, in inner\n    loop = asyncio.get_event_loop()\n  File \"/usr/lib/python3.14/asyncio/events.py\", line 715, in get_event_loop\n    raise RuntimeError('There is no current event loop in thread %r.'\n                       % threading.current_thread().name)\nRuntimeError: There is no current event loop in thread 'MainThread'.\n```\n\nReproduced with bellows 1.3.0, zigpy 2.5.2, Python 3.14.4 on `info`, `devices` and `tone`. The crash happens before the device is opened, so any device path reproduces it.\n\nThese call `asyncio.get_event_loop()` from synchronous code with no running loop. Before 3.14 this created a loop and emitted a `DeprecationWarning`; on 3.14 it raises. The calls on `dev` (5293dcb):\n\n- `bellows/cli/util.py:38`, the `background()` wrapper (`backup`, `restore`, `config`, `info`, `bootloader`, `join`, `leave`, `scan`)\n- `bellows/cli/util.py:71`, the `app()` wrapper (`form`, `permit`, `zdo` and `zcl` subcommands, ...)\n- `bellows/cli/application.py:105`, `devices`\n- `bellows/cli/tone.py:23` and `bellows/cli/stream.py:23`, which also reuse the loop for cleanup in their `KeyboardInterrupt` handlers\n\nLibrary use (ZHA) isn't affected, only the CLI entry points.\n\nFor the two wrappers and `devices`, `asyncio.run(...)` should be enough. `tone` and `stream` need the",
+      "at": "2026-12-16T12:58:58Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7b937fee720d19689d64996693290835f617a1c2e70878b026a63fc9fb06102a": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "text": "Fix CLI commands crashing on Python 3.14",
+      "at": "2026-12-16T12:58:41Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOBLhC9c8AAAABXZuN5w:e04998b55bd6d995e6497c427ce97fc3f72b260a75c3162791a0256540bc5df7": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. It also stops running `CONFIG_SCHEMA` on the config before handing it to `ControllerApplication.new()`, which validates it again: with zigpy 2.5.2 that second pass fails on the already-built OTA provider objects (`AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'`), so `devices` crashed on every Python version even before this change.\n- `bellows/cli/tone.py`, `bellows/cli/stream.py`: run with `asyncio.run()`, and the mfglib cleanup (`mfglibStopTone` / `mfglibStopStream`, `mfglibEnd`, `disconnect`) moves into the coroutine's `finally`. Under `asyncio.run()`, Ctrl-C cancels the running task, so the cleanup runs inside the loop before `KeyboardInterrupt` reaches the comma",
+      "at": "2026-12-16T13:00:29Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "51119faaca87b71f2e89ad068a390f9a942b9536a9369f29b18abe2956df52da": {
+      "itemId": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "url": "https://github.com/zigpy/bellows/issues/795#issuecomment-7771444460",
+      "text": "Thanks for the detailed report. Confirmed on `dev` (5293dcb158676dc456ce6d716de263c2d440ba93): with Python 3.14, `asyncio.get_event_loop()` raises when no loop is set, and the CLI calls it from synchronous code in exactly the places you listed. No open PR covered it: zigpy/bellows#720, closed unmerged, changed only `background()` of these call sites.\n\nzigpy/bellows#796 switches the two wrappers, `devices`, `tone` and `stream` to `asyncio.run()`. For `tone` and `stream` the cleanup moved into the coroutine, so Ctrl-C still stops the tone or stream and disconnects.\n\nWhile testing it, `devices` turned out to have a second, older problem: it validated its config before passing it to `ControllerApplication.new()`, which validates it again, and with zigpy 2.5.2 that second pass fails with `AttributeError: 'ZigpyOtaProvider' object has no attribute 'get'` on every Python version. The PR fixes that too, so `devices` works again.\n\n<details><summary>Verified</summary>\n\n- Python 3.13 emits `DeprecationWarning: There is no current event loop` for `asyncio.get_event_loop()` with no loop set; 3.14 raises `RuntimeError` (both checked directly).\n- `bellows -d /dev/null info` and `tone` on 3.14 reproduce your traceback on `dev`, and with the fix get as far as opening the port.\n- `bellows devices -D <db>` with one stored device: crashes on `dev` (3.14: the event loop error; 3.11: the `AttributeError` above), lists the device and exits with the fix.\n- New tests for `background()`, `app()`, `devices` and Ctrl-C during `tone` / `stream` fail on `dev` and pass with the fix; the full suite passes",
+      "at": "2026-12-16T12:58:57Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOBLhC9c8AAAABXd5aWg:87578f704b0d5dc0f96b918b7b047cb2c5b1b63f07633873a7870104d4631432": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "url": "https://github.com/zigpy/bellows/pull/797",
+      "text": "Replace click-log with colorlog for CLI logging\n### Summary\n\nReplace `click-log` with `colorlog` in the command-line interface, matching the logging configuration in zigpy/zigpy-znp#300 and zigpy/zigpy-cli#67. This also follows the suggestion in zigpy/zigpy-cli#66 to make CLI logging consistent across the radio libraries.\n\n### Changes\n\n- Use the same `colorlog.ColoredFormatter` configuration as zigpy-znp, with timestamps, hostname, logger name and level-specific colors.\n- Reuse an existing stderr stream handler rather than replacing all root logger handlers or adding duplicate handlers. Pass the stream to the formatter so redirected output remains uncolored.\n- Replace the `click-log` verbosity decorator with a Click option while retaining the existing `-v` / `--verbosity` syntax, default level and case-insensitive level names.\n- Add tests for verbosity, invalid values, plain output, colored output and handler reuse.\n\n### Testing\n\n- Full test suite passed on Python 3.14.\n- Ruff lint and formatter checks passed for the changes.\n- Built the wheel and verified that its metadata requires `colorlog` instead of `click-log`.\n\ncode quality",
+      "at": "2026-12-16T17:56:21Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "4154a9afce7218db46052c31533c8dfc091a1ebf323934c5e1a567337dc63efb": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "url": "https://github.com/zigpy/bellows/pull/797",
+      "text": "Replace click-log with colorlog for CLI logging",
+      "at": "2026-12-16T16:52:21Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXd0Idg:cb45b8bcf2db63cf45e655499056e997051b9b0c297e5638b3c99926498708a2": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for the TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee communication for normal schedule operation.\n\n## Hardware validation\n\nThe quirk has been tested",
+      "at": "2026-12-16T17:54:23Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c21d6139fbe3e9fa63f51e7fef9ef1906450fa87575343d604234d3813ff2a4f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support",
+      "at": "2026-12-16T16:47:36Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM7uhNZ7:ab14a3bddb0d1ed698865fe43c825ecc9a053906c68bdde1ffd7c2bf26aac738": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "text": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk\n## Proposed change\n\nFixes #5208\n\nAdd a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\nrelay-bearing MINI-ZB1GSP switch.\n\nBoth devices expose standard `ElectricalMeasurement` and `Metering` clusters,\nbut those clusters report sentinel or placeholder values. The usable data is\nreported by the SONOFF/eWeLink manufacturer cluster `0xFC11`.\n\nThe shared quirk:\n\n- exposes power, current, voltage, import/export energy, runtime, frequency,\n  and fault diagnostics from `0xFC11`\n- converts the raw milli-unit values to Home Assistant's native `A`, `V`, `W`,\n  and `kWh` units without overriding the devices' reporting intervals\n- decodes the composite `0x7016` protection configuration and exposes supported\n  thresholds and enable states as native-unit configuration controls\n- serializes protection writes, refreshes `0x7016` before each write, and sends\n  only the merged protection TLV so unrelated settings remain unchanged\n- adds the unadvertised `0x0025` KeepAlive client cluster so encrypted Trust\n  Center reads are answered instead of causing rejoins or network leaves\n- holds energy-counter decreases for 10 seconds and confirms them with an\n  uncached read, filtering transient startup values while accepting confirmed\n  resets and rollbacks\n- provides translated entity metadata\n\nModel-specific behavior:\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n  device is measurement-only; relay-specific protection states remain\n  read-only diagnostics\n- `MINI-ZB1GSP`: retains the standard relay entity w",
+      "at": "2026-12-16T15:48:18Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "11cd55047b091c97f38971655d72de061c63eb36f68f0a768ca113fe2601a6bf": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-7776742441",
+      "text": "@040medien @GitMensch sorry for the late follow-up!\n\n**Protection thresholds:** they did populate after the device reported in: over-current 16 A, overload 3840 W, over-voltage 277 V, under-voltage 165 V (the device maximums); over/under-voltage protection is disabled. I haven't written any of them.\n\n**Availability with KeepAlive:** the quirk has been running since Dec 1 (~15 days, no HA restart since). Recorder history (default 10-day retention, Dec 6–16) shows no `unavailable` state for any of the relay's entities: voltage and LQI histories are continuous. LQI 68–136 (avg ~107), RSSI −72 dBm, and the device is still checking in. Dec 1–6 is outside retention and I didn't have ZHA debug logging enabled, so I can't prove that window from data, but I noticed nothing unusual.\n\nOne caveat: this unit only ran ~2 days without the quirk (Nov 29 – Dec 1) and didn't drop off in that time either, so I can't say for sure that `KeepAlive` is what prevents the #5782 behaviour. All I can report is that with the quirk it's been stable.\n",
+      "at": "2026-12-16T15:48:18Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM7Ay3OG:a456e17ae9ffcc7ea18cc547e3633c4ade5880ac600b3dc4d0233e31f72569d0": {
+      "itemId": "PR_kwDOCWxUHM7Ay3OG",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
+      "text": "Add quirk for SONOFF SNZB-03PR2 motion sensor\n* Add support for SONOFF SNZB-03PR2 occupancy and illuminance reporting\r\n* Implement custom cluster for illuminance compensation\r\n\r\n## Proposed change\r\nThis PR adds a new quirk for the **SONOFF SNZB-03PR2** motion sensor.\r\n\r\nWhile the device identifies as a standard motion sensor, it requires specific cluster handling for:\r\n\r\n- **Occupancy (Motion) Reporting**: Proper mapping of the occupancy cluster to ensure consistent state updates in Home Assistant.\r\n- **Illuminance Reporting**: Implementation of the `IlluminanceMeasurement` cluster to provide real-time light level data.\r\n- **Custom Attributes**: Added support for local configuration of **Detection Interval** and **Illumination Offset**.\r\n- **Attribute Synchronization**: Implemented logic to ensure that when these values are adjusted physically or via other local methods, the ZHA UI (and underlying attributes) stay synchronized with the device's actual state.\r\n\r\n\r\n## Additional information\r\n**Device Type**: Zigbee End Device (Motion & Light Sensor).\r\n\r\n**Testing**: Verified that the motion entity resets correctly according to the defined \"Detection Interval\" and that the illuminance values reflect the \"Illumination Offset\" set in the attributes.\r\n\r\n**Dependencies**: This quirk is compatible with recent `zigpy` versions (tested with 0.91.5+ style method signatures).\r\n\r\n\r\n## Device diagnostics\r\n[sonoff_snzb03pr2_diagnostics.json](https://github.com/user-attachments/files/24998829/sonoff_snzb03pr2_diagnostics.json)\r\n\r\n\r\n\r\n## Checklist\r\n- [x] The changes are tested and work corr",
+      "at": "2026-12-16T15:31:39Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "3560f8b109131ada463c79c75d9621ad99b85589a24da5753e4d42998b4f51bd": {
+      "itemId": "PR_kwDOCWxUHM7Ay3OG",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714#issuecomment-7776169016",
+      "text": "Hello,\r\n\r\nFor the time being, please refer to SONOFF's official SNZB-03PR2 documentation. Under **For Home Assistant Users**, SONOFF already provides a downloadable ZHA script:\r\n\r\n[SNZB-03PR2_ZHA_Script.zip](https://resource-wangsu.helplook.net/docker_production/a4j0b0/article/YSfmUlLa/attachments/SNZB-03PR2_ZHA_Script.zip)\r\n\r\nPlease note that this PR is still a work in progress. The code is under review and may change before being merged. Pull requests are intended for discussing, reviewing and improving code contributions. They are not a distribution channel for ready-to-install packages, nor a substitute for Home Assistant user support forums --> https://community.home-assistant.io/\r\n\r\nIf you would like to test the implementation before it is merged, Home Assistant documents support for local custom quirks, including `custom_quirks_path`:\r\n\r\nhttps://www.home-assistant.io/integrations/zha#configuration\r\n\r\nA detailed installation guide is also available here:\r\n\r\nhttps://community.home-assistant.io/t/zigbee-guide-how-to-add-setup-local-custom-zha-device-handlers-also-known-as-quirks-in-the-zha-integration/683473\r\n\r\nThe information required to test a local custom quirk is already publicly available in the documentation linked above. Anyone wishing to test a work-in-progress contribution is generally expected to be able to follow the available documentation independently.\r\n\r\nIf you would prefer an officially packaged and supported solution, please wait until the PR has been reviewed, merged and included in a future release of ZHA Device Handlers.\r\n\r\nThank you for your underst",
+      "at": "2026-12-16T15:31:39Z",
+      "kind": "comment",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOBLhC9c8AAAABXZuN5w": {
+      "id": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "number": 796,
+      "type": "pr",
+      "title": "Fix CLI commands crashing on Python 3.14",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "status": "open",
+      "createdAt": "2026-12-16T12:58:41Z",
+      "updatedAt": "2026-12-16T13:00:29Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/795"
+      ],
+      "head": "0b0060eb737555dc141d3a70035e343a52a0ad3c",
+      "draft": false
+    },
+    "I_kwDOBLhC9c8AAAABpFIQuQ": {
+      "id": "I_kwDOBLhC9c8AAAABpFIQuQ",
+      "repo": "zigpy/bellows",
+      "number": 795,
+      "type": "issue",
+      "title": "CLI crashes on Python 3.14: `asyncio.get_event_loop()` raises \"no current event loop\"",
+      "url": "https://github.com/zigpy/bellows/issues/795",
+      "status": "open",
+      "createdAt": "2026-12-16T12:14:13Z",
+      "updatedAt": "2026-12-16T12:58:58Z",
+      "labels": [],
+      "author": "AndreaCovelli",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOBLhC9c8AAAABXd5aWg": {
+      "id": "PR_kwDOBLhC9c8AAAABXd5aWg",
+      "repo": "zigpy/bellows",
+      "number": 797,
+      "type": "pr",
+      "title": "Replace click-log with colorlog for CLI logging",
+      "url": "https://github.com/zigpy/bellows/pull/797",
+      "status": "open",
+      "createdAt": "2026-12-16T16:52:21Z",
+      "updatedAt": "2026-12-16T17:56:21Z",
+      "labels": [
+        "code quality"
+      ],
+      "author": "BookCatKid",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/300",
+        "https://github.com/zigpy/zigpy-cli/issues/67",
+        "https://github.com/zigpy/zigpy-cli/issues/66"
+      ],
+      "head": "ed1cfba30ce2178ab95046dd7d8cd62db2fc1b53",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-16T17:54:23Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "8a371c0356bb424d140e00712e4c79ea6f636aef",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7uhNZ7": {
+      "id": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5155,
+      "type": "pr",
+      "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "status": "open",
+      "createdAt": "2026-07-06T19:48:24Z",
+      "updatedAt": "2026-12-16T15:48:18Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "040medien",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5155",
+        "https://github.com/zigpy/zha-device-handlers/issues/5700",
+        "https://github.com/zigpy/zha-device-handlers/issues/5782"
+      ],
+      "head": "2b7cf9ba50eaf3ebd97541515484cc481eee268f",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7Ay3OG": {
+      "id": "PR_kwDOCWxUHM7Ay3OG",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4714,
+      "type": "pr",
+      "title": "Add quirk for SONOFF SNZB-03PR2 motion sensor",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
+      "status": "open",
+      "createdAt": "2026-02-02T02:40:18Z",
+      "updatedAt": "2026-12-16T15:31:39Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "manufacturer",
+        "new quirk",
+        "priority: medium"
+      ],
+      "author": "viys",
+      "bot": false,
+      "links": [],
+      "head": "b9bde060fdd4430a4c5eb12ea647139b1bb066e9",
+      "draft": false
+    }
+  }
+}
