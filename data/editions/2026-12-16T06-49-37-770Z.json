@@ -1,0 +1,387 @@
+{
+  "id": "2026-12-16T06-49-37-770Z",
+  "generatedAt": "2026-12-16T06:49:37.763Z",
+  "bundleHash": "3081c3ef6b7741ed0cbd0dd709551f90c04857d1e3749c3d2b55c0206b49ee40",
+  "throughSequence": 4745,
+  "overview": "Two new pull requests propose restoring a ZHA light group to its saved brightness and correcting how Bellows handles negative transmit power in network backups.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABXRkeyw",
+        "I_kwDOLeEdzc8AAAABo38Ejw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA report describes dimmed light groups coming back at full brightness when turned on with a transition and no brightness setting.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABo38Ejw:839ad37f2ed8ee31397f8d5feede552459051db8149de2582f3d76264f67cf83",
+          "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes reusing the saved level and keeping it when an already-off group receives another off command.",
+        "evidenceIds": [
+          "018ce9781aca8a56941ff7bc8bbe59ba5ac575165f920a422cec189790c826ff",
+          "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b",
+          "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446"
+        ]
+      },
+      "why": {
+        "text": "This would let a group fade back to its previous brightness. The patch resumes a saved level of 1 at level 2 so the group can switch on.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b",
+          "218357ff3b41a1eb804d2db8edbd8f08d2c1b68070344f0ac56b145c76cc277c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABXStYmQ",
+        "I_kwDOBLhC9c8AAAABo9qnlg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows report says the adapter can read −5 dBm as 251 in a backup, and that restoring a negative transmit-power value can fail after the adapter resets.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABo9qnlg:c66b17e055ff3f9f1890650666c5b4597ce0086efef2b029a358b6f5751b6daf"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes reading transmit power as signed and converting older backups that saved negative levels as unsigned bytes.",
+        "evidenceIds": [
+          "07d26e03175f5bf6d126e81f64c30d588df4fec761cfbc907d6c7fff2b9e1b13",
+          "6543e459ed9d748bde83dd143bb54e2afd67df8a5a6497acf755722c2046648f",
+          "15d0f182a119741e15e7dbb2896b0ee1c034d03caeb5ebfea568da31ffa8b85c"
+        ]
+      },
+      "why": {
+        "text": "The patch is intended to let older backups restore correctly and let new networks form with a negative transmit-power setting.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABXStYmQ:91a2e7f3728a84a02131f162317628e93d60bf7eecf2d869ecf2349ec86c02ca",
+          "dbad6d688554be5edb7b5b2efec1c8cfcb4a5f2e47dd7bc894592b2a1166f7be"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABoc4aGw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The ZHA report describes startup rewriting a configured USB radio path to a by-id link that identical adapters can share.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af"
+        ]
+      },
+      "changed": {
+        "text": "The report now links a draft Home Assistant Core pull request for keeping the configured path when the adapter lacks a unique serial number.",
+        "evidenceIds": [
+          "6e4210b3a501a001e4a8915e1233f575db261f260966ff0e87f9ebf77f553e4c"
+        ]
+      },
+      "why": {
+        "text": "Keeping the configured path would help ZHA reconnect to the intended adapter when a shared link can point to a different one.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNxR_GQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "An existing ZHA quirk pull request addresses GLEDOPTO controllers that show color-temperature controls in RGB mode.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNxR_GQ:dc41433a002c752542f9c1e85dd791e1eba7f1022274c14f2c246d9683b7de92"
+        ]
+      },
+      "changed": {
+        "text": "The pull request moved out of draft after a tester reported that the color wheel, individual RGB channels and brightness worked on a GL-C-003P.",
+        "evidenceIds": [
+          "4ec3bc51d3713316e81a6166ada7e200b43feed64ef5c4b79f09ba073bf02879",
+          "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74"
+        ]
+      },
+      "why": {
+        "text": "The hardware test also found that the displayed color matched the strip after reload. The result covers the tested firmware.",
+        "evidenceIds": [
+          "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74",
+          "c7c00898edf8531b5f09d66dae3a9ddac094422052c3728c2fc2b9cc6651443b"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOLeEdzc8AAAABo38Ejw:839ad37f2ed8ee31397f8d5feede552459051db8149de2582f3d76264f67cf83": {
+      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "url": "https://github.com/zigpy/zha/issues/1148",
+      "text": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off\n### Summary\n\nA ZHA light group that was switched off without a transition (dashboard, voice assistant, `light.turn_off` with no data) comes back at full brightness (level 254) when it is switched on with a transition and no brightness, for example `light.turn_on` with `transition: 1`. The level ZHA saved at the switch-off (`off_brightness`) is known, but it is not used.\n\n### Versions\n\n- Home Assistant 2026.12.2, zha 2.5.2\n- The same code is on `dev` (cf7ebc0)\n\n### Steps to reproduce\n\n1. A ZHA light group with two dimmable bulbs, on at brightness 64.\n2. `light.turn_off` on the group, with no data. The group now shows `off_with_transition: false` and `off_brightness: 64`.\n3. `light.turn_on` on the group with `transition: 1` and no brightness.\n\n**Expected:** the group comes back at 64, with a 1 s fade.\n**Actual:** ZHA sends `move_to_level_with_on_off` with level 254: the group comes on at full brightness.\n\nSwitched on without a transition, the same group resumes 64 (On command). A single ZHA light is not affected: it keeps its brightness while off.\n\n### Cause\n\nIn `_async_turn_on_impl` (`zha/application/platforms/light/__init__.py`):\n\n```python\nif (\n    brightness is None\n    and (self._off_with_transition or new_color_provided_while_off)\n    and self._off_brightness is not None\n):\n    brightness = self._off_brightness\n\nif brightness is not None:\n    level = min(254, brightness)\nelse:\n    level = self._brightness or 254\n```\n\n`move_to_level_with_on_off(level=level, ..",
+      "at": "2026-12-16T02:58:01Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7a7b1022cb3e38e1f79d8c310475afe7b0b735a0786d282447a2d5af01e83446": {
+      "itemId": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "url": "https://github.com/zigpy/zha/issues/1148#issuecomment-7757549225",
+      "text": "Thanks for the detailed report. The analysis holds: a light group has no brightness of its own while all of its members are off, because the group brightness is computed from the members that are on only ([light/__init__.py#L1513](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L1513)). A turn on with a transition and no brightness then sends `move_to_level_with_on_off` at level 254 ([light/__init__.py#L510-L513](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L510-L513)), although the level saved at the switch-off is known. A single light normally keeps its own brightness while off, which is why it doesn't show this, as you saw.\n\nThere is a second way to lose the level: switching the group off again while it is already off (an \"all lights off\" automation, for example) overwrote the saved level with the group's empty brightness ([light/__init__.py#L727-L730](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/application/platforms/light/__init__.py#L727-L730)), so `off_brightness` was gone and your workaround would not have had a value to send either.\n\nhttps://github.com/zigpy/zha/pull/1149 falls back to the saved level before 254 and keeps the saved level through a repeated switch-off, so the group comes back at the level it had when it was switched off. A turn on without a transition still sends the On command, as before, unless the group was last switched off with a transition: then it resumes the saved l",
+      "at": "2026-12-16T02:58:01Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "018ce9781aca8a56941ff7bc8bbe59ba5ac575165f920a422cec189790c826ff": {
+      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
+      "url": "https://github.com/zigpy/zha/pull/1149",
+      "text": "Resume a light group's saved level when turned on with a transition",
+      "at": "2026-12-16T02:57:45Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOLeEdzc8AAAABXRkeyw:f441996423e990024aed3b5ad9a008d3d584b8c60d2522c4033f9ced554f2b8b": {
+      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
+      "url": "https://github.com/zigpy/zha/pull/1149",
+      "text": "Resume a light group's saved level when turned on with a transition\n### Summary\n\nA light group that was switched off without a transition comes back at full brightness when it is switched on with a transition and no brightness (for example `light.turn_on` with `transition: 1`). The group saves its level in `off_brightness` when it is switched off, but while all of its members are off it has no brightness of its own (`update()` reduces the brightness of the members that are on only), so `_async_turn_on_impl` fell back to level 254 for `move_to_level_with_on_off`. The saved level was used as the brightness only after a switch-off with a transition, or for the enhanced turn on with a new color, which groups don't use.\n\nA second plain switch-off of the already-off group also overwrote the saved level with the group's empty brightness, so even with the fallback the next turn on would have come back at 254.\n\nFixes zigpy/zha#1148\n\n### Changes\n\n- `zha/application/platforms/light/__init__.py`:\n  - when no brightness is given and the light has no brightness of its own, the level falls back to the saved `off_brightness` before 254. A plain turn on without a transition still sends the On command. A single light keeps its own brightness while off, so this changes nothing for it unless it has no level of its own while off (it reported a level of 0 after it was switched off, or none is known after a restart that restored the saved level): it then resumes the saved level instead of 254;\n  - `async_turn_off` keeps the saved level when there is no brightness to save, so switching an off grou",
+      "at": "2026-12-16T03:21:04Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "218357ff3b41a1eb804d2db8edbd8f08d2c1b68070344f0ac56b145c76cc277c": {
+      "itemId": "PR_kwDOLeEdzc8AAAABXRkeyw",
+      "url": "https://github.com/zigpy/zha/commit/54c24885616437fc61a881ab5f44d68654bcd69b",
+      "text": "Resume a saved level of 1 at the minimum on level instead\n\nA light switched off at the lowest level saves level 1. Resuming it with\nmove_to_level_with_on_off(level=1) moves the lights to their minimum\nlevel, which sets On/Off to off (ZCL R8 3.10.2.3.6), so the turn on left\nthem off while the light showed on. This PR made that reachable for\ngroups twice: through the fallback for a group without a brightness of\nits own, and through the off_with_transition path once a second switch-off\nwith a transition keeps the saved level.\n\nResume a saved level at DEFAULT_MIN_BRIGHTNESS at least, the level the\nenhanced turn on already uses to switch a light on, wherever it is\nresumed, and let the group members assume that same level.",
+      "at": "2026-12-16T03:11:10Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOBLhC9c8AAAABo9qnlg:c66b17e055ff3f9f1890650666c5b4597ce0086efef2b029a358b6f5751b6daf": {
+      "itemId": "I_kwDOBLhC9c8AAAABo9qnlg",
+      "url": "https://github.com/zigpy/bellows/issues/793",
+      "text": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset\n### Problem\n\nSeverity: low (the audit's estimate)\n\nbellows reads and writes the network TX power as an unsigned byte, but the stack defines it as a signed `int8_t` in dBm. zigpy lets the TX power be configured down to -10 dBm ([`zigpy/config/__init__.py`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/config/__init__.py#L186-L191)), and bellows applies it with `setRadioPower`, whose `power` is already `int8s`. Two things then go wrong:\n\n- **Wrong value in the network info and every backup.** With the radio at -5 dBm, `load_network_info` reports `tx_power` as 251. That value goes into zigpy's network backups. A stack that reads the field as signed dBm can't restore such a backup: zigpy-ziggurat passes it to `t.int8s(...)` ([`zigpy_ziggurat/zigbee/application.py`](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/application.py#L511-L513)), which raises for 251.\n- **Restoring a backup with a negative TX power fails, after the adapter was wiped.** `write_network_info` builds the formation parameters with `t.uint8_t(network_info.tx_power)`, which raises `ValueError: -5 is not an unsigned 8 bit integer`. By then `reset_network_info()` has already factory-reset the adapter and left its network, so the adapter is left without a network until a restore succeeds.\n\nThe cause is [`EmberNetworkParameters.radioTxPower`](https://github.com/zigpy/bellows/blob/5293dcb158676dc456ce6d716de263",
+      "at": "2026-12-16T04:46:07Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "07d26e03175f5bf6d126e81f64c30d588df4fec761cfbc907d6c7fff2b9e1b13": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
+      "url": "https://github.com/zigpy/bellows/pull/794",
+      "text": "Read the network TX power as signed dBm",
+      "at": "2026-12-16T04:46:05Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "6543e459ed9d748bde83dd143bb54e2afd67df8a5a6497acf755722c2046648f": {
+      "itemId": "I_kwDOBLhC9c8AAAABo9qnlg",
+      "url": "https://github.com/zigpy/bellows/issues/793",
+      "text": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset",
+      "at": "2026-12-16T04:45:55Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "15d0f182a119741e15e7dbb2896b0ee1c034d03caeb5ebfea568da31ffa8b85c": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
+      "url": "https://github.com/zigpy/bellows/commit/7bc8672d7f3bd5472817461d291883b445e7982a",
+      "text": "Read the network TX power as signed dBm\n\n`EmberNetworkParameters.radioTxPower` is an `int8_t` in the SDK, but bellows\ntyped it `uint8_t`. A negative TX power (zigpy allows down to -10 dBm) was\nread back as 246-255 dBm into the network info and its backups, and a backup\nholding a negative TX power made `write_network_info` raise `ValueError`\nafter the adapter had already been reset.\n\nType the field `int8s`, form networks with a signed TX power, and read the\nvalues older versions backed up (above 127) as negative.",
+      "at": "2026-12-16T04:46:02Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOBLhC9c8AAAABXStYmQ:91a2e7f3728a84a02131f162317628e93d60bf7eecf2d869ecf2349ec86c02ca": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
+      "url": "https://github.com/zigpy/bellows/pull/794",
+      "text": "Read the network TX power as signed dBm\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`EmberNetworkParameters.radioTxPower` is an `int8_t` in dBm in the SDK, but bellows typed it `uint8_t`. With a negative TX power (zigpy accepts down to -10 dBm), `load_network_info` reported -5 dBm as 251 in the network info and its backups. Restoring a backup whose `tx_power` is negative raised `ValueError` in `write_network_info`, after `reset_network_info()` had already wiped the adapter. Forming a new network with a negative TX power configured failed the same way, since zigpy forms a network by restoring a new backup through `write_network_info`.\n\n### Changes\n\n- `bellows/types/struct.py`: type `EmberNetworkParameters.radioTxPower` as `basic.int8s`. The serialized bytes don't change, only how they are read.\n- `bellows/zigbee/application.py`: build the formation parameters with `t.int8s(...)`, also for the default TX power fallback. A backup `tx_power` from 128 to 255 is read as negative (251 → -5): backups written by older versions hold negative powers that way, and no radio transmits at 128 dBm or more.\n- `tests/test_application.py`: a test that reads 0xFB off the wire as -5 dBm, and a test that restores backups with `tx_power` -5 and 251 and checks that the network is formed at -5 dBm (0xFB).\n\nBackups written after this change hold the negative value itself, which is what zigpy-ziggurat expects when it restores one.\n\n### Testing\n\n- The new tests fail at 5293dcb158676dc456ce6d716de263c2d440ba93, all three cases: the load test with `assert 251 == -5`, the restore with `tx_power` -",
+      "at": "2026-12-16T04:53:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "dbad6d688554be5edb7b5b2efec1c8cfcb4a5f2e47dd7bc894592b2a1166f7be": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXStYmQ",
+      "url": "https://github.com/zigpy/bellows/pull/794#pullrequestreview-6365064174",
+      "text": "Would-be verdict: **approve** (posted as a comment because the bot opened this PR). A second look at the code and tests found no problems. It did find one gap in the description, which I've now fixed.\n\n- **The PR also fixes forming a new network with a negative TX power configured** (for example `tx_power: -5` in zigpy's network config). zigpy's `form_network` sets up the network by restoring a new backup through `write_network_info`, so at dev it raised the same `ValueError: -5 is not an unsigned 8 bit integer` and no network was formed. I added that to the Summary. The issue, zigpy/bellows#793, doesn't mention this case either.\n\n<details><summary>Verified (7 checks)</summary>\n\n- Full test suite in a fresh venv at 7bc8672d7f3bd5472817461d291883b445e7982a: 819 passed.\n- With dev's `bellows/types/struct.py` and `bellows/zigbee/application.py` (the head's tests kept), the three new tests fail as the description says (`assert 251 == -5`, the `ValueError`, the network formed at 251). They pass at the head.\n- A throwaway test that runs zigpy's real `form_network` with `tx_power: -5` configured: `ValueError` at dev, network formed at -5 dBm at the head. It isn't added to the PR because the parametrized restore test already covers the same `write_network_info` code.\n- The 128–255 remap only catches values from older bellows backups. zigpy's config accepts -10 to 20 dBm. zigpy-ziggurat writes `tx_power` as `int8s`. zigpy-znp, zigpy-deconz, zigpy-xbee and zigpy-zigate don't put a TX power in the network info at all. `tx_power` isn't part of zigpy's `NetworkBackup.is_compatible_with`",
+      "at": "2026-12-16T04:53:41Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABoc4aGw:32f6e9181b95325353f3efc9532f77907542bb96e63d8a35f899d4c2d8a3e3af": {
+      "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
+      "url": "https://github.com/zigpy/zha/issues/1146",
+      "text": "ZHA's startup migration rewrites the radio path to a by-id link that identical adapters share\n### Problem\n\nWhen ZHA sets up, it replaces the configured radio path with the path `usb_device_from_path()` reports for the same port ([`__init__.py` lines 186–196 at e6643d4279a1aff90d3efc47ab3f2415c56e590f](https://github.com/home-assistant/core/blob/e6643d4279a1aff90d3efc47ab3f2415c56e590f/homeassistant/components/zha/__init__.py#L186-L196), added in home-assistant/core#155019):\n\n```python\nusb_device = await hass.async_add_executor_job(usb_device_from_path, device_path)\n\nif usb_device is not None and device_path != usb_device.device:\n    _LOGGER.info(\n        \"Migrating ZHA device path from %s to %s\", device_path, usb_device.device\n    )\n    async_update_device_path(hass, config_entry, usb_device.device)\n```\n\nFor a USB serial adapter, that path is the `/dev/serial/by-id/` link that currently resolves to the port, or the bare `/dev/ttyUSBx` node when no link does (serialx 1.15.1, `linux_list_serial_ports`). Nothing checks whether the by-id link is unique. Two adapters with the same non-unique serial number (`0001` on unprogrammed CP2102s, or no serial number at all on CH340s) get a single by-id link between them, which can point to either adapter depending on the order udev handled them. So a `/dev/serial/by-path/` link (the one stable name such adapters have), a custom udev link or a `/dev/ttyUSBx` node is rewritten to the shared by-id link or to `/dev/ttyUSBx`, and either can name the other adapter after a reboot, or as soon as the other adapter is plugged in.\n\nThe rewrite runs",
+      "at": "2026-12-16T03:09:33Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "6e4210b3a501a001e4a8915e1233f575db261f260966ff0e87f9ebf77f553e4c": {
+      "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
+      "url": "https://github.com/zigpy/zha/issues/1146",
+      "text": "### Problem\n\nWhen ZHA sets up, it replaces the configured radio path with the path `usb_device_from_path()` reports for the same port ([`__init__.py` lines 186–196 at e6643d4279a1aff90d3efc47ab3f2415c56e590f](https://github.com/home-assistant/core/blob/e6643d4279a1aff90d3efc47ab3f2415c56e590f/homeassistant/components/zha/__init__.py#L186-L196), added in home-assistant/core#155019):\n\n```python\nusb_device = await hass.async_add_executor_job(usb_device_from_path, device_path)\n\nif usb_device is not None and device_path != usb_device.device:\n    _LOGGER.info(\n        \"Migrating ZHA device path from %s to %s\", device_path, usb_device.device\n    )\n    async_update_device_path(hass, config_entry, usb_device.device)\n```\n\nFor a USB serial adapter, that path is the `/dev/serial/by-id/` link that currently resolves to the port, or the bare `/dev/ttyUSBx` node when no link does (serialx 1.15.1, `linux_list_serial_ports`). Nothing checks whether the by-id link is unique. Two adapters with the same non-unique serial number (`0001` on unprogrammed CP2102s, or no serial number at all on CH340s) get a single by-id link between them, which can point to either adapter depending on the order udev handled them. So a `/dev/serial/by-path/` link (the one stable name such adapters have), a custom udev link or a `/dev/ttyUSBx` node is rewritten to the shared by-id link or to `/dev/ttyUSBx`, and either can name the other adapter after a reboot, or as soon as the other adapter is plugged in.\n\nThe rewrite runs on every start, so a by-path link entered in the options flow (or by editing the config entry",
+      "at": "2026-12-16T03:09:33Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABNxR_GQ:dc41433a002c752542f9c1e85dd791e1eba7f1022274c14f2c246d9683b7de92": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "text": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls\n### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light bec",
+      "at": "2026-12-16T02:42:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "4ec3bc51d3713316e81a6166ada7e200b43feed64ef5c4b79f09ba073bf02879": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682#event-39524164357",
+      "text": "{\"event\":\"ready_for_review\",\"commit_id\":null}",
+      "at": "2026-12-16T02:41:14Z",
+      "kind": "ready_for_review",
+      "excerpted": false
+    },
+    "e5df7d777460f1ca60e38ff649642141691d668461dda3ca55fec27566d57a74": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682#issuecomment-7757236705",
+      "text": "Marked ready for review: the device test in https://github.com/zigpy/zha-device-handlers/pull/5682#issuecomment-7090229652 confirmed the fix at the current head 582ee6667dea8d2d1510d32b8fca5f913953c4af (a GL-C-003P on firmware 0x30013001 in RGB mode: color wheel, separate R, G and B channels, brightness and the color read back after a reload all work).\n",
+      "at": "2026-12-16T02:41:20Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "c7c00898edf8531b5f09d66dae3a9ddac094422052c3728c2fc2b9cc6651443b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "text": "### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light becomes XY only and keeps its colorloop effect. Its unique_id (`{ieee}",
+      "at": "2026-12-16T02:42:20Z",
+      "kind": "body_changed",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOLeEdzc8AAAABXRkeyw": {
+      "id": "PR_kwDOLeEdzc8AAAABXRkeyw",
+      "repo": "zigpy/zha",
+      "number": 1149,
+      "type": "pr",
+      "title": "Resume a light group's saved level when turned on with a transition",
+      "url": "https://github.com/zigpy/zha/pull/1149",
+      "status": "open",
+      "createdAt": "2026-12-16T02:57:45Z",
+      "updatedAt": "2026-12-16T03:21:04Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1148"
+      ],
+      "head": "54c24885616437fc61a881ab5f44d68654bcd69b",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABo38Ejw": {
+      "id": "I_kwDOLeEdzc8AAAABo38Ejw",
+      "repo": "zigpy/zha",
+      "number": 1148,
+      "type": "issue",
+      "title": "Light group switched on with a transition and no brightness comes on at full brightness after a plain switch-off",
+      "url": "https://github.com/zigpy/zha/issues/1148",
+      "status": "open",
+      "createdAt": "2026-12-15T21:51:18Z",
+      "updatedAt": "2026-12-16T02:58:01Z",
+      "labels": [],
+      "author": "fbonelle",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOBLhC9c8AAAABXStYmQ": {
+      "id": "PR_kwDOBLhC9c8AAAABXStYmQ",
+      "repo": "zigpy/bellows",
+      "number": 794,
+      "type": "pr",
+      "title": "Read the network TX power as signed dBm",
+      "url": "https://github.com/zigpy/bellows/pull/794",
+      "status": "open",
+      "createdAt": "2026-12-16T04:46:05Z",
+      "updatedAt": "2026-12-16T04:53:41Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/793"
+      ],
+      "head": "7bc8672d7f3bd5472817461d291883b445e7982a",
+      "draft": false
+    },
+    "I_kwDOBLhC9c8AAAABo9qnlg": {
+      "id": "I_kwDOBLhC9c8AAAABo9qnlg",
+      "repo": "zigpy/bellows",
+      "number": 793,
+      "type": "issue",
+      "title": "A negative TX power is read as 246-255 dBm, and restoring a backup with one fails after the adapter is reset",
+      "url": "https://github.com/zigpy/bellows/issues/793",
+      "status": "open",
+      "createdAt": "2026-12-16T04:45:55Z",
+      "updatedAt": "2026-12-16T04:46:07Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABoc4aGw": {
+      "id": "I_kwDOLeEdzc8AAAABoc4aGw",
+      "repo": "zigpy/zha",
+      "number": 1146,
+      "type": "issue",
+      "title": "ZHA's startup migration rewrites the radio path to a by-id link that identical adapters share",
+      "url": "https://github.com/zigpy/zha/issues/1146",
+      "status": "open",
+      "createdAt": "2026-12-14T19:34:38Z",
+      "updatedAt": "2026-12-16T03:09:33Z",
+      "labels": [
+        "HA core"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/155019",
+        "https://github.com/home-assistant/core/issues/193814",
+        "https://github.com/home-assistant/core/issues/196868",
+        "https://github.com/zigpy/zha/issues/1145",
+        "https://github.com/home-assistant/core/issues/198292",
+        "https://github.com/home-assistant/core/issues/198183",
+        "https://github.com/home-assistant/core/issues/198493"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABNxR_GQ": {
+      "id": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5682,
+      "type": "pr",
+      "title": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "status": "open",
+      "createdAt": "2026-11-09T05:10:47Z",
+      "updatedAt": "2026-12-16T02:42:20Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5682",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24091"
+      ],
+      "head": "582ee6667dea8d2d1510d32b8fca5f913953c4af",
+      "draft": false
+    }
+  }
+}
