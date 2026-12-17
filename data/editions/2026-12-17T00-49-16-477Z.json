@@ -1,0 +1,250 @@
+{
+  "id": "2026-12-17T00-49-16-477Z",
+  "generatedAt": "2026-12-17T00:49:16.471Z",
+  "bundleHash": "19c584a26525826f9ade6541fd95a52ccb4335eab6fec75113f7e31a2c1a7150",
+  "throughSequence": 4886,
+  "overview": "No new Discover milestones this edition.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS011F DIN-rail contactor quirk proposes exposing device protection settings in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:daa106ae73ded747b8399a0dfab7237bfc86439c972771e185bbbdc4d5c0d8ab"
+        ]
+      },
+      "changed": {
+        "text": "New commits enable a read-back after every protection-setting write on the Tongou cluster and widen the proposed ranges based on tests of two TS011F variants.",
+        "evidenceIds": [
+          "70a01555a4d0c8f2008e33bee24259b4ec9e73c53b00a265c4b6b7ed00431718",
+          "806d9cbb952daf04a6d4657cd1d49b51aa3db829800550c13112c91962d55c88",
+          "8f6d334762a2175a1bf73529e5e6e2a214c9d8b32b673ea6c31dd7ab42b6e445"
+        ]
+      },
+      "why": {
+        "text": "The two tested variants accepted different ranges. The author also asks how ZHA should handle issues seen when changing thresholds with the UI arrow buttons.",
+        "evidenceIds": [
+          "8f6d334762a2175a1bf73529e5e6e2a214c9d8b32b673ea6c31dd7ab42b6e445",
+          "b85950c723ad0f5bc972defbd2153adae60fba95ab5e0842b7396ba09654afc3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXd0Idg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed SONOFF TRV-ZBL quirk exposes the radiator valve’s built-in scheduler in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:e2d7d78fc92879470258eacfe0ba3d9b590649709e109bbea37e6db5b6125f7b"
+        ]
+      },
+      "changed": {
+        "text": "New commits correct the schedule response command and update deprecated imports.",
+        "evidenceIds": [
+          "616cce0c4e7ae69f05930f406815a6c32f59011996bbb292794e05ea0596f905",
+          "997cda17a9a5e2426015cfe4c5fce00e5da7ad831e8889b35d7fbd052c26ebdc",
+          "febf01e6277256968929e381f21127111e16aec8db1206ee8642f9097edb9d8a"
+        ]
+      },
+      "why": {
+        "text": "The response command affects how ZHA reads schedules stored on the valve.",
+        "evidenceIds": [
+          "616cce0c4e7ae69f05930f406815a6c32f59011996bbb292794e05ea0596f905",
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:e2d7d78fc92879470258eacfe0ba3d9b590649709e109bbea37e6db5b6125f7b"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "D_kwDOLeEdzc4AgXGv"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The discussion concerns exposing Shelly’s manufacturer-specific Zigbee clusters through ZHA.",
+        "evidenceIds": [
+          "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b"
+        ]
+      },
+      "changed": {
+        "text": "A newly collected reply asks whether work on those clusters can resume after the quirk API changes and points to the Open Home Foundation roadmap.",
+        "evidenceIds": [
+          "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c"
+        ]
+      },
+      "why": {
+        "text": "The follow-up revisits whether ZHA can expose device-specific features such as Shelly’s Wi-Fi setup and RPC controls.",
+        "evidenceIds": [
+          "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b",
+          "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:daa106ae73ded747b8399a0dfab7237bfc86439c972771e185bbbdc4d5c0d8ab": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-16T23:59:10Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "70a01555a4d0c8f2008e33bee24259b4ec9e73c53b00a265c4b6b7ed00431718": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/228119a2e3407aeee830eab8ba6c77071bf3341a",
+      "text": "Enable VERIFY_WITH_READBACK on TongouProtectionCluster\n\nAlways issue a post-write read-back query on TongouProtectionCluster to confirm applied protection settings on hardware, and update tests to cover both VERIFY_WITH_READBACK=True (default) and False.",
+      "at": "2026-12-16T21:07:47Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "806d9cbb952daf04a6d4657cd1d49b51aa3db829800550c13112c91962d55c88": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/78cfd00f678c51b71a5a0da207cd2a449d1088f6",
+      "text": "Raise TS011F over_current_threshold max to empirical 82 A limit\n\nIncrease over_current_threshold max_value from 65 A to 82 A, matching the empirical upper limit verified by systematic testing on _TZ3000_zrm3oxsh. Unlike electromechanical breakers with an inverse-time trip curve, this contactor enforces a hard, fast disconnect threshold, so allowing headroom up to the hardware limit is useful for inrush loads.",
+      "at": "2026-12-16T21:08:09Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "8f6d334762a2175a1bf73529e5e6e2a214c9d8b32b673ea6c31dd7ab42b6e445": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/32319a1c8b68641617db335a884a3531c1616315",
+      "text": "Use union of empirically verified threshold ranges across TS011F models\n\nLive hardware testing on _TZ3000_cayepv1a (Tongou) showed it accepts wider low-voltage bounds (OV 90..265 V, UV 40..240 V, Power 1..22 kW) than _TZ3000_zrm3oxsh (EARU: OV 220..265 V, UV 76..240 V, Power 1..26 kW), supporting 120 V mains. Use the union across models and document the per-model findings in comments; verified read-back rejects values outside a specific device's narrower firmware range.",
+      "at": "2026-12-16T22:32:33Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "b85950c723ad0f5bc972defbd2153adae60fba95ab5e0842b7396ba09654afc3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7789850179",
+      "text": "OK. I tested roundtrip times etc and I have no concerns enabling VERIFY_WITH_READBACK.\r\n\r\nAs for race conditions, this has been considered. The key blocks are within a mutex. The condition you describe could theoretically be possible, but I think a >5s delay (as opposed to the packet being actually lost) seems pathological. If it does happen, the consequence is a signaled error. If we get a stray readback after a write, we might either signal an error needlessly, or we might miss an actual error.\r\n\r\nI think not dropping the write when the value is already at target would make it a little bit more robust, but it doesn't address all possible cases.  Waiting for more incoming packets, ignoring all but the last, would add significantly to the execution time.\r\n\r\nI did observe some issues when changing thresholds using the up/down arrow buttons in the UI.\r\n\r\nWhat is the standard behavior in these cases, and is there no programmatic support from ZHA? I am hesitant to implement complex and bespoke behavior for edge cases in relation to a single series of devices.",
+      "at": "2026-12-16T23:59:10Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXd0Idg:e2d7d78fc92879470258eacfe0ba3d9b590649709e109bbea37e6db5b6125f7b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for the TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee communication for normal schedule operation.\n\n## Hardware validation\n\nThe quirk has been tested",
+      "at": "2026-12-16T19:33:17Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "616cce0c4e7ae69f05930f406815a6c32f59011996bbb292794e05ea0596f905": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/d82d1fb903d96406877e5a75b605f78e88b5c5ae",
+      "text": "Fix TRV-ZBL schedule response command",
+      "at": "2026-12-16T18:58:59Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "997cda17a9a5e2426015cfe4c5fce00e5da7ad831e8889b35d7fbd052c26ebdc": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/819cd8e53413597127fedf1521d67f1b093106c4",
+      "text": "Update TRV-ZBL quirk imports",
+      "at": "2026-12-16T19:16:01Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "febf01e6277256968929e381f21127111e16aec8db1206ee8642f9097edb9d8a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/29787e0a7cab59f5886ccc07cb0b890fc73826eb",
+      "text": "Fix deprecated TRV-ZBL imports",
+      "at": "2026-12-16T19:30:29Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b": {
+      "itemId": "D_kwDOLeEdzc4AgXGv",
+      "url": "https://github.com/zigpy/zha/discussions/470",
+      "text": "Shelly devices custom Zigbee clusters? Does all of Shelly's Zigbee devices require support for custom Shelly clusters + non-Zigbee OTA and should all those new features be fully exposed in ZHA?\nDoes all of Shelly's new Zigbee devices require support for custom Shelly clusters and if so how can and should zha & zigpy support those?\r\n\r\nCan all features from Shelly's custom cluster be fully exposed in the ZHA integration? -> https://www.home-assistant.io/integrations/zha\r\n\r\nI think that the best outcome would be if ZHA could some day expose 100% of all of Shelly's manufacture-specific funtions in an easy way.\r\n\r\nThe premises is that [Shelly Group SE (the IoT device company that was formely part of Allterco JSCo)](https://info.shelly.cloud/company-info/) has recently released a few new IoT devices with native Zigbee support under their Shelly brand and since then some devlopers working on Zigbee2MQTT device handlers (zigbee-herdsman converters) has raised these questions regarding \"_**Shelly RPC Cluster**_\" and \"_**Shelly WiFi Setup Cluster**_\" which uses custom Zigbee manufacturer specific cluster endpoints to give access to low-level and high-level features which are unique to Shelly devices; so will these new Shelly's Zigbee devices need/require to use custom manufacturer specific clusters to be fully supported nativly via [zigpy’s zha library](https://github.com/zigpy/zha) + new [ZHA Device Handlers (a.k.a. zha-quirks)](https://github.com/zigpy/zha-device-handlers) as well as Home Assistant's [ZHA integration](https://www.home-assistant.io/integrations/zha) (both the core z",
+      "at": "2026-11-01T09:17:27Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c": {
+      "itemId": "D_kwDOLeEdzc4AgXGv",
+      "url": "https://github.com/zigpy/zha/discussions/470#discussioncomment-19329480",
+      "text": "@teodor-hristov can implementation of all custom clusters be picked up again now that zha quirks API has been revamped? See reference:\r\n\r\n- https://github.com/OpenHomeFoundation/roadmap/issues/194",
+      "at": "2026-12-11T11:09:23Z",
+      "kind": "discussion_comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-16T23:59:10Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "davidswelt",
+      "bot": false,
+      "links": [],
+      "head": "32319a1c8b68641617db335a884a3531c1616315",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-16T19:33:17Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "29787e0a7cab59f5886ccc07cb0b890fc73826eb",
+      "draft": false
+    },
+    "D_kwDOLeEdzc4AgXGv": {
+      "id": "D_kwDOLeEdzc4AgXGv",
+      "repo": "zigpy/zha",
+      "number": 470,
+      "type": "discussion",
+      "title": "Shelly devices custom Zigbee clusters? Does all of Shelly's Zigbee devices require support for custom Shelly clusters + non-Zigbee OTA and should all those new features be fully exposed in ZHA?",
+      "url": "https://github.com/zigpy/zha/discussions/470",
+      "status": "open",
+      "createdAt": "2025-06-23T07:33:51Z",
+      "updatedAt": "2026-11-01T09:17:27Z",
+      "labels": [],
+      "author": "Hedda",
+      "bot": false,
+      "answer": null,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4125",
+        "https://github.com/zigpy/zigpy-ota/discussions/2",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/pull/10276",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/pull/10659",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/pull/9468",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/pull/9927",
+        "https://github.com/Koenkk/zigbee-herdsman/pull/1418"
+      ]
+    }
+  }
+}
