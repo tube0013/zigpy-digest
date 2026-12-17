@@ -9285,61 +9285,70 @@
       "context": {
         "text": "The proposed SONOFF TRV-ZBL quirk gives ZHA access to the valve’s built-in schedule and temporary modes.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABXd0Idg:b718b523dede4fb7f3259768abb15556c152d91d0c0b16165e2cf5ffc77512ac"
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:4d7859f6f694f941d4f7384f572be191854752e2160e34f1b76ad8c4bdcf6829"
         ]
       },
       "changed": {
-        "text": "New tests cover schedule editing, the schedule protocol and background reads. The author also attached a redacted diagnostic report from a physical valve.",
+        "text": "An automated review flagged calibration entity compatibility, schedule command handling, and temporary-mode behavior. The author agreed to preserve the calibration entity ID, test the command used by schedule reads and writes, and protect pending Timer selections.",
         "evidenceIds": [
-          "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60",
-          "84df530ac025b68d8015c617db4aa14b0ce52e4a727e953a29f94355d00bcceb",
-          "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a"
+          "d6f9ba31386846424718eb9337bf2fb44c5df62b33ee5d581187e1653e0ffeac",
+          "b2a7b20763727878fc9b201c6c771079ee55daaabbda6ddd68d423c9cd00b8fb",
+          "150aaf06e7aa4fc4210d654cc87b7dc28ca1359b9e9cf07803ce63cae544b024",
+          "ad53476011bc23438e57018c9dac6af4dffe66996233b1a9e96a8a1d7c8376ff"
         ]
       },
       "why": {
-        "text": "The added tests cover input validation and the lifecycle of background tasks used by the quirk.",
+        "text": "The proposed revisions would preserve the existing calibration entity ID and keep a device read from clearing a Timer selection before Apply.",
         "evidenceIds": [
-          "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60",
-          "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a"
+          "b2a7b20763727878fc9b201c6c771079ee55daaabbda6ddd68d423c9cd00b8fb",
+          "ad53476011bc23438e57018c9dac6af4dffe66996233b1a9e96a8a1d7c8376ff"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABXd0Idg:b718b523dede4fb7f3259768abb15556c152d91d0c0b16165e2cf5ffc77512ac": {
+      "item:PR_kwDOCWxUHM8AAAABXd0Idg:4d7859f6f694f941d4f7384f572be191854752e2160e34f1b76ad8c4bdcf6829": {
         "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
         "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management and validation.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n- Background read management, retry handling, and operation lifecycle management.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee co",
-        "at": "2026-12-17T08:45:02Z",
+        "at": "2026-12-17T18:27:29Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60": {
+      "d6f9ba31386846424718eb9337bf2fb44c5df62b33ee5d581187e1653e0ffeac": {
         "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7799773730",
-        "text": "Additional tests have been added to improve coverage of the TRV-ZBL implementation.\r\n\r\nThe new test suites cover:\r\n- Schedule protocol handling.\r\n- Schedule editor behaviour and validation.\r\n- Read lifecycle and background task management.\r\n\r\nCodecov now reports 95.20% project coverage (+0.14 percentage points) compared to the base branch. The TRV-ZBL implementation itself has 97% test coverage. No production code changes were needed for these additional tests.\r\n\r\nAs additional hardware-validation evidence, I am attaching a redacted diagnostic report generated from my physical SONOFF TRV-ZBL running with this quirk.\r\n\r\n[TRV-ZBL_diagnostic_public.json](https://github.com/user-attachments/files/36487666/TRV-ZBL_diagnostic_public.json)",
-        "at": "2026-12-17T08:29:58Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#pullrequestreview-6397253357",
+        "text": "Verdict: needs changes. Existing TRV-ZBL users would lose their calibration entity (it comes back under a new `unique_id`), and several items below need fixing. Which of the two open TRV-ZBL PRs to continue with is a maintainer's call (last section).\n\nYour latest comment says the quirk and diagnostics were updated, but the PR's head is still a2c62a51d612fcdb1aeba282ecded1951931847a (from 08:13 UTC today), and the only diagnostics file is the one in your 08:18 UTC comment. This review is of that head. If you have newer changes, please push them and attach the new file, and I'll look again.\n\nThanks for the PR, for the tests, and for the hardware report. The protocol details line up well with the `TRV-ZBL` definition in Zigbee2MQTT's [`src/devices/sonoff.ts`](https://github.com/Koenkk/zigbee-herdsman-converters/blob/b4e2767fa047773d9bbc071c21c955e92777c8c5/src/devices/sonoff.ts): the ids and types of the `0xFC11` attributes both define, command `0x13` for the schedule, the layout of the `0x601E` T=0x01 / T=0x02 linkage frames, the adaptive-mode values 2/1 and the -1.0 to -0.2 °C heating-on offset range all match. The 2.0 migration is complete at this head.\n\n### Relation to zigpy/zha-device-handlers#5740\n\nzigpy/zha-device-handlers#5740 (open, by another contributor) adds the same device in the same file, `zhaquirks/sonoff/trvzbl.py`, so only one of the two can be merged. The description calls this an independent implementation, but about 2,250 of this file's 3,247 lines also appear, identically and in the same order, in that PR's version of the file (at 58f2b9217e6347a91880a17b",
+        "at": "2026-12-17T18:06:59Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "b2a7b20763727878fc9b201c6c771079ee55daaabbda6ddd68d423c9cd00b8fb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#discussion_r4966999518",
+        "text": "Thanks for pointing this out. I agree that the calibration entity should retain its existing unique ID.\n\nThe current `local_temperature_offset` entity is only a virtual proxy for the standard Thermostat `local_temperature_calibration` attribute. I'll replace it with a quirk-defined number entity directly on that standard attribute, using `unique_id_suffix=\"513-local_temperature_calibration\"`, while preserving the TRV-ZBL-specific range of -10 to +10 °C and the 0.2 °C step.\n\nI'll also narrow the default-entity filter so that it removes only ZHA's built-in `ThermostatLocalTempCalibration` entity, without suppressing the replacement entity. The virtual attribute and its associated read/write proxy handling can then be removed.\n\nOne clarification regarding the migration concern: the TRV-ZBL is still a pre-release device, so the existing ZHA snapshot should not be taken as evidence of a substantial installed user base. Nevertheless, preserving the established entity ID is the cleaner approach.\n\n**These changes will be included in my next commit.**",
+        "at": "2026-12-17T18:19:37Z",
+        "kind": "inline_review",
         "excerpted": false
       },
-      "84df530ac025b68d8015c617db4aa14b0ce52e4a727e953a29f94355d00bcceb": {
+      "150aaf06e7aa4fc4210d654cc87b7dc28ca1359b9e9cf07803ce63cae544b024": {
         "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/90ad0f366ab5ece63a9829f3edc134cd51c089dc",
-        "text": "Add TRV-ZBL schedule operation tests",
-        "at": "2026-12-17T07:59:47Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#discussion_r4967018067",
+        "text": "Good catch. You're right.\n\nBoth `schedule_apply()` and `schedule_fetch()` use `schedule_group_raw` to send command `0x13`. The duplicate command definition means that the structured `schedule_group` definition is overwritten and is not actually used by the quirk. `SonoffScheduleGroupCommand` is currently exercised only by tests that instantiate it directly.\n\nI'll remove the unused command definition and serializer, keep a single raw command definition, and adjust the tests to verify the payloads sent through the actual `schedule_apply()` and `schedule_fetch()` paths.\n\nI'll include this cleanup in my next commit.",
+        "at": "2026-12-17T18:21:00Z",
+        "kind": "inline_review",
         "excerpted": false
       },
-      "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a": {
+      "ad53476011bc23438e57018c9dac6af4dffe66996233b1a9e96a8a1d7c8376ff": {
         "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/0bda3db52dc8de865bd6847b81c2a2ea9ef85e26",
-        "text": "Add TRV-ZBL schedule protocol and lifecycle tests",
-        "at": "2026-12-17T08:12:08Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#discussion_r4967044624",
+        "text": "Another good catch. I can confirm this issue.\n\nThe read of 0x6014 performed by the Boost check can indeed overwrite a pending temporary-mode editor selection before the user presses Apply.\n\nI'll introduce a dedicated pending/dirty state for the temporary-mode editor. Device-reported mode updates will not overwrite the editor selection while a local change is pending. The pending state will be cleared only after a successful Apply or Exit operation, and retained if the operation fails.\n\nI'll also add a regression test covering the exact sequence: selecting Timer, triggering a 0x6014 read through a climate setpoint change, and then applying the temporary mode.\n\nThis fix will be included in my next commit.",
+        "at": "2026-12-17T18:23:03Z",
+        "kind": "inline_review",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-17T12:47:13.204Z",
-    "throughSequence": 4978
+    "generatedAt": "2026-12-17T18:45:02.238Z",
+    "throughSequence": 5012
   },
   "PR_kwDOCWxUHM7Ay3OG": {
     "summary": {
@@ -9777,41 +9786,87 @@
       "context": {
         "text": "The proposed quirk supports Tuya TS0601 wall thermostats with manufacturer ID `_TZE204_zxkwaztm`.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM674XPr:7c4022b6a3f8b6e66a0764d31c96563413e2c6bb0edd0effc9776c3a69d2e03f"
+          "item:PR_kwDOCWxUHM674XPr:dae561336673cb0309e7037281853bbcf33aee0898d0abe596b0a814389ca372"
         ]
       },
       "changed": {
-        "text": "A new commit maps datapoint 112 to the temperature delta.",
+        "text": "A contributor clarified that the temperature delta is encoded in tenths of a degree and ranges from 0.0 to 10.0 degrees.",
         "evidenceIds": [
-          "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770"
+          "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b"
         ]
       },
       "why": {
-        "text": "The previous mapping treated the value as the regular setpoint and used the wrong units, according to the commit.",
+        "text": "The delta controls how far the temperature can vary around the target while heating stays in its current on or off state, according to the comment.",
         "evidenceIds": [
-          "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770"
+          "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM674XPr:7c4022b6a3f8b6e66a0764d31c96563413e2c6bb0edd0effc9776c3a69d2e03f": {
+      "item:PR_kwDOCWxUHM674XPr:dae561336673cb0309e7037281853bbcf33aee0898d0abe596b0a814389ca372": {
         "itemId": "PR_kwDOCWxUHM674XPr",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
         "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\n## Proposed change\r\n\r\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\r\n  * Moes ZHT-S03\r\n  * TZ5 Battery-Powered Smart Thermostat 251031T5Z\r\n\r\n## Additional information\r\n\r\nFixes #4397.  Original source of quirk modification taken from that issue.\r\n\r\n## Device diagnostics\r\n[zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm TS0601-f752c3d709881082aa0534772bea23a8.json](https://github.com/user-attachments/files/24469756/zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm.TS0601-f752c3d709881082aa0534772bea23a8.json)\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [X] The changes are tested and work correctly\r\n- [X] `pre-commit` checks pass / the code has been formatted using Black\r\n- [X] Tests have been added to verify that the new code works\r\n- [X] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nnew quirk",
-        "at": "2026-12-17T12:09:58Z",
+        "at": "2026-12-17T12:58:03Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770": {
+      "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b": {
         "itemId": "PR_kwDOCWxUHM674XPr",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/132a0f5f1108ac01a60ac90a64da4d926121ffc5",
-        "text": "Changing 112 to map to temperature_delta\n\nIt was incorrectly mapped ot \"regular_set_point\" before and had the\nwrong units.",
-        "at": "2026-12-17T12:06:52Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-7806675081",
+        "text": "Latest update: one of the settings was mapped as \"Regulator setpoint\", when in fact it should have been \"Temperature delta\" and is a value in 10ths of a degree, so goes from 0.0 to 10.0.\n\nThis is the variance around the target temperature that the heating will stay \"on\" or \"off\".",
+        "at": "2026-12-17T12:58:03Z",
+        "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-17T12:47:13.204Z",
-    "throughSequence": 4978
+    "generatedAt": "2026-12-17T18:45:02.238Z",
+    "throughSequence": 5012
+  },
+  "PR_kwDOCWxUHM8AAAABPMFW-g": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABPMFW-g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open Bosch Radiator Thermostat II proposal updates operating-mode handling and adds controls for features such as Eco temperature and frost protection.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABPMFW-g:71bac2b6446e085e10a072b91b24cba14c580d833e9185aa665d42ea571855b3"
+        ]
+      },
+      "changed": {
+        "text": "A commenter asked a specific maintainer to look at the pull request.",
+        "evidenceIds": [
+          "9b533e39401188333ce981856c958bbf99660fd42fe186961bfa95f1716a0dda"
+        ]
+      },
+      "why": {
+        "text": "The proposed changes also guard valve calibration by reading valve status before sending the command.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABPMFW-g:71bac2b6446e085e10a072b91b24cba14c580d833e9185aa665d42ea571855b3"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABPMFW-g:71bac2b6446e085e10a072b91b24cba14c580d833e9185aa665d42ea571855b3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABPMFW-g",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5714",
+        "text": "Extend Bosch Radiator Thermostat II support\n## Proposed change\n\nThis extends the Bosch Radiator Thermostat II (`RBSH-TRV0-ZB-EU`) quirk using [Bosch's official Zigbee API documentation](https://github.com/BoschSmartHome/bosch-device-api-docs/blob/master/zigbee-api-docs/Radiator_Thermostat_II.md).\n\n**Fixes**\n- Manufacturer-specific attributes and the valve calibration command now use Bosch's manufacturer code `0x1209` explicitly.\n- The `operating_mode` (`0x4007`) values follow Bosch's documentation: Auto `0`, Manual `1`, Eco `2`, Away `3`, Holiday `4` and Pause `5`. Eco, Away and Holiday map to `SystemMode.Heat`.\n- Unknown or unmapped `system_mode`/`operating_mode` values now return `INVALID_VALUE` instead of raising `KeyError`.\n- The cached `system_mode`/`operating_mode` is updated only after the relevant attribute write succeeds, including partial and combined writes. Control-sequence changes also synchronize active modes.\n- Restart reason requests a fresh read during non-cache device initialization.\n- Display on-time (UI `0x403A`) now accepts 2–255 seconds instead of 5–30. Bosch documents 1–255, but on the device the display stays on for about the set value minus one second, so 1 s never visibly lights it.\n- Valve calibration (`0x41`) is only sent when a fresh read of the valve status (`0x4022`) reports *Ready for adaption*, as Bosch requires. Otherwise, or if the device rejects the command, an error is raised instead of failing silently.\n- The valve status adds Bosch's fix-motor states `0x05`–`0x07`. Existing state names are kept for compatibility.\n\n**New attributes and ",
+        "at": "2026-12-17T13:28:29Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "9b533e39401188333ce981856c958bbf99660fd42fe186961bfa95f1716a0dda": {
+        "itemId": "PR_kwDOCWxUHM8AAAABPMFW-g",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5714#issuecomment-7807479339",
+        "text": "@puddly would you maybe have the chance to look at this PR?",
+        "at": "2026-12-17T13:28:29Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-17T18:45:02.238Z",
+    "throughSequence": 5012
   }
 }
