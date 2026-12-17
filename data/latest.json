@@ -1,116 +1,82 @@
 {
-  "id": "2026-12-17T06-48-24-596Z",
-  "generatedAt": "2026-12-17T06:48:24.587Z",
-  "bundleHash": "2cbc6bb55c8edce2270e67856e3cb2adb7136f419cc480404d0e17121970ed25",
-  "throughSequence": 4942,
-  "overview": "A zigpy-ziggurat pull request would shorten the wait on stalled WebSocket upgrades. A new ZHA quirk proposes support for another Tuya TS0042 remote variant.",
+  "id": "2026-12-17T12-47-13-212Z",
+  "generatedAt": "2026-12-17T12:47:13.204Z",
+  "bundleHash": "db495a0a5b0e8e35b4e833228ea1245ca229b742987a0100bc305686a035df43",
+  "throughSequence": 4978,
+  "overview": "Three new ZHA reports cover automatic adapter migration without a backup, error messages for damaged backup uploads, and setup retries after closing the options flow.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOOz5jyc8AAAABXnNXTQ",
-        "I_kwDOOz5jyc8AAAABpV65Sw"
+        "I_kwDOLeEdzc8AAAABpbjA0g"
       ],
       "audience": "discover",
       "context": {
-        "text": "A zigpy-ziggurat report describes a five-minute wait when a WebSocket upgrade goes unanswered.",
+        "text": "Automatic ZHA adapter migration uses a backup from the ZHA database.",
         "evidenceIds": [
-          "6b336bcda6d7e86911df1084c0afd8522e71316a5d4e9d6d561c49d8c0212573",
-          "316dfdff43039955ad5f67e839a190dc36104b4d19de09913c247c7f20957152"
+          "226b107f62e066d18863455e779cdbd6adb1e1c61efada9e9fb8f9b7c14d7d53"
         ]
       },
       "changed": {
-        "text": "The linked pull request proposes a 30-second limit for the entire WebSocket opening.",
+        "text": "A new report says migration raises an IndexError when the database has no backup.",
         "evidenceIds": [
-          "01a0e74fd7f0a381af2100e3e1c035b1da24302019a8eb9689dd388124fdc234",
-          "316dfdff43039955ad5f67e839a190dc36104b4d19de09913c247c7f20957152"
+          "226b107f62e066d18863455e779cdbd6adb1e1c61efada9e9fb8f9b7c14d7d53",
+          "item:I_kwDOLeEdzc8AAAABpbjA0g:831a78c70ff1f3d0d5645165443b6c14a58ed8f0d0649ffe7590e43ca3fce047"
         ]
       },
       "why": {
-        "text": "A stalled upgrade could delay ZHA startup or the setup flow’s radio probe. The new limit would let those attempts fail sooner.",
+        "text": "The report proposes falling back to the manual options so users can choose how to set up the new adapter.",
         "evidenceIds": [
-          "item:PR_kwDOOz5jyc8AAAABXnNXTQ:c834a0c24d5d25e33bce0416953aced60a84206792bbab35582fb2190044c1b3"
+          "item:I_kwDOLeEdzc8AAAABpbjA0g:831a78c70ff1f3d0d5645165443b6c14a58ed8f0d0649ffe7590e43ca3fce047"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABXnCTjQ"
+        "I_kwDOLeEdzc8AAAABpbjU4Q"
       ],
       "audience": "discover",
       "context": {
-        "text": "The pull request concerns a variant of the Tuya TS0042 two-button wireless switch.",
+        "text": "The ZHA migration flow accepts manually uploaded network backups.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABXnCTjQ:ecd14c746f241d86fea1cfb1f6fb87e6074988913df974a4b043636d0d9f03b1"
+          "ab027e641686e9e38f7e1188daa4be3ce6166f1a45622662a6c6f1635a3a79af"
         ]
       },
       "changed": {
-        "text": "The proposed quirk adds a match for manufacturer ID `_TZ3000_tzvbimpq`.",
+        "text": "A new report says some damaged backups show a generic error even when the file is valid JSON.",
         "evidenceIds": [
-          "3c67fef775e751893e4f0cd1013ad3cdcd009c9da01c3cd73daa987994c21550",
-          "7a1c47b9399967dda39d63812973a79fd79be7cf245eb3d7cdd754b120b99d0f"
+          "ab027e641686e9e38f7e1188daa4be3ce6166f1a45622662a6c6f1635a3a79af",
+          "item:I_kwDOLeEdzc8AAAABpbjU4Q:2bc48d9a51d369b52f02728bae797ec22315da699cafa47c53d67a9b14affb79"
         ]
       },
       "why": {
-        "text": "The pull request also adds the new variant to the quirk test cases.",
+        "text": "Using the existing invalid-backup message would tell users to try a different file.",
         "evidenceIds": [
-          "e2135e6932be01017690f8cefc98b997b185475ffcbeda49b2403247f5f30a10"
+          "item:I_kwDOLeEdzc8AAAABpbjU4Q:2bc48d9a51d369b52f02728bae797ec22315da699cafa47c53d67a9b14affb79"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOCWxUHM8AAAABouGMQg"
+        "I_kwDOLeEdzc8AAAABpbjrSA"
       ],
-      "audience": "following",
+      "audience": "discover",
       "context": {
-        "text": "The Aqara smoke detector report questions how ZHA estimates battery charge from voltage.",
+        "text": "Closing ZHA’s options flow can trigger a setup retry.",
         "evidenceIds": [
-          "20ec19cfd167e894f1eee350017c26c06f6894aa0027165ad2f6e762ba8cf901"
+          "bcd6cfdd378febdbcde387c04fd2dead264880449767ed3f527bab2e6a98dec8"
         ]
       },
       "changed": {
-        "text": "A reply supplied a voltage-to-capacity table and a cell datasheet. The reporter compared the table with the quirk’s current estimate and asked whether the table refers to measured cell voltage or the value reported over Zigbee.",
+        "text": "A new report says that retry raises OperationNotAllowed when the integration is already in the setup-error state.",
         "evidenceIds": [
-          "1c9eea6376df2fbb9c28cce167e62368ef2dafc51a07904c2bde419c0de8810c",
-          "2db58d2663a1edb1b1018c3516046d0750aad0dd55567fd23c66933aed7ab9cf"
+          "bcd6cfdd378febdbcde387c04fd2dead264880449767ed3f527bab2e6a98dec8",
+          "item:I_kwDOLeEdzc8AAAABpbjrSA:ce1153e2519992d0e32982b4d566beb9d9e68b0b3c9d6f5766ad56d38b1e2d8e"
         ]
       },
       "why": {
-        "text": "The reporter cites a bench test in which the two readings differed, so the voltage source affects how the table maps to ZHA’s reading.",
+        "text": "The report proposes a reload so Home Assistant can reset the entry’s state before retrying setup.",
         "evidenceIds": [
-          "2db58d2663a1edb1b1018c3516046d0750aad0dd55567fd23c66933aed7ab9cf"
-        ]
-      },
-      "request": {
-        "text": "The reporter still asks which Zigbee field carries the low-battery state, how it is encoded, and whether it needs to be enabled, if the detector reports one.",
-        "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
-        "evidenceId": "20ec19cfd167e894f1eee350017c26c06f6894aa0027165ad2f6e762ba8cf901"
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABL-Le7g"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The proposed Tuya TS011F quirk exposes protection settings for DIN-rail contactors in ZHA.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL-Le7g:523356878cc60158075ca4f8d8bbf60b18ef60a0d6995ad40fc212f35d6ad8ea"
-        ]
-      },
-      "changed": {
-        "text": "New commits coalesce superseded writes, suppress redundant attribute updates, and add a test for a read-back timeout. The author reports retesting two devices and adjusting voltage bounds after testing the 1P model.",
-        "evidenceIds": [
-          "532dbb5ab8e90579bc7cf5ac528aa045f02a3ec545eb85475515d704ef5cb0f0",
-          "9be690c19578fb5791670355bd3145f05ae6c9118f622d83ca42dad613c14011",
-          "36c150ed224111fe18e5086467bfeee18df304c4a7633b5528c1e0de6fc6fc84"
-        ]
-      },
-      "why": {
-        "text": "During rapid edits, deferring the displayed value until the last queued write completes is intended to keep the control from jumping back to an older value.",
-        "evidenceIds": [
-          "441713b6b8fdf6d35632d494ecff3dfd1ff201d6cf8a593c8ce756219519aa81",
-          "532dbb5ab8e90579bc7cf5ac528aa045f02a3ec545eb85475515d704ef5cb0f0"
+          "item:I_kwDOLeEdzc8AAAABpbjrSA:ce1153e2519992d0e32982b4d566beb9d9e68b0b3c9d6f5766ad56d38b1e2d8e"
         ]
       }
     },
@@ -120,244 +86,296 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The proposed SONOFF TRV-ZBL quirk exposes the valve’s native schedule and temporary operating modes in ZHA.",
+        "text": "The proposed SONOFF TRV-ZBL quirk gives ZHA access to the valve’s built-in schedule and temporary modes.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABXd0Idg:f41ec64f624f28a78fcfdc3ced6cdfc8862152542d16a7fa37678ac35b5cc8cf"
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:b718b523dede4fb7f3259768abb15556c152d91d0c0b16165e2cf5ffc77512ac"
         ]
       },
       "changed": {
-        "text": "New commits add codec and temporary-mode tests and narrow entity filtering.",
+        "text": "New tests cover schedule editing, the schedule protocol and background reads. The author also attached a redacted diagnostic report from a physical valve.",
         "evidenceIds": [
-          "8d1d6a536195c006370d26d7b940c3bd54b40d8d8c83fa423f3b5420b94fbe74",
-          "d4bbf5f8aefb4c0b819c39cafc2c57d29c87407b0a6d8b48b702425325b245d5"
+          "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60",
+          "84df530ac025b68d8015c617db4aa14b0ce52e4a727e953a29f94355d00bcceb",
+          "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a"
         ]
       },
       "why": {
-        "text": "Temporary operating modes have their own duration settings alongside the schedule stored on the valve.",
+        "text": "The added tests cover input validation and the lifecycle of background tasks used by the quirk.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABXd0Idg:f41ec64f624f28a78fcfdc3ced6cdfc8862152542d16a7fa37678ac35b5cc8cf",
-          "d4bbf5f8aefb4c0b819c39cafc2c57d29c87407b0a6d8b48b702425325b245d5"
+          "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60",
+          "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a"
         ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM674XPr"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed quirk supports Tuya TS0601 wall thermostats with manufacturer ID `_TZE204_zxkwaztm`.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM674XPr:7c4022b6a3f8b6e66a0764d31c96563413e2c6bb0edd0effc9776c3a69d2e03f"
+        ]
+      },
+      "changed": {
+        "text": "A new commit maps datapoint 112 to the temperature delta.",
+        "evidenceIds": [
+          "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770"
+        ]
+      },
+      "why": {
+        "text": "The previous mapping treated the value as the regular setpoint and used the wrong units, according to the commit.",
+        "evidenceIds": [
+          "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABouGMQg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara smoke detector report questions how ZHA converts battery voltage into a percentage.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABouGMQg:2ea02eba86ec2b27cdd24f27b1eb1a155f3603e89020d42a5cb4bb5669f07fe4"
+        ]
+      },
+      "changed": {
+        "text": "The reporter linked a Zigbee2MQTT issue about the same estimate. That thread asks for the five-step battery table posted in the ZHA discussion.",
+        "evidenceIds": [
+          "404dfe2041c62f6b0a9a0e9eaafcafe9e84aa9ba1b5fbc15bcbd9b3382e20a19"
+        ]
+      },
+      "why": {
+        "text": "The reporter says both integrations use the same voltage range, so the battery table is relevant to both.",
+        "evidenceIds": [
+          "404dfe2041c62f6b0a9a0e9eaafcafe9e84aa9ba1b5fbc15bcbd9b3382e20a19"
+        ]
+      },
+      "request": {
+        "text": "If the detector reports a low-battery state over Zigbee, the reporter still asks which field carries it, how it is encoded, and whether it must be enabled.",
+        "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+        "evidenceId": "404dfe2041c62f6b0a9a0e9eaafcafe9e84aa9ba1b5fbc15bcbd9b3382e20a19"
       }
     }
   ],
   "evidence": {
-    "6b336bcda6d7e86911df1084c0afd8522e71316a5d4e9d6d561c49d8c0212573": {
-      "itemId": "I_kwDOOz5jyc8AAAABpV65Sw",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/34",
-      "text": "WebSocket connect hangs for five minutes when the server never answers the upgrade",
-      "at": "2026-12-17T04:11:20Z",
+    "226b107f62e066d18863455e779cdbd6adb1e1c61efada9e9fb8f9b7c14d7d53": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjA0g",
+      "url": "https://github.com/zigpy/zha/issues/1151",
+      "text": "ZHA's recommended adapter migration fails with an IndexError when the database holds no backup",
+      "at": "2026-12-17T10:25:39Z",
       "kind": "new",
       "excerpted": false
     },
-    "316dfdff43039955ad5f67e839a190dc36104b4d19de09913c247c7f20957152": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXnNXTQ",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/commit/c3f6f458919be69c4be505ad310560bff22ee5e2",
-      "text": "Time out a WebSocket upgrade the server never answers\n\nOnly the hello was bounded (HANDSHAKE_TIMEOUT). Opening the WebSocket ran\nunder aiohttp's default session timeout, whose 30 s sock_connect covers\nconnecting and TLS but leaves the HTTP upgrade to the 300 s total. A peer\nthat accepts the connection but never answers the upgrade (a hung ziggurat\nserver, whose listen backlog still completes the TCP handshake, or a wrong\nport) held connect() for five minutes. Bound the whole opening by a new\nOPEN_TIMEOUT of 30 s, aiohttp's own connect bound; _open_websocket already\ncloses its session when cancelled.",
-      "at": "2026-12-17T04:11:26Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "01a0e74fd7f0a381af2100e3e1c035b1da24302019a8eb9689dd388124fdc234": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXnNXTQ",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/35",
-      "text": "Time out a WebSocket upgrade the server never answers",
-      "at": "2026-12-17T04:11:29Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:PR_kwDOOz5jyc8AAAABXnNXTQ:c834a0c24d5d25e33bce0416953aced60a84206792bbab35582fb2190044c1b3": {
-      "itemId": "PR_kwDOOz5jyc8AAAABXnNXTQ",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/35",
-      "text": "Time out a WebSocket upgrade the server never answers\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`connect_transport()` bounded only the wait for the server's opening hello by `HANDSHAKE_TIMEOUT` (5 s). Opening the WebSocket before it ran under aiohttp's default `ClientSession` timeout, whose `sock_connect` (30 s) covers connecting and TLS but leaves the HTTP upgrade to the 300 s total. So a peer that accepts the connection but never answers the upgrade (a hung ziggurat server, whose listen backlog still completes the TCP handshake, or a wrong port) held ZHA's startup or the config flow's radio probe for five minutes. This change bounds the whole opening by 30 s.\n\n### Changes\n\n- New `OPEN_TIMEOUT = 30`, the value of aiohttp's own `sock_connect` bound on connecting and TLS. It also covers DNS resolution and the upgrade, which aiohttp left to the 300 s total, so an opening whose DNS, connect, TLS and upgrade together take over 30 s now fails where it used to succeed.\n- `_probe_websocket` awaits `_open_websocket(url)` inside `asyncio.timeout(OPEN_TIMEOUT)`. `_open_websocket` already closes its `ClientSession` on any `BaseException`, so a timed-out opening leaves nothing open.\n\n### Testing\n\n- New `test_probe_upgrade_timeout_closes_session`: a local TCP server accepts the connection and never answers. With `OPEN_TIMEOUT` patched to 0.1 s, the connect must fail with `TimeoutError` within 2 s, close its session, and drop the socket. Run against df7c13673d60e484adfc62c79e3cec85c50d767f (with only the constant defined, so the patch applies), it fails: the connect is still wai",
-      "at": "2026-12-17T04:13:41Z",
+    "item:I_kwDOLeEdzc8AAAABpbjA0g:831a78c70ff1f3d0d5645165443b6c14a58ed8f0d0649ffe7590e43ca3fce047": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjA0g",
+      "url": "https://github.com/zigpy/zha/issues/1151",
+      "text": "ZHA's recommended adapter migration fails with an IndexError when the database holds no backup\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a ZHA config entry already exists and a new adapter is set up (USB or zeroconf discovery, a manually added ZHA flow, the ZHA options flow's \"Migrate to a new adapter\" or \"Change the current adapter's settings\" when ZHA is not running, so no fresh backup is taken first, or the Connect ZBT / Yellow firmware wizard's recommended path), the ZHA config flow in Home Assistant Core offers \"Migrate automatically (recommended)\". That step restores the newest backup from the ZHA database without checking that there is one, so with no backup in `zigbee.db` it fails with `IndexError: list index out of range` and the dialog shows \"Unknown error occurred\". The hardware wizard's recommended path takes this step on its own, so there it fails without any choice for the user.\n\nThe database holds no backup when `zigbee.db` is missing (deleted, or not carried over to a new install while the config entry was) or when ZHA's first start failed before zigpy saved a backup: zigpy normally writes the first backup when the network starts, and the config flow itself does not create `zigbee.db` when it sets ZHA up. A user whose first ZHA start failed, and who then opens the options to point ZHA at the right adapter and picks the recommended option, hits it. The manual path (\"Migrate manually\") still works, since its formation menu only offers the backup list when there is one.\n\nThe step is `async_step_migration_strategy_recommended` in `homeassistant/",
+      "at": "2026-12-17T10:25:39Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "item:PR_kwDOCWxUHM8AAAABXnCTjQ:ecd14c746f241d86fea1cfb1f6fb87e6074988913df974a4b043636d0d9f03b1": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016",
-      "text": "Add TuyaSmartRemote0042TOPlusB to tuya/ts0042.py\n\r\n\r\n## Proposed change\r\n\r\nAdds support for  Tuya TS0042 two-button wireless switch:\r\n    \"manufacturer\": \"_TZ3000_tzvbimpq\",\r\n    \"model\": \"TS0042\",\r\n\r\nThis device:\r\nhttps://www.aliexpress.us/item/3256804061735817.html  \r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\n\r\n## Device diagnostics\r\n<details>  \r\n<summary>TS0041 _TZ3000_tzvbimpq diagnostics</summary>\r\n\r\n```json\r\n{\r\n  \"home_assistant\": {\r\n    \"installation_type\": \"Home Assistant Core\",\r\n    \"version\": \"2026.2.3\",\r\n    \"dev\": false,\r\n    \"hassio\": false,\r\n    \"virtualenv\": true,\r\n    \"python_version\": \"3.14.3\",\r\n    \"docker\": false,\r\n    \"arch\": \"armv7l\",\r\n    \"timezone\": \"America/Los_Angeles\",\r\n    \"os_name\": \"Linux\",\r\n    \"os_version\": \"6.12.62+rpt-rpi-v7\",\r\n    \"run_as_root\": false\r\n  },\r\n  \"custom_components\": {\r\n    \"worlds_air_quality_index\": {\r\n      \"documentation\": \"https://github.com/pawkakol1/worlds-air-quality-index\",\r\n      \"version\": \"1.1.0\",\r\n      \"requirements\": []\r\n    },\r\n    \"pirateweather\": {\r\n      \"documentation\": \"https://github.com/alexander0042/pirate-weather-ha\",\r\n      \"version\": \"1.8.4\",\r\n      \"requirements\": []\r\n    },\r\n    \"zha_toolkit\": {\r\n      \"documentation\": \"https://github.com/mdeweerd/zha-toolkit\",\r\n      \"version\": \"v",
-      "at": "2026-12-17T05:48:07Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "3c67fef775e751893e4f0cd1013ad3cdcd009c9da01c3cd73daa987994c21550": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016",
-      "text": "Add TuyaSmartRemote0042TOPlusB to tuya/ts0042.py",
-      "at": "2026-12-17T03:56:16Z",
+    "ab027e641686e9e38f7e1188daa4be3ce6166f1a45622662a6c6f1635a3a79af": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjU4Q",
+      "url": "https://github.com/zigpy/zha/issues/1152",
+      "text": "Uploading a damaged ZHA network backup fails with \"Unknown error\" instead of \"Invalid backup JSON\"",
+      "at": "2026-12-17T10:25:55Z",
       "kind": "new",
       "excerpted": false
     },
-    "7a1c47b9399967dda39d63812973a79fd79be7cf245eb3d7cdd754b120b99d0f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/b32a23577c78db8caa5b8faa8aaf40be025dc244",
-      "text": "add TuyaSmartRemote0042TOPlusB\n\nAdds support for:\r\n    \"manufacturer\": \"_TZ3000_tzvbimpq\",\r\n    \"model\": \"TS0042\",\r\n\r\nThis device:\r\nhttps://www.aliexpress.us/item/3256804061735817.html",
-      "at": "2026-12-17T03:51:52Z",
+    "item:I_kwDOLeEdzc8AAAABpbjU4Q:2bc48d9a51d369b52f02728bae797ec22315da699cafa47c53d67a9b14affb79": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjU4Q",
+      "url": "https://github.com/zigpy/zha/issues/1152",
+      "text": "Uploading a damaged ZHA network backup fails with \"Unknown error\" instead of \"Invalid backup JSON\"\n### Problem\n\nSeverity: low (the audit's estimate)\n\nIn the ZHA config and options flow of Home Assistant Core, \"Upload a manual backup\" shows \"Invalid backup JSON\" for a file that is not JSON or a JSON object that is not a backup at all, but many files that are valid JSON and a damaged zigpy or Open Coordinator Backup (missing keys, `null` or mistyped values, for example a truncated or hand-edited backup) make the step fail with \"Unknown error occurred\" instead. The step catches only `ValueError` around zigpy's `NetworkBackup.from_dict()`, and that parser raises `KeyError`, `TypeError`, `AttributeError` or, for a NWK address or PAN ID of the wrong length, `AssertionError` for such files. The user gets no hint that the file is the problem.\n\nThe code is `_parse_uploaded_backup` and `async_step_upload_manual_backup` in `homeassistant/components/zha/config_flow.py` of [home-assistant/core](https://github.com/home-assistant/core): https://github.com/home-assistant/core/blob/c141c9191eecb5b69cb696e3a17c981d8124dc30/homeassistant/components/zha/config_flow.py#L622-L645\n\n### Evidence\n\nA config flow test uploading four such files, `{\"network_info\": {}}`, `{\"network_info\": {}, \"version\": null}`, `{\"metadata\": null}` and a zigpy backup whose coordinator `nwk` is `\"zz\"`, fails at that commit with the parser's exception escaping the step:\n\n<details><summary>Test output without the fix (zigpy 2.5.2)</summary>\n\n```\nE               KeyError: 'node_info'\nE           TypeError: '>' not supported",
+      "at": "2026-12-17T10:25:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bcd6cfdd378febdbcde387c04fd2dead264880449767ed3f527bab2e6a98dec8": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "url": "https://github.com/zigpy/zha/issues/1153",
+      "text": "Closing the ZHA options flow after a setup error logs OperationNotAllowed and does not set ZHA up again",
+      "at": "2026-12-17T10:26:13Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABpbjrSA:ce1153e2519992d0e32982b4d566beb9d9e68b0b3c9d6f5766ad56d38b1e2d8e": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "url": "https://github.com/zigpy/zha/issues/1153",
+      "text": "Closing the ZHA options flow after a setup error logs OperationNotAllowed and does not set ZHA up again\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen the ZHA options flow (\"Configure\" on the ZHA integration in Home Assistant Core) is closed, it sets ZHA up again if the config entry is not loaded or failed to set up (`SETUP_ERROR`), so a cancelled migration doesn't leave ZHA stopped. For an entry in `SETUP_ERROR` that never works: it calls `hass.config_entries.async_setup()`, which accepts only an entry in `NOT_LOADED` and raises `OperationNotAllowed` for any other state. The exception is raised in a background task, so ZHA is not set up again, and the log gets an error such as:\n\n```\nError doing job: Task exception was never retrieved (task: None)\nhomeassistant.config_entries.OperationNotAllowed: The config entry '...' (zha) with entry_id '...' cannot be set up because it is in state ConfigEntryState.SETUP_ERROR, but needs to be in the ConfigEntryState.NOT_LOADED state\n```\n\nThis happens when ZHA failed to set up (for example an error raised during its setup) and the user opens its options and closes them, or when the options flow's own setup at the end of a migration or reconfiguration ends in `SETUP_ERROR` and the flow then closes. The `SETUP_ERROR` case has not worked since the method was added in 2022 (home-assistant/core#77044): `async_setup` already refused any state other than `NOT_LOADED` then.\n\nThe code is `ZhaOptionsFlowHandler.async_remove` in `homeassistant/components/zha/config_flow.py` of [home-assistant/core](https://github.com/home-assistant/core): h",
+      "at": "2026-12-17T10:26:13Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABXd0Idg:b718b523dede4fb7f3259768abb15556c152d91d0c0b16165e2cf5ffc77512ac": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management and validation.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n- Background read management, retry handling, and operation lifecycle management.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee co",
+      "at": "2026-12-17T08:45:02Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "137d71a011ba0bab8c45685bd02865c111456b981f7dd8c3e9c5ebefd9aa1c60": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7799773730",
+      "text": "Additional tests have been added to improve coverage of the TRV-ZBL implementation.\r\n\r\nThe new test suites cover:\r\n- Schedule protocol handling.\r\n- Schedule editor behaviour and validation.\r\n- Read lifecycle and background task management.\r\n\r\nCodecov now reports 95.20% project coverage (+0.14 percentage points) compared to the base branch. The TRV-ZBL implementation itself has 97% test coverage. No production code changes were needed for these additional tests.\r\n\r\nAs additional hardware-validation evidence, I am attaching a redacted diagnostic report generated from my physical SONOFF TRV-ZBL running with this quirk.\r\n\r\n[TRV-ZBL_diagnostic_public.json](https://github.com/user-attachments/files/36487666/TRV-ZBL_diagnostic_public.json)",
+      "at": "2026-12-17T08:29:58Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "84df530ac025b68d8015c617db4aa14b0ce52e4a727e953a29f94355d00bcceb": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/90ad0f366ab5ece63a9829f3edc134cd51c089dc",
+      "text": "Add TRV-ZBL schedule operation tests",
+      "at": "2026-12-17T07:59:47Z",
       "kind": "commit",
       "excerpted": false
     },
-    "e2135e6932be01017690f8cefc98b997b185475ffcbeda49b2403247f5f30a10": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/5c21c59a236cd3e988c03c6da82785355d9fb1da",
-      "text": "Add TuyaSmartRemote0042TOPlusB to test cases",
-      "at": "2026-12-17T04:57:04Z",
+    "5ffe4ab10ee3ce228c2550064fbd55495e43deaa37c4a9bbacdf132b756c236a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/0bda3db52dc8de865bd6847b81c2a2ea9ef85e26",
+      "text": "Add TRV-ZBL schedule protocol and lifecycle tests",
+      "at": "2026-12-17T08:12:08Z",
       "kind": "commit",
       "excerpted": false
     },
-    "20ec19cfd167e894f1eee350017c26c06f6894aa0027165ad2f6e762ba8cf901": {
+    "item:PR_kwDOCWxUHM674XPr:7c4022b6a3f8b6e66a0764d31c96563413e2c6bb0edd0effc9776c3a69d2e03f": {
+      "itemId": "PR_kwDOCWxUHM674XPr",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
+      "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\n## Proposed change\r\n\r\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\r\n  * Moes ZHT-S03\r\n  * TZ5 Battery-Powered Smart Thermostat 251031T5Z\r\n\r\n## Additional information\r\n\r\nFixes #4397.  Original source of quirk modification taken from that issue.\r\n\r\n## Device diagnostics\r\n[zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm TS0601-f752c3d709881082aa0534772bea23a8.json](https://github.com/user-attachments/files/24469756/zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm.TS0601-f752c3d709881082aa0534772bea23a8.json)\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [X] The changes are tested and work correctly\r\n- [X] `pre-commit` checks pass / the code has been formatted using Black\r\n- [X] Tests have been added to verify that the new code works\r\n- [X] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-17T12:09:58Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "d5df40f6319f44efc5b2e873431ac71680d5ad7e73c09d26c99382698a4d9770": {
+      "itemId": "PR_kwDOCWxUHM674XPr",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/132a0f5f1108ac01a60ac90a64da4d926121ffc5",
+      "text": "Changing 112 to map to temperature_delta\n\nIt was incorrectly mapped ot \"regular_set_point\" before and had the\nwrong units.",
+      "at": "2026-12-17T12:06:52Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABouGMQg:2ea02eba86ec2b27cdd24f27b1eb1a155f3603e89020d42a5cb4bb5669f07fe4": {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "text": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve\n### Problem\n\nThe Aqara smoke detector (lumi.sensor_smoke.acn03, JY-GZ-01AQ / SD-S01E) runs on a CR17450 cell. The quirk converts the reported battery voltage into a percentage in a straight line, with 2475 mV as 0% and 3000 mV as 100% ([`XiaomiSmokePowerConfiguration`](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/xiaomi/aqara/smoke.py#L84-L88), added in zigpy/zha-device-handlers#4423). Zigbee2MQTT uses the same range ([`lumi.ts`](https://github.com/Koenkk/zigbee-herdsman-converters/blob/b4e2767fa047773d9bbc071c21c955e92777c8c5/src/devices/lumi.ts#L2915), from Koenkk/zigbee-herdsman-converters#9523), so both show essentially the same percentage. The same problem is open for Zigbee2MQTT in Koenkk/zigbee2mqtt#34045, which asks for the five-step table posted here (see \"What would help\").\n\nA CR17450 holds a fairly flat voltage for most of its life, so the voltage says little about the remaining charge until close to the end, and no straight line tracks it well. The current range is a community compromise from Koenkk/zigbee2mqtt#27374, based on bench measurements with one detector on a lab power supply (summarized at the end), not on manufacturer data for this detector.\n\nThe Aqara Home app shows no percentage for this detector, only a battery state (\"Battery: Normal\", [screenshot](https://github.com/Koenkk/zigbee2mqtt/issues/27374#issuecomment-2932351791)). Aqara support told a user in that thread that the device reports low battery on the Aqara ",
+      "at": "2026-12-17T11:52:10Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "404dfe2041c62f6b0a9a0e9eaafcafe9e84aa9ba1b5fbc15bcbd9b3382e20a19": {
       "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
       "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
       "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\nData posted so far: a [comment](https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7794312703) gave a battery level table from the commenter's sensitivity level specification for a GB-standard smoke alarm (100% above 2.89 V, 75% above 2.82 V, 50% above 2.75 V, 25% above 2.68 V, 10% at or below 2.68 V) and a [CR17450 cell datasheet](https://github.com/user-attachments/files/36478267/Huiderui.CR17450.Datasheet_EN.pdf) with discharge curves. Still open: which voltage the table refers to (question 2), at which level the Aqara app shows low battery and the detector starts its own warning (question 1), and whether the detector reports a low-battery state over Zigbee (question 3).\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the device's own low-battery state if it reports one, otherwise from the reported voltage falling below Aqara's threshold. Quirks v2 can derive such an entity from an existing attribute with an `attribute_converter`, as [zhaquirks/ctm/water_sensor.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf",
-      "at": "2026-12-17T03:50:26Z",
+      "at": "2026-12-17T11:52:10Z",
       "kind": "body_changed",
       "excerpted": true
-    },
-    "1c9eea6376df2fbb9c28cce167e62368ef2dafc51a07904c2bde419c0de8810c": {
-      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7794312703",
-      "text": "[Huiderui CR17450 Datasheet_EN.pdf](https://github.com/user-attachments/files/36478267/Huiderui.CR17450.Datasheet_EN.pdf) \nHere is the voltage-to-remaining-capacity table\n\nIf it possible, could you please refer to our sensitivity level specifications for a GB-standard smoke alarm?\n100%：2.89V＜VBAT\n\n75%：2.82V＜VBAT≤2.89V\n\n50%：2.75V＜VBAT≤2.82V\n\n25%：2.68V＜VBAT≤2.75V\n\n10%：VBAT≤2.68V",
-      "at": "2026-12-17T03:45:11Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "2db58d2663a1edb1b1018c3516046d0750aad0dd55567fd23c66933aed7ab9cf": {
-      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7794408752",
-      "text": "Thanks for the table and the datasheet. Against what ZHA shows today: the quirk's straight line over 2475–3000 mV gives about 79% at 2.89 V, 66% at 2.82 V, 52% at 2.75 V and 39% at 2.68 V, so at the table's 10% step ZHA still shows about 39%. The 2.68 V step is also close to the \"below 2.7 V\" low-battery point Aqara support gave in Koenkk/zigbee2mqtt#27374.\n\nTwo things decide how the table maps onto the value ZHA receives:\n\n1. Do the table's voltages refer to the battery voltage the detector sends over Zigbee (the mV value under tag 0x01 of the Lumi status report on cluster 0xFCC0), or to the cell voltage measured directly? In the bench test from that thread the reported value was about 0.15 V below the supply voltage, so the two readings would put every step about 0.15 V apart.\n2. At which step does the Aqara app show low battery, and does the detector's own light and sound low-battery warning start at the 10% step? In the bench test that warning started at 2.50 V reported.\n\nIf the detector also reports a low-battery state over Zigbee itself (question 3 in the issue body), where it is reported would help too.\n\n<details><summary>What was checked</summary>\n\n- The quirk's mapping is linear with clamping: `_update_battery_percentage` in [zhaquirks/xiaomi/__init__.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/xiaomi/__init__.py#L599-L613) with `MIN_VOLTS_MV = 2475` and `MAX_VOLTS_MV = 3000` from [smoke.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/xiaomi/aqara/s",
-      "at": "2026-12-17T03:50:26Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABL-Le7g:523356878cc60158075ca4f8d8bbf60b18ef60a0d6995ad40fc212f35d6ad8ea": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
-      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-      "at": "2026-12-17T01:29:40Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "532dbb5ab8e90579bc7cf5ac528aa045f02a3ec545eb85475515d704ef5cb0f0": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/f3cfa82960f882aaa4207c1705fbb92bc663d825",
-      "text": "Suppress redundant attribute events and coalesce superseded writes\n\nAvoid snapping HA UI inputs back during rapid incremental edits: only emit _update_attribute when a value actually changes, coalesce superseded queued writes for the same attribute via a per-attribute sequence counter, and defer publishing the target attribute until the final queued write completes.",
-      "at": "2026-12-17T01:01:08Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "9be690c19578fb5791670355bd3145f05ae6c9118f622d83ca42dad613c14011": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/974bfb03fd0f677efbef43868ff6005f1015306b",
-      "text": "Test VERIFY_WITH_READBACK timeout after write reply",
-      "at": "2026-12-17T01:09:07Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "36c150ed224111fe18e5086467bfeee18df304c4a7633b5528c1e0de6fc6fc84": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7791700639",
-      "text": "Also, this has been live tested again with both physical devices I have (EARU 2P, Tongue 1P); adjusted threshold limits (for voltage) after testing with the 1P breaker. This should capture everything. ",
-      "at": "2026-12-17T01:29:00Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "441713b6b8fdf6d35632d494ecff3dfd1ff201d6cf8a593c8ce756219519aa81": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7791293985",
-      "text": "Done – we now track what was sent so that we avoid updates to the state after new changes are already in flight, and we avoid superfluous updates (to avoid snapping back the number on the UI that is already associated with a future state). This eliminates misbehavior during rapid change sequences. Tests added for dropped packets.",
-      "at": "2026-12-17T01:08:24Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABXd0Idg:f41ec64f624f28a78fcfdc3ced6cdfc8862152542d16a7fa37678ac35b5cc8cf": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
-      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces an independent ZHA quirk implementation for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**. I am aware of other contributions and ongoing work related to the SONOFF TRV-ZBL.\n\nThe implementation has been tested with a physical TRV-ZBL device and confirmed to work correctly.\n\nIt exposes the device's native functionality through ZHA, including its built-in schedule management capabilities.\n\nThe development was based on protocol investigation and technical discussions with SONOFF engineers, who provided clarifications and technical information about the device's behaviour and functionality.\n\n## Implementation\n\nThe quirk provides support for the TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n\nThe implementation is designed to work with the device's existing firmware functionality rather than introducing an alternative scheduling mechanism in Home Assistant.\n\nIn particular, schedule execution remains entirely device-side. This preserves the intended behaviour and avoids introducing dependencies on Home Assistant availability or Zigbee communication for normal schedule operation.\n\n## Hardware validation\n\nThe quirk has been tested",
-      "at": "2026-12-17T06:32:18Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "8d1d6a536195c006370d26d7b940c3bd54b40d8d8c83fa423f3b5420b94fbe74": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/74a678841f86533b8597147794433b40cd24b332",
-      "text": "Add TRV-ZBL codec tests and restrict entity filtering",
-      "at": "2026-12-17T05:57:31Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "d4bbf5f8aefb4c0b819c39cafc2c57d29c87407b0a6d8b48b702425325b245d5": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/20cc467961b581e939c891863a994ce2be0cfdde",
-      "text": "Add TRV-ZBL temporary mode tests",
-      "at": "2026-12-17T06:15:58Z",
-      "kind": "commit",
-      "excerpted": false
     }
   },
   "items": {
-    "PR_kwDOOz5jyc8AAAABXnNXTQ": {
-      "id": "PR_kwDOOz5jyc8AAAABXnNXTQ",
-      "repo": "zigpy/zigpy-ziggurat",
-      "number": 35,
-      "type": "pr",
-      "title": "Time out a WebSocket upgrade the server never answers",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/35",
-      "status": "open",
-      "createdAt": "2026-12-17T04:11:29Z",
-      "updatedAt": "2026-12-17T04:13:41Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code audit",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zigpy-ziggurat/issues/34"
-      ],
-      "head": "c3f6f458919be69c4be505ad310560bff22ee5e2",
-      "draft": true
-    },
-    "I_kwDOOz5jyc8AAAABpV65Sw": {
-      "id": "I_kwDOOz5jyc8AAAABpV65Sw",
-      "repo": "zigpy/zigpy-ziggurat",
-      "number": 34,
+    "I_kwDOLeEdzc8AAAABpbjA0g": {
+      "id": "I_kwDOLeEdzc8AAAABpbjA0g",
+      "repo": "zigpy/zha",
+      "number": 1151,
       "type": "issue",
-      "title": "WebSocket connect hangs for five minutes when the server never answers the upgrade",
-      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/34",
+      "title": "ZHA's recommended adapter migration fails with an IndexError when the database holds no backup",
+      "url": "https://github.com/zigpy/zha/issues/1151",
       "status": "open",
-      "createdAt": "2026-12-17T04:11:20Z",
-      "updatedAt": "2026-12-17T04:11:31Z",
+      "createdAt": "2026-12-17T10:25:39Z",
+      "updatedAt": "2026-12-17T10:25:39Z",
       "labels": [
+        "HA core",
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": []
     },
-    "PR_kwDOCWxUHM8AAAABXnCTjQ": {
-      "id": "PR_kwDOCWxUHM8AAAABXnCTjQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6016,
-      "type": "pr",
-      "title": "Add TuyaSmartRemote0042TOPlusB to tuya/ts0042.py",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016",
+    "I_kwDOLeEdzc8AAAABpbjU4Q": {
+      "id": "I_kwDOLeEdzc8AAAABpbjU4Q",
+      "repo": "zigpy/zha",
+      "number": 1152,
+      "type": "issue",
+      "title": "Uploading a damaged ZHA network backup fails with \"Unknown error\" instead of \"Invalid backup JSON\"",
+      "url": "https://github.com/zigpy/zha/issues/1152",
       "status": "open",
-      "createdAt": "2026-12-17T03:56:16Z",
-      "updatedAt": "2026-12-17T05:48:07Z",
+      "createdAt": "2026-12-17T10:25:55Z",
+      "updatedAt": "2026-12-17T10:25:55Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABpbjrSA": {
+      "id": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "repo": "zigpy/zha",
+      "number": 1153,
+      "type": "issue",
+      "title": "Closing the ZHA options flow after a setup error logs OperationNotAllowed and does not set ZHA up again",
+      "url": "https://github.com/zigpy/zha/issues/1153",
+      "status": "open",
+      "createdAt": "2026-12-17T10:26:13Z",
+      "updatedAt": "2026-12-17T10:26:13Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/77044"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-17T08:45:02Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "a2c62a51d612fcdb1aeba282ecded1951931847a",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM674XPr": {
+      "id": "PR_kwDOCWxUHM674XPr",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4626,
+      "type": "pr",
+      "title": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
+      "status": "open",
+      "createdAt": "2026-01-07T10:43:39Z",
+      "updatedAt": "2026-12-17T12:09:58Z",
       "labels": [
         "Tuya",
         "bot: 2.0 migration done",
-        "bot: new variant",
-        "bot: unclear",
-        "enhancement"
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
       ],
-      "author": "edoapra",
+      "author": "cordenr",
       "bot": false,
       "links": [],
-      "head": "5c21c59a236cd3e988c03c6da82785355d9fb1da",
+      "head": "132a0f5f1108ac01a60ac90a64da4d926121ffc5",
       "draft": false
     },
     "I_kwDOCWxUHM8AAAABouGMQg": {
@@ -369,7 +387,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
       "status": "open",
       "createdAt": "2026-12-15T13:30:30Z",
-      "updatedAt": "2026-12-17T03:50:26Z",
+      "updatedAt": "2026-12-17T11:52:10Z",
       "labels": [
         "Aqara",
         "bot: confirmed bug",
@@ -382,56 +400,11 @@
         "https://github.com/zigpy/zha-device-handlers/issues/6008",
         "https://github.com/zigpy/zha-device-handlers/issues/4423",
         "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9523",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/34045",
         "https://github.com/zigpy/zha-device-handlers/issues/5203",
         "https://github.com/zigpy/zha-device-handlers/issues/5213",
         "https://github.com/zigpy/zha-device-handlers/issues/5228"
       ]
-    },
-    "PR_kwDOCWxUHM8AAAABL-Le7g": {
-      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5645,
-      "type": "pr",
-      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
-      "status": "open",
-      "createdAt": "2026-10-31T14:20:58Z",
-      "updatedAt": "2026-12-17T01:29:40Z",
-      "labels": [
-        "Tuya",
-        "bot: 2.0 migration done",
-        "bot: nearly ready",
-        "bot: needs maintainer",
-        "new quirk"
-      ],
-      "author": "davidswelt",
-      "bot": false,
-      "links": [],
-      "head": "4acbd610502de1c16d93a59c86fbb48c36c11bd4",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABXd0Idg": {
-      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6015,
-      "type": "pr",
-      "title": "Add Sonoff TRV-ZBL quirk support",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
-      "status": "open",
-      "createdAt": "2026-12-16T16:47:36Z",
-      "updatedAt": "2026-12-17T06:32:18Z",
-      "labels": [
-        "bot: 2.0 migration done",
-        "bot: huge PR",
-        "bot: needs changes",
-        "bot: needs maintainer",
-        "new quirk"
-      ],
-      "author": "3jam3",
-      "bot": false,
-      "links": [],
-      "head": "20cc467961b581e939c891863a994ce2be0cfdde",
-      "draft": false
     }
   }
 }
