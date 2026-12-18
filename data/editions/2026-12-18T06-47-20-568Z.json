@@ -1,0 +1,739 @@
+{
+  "id": "2026-12-18T06-47-20-568Z",
+  "generatedAt": "2026-12-18T06:47:20.557Z",
+  "bundleHash": "b8694486a952c9d38da646df13c54150dbfe490467b77ea83e9240e92ae61635",
+  "throughSequence": 5270,
+  "overview": "A draft Aqara smoke detector quirk proposes five battery levels in place of the current linear estimate. A merged quirk-builder fix corrects the category assigned to standard ZHA entities.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABX7_evA",
+        "I_kwDOCWxUHM8AAAABouGMQg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Aqara smoke detector quirk estimates battery percentage from reported voltage. A commenter confirmed that the voltage in the manufacturer’s table is the reading the detector reports.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABX7_evA:3e7ca33b4add872cc3bbcfba1dfe0eb75c7995b2f4b99d47f403e2b5eb26873a",
+          "963bcc2dc743e2a67f1ee554dc9ecab59e5c0f8ae514c342eb23d25a26472f24"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft pull request proposes five discrete battery levels based on that table and adds tests around each threshold.",
+        "evidenceIds": [
+          "911901d4563987e0a7e6df99ee18070144fa69c77520606a0f932e956a2343cb",
+          "15b3e7b8f7d400c113b936a579e7845094b7bee7fe25548d8ff33b3351fa2f17",
+          "item:PR_kwDOCWxUHM8AAAABX7_evA:3e7ca33b4add872cc3bbcfba1dfe0eb75c7995b2f4b99d47f403e2b5eb26873a"
+        ]
+      },
+      "why": {
+        "text": "At the reported 2.7 V low-battery point in the Aqara app, ZHA would show 25%, down from about 43% today. Firmware 0x13 still needs a separate fix to expose a battery reading.",
+        "evidenceIds": [
+          "963bcc2dc743e2a67f1ee554dc9ecab59e5c0f8ae514c342eb23d25a26472f24",
+          "item:PR_kwDOCWxUHM8AAAABX7_evA:3e7ca33b4add872cc3bbcfba1dfe0eb75c7995b2f4b99d47f403e2b5eb26873a"
+        ]
+      },
+      "request": {
+        "text": "The reporter asks which Zigbee field carries the detector’s low-battery state, how it is encoded, and whether it must be enabled, if the device reports that state.",
+        "quote": "please say where (attribute or report field), how it is encoded, and whether it has to be enabled first",
+        "evidenceId": "dab309613a18d844e0b38104638033bc63ed638f308278e49702529cebc9f2b0"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABWiZi9A",
+        "I_kwDOCWxUHM8AAAABoER-VQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit found that promoting an entity to standard in a v2 quirk could cause Home Assistant to skip the entity.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABoER-VQ:0a31f63f94944cfa11f073bf1262fdfa111fb4c74e369ed67f508eb5b4d0f85d"
+        ]
+      },
+      "changed": {
+        "text": "The linked fix merged and the audit issue closed. The patch assigns standard entities no category and maps configuration and diagnostic entities to their corresponding categories.",
+        "evidenceIds": [
+          "ad4e256af5f460b66ddf2c2f43114e512aa821715bb7124c5ee3ae1ef5051321",
+          "4a312578fafe35ba40194e895dae0c4df7753ec7d37596a44214a8b61d10285a",
+          "item:PR_kwDOCWxUHM8AAAABWiZi9A:af6ae9554302f2da6963e1624f838eec88b73ed9c0d0dfd437759bf7436af252"
+        ]
+      },
+      "why": {
+        "text": "A custom quirk can now promote an entity without passing a category that Home Assistant rejects.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABoER-VQ:0a31f63f94944cfa11f073bf1262fdfa111fb4c74e369ed67f508eb5b4d0f85d",
+          "item:PR_kwDOCWxUHM8AAAABWiZi9A:af6ae9554302f2da6963e1624f838eec88b73ed9c0d0dfd437759bf7436af252"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABXZuN5w"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Bellows pull request addresses CLI startup failures on Python 3.14.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABXZuN5w:91cf13d004334e3705aa2eab51173248ee75e02ca131a88a9a0e5f9d869df820"
+        ]
+      },
+      "changed": {
+        "text": "The author added cleanup for failed startup and for Ctrl-C during radio reset. They report regression tests on Python 3.11 and 3.14.",
+        "evidenceIds": [
+          "b58f74ffc97fc61683e973e492b25db487be0aac60dcd69c9ac33201811518da",
+          "c7bfcad9a5b3c889e14765568c70dbf58f6ea310788596d8899475027182e322",
+          "bcfb166a878e8c2d2036a6f47bb08172abbe9e57cfb3f3111c2b5d4579c317ae",
+          "451af38eb2350da3de38dd27ca08323cf3b5632a93296d07af881321fefee10e"
+        ]
+      },
+      "why": {
+        "text": "The cleanup is intended to keep serial and SQLite worker threads from holding the CLI open. The author says cancellation during initial port opening or database table setup still needs library changes.",
+        "evidenceIds": [
+          "c7bfcad9a5b3c889e14765568c70dbf58f6ea310788596d8899475027182e322",
+          "26f22dfd7b9f7f12aa5ed3294084b405d38ea5322924fc5fa934097a8c8d19e9",
+          "3fd372c79626d93ff99a15a0b46b198aac70b5e25f6277021be0391f367a2aa7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL-Le7g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS011F proposal adds protection settings for DIN-rail contactors.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:9a842e943e1ec6c0dbaaf81ca26ca88798539615bac155c8f6ae1cbeaec1e270"
+        ]
+      },
+      "changed": {
+        "text": "New commits queue writes in arrival order, track which device readings are current, and distinguish confirmed replies from fallback reports. The threshold controls switch to sliders that send a write when released.",
+        "evidenceIds": [
+          "b8ca358c3770a8212da78596e00c5db1d5a558ef9748e7cd967c3dc2a8d5df90",
+          "b91a6ab97615868fa5be5e891c15b7882926a04ba11997819e16fd336402dd8f",
+          "1d2de4299d7df225e924d3193374999b5e1ddcc02a2162b68d25880beacf70b6"
+        ]
+      },
+      "why": {
+        "text": "When a write outcome is uncertain, the revised code discards the assumption that the cached reading is current and avoids republishing stale state.",
+        "evidenceIds": [
+          "b8ca358c3770a8212da78596e00c5db1d5a558ef9748e7cd967c3dc2a8d5df90",
+          "ac25127328010e2840566dfa258b58cf921e824dbeb1aa145bd348b9a05e6238"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM772oLv"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBT proposal includes an editor for schedules stored on the valve.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM772oLv:481ff3d1f003c3b6adbdc95b014d762b8559c99eef6f4986eb962f79b31323da"
+        ]
+      },
+      "changed": {
+        "text": "The author agreed to require a successful fetch for the selected schedule group and day before Apply becomes available. They also plan to prioritize device-reported temporary mode changes over pending editor selections.",
+        "evidenceIds": [
+          "dd919910382b1582554f8967be247f19c9a82ceab4a5db3f296b1f260a3d7655"
+        ]
+      },
+      "why": {
+        "text": "The changes aim to prevent stale schedule writes and stale temporary-mode restoration. The author plans firmware checks and hardware validation.",
+        "evidenceIds": [
+          "dd919910382b1582554f8967be247f19c9a82ceab4a5db3f296b1f260a3d7655"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXnCTjQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS0042 proposal covers firmware that reports six endpoints on a two-button remote.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXnCTjQ:529faf76d0da98f52becf8965474ed8637bf9100ec6b615327ae1c52065eed01",
+          "c9ed60235980962d12021097fe51c877007f5fbf4c39445b7f86af1ea85cc1a7"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer reported importing the updated diagnostics into ZHA and confirmed that the proposed quirk matched and created both button event entities.",
+        "evidenceIds": [
+          "c9ed60235980962d12021097fe51c877007f5fbf4c39445b7f86af1ea85cc1a7"
+        ]
+      },
+      "why": {
+        "text": "That check covers quirk selection and entity creation for the six-endpoint signature. The reviewer says the existing four-endpoint signature still selects its own quirk.",
+        "evidenceIds": [
+          "c9ed60235980962d12021097fe51c877007f5fbf4c39445b7f86af1ea85cc1a7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABPh3-rg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft quirk builder adds a way to expose writable Zigbee string attributes as text entities.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABPh3-rg:999b5a2f9f9ef6260727cf4270ee531bb0fdee19adabedec10582410b7be51c0"
+        ]
+      },
+      "changed": {
+        "text": "The branch cleared a test-file merge conflict. The author reports that the full suite passed against the proposed ZHA text platform.",
+        "evidenceIds": [
+          "ed1f6afffb318fc824135f3c359067c66a9b8ad2d5baed9de0c7f071d1c1a25a",
+          "86e17761a51bcf9a89452b2cfeef81939557a65c67a639cf2d2f1afa5e182325"
+        ]
+      },
+      "why": {
+        "text": "The draft still depends on a ZHA release that includes the text platform. The author says released versions 2.5.0 and 2.5.2 lack it.",
+        "evidenceIds": [
+          "ed1f6afffb318fc824135f3c359067c66a9b8ad2d5baed9de0c7f071d1c1a25a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABRzXhHw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft quirk-builder change exposes rotary events for dials and knobs using the proposed ZHA rotary entity.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABRzXhHw:517774ef56eb19a94e1ef75f18988ae4fe87eb6bca2597a64ae36c19f7f24788"
+        ]
+      },
+      "changed": {
+        "text": "The author resolved a dependency lock conflict and reports a passing full suite with the branch’s ZHA override.",
+        "evidenceIds": [
+          "dd8a30e8e1cf3619657334c19913f4be02aef48b44b693ab85594433d6bd5c95",
+          "a31bb49754b0e0ea9d3b079fe1195cd4cc82da8c70b861726e97e2c76709f19b"
+        ]
+      },
+      "why": {
+        "text": "The draft still depends on the open ZHA rotary-entity pull request.",
+        "evidenceIds": [
+          "140f9dba12d1c9285cd28a9990f213d706205c712a4efe80fe08802927525481",
+          "dd8a30e8e1cf3619657334c19913f4be02aef48b44b693ab85594433d6bd5c95"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM8AAAABX7_evA:3e7ca33b4add872cc3bbcfba1dfe0eb75c7995b2f4b99d47f403e2b5eb26873a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABX7_evA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6018",
+      "text": "Use the manufacturer's battery levels for the Aqara smoke detector\n### Summary\n\nThe Aqara smoke detector (lumi.sensor_smoke.acn03, JY-GZ-01AQ / SD-S01E) runs on a CR17450 cell, which holds a fairly flat voltage for most of its life. The quirk mapped the reported battery voltage to a percentage in a straight line from 2475 mV (0%) to 3000 mV (100%), so ZHA still showed about 43% at 2.7 V, where the Aqara app shows low battery.\n\nThis PR replaces the straight line with the battery levels from the manufacturer's specification posted in zigpy/zha-device-handlers#6008. The commenter confirmed there that the table's voltages are the battery voltage the detector's MCU measures, which is the value the detector reports, so the levels apply to the reported value directly.\n\nRelated: zigpy/zha-device-handlers#6008\n\n### Changes\n\n- `XiaomiSmokePowerConfiguration` now derives `battery_percentage_remaining` from the reported voltage with these levels: 100% above 2.89 V, 75% above 2.82 V, 50% above 2.75 V, 25% above 2.68 V, and 10% at or below 2.68 V. The levels are in a module-level `battery_percentage()` helper in `zhaquirks/xiaomi/aqara/smoke.py`.\n- The battery voltage attribute is unchanged.\n- The table has no 0% level, so the percentage stays at 10% from 2.68 V down. The Aqara app's low-battery point (2.7 V) falls in the 25% level.\n\n| Reported voltage | Before | After |\n| --- | --- | --- |\n| 2.95 V | 90.5% | 100% |\n| 2.89 V | 79% | 75% |\n| 2.82 V | 65.5% | 50% |\n| 2.75 V | 52.5% | 25% |\n| 2.70 V | 43% | 25% |\n| 2.68 V | 39% | 10% |\n| 2.50 V | 5% | 10% |\n\n### Testing\n\n- New `test_aqara_s",
+      "at": "2026-12-18T05:34:25Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "963bcc2dc743e2a67f1ee554dc9ecab59e5c0f8ae514c342eb23d25a26472f24": {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7830349294",
+      "text": "Thanks for checking. To your questions:\n\n1. The voltages in the table are the battery voltage measured by the detector's MCU, and that measured value is what the detector reports (the mV value under tag 0x01 on 0xFCC0). The MCU measures the cell and reports the reading over UART. So the table applies directly to the reported value.\n2. The Aqara app shows low battery at 2.7 V.\n",
+      "at": "2026-12-18T04:38:11Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "911901d4563987e0a7e6df99ee18070144fa69c77520606a0f932e956a2343cb": {
+      "itemId": "PR_kwDOCWxUHM8AAAABX7_evA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6018",
+      "text": "Use the manufacturer's battery levels for the Aqara smoke detector",
+      "at": "2026-12-18T05:29:03Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "15b3e7b8f7d400c113b936a579e7845094b7bee7fe25548d8ff33b3351fa2f17": {
+      "itemId": "PR_kwDOCWxUHM8AAAABX7_evA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/8b49354bfd04713eca584e209c85d948e4c0bb27",
+      "text": "Use the manufacturer's battery levels for the Aqara smoke detector\n\nReplace the straight line over 2475-3000 mV with the battery levels from\nthe manufacturer's specification for lumi.sensor_smoke.acn03: 100 % above\n2.89 V, 75 % above 2.82 V, 50 % above 2.75 V, 25 % above 2.68 V and 10 %\nat or below, applied to the reported battery voltage.",
+      "at": "2026-12-18T05:24:45Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "dab309613a18d844e0b38104638033bc63ed638f308278e49702529cebc9f2b0": {
+      "itemId": "I_kwDOCWxUHM8AAAABouGMQg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "text": "ce reports a low-battery state itself over Zigbee (for example a field in the Lumi status report, the Battery bit of the IAS Zone status, or `battery_alarm_state` on Power Configuration). If it does, please say where (attribute or report field), how it is encoded, and whether it has to be enabled first; ZHA could then expose it directly as a battery-low entity, which would be more reliable than any curve.\n\nData posted so far: a [comment](https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7794312703) gave a battery level table from the commenter's sensitivity level specification for a GB-standard smoke alarm (100% above 2.89 V, 75% above 2.82 V, 50% above 2.75 V, 25% above 2.68 V, 10% at or below 2.68 V) and a [CR17450 cell datasheet](https://github.com/user-attachments/files/36478267/Huiderui.CR17450.Datasheet_EN.pdf) with discharge curves. The same commenter then [answered](https://github.com/zigpy/zha-device-handlers/issues/6008#issuecomment-7830349294) question 2: the table's voltages are the battery voltage the detector's MCU measures, which is the value it reports (the mV value under tag 0x01 on 0xFCC0), so the table applies directly to the reported value; and for question 1, the Aqara app shows low battery at 2.7 V. Still open: at which level the detector starts its own low-battery warning (question 1), and whether the detector reports a low-battery state over Zigbee (question 3).\n\n### Proposed fix\n\nOnce the data is available:\n\n- Add a \"Battery low\" binary sensor (device class `battery`) that matches the Aqara app's low-battery state: from the devic",
+      "at": "2026-12-18T05:29:29Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM8AAAABoER-VQ:0a31f63f94944cfa11f073bf1262fdfa111fb4c74e369ed67f508eb5b4d0f85d": {
+      "itemId": "I_kwDOCWxUHM8AAAABoER-VQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
+      "text": "change_entity_metadata(new_entity_category=EntityType.STANDARD) sets an invalid entity category and the entity is not added\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA v2 quirk can change the category of a default entity with `change_entity_metadata(new_entity_category=...)`, which takes a ZHA `EntityType` (`CONFIG`, `DIAGNOSTIC` or `STANDARD`). `QuirkV2Device._apply_entity_metadata_changes` stores that value as the entity's category unchanged ([zhaquirks/builder/device.py](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/builder/device.py#L232-L233)). `CONFIG` and `DIAGNOSTIC` happen to work, because their string values match the entity categories. `EntityType.STANDARD`, the one way to turn a config or diagnostic entity into a standard one, becomes the category `standard`, which does not exist.\n\nHome Assistant converts the category with `EntityCategory(meta.entity_category)` ([homeassistant/components/zha/entity.py](https://github.com/home-assistant/core/blob/90965000d71f655ebe5c3338da39760627fd3aac/homeassistant/components/zha/entity.py#L74-L75)), which raises `ValueError` for `standard`. The ZHA integration catches the error per entity and logs `Error while adding entity from entity data` ([homeassistant/components/zha/helpers.py](https://github.com/home-assistant/core/blob/90965000d71f655ebe5c3338da39760627fd3aac/homeassistant/components/zha/helpers.py#L1764-L1777)), so the entity the quirk meant to promote is missing in Home Assistant. Inside ZHA the entity also still counts as categorized, for example where ",
+      "at": "2026-12-18T04:40:43Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "ad4e256af5f460b66ddf2c2f43114e512aa821715bb7124c5ee3ae1ef5051321": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWiZi9A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
+      "text": "\"merged\"",
+      "at": "2026-12-18T04:40:44Z",
+      "kind": "merged",
+      "excerpted": false
+    },
+    "4a312578fafe35ba40194e895dae0c4df7753ec7d37596a44214a8b61d10285a": {
+      "itemId": "I_kwDOCWxUHM8AAAABoER-VQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
+      "text": "\"closed\"",
+      "at": "2026-12-18T04:40:43Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABWiZi9A:af6ae9554302f2da6963e1624f838eec88b73ed9c0d0dfd437759bf7436af252": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWiZi9A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
+      "text": "Map a changed entity type to the entity category\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`change_entity_metadata(new_entity_category=...)` takes a ZHA `EntityType`, and `QuirkV2Device._apply_entity_metadata_changes` stored it as the entity's category unchanged. `EntityType.STANDARD` then became the category `standard`, which Home Assistant's `EntityCategory` rejects, so the entity was not added. This maps the entity type to the category the way ZHA's entity base does: a standard entity has no category.\n\n### Changes\n\n- `zhaquirks/builder/device.py`: map `EntityType.CONFIG` / `DIAGNOSTIC` / `STANDARD` to `EntityCategory.CONFIG` / `EntityCategory.DIAGNOSTIC` / no category when a metadata change sets the entity category. Quirks passing `EntityType.CONFIG` keep the same category value. A value that is none of the three is stored as before.\n- `tests/test_quirks_v2_metadata.py`: a test applying each entity type to an entity and checking the resulting category.\n\n### Testing\n\n- The new test fails at 0365b800f36201230e610abf53bb5c6340f48d26 (`STANDARD` leaves the category `standard`, `CONFIG` and `DIAGNOSTIC` leave an `EntityType` instead of an `EntityCategory`) and passes with the fix.\n- Full test suite: 5447 passed, 2 xfailed. pre-commit (codespell, ruff, ruff format, mypy) passes on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6000\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-18T04:40:44Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "item:PR_kwDOBLhC9c8AAAABXZuN5w:91cf13d004334e3705aa2eab51173248ee75e02ca131a88a9a0e5f9d869df820": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "text": "Fix CLI commands crashing on Python 3.14\n### Summary\n\nFixes zigpy/bellows#795.\n\nOn Python 3.14, `asyncio.get_event_loop()` raises `RuntimeError: There is no current event loop` when no loop is set instead of creating one, so every `bellows` CLI command that started its loop that way crashed before opening the port. Library use (ZHA) isn't affected: these calls are only in the CLI entry points.\n\n### Changes\n\n- `bellows/cli/util.py`: the `background()` and `app()` wrappers run their coroutine with `asyncio.run()`. This covers `config`, `info`, `bootloader`, `join`, `leave`, the `form` / `permit` / `zdo` / `zcl` commands and the rest of the commands built on them. `setup_application()`, which `app()` uses, shuts the application down again when loading the database or starting the radio fails: `ControllerApplication.new()` leaves the database open then, so `permit`, `zdo`, `zcl` and the other `app()` commands printed the error for a missing or busy port and then hung. `setup()`, which `config`, `info`, `bootloader`, `join`, `leave`, `tone` and `stream` use, disconnects again when Ctrl-C interrupts the radio reset: `ControllerApplication.connect()` disconnects when it fails, but not when it is cancelled, so these commands didn't exit after Ctrl-C there.\n- `bellows/cli/application.py` (`devices`): loads the device database in one coroutine run with `asyncio.run()` and shuts the application down afterwards, so the database thread exits and the command doesn't hang once the loop is closed. The database is loaded inside that shutdown scope (the application is built first, then loade",
+      "at": "2026-12-18T06:40:52Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b58f74ffc97fc61683e973e492b25db487be0aac60dcd69c9ac33201811518da": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796#issuecomment-7831634578",
+      "text": "Pushed fixes for the four points in the Copilot review: 29b799bb4e39829954cc8d2703b0bdfa98a070cd and a4eb10507c8c6c2f455896a26441244106ba5bb2. All four held. Each left a non-daemon worker thread running, serial or SQLite, so the process couldn't exit.\n\n- `tone` / `stream`: each cleanup step now runs even when an earlier one fails, so a timed-out `mfglibStopTone()` / `mfglibStopStream()` or a failing `mfglibEnd()` no longer skips `disconnect()`.\n- `config`: disconnects on every path. Reading one value returned without disconnecting, and so did rejecting an invalid argument after connecting.\n- `devices`: the application is built first and the database is loaded inside the shutdown scope, so a database that fails to load is closed again. `ControllerApplication.new()` leaves it open in that case.\n- The same gap was in `util.setup_application()`, which every `util.app()` command uses (`permit`, `zdo`, `zcl`, …). There `new()` also leaves the database open when starting the radio fails, so a missing or busy port printed the error and then hung. It now shuts the application down when either step fails.\n\nNew tests cover each of these paths. All of them fail without the change, except the `config` cases for `--all` and a write, which already disconnected. I updated the PR description to match: the `util.py`, `devices`, `tone` / `stream` and `config` items, and Testing.\n\nThese are still open and outside this fix, the same on `dev` with every Python version:\n\n- `info`, `join`, `leave` and `bootloader` skip `disconnect()` when they fail partway (for example when `network_init()` raises",
+      "at": "2026-12-18T05:49:24Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "c7bfcad9a5b3c889e14765568c70dbf58f6ea310788596d8899475027182e322": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796#issuecomment-7832331419",
+      "text": "Pushed f6601bd4f7d00f1c64d9b5822b49ba2c1925e8f9 for the latest Copilot review. Ctrl-C during the radio reset now exits `config`, `info`, `bootloader`, `join`, `leave`, `tone` and `stream`: `util.setup()` disconnects when the connect is cancelled, as `setup_application()` already does for the `util.app()` commands. That hang predates this PR, and `dev` with Python 3.11 has it too.\n\nThe other three points hold but stay open, each answered on its thread:\n\n- Ctrl-C while the port is still opening, before `bellows.uart.connect()` returns: `uart.connect()` and `ControllerApplication.connect()` would have to clean up on cancellation. That changes library code ZHA uses too, so it's a separate PR; a maintainer's call.\n- Ctrl-C while zigpy initialises the database tables: zigpy's to fix, the `PersistingListener.new()` follow-up from my earlier comment.\n- The thread-leak tests can hang a plain local `pytest` run if they catch a regression. CI's xdist run ends a stuck worker after 10 seconds.\n\nI updated the PR description to match: the `util.py` item in Changes, and the exit-path tests and by-hand checks in Testing.\n\n<details><summary>Verified (4 checks)</summary>\n\n- Full suite: 835 passed on Python 3.14 and 3.11, serially and with `-n 4`.\n- The new test (Ctrl-C during the reset of `config`, `tone` and `info`) fails without the change.\n- With a socket that accepts but never answers, Ctrl-C three seconds into `config 5` or `tone` hung at a4eb10507c8c6c2f455896a26441244106ba5bb2 and on `dev` with Python 3.11. It exits now, and so does `info`.\n- pre-commit passes on the changed files.\n\n</",
+      "at": "2026-12-18T06:27:57Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "bcfb166a878e8c2d2036a6f47bb08172abbe9e57cfb3f3111c2b5d4579c317ae": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/commit/a4eb10507c8c6c2f455896a26441244106ba5bb2",
+      "text": "Shut the application down when a CLI command's startup fails\n\n`ControllerApplication.new()` leaves the database open when loading it or\nstarting the radio fails (zigpy's `startup()` shuts down with `db=False`), so\nevery command built on `util.app()` (`permit`, `zdo`, `zcl`, ...) printed the\nerror and then hung on a missing or busy port. `setup_application()` now does\nwhat `new()` does and shuts the application down when either step fails.\n\nThe `devices` test now makes loading fail by patching `PersistingListener.load`\ninstead of writing a row into zigpy's current table layout.",
+      "at": "2026-12-18T05:35:51Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "451af38eb2350da3de38dd27ca08323cf3b5632a93296d07af881321fefee10e": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/commit/f6601bd4f7d00f1c64d9b5822b49ba2c1925e8f9",
+      "text": "Disconnect when Ctrl-C interrupts a CLI command's radio reset\n\n`ControllerApplication.connect()` disconnects again when it fails, but not\nwhen it is cancelled. Under `asyncio.run()`, Ctrl-C during the radio reset\ncancels it, so `config`, `info`, `tone`, `stream` and the other commands\nbuilt on `util.setup()` left the serial worker thread running, and the\nprocess didn't exit. `util.setup()` now disconnects in that case, as\n`setup_application()` already shuts down for the `util.app()` commands.",
+      "at": "2026-12-18T06:15:10Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "26f22dfd7b9f7f12aa5ed3294084b405d38ea5322924fc5fa934097a8c8d19e9": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796#discussion_r4973737361",
+      "text": "This holds, but only for the window before `bellows.uart.connect()` returns, and closing it needs a library change. Ctrl-C after that is covered: during the radio reset `setup_application()` shuts the application down (`permit` exits after Ctrl-C there), and `util.setup()` now disconnects too (f6601bd4f7d00f1c64d9b5822b49ba2c1925e8f9). While the port is still opening, the connection hasn't been handed back yet, and `uart.connect()` stops its worker thread only on `Exception`, so a cancellation there leaves the thread running. That reaches ZHA as well when a connect is cancelled. The fix is to clean up on `BaseException` in `uart.connect()` and `ControllerApplication.connect()`, but that is library code this PR doesn't otherwise touch, so I'm leaving it for a separate PR. Whether it should go in here instead is a maintainer's call.\n",
+      "at": "2026-12-18T06:27:39Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "3fd372c79626d93ff99a15a0b46b198aac70b5e25f6277021be0391f367a2aa7": {
+      "itemId": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "url": "https://github.com/zigpy/bellows/pull/796#discussion_r4973737844",
+      "text": "This holds, and the fix belongs in zigpy. In zigpy 2.5.2, `PersistingListener.new()` closes the connection again only when initialising the tables raises an `Exception`, and `_load_db()` stores the listener only after `new()` returns. After a cancellation there, `app.shutdown()` has nothing to close, in `setup_application()` and in `devices` alike, and the CLI can't reach that connection either. It's the zigpy follow-up named in the earlier comment: `ControllerApplication.new()` and `PersistingListener.new()` should close the database themselves when loading or startup fails or is interrupted. Leaving this thread open for it.\n",
+      "at": "2026-12-18T06:27:43Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABL-Le7g:9a842e943e1ec6c0dbaaf81ca26ca88798539615bac155c8f6ae1cbeaec1e270": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
+      "at": "2026-12-18T03:47:35Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b8ca358c3770a8212da78596e00c5db1d5a558ef9748e7cd967c3dc2a8d5df90": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/75acdf742a7095e2ded6712e32ed5fb311664cc1",
+      "text": "Refactor VerifiedCommandClusterMixin around _Mirror and per-record freshness\n\nRewrite VerifiedCommandClusterMixin with a clean Codec / _Mirror / Exchange / Writes layering:\n- Track device observations and per-record freshness in _Mirror, making it the single cache writer and eliminating mutable pending-report / suppression / handoff state.\n- Handle TSN-matched command replies directly in _exchange() with an optional REQUIRE_TSN_REPLY mode.\n- Run writes strictly FIFO under one lock, revoking freshness on indeterminate write failures and restoring freshness on confirmed no-ops.\n- Update and expand tests to 30 tests (100% statement / 99% branch coverage).",
+      "at": "2026-12-18T01:19:50Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "b91a6ab97615868fa5be5e891c15b7882926a04ba11997819e16fd336402dd8f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/6f6666f746c0bd9741552026cefbfda66d8038b9",
+      "text": "Use slider mode for TS011F threshold number entities\n\nSwitch threshold number entities from mode='box' to mode='slider' so dragging emits a single write on release instead of firing repeated incremental writes from browser number-spinner arrows.",
+      "at": "2026-12-18T01:30:47Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "1d2de4299d7df225e924d3193374999b5e1ddcc02a2162b68d25880beacf70b6": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/2a481617897dd893b4e08ab87b33d1d7caec52bd",
+      "text": "Distinguish confirmed replies from fallback reports and fail fast on rejections",
+      "at": "2026-12-18T03:40:52Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ac25127328010e2840566dfa258b58cf921e824dbeb1aa145bd348b9a05e6238": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/e8949e9a6475e812d62e9ab18dc704f367514998",
+      "text": "Avoid republishing stale state after undetermined write failures",
+      "at": "2026-12-18T03:41:34Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM772oLv:481ff3d1f003c3b6adbdc95b014d762b8559c99eef6f4986eb962f79b31323da": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "text": "Add quirk for SONOFF TRV-ZBT\n## Proposed change\r\n\r\nAdds a quirk for the SONOFF TRV-ZBT thermostatic radiator valve.\r\n\r\nThe quirk replaces the standard Basic, Thermostat, and SONOFF private `0xFC11`\r\nclusters and exposes thermostat controls, device configuration, diagnostics,\r\ntemporary mode, weekly schedule, Bluetooth pairing, and motor calibration.\r\n\r\n## Additional information\r\n\r\nNo breaking changes and no dependent PRs.\r\n\r\n## Device diagnostics\r\n[zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF TRV-ZBT-35dbdd55e1706bfd8e75407990309c84 (5).json](https://github.com/user-attachments/files/30811849/zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF.TRV-ZBT-35dbdd55e1706bfd8e75407990309c84.5.json)\r\n\r\nValidated with a physical SONOFF TRV-ZBT using Home Assistant Core 2026.8.0,\r\nZHA 2.1.0, and zha-quirks 2.2.0.\r\n\r\nThe device reports `quirk_applied: true` with\r\n`quirk_class: trv_zbt:(SONOFF / TRV-ZBT)`.\r\n\r\nVerified thermostat control, target temperature, system mode, child lock,\r\nopen-window settings, temperature sensor selection, valve settings, temporary\r\nmode, weekly schedule read/write, and motor calibration.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-18T02:02:39Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "dd919910382b1582554f8967be247f19c9a82ceab4a5db3f296b1f260a3d7655": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7827568444",
+      "text": "Hi @3jam3 and @ColinRobbins,\r\n\r\nThank you both for the detailed review, suggested patch, regression tests, and real-world testing. I really appreciate your contributions.\r\n\r\nI agree with the proposed improvements and will address the following in the next revision:\r\n- Schedule editor: Require a successful manual fetch for the selected group and day before allowing Apply, with appropriate state invalidation and response validation.\r\n- Temporary mode: Fix stale state restoration and ensure genuine device-side changes take precedence over pending editor selections.\r\n- State synchronization: Correct temperature calibration synchronization, uninitialized values, and editor defaults.\r\n- Error handling: Improve write failure handling and make duration validation consistent.\r\n- Initialization: Investigate the reported startup delays and move non-essential refresh operations out of the initialization path where appropriate.\r\n- Compatibility: Resolve the duplicate command registration and reconcile the existing TRV-ZBT support introduced by #5472.\r\n I will also verify the firmware behavior regarding empty schedule groups, temporary mode reporting, valve opening (0x6040), and external temperature sensor selection after battery replacement.\r\n\r\nThe supplied patch is very helpful. I will review and incorporate the applicable fixes, along with additional regression tests and hardware validation.\r\n\r\nThanks again for helping improve the reliability of this quirk!\r\n\r\nJust a quick note: I'm the original PR author (@QuAnnan2019). I've switched from my personal account to this new one.",
+      "at": "2026-12-18T02:02:39Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXnCTjQ:529faf76d0da98f52becf8965474ed8637bf9100ec6b615327ae1c52065eed01": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016",
+      "text": "Add _TZ3000_tzvbimpq TS0042 remote variant\n\r\n## Proposed change\r\n\r\nAdds support for the Tuya TS0042 two-button battery wireless switch (`_TZ3000_tzvbimpq`) by adding `TuyaSmartRemote0042TOPlusB` to `tuya/ts0042.py`:   \r\n* Manufacturer: _TZ3000_tzvbimpq\r\n* Model: TS0042\r\n* Product listing: https://www.aliexpress.us/item/3256804061735817.html  \r\n\r\n\r\n## Additional information\r\n\r\n* Raw discovery advertises 6  endpoints (`1` through `6`, profile `0x0104`), while the active quirk maps endpoints `1` and `2` with outgoing `TS004X_cluster` (`0x0006`) clusters alongside basic (`0x0000`), power (`0x0001`), tuya_manufacturer_specific_57344 (`0xe000`), time (`0x000a`), and ota (`0x0019`).\r\n* Exposes 2 button event entities (Button 1 and Button 2, each supporting single_press, double_press, and long_press)\r\n\r\n\r\n## Device diagnostics\r\n<details>  \r\n<summary>TS0041 _TZ3000_tzvbimpq diagnostics</summary>\r\n\r\n```json\r\n{\r\n    \"version\": 3,\r\n    \"ieee\": \"**REDACTED**\",\r\n    \"nwk\": \"0x37B0\",\r\n    \"manufacturer\": \"_TZ3000_tzvbimpq\",\r\n    \"model\": \"TS0042\",\r\n    \"friendly_manufacturer\": \"_TZ3000_tzvbimpq\",\r\n    \"friendly_model\": \"TS0042\",\r\n    \"name\": \"_TZ3000_tzvbimpq TS0042\",\r\n    \"quirk_applied\": true,\r\n    \"quirk_class\": \"TuyaSmartRemote0042TOPlusB:TuyaSmartRemote0042TOPlusB\",\r\n    \"exposes_features\": [],\r\n    \"manufacturer_code\": 4417,\r\n    \"power_source\": \"Battery or Unknown\",\r\n    \"lqi\": 131,\r\n    \"rssi\": null,\r\n    \"last_seen\": \"2026-12-17T03:42:17.264266+00:00\",\r\n    \"available\": true,\r\n    \"device_type\": \"EndDevice\",\r\n    \"active_coordinator\": false,\r\n    \"node_descriptor\": {\r\n      \"logi",
+      "at": "2026-12-18T06:06:35Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c9ed60235980962d12021097fe51c877007f5fbf4c39445b7f86af1ea85cc1a7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXnCTjQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016#pullrequestreview-6405431720",
+      "text": "Looks good to merge. The updated diagnostics are from the `_TZ3000_tzvbimpq` TS0042 and show the six endpoints this class matches, and ZHA picks the new class for them with both button entities.\n\n### Optional\n\n- One docstring nit inline.\n- The title could read like a changelog line, for example \"Add _TZ3000_tzvbimpq TS0042 remote variant\", as zigpy/zha-device-handlers#5394 did for the TS0041.\n\n<details><summary>Verified (7 checks)</summary>\n\n- The `original_signature` in the new diagnostics has endpoint 1 with input clusters `0x0000`, `0x0001`, `0x0006`, `0xe000` and output clusters `0x000a`, `0x0019`, and endpoints 2 to 6 with input clusters `0x0001`, `0x0006`: exactly the signature of `TuyaSmartRemote0042TOPlusB`.\n- Imported the diagnostics into a ZHA checkout of current `dev` with this branch installed: the device resolves to `zhaquirks.tuya.ts0042:TuyaSmartRemote0042TOPlusB`, keeps endpoints 1 and 2 with `TuyaSmartRemoteOnOffCluster` on their OnOff output cluster, and gets the \"Button 1\" and \"Button 2\" event entities (`single_press`, `multi_press`, `long_press_end`) plus the battery and firmware entities.\n- The new class is `TuyaSmartRemote0042TOPlusA` with endpoints 5 and 6 added to the signature: same replacement, triggers and button event entities. It follows `TuyaSmartRemote0041TOPlusB` from zigpy/zha-device-handlers#5394, the six-endpoint TS0041 firmware. Like the other TS0042 classes it matches on the model and the endpoints, so it covers any TS0042 reporting these six endpoints; the four-endpoint signature still goes to `TuyaSmartRemote0042TOPlusA`.\n- The `tests/",
+      "at": "2026-12-18T05:55:34Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABPh3-rg:999b5a2f9f9ef6260727cf4270ee531bb0fdee19adabedec10582410b7be51c0": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPh3-rg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5724",
+      "text": "Add text entities for string attributes to quirks v2\n### Summary\n\nAdds a `.text()` builder method, so a quirk can expose a writable string attribute as a Home Assistant `text` entity instead of users writing it with `zha.set_zigbee_cluster_attribute`. Tracked in zigpy/backlog#85; this covers ZCL attributes only.\n\nThis needs the zha text platform from zigpy/zha#1023. Until a zha release has it, `zhaquirks.builder` can't be imported against the zha versions this repo allows, so CI fails and this stays a draft. HA Core needs the matching ZHA `text` platform too: [TheJulianJES/core `zigpy-bot/zha-text-platform`](https://github.com/home-assistant/core/compare/dev...TheJulianJES:core:zigpy-bot/zha-text-platform) (no PR yet).\n\n### Changes\n\n- `TextMetadata` (length limits, `pattern`, `mode`) and `QuirkBuilder.text(...)`, mapped to zha's `TextConfigurationEntity` in `QUIRKS_ENTITY_META_TO_ENTITY_CLASS`, with its options passed in `_platform_kwargs`.\n- `.text()` takes `child_device_id` like the other entity methods, to place the entity on a child device (zigpy/zha-device-handlers#5456).\n- `TextMode` is exported from `zhaquirks.builder`. `mode` takes a `TextMode` or its string value. The options are checked when the quirk is defined: `mode` must be a `TextMode` value, `pattern` must compile, and the length limits must be ints (`max_length` 1 to 255, `min_length` 0 to `max_length`).\n- Attributes typed as raw bytes (`t.LVBytes`) work as well; zha decodes and encodes them as UTF-8 (tested in the zha PR).\n- `.text()` is documented in `.github/copilot-instructions.md`, with notes that `pat",
+      "at": "2026-12-18T04:59:42Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "ed1f6afffb318fc824135f3c359067c66a9b8ad2d5baed9de0c7f071d1c1a25a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPh3-rg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5724#issuecomment-7830751166",
+      "text": "Merged current dev (up to b202352d) into the branch in d662c2da to clear the merge conflict. The only conflict was the import block of `tests/test_quirks_v2_metadata.py`, where this branch and zigpy/zha-device-handlers#6001 each added imports; both are kept.\n\nAgainst the head of zigpy/zha#1023, the full suite passes on the merged tree (5460 passed, 2 xfailed), and pre-commit is clean on the resolved file. CI tests stay red until a zha release has the text platform: dev now requires the released zha 2.5.0, and neither 2.5.0 nor 2.5.2 has it.\n\nStill open before merging: raise the minimum zha version to the release with the text platform once zigpy/zha#1023 lands. That PR doesn't include the 2.5.0 release commits yet.\n\nI updated the PR description to match: Testing (dev's zha pin, test count) and Open items (the `[tool.uv]` override that dev no longer has).\n",
+      "at": "2026-12-18T04:59:42Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "86e17761a51bcf9a89452b2cfeef81939557a65c67a639cf2d2f1afa5e182325": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPh3-rg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/d662c2daf8d26db95e277e7b2bebc33a50e37f03",
+      "text": "Merge dev into zigpy-bot/quirks-text-entities\n\nBrings in dev up to b202352d (27 commits since the last merge).\n\nConflicts:\n- tests/test_quirks_v2_metadata.py: import block. This branch imports\n  TextMode and _generic_kwargs, dev added QuirkV2Device for the entity\n  category test of zigpy/zha-device-handlers#6001. Kept all three.",
+      "at": "2026-12-18T04:58:26Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABRzXhHw:517774ef56eb19a94e1ef75f18988ae4fe87eb6bca2597a64ae36c19f7f24788": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRzXhHw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5827",
+      "text": "Add rotary event entities to the quirk builder\n> [!NOTE]\n> Builds on zigpy/zha#1091 (rotary event entity in ZHA), which isn't merged yet: until it is, `pyproject.toml` builds zha from that PR's head commit. After it merges, the override moves to the zha dev commit.\n\n### Summary\n\nThis adds rotary event entities to the quirk builder and to v1 quirks, next to the button event entities from zigpy/zha-device-handlers#5480 and zigpy/zha-device-handlers#5485. A quirk can then give a dial, knob, ring or scroll wheel a standard rotary event entity (`rotation`, `rotation_start`, `rotation_end`, with `direction`, `steps`, `degrees` and `pressed` as event data), using the vocabulary proposed in zigpy/backlog#84 that zigpy/zha#1091 implements. No quirk uses it yet; the device mappings follow in separate PRs.\n\n### Changes\n\n`zhaquirks/builder/metadata.py`:\n- `RotaryEvent`: one rotary event type of an entity, from a device automation trigger the quirk defines or from `zha_event` data, like `ButtonEvent`. It has a constant `direction`, constant `event_attributes`, and `event_attributes_from_data` read from the `zha_event` by a path of keys and indexes. Its rules (direction required for `rotation` and `rotation_start`, amounts only on `rotation`, valid paths, no event data set twice) are checked by building the ZHA `ZhaEventRotaryMatch` when the quirk is defined, so they can't drift from ZHA's. On top of that, a path has to start at a `zha_event` key, as event data keys do, and a path without an order (a set) is rejected. Integration-specific event types are allowed next to the standard ones",
+      "at": "2026-12-18T05:39:37Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "dd8a30e8e1cf3619657334c19913f4be02aef48b44b693ab85594433d6bd5c95": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRzXhHw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5827#issuecomment-7831429502",
+      "text": "Merged dev into this branch (928971f1239b0fc28c309c4af9d767c1832b0767) to resolve the conflict in `uv.lock`.\n\n- `uv.lock`: dev refreshed the lock (zigpy/zha-device-handlers#6017) and moved zha to the 2.5.2 release, while this branch overrides zha to the zigpy/zha#1091 head, which is still open at 6d986807dd49c8d7996bd460743d0d7e913b3dec. I took dev's lock and re-ran `uv lock` on the merged tree: it is now dev's lock except for zha (that commit), zigpy 2.5.0 and zigpy-znp 1.1.1, which that zha commit pins.\n- No other file conflicted; the dev commits merged in are zigpy/zha-device-handlers#5881, zigpy/zha-device-handlers#5883, zigpy/zha-device-handlers#5654, zigpy/zha-device-handlers#5937, zigpy/zha-device-handlers#6001 and zigpy/zha-device-handlers#6017.\n\nFull suite on the merged tree: 5498 passed, 2 xfailed; pre-commit passes. I updated the PR description to match (the zha 2.5.2 and zigpy pin note under Changes, and the test count).\n",
+      "at": "2026-12-18T05:37:27Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "a31bb49754b0e0ea9d3b079fe1195cd4cc82da8c70b861726e97e2c76709f19b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRzXhHw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/928971f1239b0fc28c309c4af9d767c1832b0767",
+      "text": "Merge dev into zigpy-bot/builder-rotary-events\n\nConflicted file:\n- uv.lock: dev refreshed the lock (zigpy/zha-device-handlers#6017) and\n  moved zha to the 2.5.2 release, while this branch overrides zha to the\n  head of zigpy/zha#1091 (still open). Resolved by taking dev's lock and\n  re-running `uv lock` on the merged tree: the result is dev's lock except\n  for zha (git 6d986807), zigpy 2.5.0 and zigpy-znp 1.1.1, which the\n  zigpy/zha#1091 head pins.",
+      "at": "2026-12-18T05:36:26Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "140f9dba12d1c9285cd28a9990f213d706205c712a4efe80fe08802927525481": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRzXhHw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5827",
+      "text": "> [!NOTE]\n> Builds on zigpy/zha#1091 (rotary event entity in ZHA), which isn't merged yet: until it is, `pyproject.toml` builds zha from that PR's head commit. After it merges, the override moves to the zha dev commit.\n\n### Summary\n\nThis adds rotary event entities to the quirk builder and to v1 quirks, next to the button event entities from zigpy/zha-device-handlers#5480 and zigpy/zha-device-handlers#5485. A quirk can then give a dial, knob, ring or scroll wheel a standard rotary event entity (`rotation`, `rotation_start`, `rotation_end`, with `direction`, `steps`, `degrees` and `pressed` as event data), using the vocabulary proposed in zigpy/backlog#84 that zigpy/zha#1091 implements. No quirk uses it yet; the device mappings follow in separate PRs.\n\n### Changes\n\n`zhaquirks/builder/metadata.py`:\n- `RotaryEvent`: one rotary event type of an entity, from a device automation trigger the quirk defines or from `zha_event` data, like `ButtonEvent`. It has a constant `direction`, constant `event_attributes`, and `event_attributes_from_data` read from the `zha_event` by a path of keys and indexes. Its rules (direction required for `rotation` and `rotation_start`, amounts only on `rotation`, valid paths, no event data set twice) are checked by building the ZHA `ZhaEventRotaryMatch` when the quirk is defined, so they can't drift from ZHA's. On top of that, a path has to start at a `zha_event` key, as event data keys do, and a path without an order (a set) is rejected. Integration-specific event types are allowed next to the standard ones, as in ZHA, except the button event types: a d",
+      "at": "2026-12-18T05:39:37Z",
+      "kind": "body_changed",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM8AAAABX7_evA": {
+      "id": "PR_kwDOCWxUHM8AAAABX7_evA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6018,
+      "type": "pr",
+      "title": "Use the manufacturer's battery levels for the Aqara smoke detector",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6018",
+      "status": "open",
+      "createdAt": "2026-12-18T05:29:03Z",
+      "updatedAt": "2026-12-18T05:34:25Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6008",
+        "https://github.com/zigpy/zha-device-handlers/issues/5213",
+        "https://github.com/zigpy/zha-device-handlers/issues/5228"
+      ],
+      "head": "d873e1d4fcb11aeb259e71263822c19d9a1da547",
+      "draft": true
+    },
+    "I_kwDOCWxUHM8AAAABouGMQg": {
+      "id": "I_kwDOCWxUHM8AAAABouGMQg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6008,
+      "type": "issue",
+      "title": "Aqara smoke detector battery percentage doesn't fit the CR17450 discharge curve",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6008",
+      "status": "open",
+      "createdAt": "2026-12-15T13:30:30Z",
+      "updatedAt": "2026-12-18T05:29:29Z",
+      "labels": [
+        "Aqara",
+        "bot: confirmed bug",
+        "bot: needs maintainer"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/27374",
+        "https://github.com/zigpy/zha-device-handlers/issues/6008",
+        "https://github.com/zigpy/zha-device-handlers/issues/4423",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9523",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/34045",
+        "https://github.com/zigpy/zha-device-handlers/issues/5203",
+        "https://github.com/zigpy/zha-device-handlers/issues/5213",
+        "https://github.com/zigpy/zha-device-handlers/issues/5228"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABWiZi9A": {
+      "id": "PR_kwDOCWxUHM8AAAABWiZi9A",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6001,
+      "type": "pr",
+      "title": "Map a changed entity type to the entity category",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6001",
+      "status": "merged",
+      "createdAt": "2026-12-13T17:13:29Z",
+      "updatedAt": "2026-12-18T04:40:44Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6000"
+      ],
+      "head": "0d30a2d4dcbfa4aa8bcbd5a8042dab7b15f3e3db",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABoER-VQ": {
+      "id": "I_kwDOCWxUHM8AAAABoER-VQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6000,
+      "type": "issue",
+      "title": "change_entity_metadata(new_entity_category=EntityType.STANDARD) sets an invalid entity category and the entity is not added",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6000",
+      "status": "closed",
+      "createdAt": "2026-12-13T17:13:18Z",
+      "updatedAt": "2026-12-18T04:40:43Z",
+      "labels": [
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/483",
+        "https://github.com/zigpy/zha-device-handlers/issues/6001"
+      ]
+    },
+    "PR_kwDOBLhC9c8AAAABXZuN5w": {
+      "id": "PR_kwDOBLhC9c8AAAABXZuN5w",
+      "repo": "zigpy/bellows",
+      "number": 796,
+      "type": "pr",
+      "title": "Fix CLI commands crashing on Python 3.14",
+      "url": "https://github.com/zigpy/bellows/pull/796",
+      "status": "open",
+      "createdAt": "2026-12-16T12:58:41Z",
+      "updatedAt": "2026-12-18T06:40:52Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/bellows/issues/795"
+      ],
+      "head": "f6601bd4f7d00f1c64d9b5822b49ba2c1925e8f9",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABL-Le7g": {
+      "id": "PR_kwDOCWxUHM8AAAABL-Le7g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5645,
+      "type": "pr",
+      "title": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
+      "status": "open",
+      "createdAt": "2026-10-31T14:20:58Z",
+      "updatedAt": "2026-12-18T03:47:35Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "davidswelt",
+      "bot": false,
+      "links": [],
+      "head": "dc0b95025363612344014f10a5ccd784e9f637e9",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM772oLv": {
+      "id": "PR_kwDOCWxUHM772oLv",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5234,
+      "type": "pr",
+      "title": "Add quirk for SONOFF TRV-ZBT",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "status": "open",
+      "createdAt": "2026-08-07T03:26:04Z",
+      "updatedAt": "2026-12-18T02:02:39Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXnCTjQ": {
+      "id": "PR_kwDOCWxUHM8AAAABXnCTjQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6016,
+      "type": "pr",
+      "title": "Add _TZ3000_tzvbimpq TS0042 remote variant",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6016",
+      "status": "open",
+      "createdAt": "2026-12-17T03:56:16Z",
+      "updatedAt": "2026-12-18T06:06:35Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: new variant",
+        "bot: ready",
+        "enhancement"
+      ],
+      "author": "edoapra",
+      "bot": false,
+      "links": [],
+      "head": "0aaa712b49d14be4c59c6e7a4f362f4feb6a6c7d",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABPh3-rg": {
+      "id": "PR_kwDOCWxUHM8AAAABPh3-rg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5724,
+      "type": "pr",
+      "title": "Add text entities for string attributes to quirks v2",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5724",
+      "status": "open",
+      "createdAt": "2026-11-16T12:37:40Z",
+      "updatedAt": "2026-12-18T04:59:42Z",
+      "labels": [
+        "bot-watch: fix",
+        "new feature"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/backlog/issues/85",
+        "https://github.com/zigpy/zha/issues/1023",
+        "https://github.com/zigpy/zha-device-handlers/issues/5456",
+        "https://github.com/zigpy/zha-device-handlers/issues/5829",
+        "https://github.com/zigpy/zha-device-handlers/issues/5725",
+        "https://github.com/zigpy/zha-device-handlers/issues/4674",
+        "https://github.com/zigpy/zha-device-handlers/issues/5311"
+      ],
+      "head": "d662c2daf8d26db95e277e7b2bebc33a50e37f03",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABRzXhHw": {
+      "id": "PR_kwDOCWxUHM8AAAABRzXhHw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5827,
+      "type": "pr",
+      "title": "Add rotary event entities to the quirk builder",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5827",
+      "status": "open",
+      "createdAt": "2026-11-25T10:37:52Z",
+      "updatedAt": "2026-12-18T05:39:37Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new feature"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1091",
+        "https://github.com/zigpy/zha-device-handlers/issues/5480",
+        "https://github.com/zigpy/zha-device-handlers/issues/5485",
+        "https://github.com/zigpy/backlog/issues/84",
+        "https://github.com/zigpy/zha/issues/865"
+      ],
+      "head": "928971f1239b0fc28c309c4af9d767c1832b0767",
+      "draft": true
+    }
+  }
+}
