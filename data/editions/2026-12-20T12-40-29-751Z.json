@@ -1,0 +1,671 @@
+{
+  "id": "2026-12-20T12-40-29-751Z",
+  "generatedAt": "2026-12-20T12:40:29.740Z",
+  "bundleHash": "4fbd5614f4865e9d7f006a1c88df1f11ba91cb3cc2b182cb59fc640c2ebb6712",
+  "throughSequence": 6428,
+  "overview": "The only new Discover item is a device-support request for battery reporting on the Tuya TS0901 light and repeater.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABllS_bw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Green Power report describes a switch that commissions on a Z-Stack coordinator but produces no button events.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABllS_bw:6fb9788d7f7143337d339df288d8405522b0c05451057b2f2f2538be212a3093"
+        ]
+      },
+      "changed": {
+        "text": "A Hue Tap owner reproduced the missing events on a SONOFF ZBDongle-P. A follow-up links that setup to hardware tests reported for the proposed zigpy-znp fix.",
+        "evidenceIds": [
+          "25810e55b4f7661255390dc54864e32844a2482ef412bb746c52e12dc531393a",
+          "811fb2f9b5c5549bcd8841a77db70feb910ebacdc718a2e83af67e865a701df7"
+        ]
+      },
+      "why": {
+        "text": "The new report broadens the observed failure to a first-generation Hue Tap.",
+        "evidenceIds": [
+          "25810e55b4f7661255390dc54864e32844a2482ef412bb746c52e12dc531393a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABYZ64Pw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The pull request addresses lights that stay off when ZHA reuses a placeholder brightness after a fade-out.",
+        "evidenceIds": [
+          "21b51e8da0d7d7541255c4b98965b26f232a65e8513c97f88004a2b7362ab62d"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer reproduced a side effect for a light already on at level 1. A turn-on with a transition and no brightness request sent level 254.",
+        "evidenceIds": [
+          "21b51e8da0d7d7541255c4b98965b26f232a65e8513c97f88004a2b7362ab62d"
+        ]
+      },
+      "why": {
+        "text": "Restricting the fallback to lights that are off could preserve genuine low brightness, while leaving an edge case when a remote turns the light on without a fresh level report.",
+        "evidenceIds": [
+          "1123ec10fadd889e5c92b9d0d69e797be5171faa2129ab3c57ee776ffa8f8a9e",
+          "21b51e8da0d7d7541255c4b98965b26f232a65e8513c97f88004a2b7362ab62d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABVcLsvw"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The Aqara T1 door sensor can report state through IAS Zone or OnOff, according to the review.",
+        "evidenceIds": [
+          "d85ff4c243356ac742366336b500b948afae4f1da7995477e346f47f31796f99",
+          "13a7f1d1797dce12b787f643f6e559d8ddea2145ec86f46274f78f5a7b0e0eb0"
+        ]
+      },
+      "changed": {
+        "text": "The review requested changes because enabling both paths as separate entities can leave one sensor idle. It also asked which coordinator and firmware the reporter used.",
+        "evidenceIds": [
+          "13a7f1d1797dce12b787f643f6e559d8ddea2145ec86f46274f78f5a7b0e0eb0"
+        ]
+      },
+      "why": {
+        "text": "Knowing the pairing setup could help explain which cluster reports state. The review calls for avoiding duplicate entities.",
+        "evidenceIds": [
+          "d85ff4c243356ac742366336b500b948afae4f1da7995477e346f47f31796f99",
+          "13a7f1d1797dce12b787f643f6e559d8ddea2145ec86f46274f78f5a7b0e0eb0"
+        ]
+      },
+      "request": {
+        "text": "The reviewer asks the PR author to identify the coordinator and firmware used for the Aqara T1 test.",
+        "quote": "Please answer it there with your coordinator and its firmware version.",
+        "evidenceId": "13a7f1d1797dce12b787f643f6e559d8ddea2145ec86f46274f78f5a7b0e0eb0"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM5JvkSr"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The issue tracks ZHA support for the Lidl Livarno Lux LED bar.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM5JvkSr:80254dc7d0ab6a565db93b65ca93bd9b24f6d4d3a919930f634ba80437cd60f0"
+        ]
+      },
+      "changed": {
+        "text": "A TS0505B owner reports getting the shared custom quirk working after removing stray shell lines from the Python file.",
+        "evidenceIds": [
+          "e7eae067fa94cf2859e8d85f3962f906e9800675847ae3e92225d9c2325b8043"
+        ]
+      },
+      "why": {
+        "text": "The report adds a successful test of the custom quirk on one unit.",
+        "evidenceIds": [
+          "e7eae067fa94cf2859e8d85f3962f906e9800675847ae3e92225d9c2325b8043"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7jjYeS"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "On the tested Aqara W500 firmware, writing preset value 8 had selected a different preset.",
+        "evidenceIds": [
+          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+        ]
+      },
+      "changed": {
+        "text": "The quirk now writes 255 to select manual mode. It still displays a reported value of 8 as manual.",
+        "evidenceIds": [
+          "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09",
+          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+        ]
+      },
+      "why": {
+        "text": "This applies the hardware test result without dropping the documented interpretation of reports that use 8.",
+        "evidenceIds": [
+          "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09",
+          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM67UZPS"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The issue tracks support for Shelly Gen4 custom clusters in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM67UZPS:39c34d842d9e46f125de583a1eb5751a285c97ed1e17301d425341b083f1263c"
+        ]
+      },
+      "changed": {
+        "text": "A Shelly 1L Gen4 owner reports that ZHA can access the Wi-Fi Setup cluster over Zigbee and proposes a Wi-Fi switch plus status and IP sensors.",
+        "evidenceIds": [
+          "0e44b38bf85158ce39a9c7b3f57327c0bbb409808e12c3f002dc1f980246d747"
+        ]
+      },
+      "why": {
+        "text": "The tester says a separate apply action is needed to commit an enable change, which a direct attribute switch may miss.",
+        "evidenceIds": [
+          "0e44b38bf85158ce39a9c7b3f57327c0bbb409808e12c3f002dc1f980246d747"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXd0Idg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBL quirk includes a climate schedule editor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABXd0Idg:88332a9d66cc25c64ce8e8f81c5530e34768b3b81ed9d8afb7841190d5bfbf6e"
+        ]
+      },
+      "changed": {
+        "text": "The author reports that the patch now validates panel linkage and remote-temperature inputs before writing to the valve. It also passes the decoded schedule bytes to the parser.",
+        "evidenceIds": [
+          "c0ac2aa7a5978c0392daf8bbab7ba33e22e16c8c952cc3b54f17b729a083aa03",
+          "d54ed07b696a740daf1a37ac02ce0944326f94bf596a5c595d8d9489c7e7a8e2"
+        ]
+      },
+      "why": {
+        "text": "The changes address partial writes when an input is invalid and parsing failures when Zigpy supplies a decoded command wrapper.",
+        "evidenceIds": [
+          "c0ac2aa7a5978c0392daf8bbab7ba33e22e16c8c952cc3b54f17b729a083aa03",
+          "d54ed07b696a740daf1a37ac02ce0944326f94bf596a5c595d8d9489c7e7a8e2"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYRLfIw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The quirk proposes sending responses at critical priority to reduce repeated reports from affected Tuya devices.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYRLfIw:91ef83d703495eff46edc4075272849b335700a7e1e1f8b57a3aca4f88260cf1"
+        ]
+      },
+      "changed": {
+        "text": "The review says the revised patch uses the quirk builder’s Zigpy device-class method and leaves two untested switch classes out.",
+        "evidenceIds": [
+          "ab3b418f8ce81c74fdeb334d5bfab38a3aa7ad14bdb28256b3e3b2244c771704",
+          "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb"
+        ]
+      },
+      "why": {
+        "text": "A maintainer decision remains on the quirk-level override because critical priority bypasses the adapter-wide concurrency limit and Zigpy has a separate queueing proposal.",
+        "evidenceIds": [
+          "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYRLkMA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The patch exposes power-on and backlight settings for multi-gang Tuya switches and TuyaSingleSwitchGP.",
+        "evidenceIds": [
+          "52f642e4b433f112cde070185c55ff9e56eb6dd3d7c5e2d53d7060807d456615"
+        ]
+      },
+      "changed": {
+        "text": "The author removed the configuration query after the tested switches accepted it without reporting either setting.",
+        "evidenceIds": [
+          "52f642e4b433f112cde070185c55ff9e56eb6dd3d7c5e2d53d7060807d456615",
+          "7eadd816cd9f46a6e8edb2dcdc02309711d48dfdaca7ac7f9869135dfce074cf"
+        ]
+      },
+      "why": {
+        "text": "A switch still needs a reported or cached value before ZHA can show the corresponding selector.",
+        "evidenceIds": [
+          "52f642e4b433f112cde070185c55ff9e56eb6dd3d7c5e2d53d7060807d456615"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABqHz0LQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Some Tuya TS0601 switches are missing the power-on or backlight selectors in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABqHz0LQ:a077f013a2894343420d23e67f1f1ab8580e4afc858d0dc17e8460fe88a680cd"
+        ]
+      },
+      "changed": {
+        "text": "All three tested switches acknowledged the data query but reported only load measurements. The author has yet to check whether they report the settings after a power cycle or re-pairing.",
+        "evidenceIds": [
+          "cad3d45284f267ff12a14103f7073808d887f993a9cdd0ee4ed3bb5ae4a4efce",
+          "f81eff3ea07857ec554ed464a748638554b33839cb70efbabc61df5f24c16ef6"
+        ]
+      },
+      "why": {
+        "text": "The proposed quirk can expose settings with cached values. The issue remains open for switches that have no cached value.",
+        "evidenceIds": [
+          "cad3d45284f267ff12a14103f7073808d887f993a9cdd0ee4ed3bb5ae4a4efce",
+          "f81eff3ea07857ec554ed464a748638554b33839cb70efbabc61df5f24c16ef6"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOByrqxs8AAAABllS_bw:6fb9788d7f7143337d339df288d8405522b0c05451057b2f2f2538be212a3093": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
+      "text": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"\n## Summary\n\nAn EnOcean PTM 215Z based Friends of Hue switch (Gira / Senic Friends of Hue Smart Switch) commissions successfully in ZHA. It gets four event entities and a quirk. Pressing a button never updates any event entity. Every press shows up in the log as a Green Power tunneled frame from the GPD alias NWK address, and zigpy answers with `Unknown device AddrModeAddress(... address=0x5EE2)` and sends a ZDO IEEE_addr_req for the alias.\n\n## Environment\n\n- Home Assistant Core 2026.12.0, Home Assistant OS 18.4 (generic x86-64)\n- ZHA 2.5.2, zha-quirks 2.5.1, zigpy 2.5.2, zigpy-znp 1.1.2\n- Coordinator: SMLIGHT SLZB-06P10 over network (socket://...:6638), radio type znp, TI CC2652, Z-Stack 20240716, channel 15\n- Routers in range: GLEDOPTO GL-G-001P (NWK 0x7852), Tuya TS0502B (NWK 0xE0DC)\n- Switch: EnOcean PTM 215Z (Gira/Senic 100119), GPD src_id 0x01785EE2, alias NWK 0x5EE2\n\n## Steps to reproduce\n\n1. ZHA > Add device (permit join on).\n2. Put the switch in commissioning mode by holding the top-left rocker button (A top) for about 10 seconds. Pairing completes on its own; no second button combination is needed.\n3. The device is added: `GP device commissioned: <GreenPowerDevice ... src_id=0x01785EE2 ... nwk=0x5EE2>`, quirk `zhaquirks.enocean.ptm215z` applied, device type `GreenPower`, four event entities (rocker A top/bottom, rocker B top/bottom).\n4. Press a rocker.\n\n## Expected\n\n`press_start` / `press_end` event on the matching event entity.\n\n## Actual\n\nThe eve",
+      "at": "2026-12-20T11:54:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "25810e55b4f7661255390dc54864e32844a2482ef412bb746c52e12dc531393a": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7885360383",
+      "text": "I can reproduce this with a first-generation batteryless Philips Hue Tap and a Sonoff ZBDongle-P (znp) on Home Assistant OS, Core 2026.12.2, Zigbee channel 20.\n\nCommissioning succeeds, but button presses produce no events. On each press, zigpy.application logs a packet from NWK alias 0x4D1D with src_ep=242, destination group 0x0B84, dst_ep=1, profile_id=0x0104, and cluster_id=0x0021. It then logs Unknown device for 0x4D1D and sends a ZDO IEEE_addr_req for that alias.\n\nThis matches the packet routing described in this issue, with a different Green Power device and coordinator.",
+      "at": "2026-12-20T10:54:46Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "811fb2f9b5c5549bcd8841a77db70feb910ebacdc718a2e83af67e865a701df7": {
+      "itemId": "I_kwDOByrqxs8AAAABllS_bw",
+      "url": "https://github.com/zigpy/zigpy/issues/2028#issuecomment-7886223874",
+      "text": "A first-generation Hue Tap on a Sonoff ZBDongle-P is the setup zigpy/zigpy-znp#307 was tested on: its author ran the change with two Hue Tap switches on a ZBDongle-P, on Koenkk's Z-Stack 20220219 and 20250321, and all four buttons fired on both builds without re-pairing. The press in the comment above (profile 0x0104, delivered to endpoint 1 for group 0x0B84) takes the same path as the one in this report, so zigpy/zigpy-znp#307 covers it too.\n\nSince the last update here, zigpy/zigpy-znp#307 got a second commit, 0b6a3c2705b55b1d371d92ab2f4b398c8227966a, which settles the startup edge case named earlier: when `ZDO.ExtAddGroup` fails (a full group table, for example), zigpy-znp now logs the error instead of raising it, so the radio still starts and only Green Power is affected ([application.py at that commit](https://github.com/zigpy/zigpy-znp/blob/0b6a3c2705b55b1d371d92ab2f4b398c8227966a/zigpy_znp/zigbee/application.py#L104-L138)). The PR's body now closes this issue and zigpy/zigpy#1964.\n\nIt isn't merged or in a release yet: Home Assistant 2026.12.3 ships zigpy-znp 1.1.2, which doesn't join the group. The PR has no review yet, and its CI runs are waiting for workflow approval, so they haven't run.\n\n<details>\n<summary>What I checked</summary>\n\n- zigpy/zigpy-znp#307 at 0b6a3c2705b55b1d371d92ab2f4b398c8227966a, on top of zigpy-znp `dev` at c758243c72b21e994799aba7918a04bd0d786f3b, with zigpy 2.5.2: the full suite passes (408 tests). With the second commit's `zigpy_znp/zigbee/application.py` change reverted, its 3 new full-table tests fail.\n- A startup probe on the PR's fake Z-S",
+      "at": "2026-12-20T11:54:55Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "21b51e8da0d7d7541255c4b98965b26f232a65e8513c97f88004a2b7362ab62d": {
+      "itemId": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "url": "https://github.com/zigpy/zha/pull/1157#pullrequestreview-6428827418",
+      "text": "This fixes a real case: a faded turn-off with no known brightness to save (for a group, all members already off) leaves the placeholder level 1, and the next turn-on with a transition sent `move_to_level_with_on_off` to level 1, so the lights stayed off. The change is small and tested. Two things to settle before merge: the new fallback also catches a light that really is on at level 1, and zigpy/zha#1149 changes the same lines. Because of that overlap this is a comment rather than a verdict.\n\n### Worth deciding: a light that is on at level 1 now goes to 254\n\nThe `stored_level <= 1` check treats every level of 1 as the turn-off placeholder, but `_brightness` is also 1 when the light really is at level 1: a CurrentLevel report or poll after dimming all the way down with a remote, or a turn-on with `brightness=1`. A turn-on with a transition and no brightness (for example a color change with a transition) on such a light now sends level 254, so it jumps to full brightness. I checked it with a single light that reports on and level 1, then `async_turn_on(transition=1)`: 254 with this PR, 1 on `dev`. `dev` isn't right for that case either: a \"with On/Off\" move to the minimum level sets OnOff to off on a device that follows ZCL R8 3.10.2.3.6, so it can switch such a light off. Lenient bulbs stay at 1 though, and so do lights that get the On command after the level command (`_FORCE_ON`), where `dev` follows the level-1 move with On. For those this PR changes \"stays at 1\" to \"full brightness\".\n\nLimiting the check to the off state (`not self._state and stored_level <= 1`, see the i",
+      "at": "2026-12-20T06:53:08Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "1123ec10fadd889e5c92b9d0d69e797be5171faa2129ab3c57ee776ffa8f8a9e": {
+      "itemId": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "url": "https://github.com/zigpy/zha/pull/1157#discussion_r4991797750",
+      "text": "This also catches a light that really is on at level 1 (a CurrentLevel report after dimming fully down, or `brightness=1`): a turn-on with a transition and no brightness now moves it to 254. One option is to limit the check to the off state:\n\n```python\n            level = (\n                254\n                if stored_level is None or (not self._state and stored_level <= 1)\n                else stored_level\n            )\n```\n\nWith this, a light on at level 1 gets level 1 again, and your new test and the rest of `tests/test_light.py` pass. The trade-off is in the review body: an On from a remote after a faded turn-off, with no level report, leaves the placeholder in place while the light is on, and then level 1 is sent again, as on `dev`.",
+      "at": "2026-12-20T06:53:08Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "d85ff4c243356ac742366336b500b948afae4f1da7995477e346f47f31796f99": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r4992373304",
+      "text": "The problem is that on coordinator that report the Aqara manufacturer code during pairing, the `IasZone` cluster is dead, only `OnOff` works. For most Aqara devicess to work properly, coordinators should report the Aqara manufacturer codes (for Aqara devices). What coordinator are you using?\r\n\r\nWe also want to avoid duplicates so we'll have to figure out a smart solution for that. But ideally, your coordinator would just send Aqara manufacturer codes.",
+      "at": "2026-12-20T09:52:46Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "13a7f1d1797dce12b787f643f6e559d8ddea2145ec86f46274f78f5a7b0e0eb0": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#pullrequestreview-6429562353",
+      "text": "es the T1. Please drop or correct the sentence that says this matches the E1 and P1 quirks.\n\n### The coordinator question\n\nWhat I found on TheJulianJES's question is in my reply on the review thread. Please answer it there with your coordinator and its firmware version. Your diagnostics are from Home Assistant 2026.3, so the current Home Assistant and ZHA versions would help too.\n\n### Open question for a maintainer\n\nShould this be fixed on the coordinator side only, leaving the quirk as it is? That means presenting 0x115F to Aqara devices: zigpy/backlog#92 for bellows and zigpy-deconz, zigpy/backlog#55 for ConBee III during pairing. Or should the quirk also merge both report paths, so that one sensor follows the door on every coordinator? The thread reply sketches a quirk shape for that which keeps existing users' entity and primary entity unchanged.\n\n<details><summary>Verified (7 checks)</summary>\n\n- Regenerated the ZHA snapshot of this model (`lumi-lumi-magnet-agl02-0x0000001e.json`) against ZHA dev cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79 with this branch installed. It adds the IAS Zone cluster on endpoint 1 and an `IASZone` binary sensor `{ieee}-1-1280` with `primary: true`. The `Opening` sensor `{ieee}-1-6` goes from `primary: true` to `false`. Nothing else changes.\n- ZHA's `IASZone` has primary weight 3 and `Opening` has 1. Nothing in ZHA or this quirk copies OnOff `on_off` reports into `zone_status`, so on units that report through OnOff the new sensor stays at its cached or default value.\n- On units that report through IAS Zone, ZHA's `IasZoneEnrollment` virtual ent",
+      "at": "2026-12-20T10:04:35Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM5JvkSr:80254dc7d0ab6a565db93b65ca93bd9b24f6d4d3a919930f634ba80437cd60f0": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "text": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)\n**Is your feature request related to a problem? Please describe.**\r\n\r\nChanging the brightness or color temperature on the LED bar, leads to the color net being set correctly. (can be fixed temporarily by cutting power to the device for a moment)\r\n\r\nIt seems like the white LEDs never turn off after they have been turned on once (they turn off when the device is switched off in HA, but always turn on again when the device is switched on. This way the colors seem washed out when setting a color)\r\n\r\n**Describe the solution you'd like**\r\na quirk for the device, so the colors behave as they should\r\n\r\n<details>\r\n<summary>Device signature - this can be acquired by clicking on the \"Zigbee Device Signature\" button in the device settings</summary>\r\n\r\n```\r\n{\r\n  \"node_descriptor\": \"NodeDescriptor(logical_type=<LogicalType.Router: 1>, complex_descriptor_available=0, user_descriptor_available=0, reserved=0, aps_flags=0, frequency_band=<FrequencyBand.Freq2400MHz: 8>, mac_capability_flags=<MACCapabilityFlags.AllocateAddress|RxOnWhenIdle|MainsPowered|FullFunctionDevice: 142>, manufacturer_code=4098, maximum_buffer_size=82, maximum_incoming_transfer_size=82, server_mask=11264, maximum_outgoing_transfer_size=82, descriptor_capability_field=<DescriptorCapability.NONE: 0>, *allocate_address=True, *is_alternate_pan_coordinator=False, *is_coordinator=False, *is_end_device=False, *is_full_function_device=True, *is_mains_powered=True, *is_receiver_on_when_idle=True, *is_router=True, *is_security_capable=False)\",\r\n  \"endpoints\": {\r\n    \"1\": {\r\n     ",
+      "at": "2026-12-20T08:35:30Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "e7eae067fa94cf2859e8d85f3962f906e9800675847ae3e92225d9c2325b8043": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567#issuecomment-7883449710",
+      "text": "> **Working solution for Lidl TS0505B!**\n\nThank you for your great effort!! I tried already a lot to fix this problem. I even tried myself to implement a quirk. But this was not possible for me... I now tried your quirk. At the beginning it wasn´t working, because there are some additional lines in your file. They generate python syntax errors. \n\n@varsketulis Please remove line 1: \n```\ncat > /config/custom_zha_quirks/lidl_lightbar.py <<'PY' \n```\nand the lines 67+68:\n```\npython /config/custom_zha_quirks/lidl_lightbar.pyvel()gs, **kwargs))\naviete:/config# deivdocker exec homeassistant cat /config/custom_zha_quirks/lidl_lightbar.pylidl_lightbar.py\nfrom your code. \n```\n\nI removed this lines and now the quirk is working! Great job! Thanks!!!\n\nAlso great thank for the good instructions how to \"install\" the quirk. \n",
+      "at": "2026-12-20T08:35:30Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696": {
+      "itemId": "PR_kwDOCWxUHM7jjYeS",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/f2d172a8d567afc5afb8276dd13e49d2b1e6fe1c",
+      "text": "Write 0xFF for the Aqara W500 manual preset\n\nWriting 8 selects a different preset on firmware 0x0a1a, which reports\nmanual as 0xFF. A reported 8 is still treated as manual.",
+      "at": "2026-12-20T11:12:19Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09": {
+      "itemId": "PR_kwDOCWxUHM7jjYeS",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5064#issuecomment-7885776697",
+      "text": "@ThomasLohner Thanks for testing! Manual is now written as 255. A reported 8 is still shown as manual, since that's what zigbee2mqtt documents for the W500.",
+      "at": "2026-12-20T11:25:11Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM67UZPS:39c34d842d9e46f125de583a1eb5751a285c97ed1e17301d425341b083f1263c": {
+      "itemId": "I_kwDOCWxUHM67UZPS",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4125",
+      "text": "[Device Support Request] Shelly 1 (PM) Gen 4 Specific Clusters\n### Problem description\n\nWith Shelly now supporting Zigbee in their new Shelly 1 (PM) Gen4 devices, there were two specific clusters introduced for handling Manufacturer specific requests.\n\nGeneral Overview of Shelly Devices and their Zigbee capabilities:\n- https://shelly-api-docs.shelly.cloud/gen2/Integrations/Zigbee/DeviceFeatures\n\nClusters:\n- Shelly RPC Cluster ([0xFC01](https://shelly-api-docs.shelly.cloud/gen2/Integrations/Zigbee/RPCCluster))\n- Shelly WiFi Setup Cluster ([0xFC02](https://shelly-api-docs.shelly.cloud/gen2/Integrations/Zigbee/WiFiSetupCluster)) \n\n### Solution description\n\nBe able to use those two clusters within the ZHA integration.\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\ncurrently, these 2 clusters are not populated:\n\n![Image](https://github.com/user-attachments/assets/bb488dbd-ed6b-4c16-8385-dac73a6466b4)\n\n</details>\n\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\n{\n  \"node_descriptor\": {\n    \"logical_type\": 1,\n    \"complex_descriptor_available\": 0,\n    \"user_descriptor_available\": 0,\n    \"reserved\": 0,\n    \"aps_flags\": 0,\n    \"frequency_band\": 8,\n    \"mac_capability_flags\": 142,\n    \"manufacturer_code\": 5264,\n    \"maximum_buffer_size\": 108,\n    \"maximum_incoming_transfer_size\": 1613,\n    \"server_mask\": 11264,\n    \"maximum_outgoing_transfer_size\": 1613,\n    \"descriptor_capability_field\": 0\n  },\n  \"endpoints\": {\n    \"1\": {\n      \"profile_id\": \"0x0104\",\n      \"device_type\": \"0x0051\",\n      \"input_clusters\": [\n        \"0x0000\",\n    ",
+      "at": "2026-12-20T11:13:32Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "0e44b38bf85158ce39a9c7b3f57327c0bbb409808e12c3f002dc1f980246d747": {
+      "itemId": "I_kwDOCWxUHM67UZPS",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4125#issuecomment-7885606428",
+      "text": "Following the cluster support in #4990 and #5748, could the Shelly ZHA quirk also expose the Wi-Fi Setup cluster as native Home Assistant entities?\n\n- **Enable** (attribute `0x0004`) as a configuration switch\n- **Status** (`0x0000`) and **IP** (`0x0001`) as diagnostic sensors\n\nChanging Enable stages the setting; the device needs **Action** (`0x0002`) = `1` to apply it. **Action** = `0` reloads the current configuration, so a direct attribute-to-switch mapping may not be sufficient.\n\nTested on a Shelly 1L Gen4 (`S4SW-0A1X1EUL`, firmware `2.2.2-beta1`): the quirk is applied and the cluster is accessible over Zigbee, but Home Assistant exposes no Wi-Fi entity.",
+      "at": "2026-12-20T11:13:32Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABXd0Idg:88332a9d66cc25c64ce8e8f81c5530e34768b3b81ed9d8afb7841190d5bfbf6e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces ZHA support for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**.\n\nThe development started from a ZHA quirk implementation provided directly by SONOFF for development and testing. As far as I know, this original vendor-provided implementation has not been published publicly.\n\nBuilding on that starting point, I independently adapted, extended, and tested the quirk. This work was not derived from PR #5740. The development also benefited from ongoing technical discussions and information exchanged with SONOFF engineers, whose clarifications about the protocol, firmware behaviour, and native device functionality helped guide several aspects of the implementation.\n\nThe resulting implementation has been tested with a physical TRV-ZBL device and exposes its native functionality through ZHA, including its built-in schedule management capabilities.\n\n## Implementation\n\nThe quirk provides support for TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management and validation.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n- Background read management, retry handling, and operation lifecycle management.\n\nThe implementation is designed to work with the device's existing firmware functionality rathe",
+      "at": "2026-12-20T08:18:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c0ac2aa7a5978c0392daf8bbab7ba33e22e16c8c952cc3b54f17b729a083aa03": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#discussion_r4992049506",
+      "text": "Fixed in commit `6a360f6c` (`Validate TRV-ZBL linkage writes before schedule activation`). All panel-linkage and remote-temperature inputs are now validated before the first device-backed write, including values derived from the cached state. I added regression coverage for invalid panel and external-temperature values combined with a schedule-group change; both cases assert that no device write occurs. Validation: 455 TRV-ZBL tests passed, the full suite passed (5899 passed, 2 xfailed), and Ruff passed.",
+      "at": "2026-12-20T08:16:37Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "d54ed07b696a740daf1a37ac02ce0944326f94bf596a5c595d8d9489c7e7a8e2": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#discussion_r4992056354",
+      "text": "Fixed in commit `6a360f6c`. `handle_cluster_request` now extracts the decoded payload from `args.data` before passing it to `parse_sonoff_trvzbl_schedule_group()`, while retaining a fallback for callers that provide raw bytes directly. The existing audit tests exercise the decoded `CommandSchema` handler path. Validation: 455 TRV-ZBL tests passed, the full suite passed (5899 passed, 2 xfailed), and Ruff passed.",
+      "at": "2026-12-20T08:18:50Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABYRLfIw:91ef83d703495eff46edc4075272849b335700a7e1e1f8b57a3aca4f88260cf1": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6031",
+      "text": "Send Tuya Default Responses without queueing\n## Proposed change\n\nSend Default Responses at critical priority for the Tuya TS0601 switches and the Tongou TO-Q-SY1-JZT breaker (`_TZ3000_qeuvnohg`). They repeat a report every 200 ms, up to 16 times, until the Default Response arrives. The response was waiting in the request queue, so the repeats kept the network busy and commands were delayed by minutes.\n\n## Additional information\n\nI have 30 of these switches and 4 of the breakers. I tested this on my own switches as a custom quirk, together with the changes in my other open PRs. This is from 40 seconds of debug log before the change and one minute after:\n\n| | Before | After |\n|---|---|---|\n| Most requests queued for one device | 346 | 0 |\n| Average wait of a delayed request | 830 s | 11 s (only one) |\n| Repeats per switch report | 4.6 | 2.9 |\n| Repeats per breaker report | 5.2 | 1.4 |\n\nThis applies to all multi-gang switches in `ts0601_switch.py`, including models I don't have.\n\nFixes #6028\n\n## Device diagnostics\n\nThe diagnostics are in the linked issue.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nTuya\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nbugfix",
+      "at": "2026-12-20T11:02:26Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "ab3b418f8ce81c74fdeb334d5bfab38a3aa7ad14bdb28256b3e3b2244c771704": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6031#discussion_r4992601851",
+      "text": "I don't have any switches that match those two classes, so I can't check whether they repeat their reports. I'd leave them out until someone can test it.",
+      "at": "2026-12-20T10:56:50Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6031#pullrequestreview-6429794620",
+      "text": "Ready, apart from the maintainer question below. 021040ad541a789c0f8182c8653071e2d4f190da covers everything from my earlier review: both quirks now use `.zigpy_device_class(...)`, and both docstrings say up to 16 repeats. Leaving `TuyaSingleSwitchTI` and `TuyaSingleSwitchTO` out until someone can check those models is fine.\n\n### Coordination with zigpy/zha-device-handlers#6033\nStill applies: whichever of the two PRs merges second needs one device class that has both the mixin and the data-query spell. You said you'll combine them in that PR.\n\n### For a maintainer\nUnchanged from the earlier review: zigpy sends Default Responses at `LOW` priority on purpose (zigpy/zigpy#1482), and the open zigpy/zigpy#1992 coalesces queued Default Responses for all devices (queue growth tracked in zigpy/zigpy#1917). `CRITICAL` set from the quirk also skips the adapter-wide concurrency limit. Whether this per-device override belongs in quirks or the fix in zigpy is a maintainer's decision.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Between 93d5885fb0a87faad27f2860eefaea95cb918115 and 021040ad541a789c0f8182c8653071e2d4f190da only the two device class calls and two docstrings changed. `.device_class()` handed a class that isn't a ZHA device straight to `.zigpy_device_class()`, so both quirks behave exactly as before. Both classes subclass `BaseCustomDevice`, so the new call's type check passes when the quirks load, and no `.device_class(` call is left in the two quirk files.\n- `tests/test_tuya.py`, `tests/test_quirks.py` and `tests/test_quirks_v2.py` at 021040ad541a789c0f8182c8653071e2d",
+      "at": "2026-12-20T11:02:03Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "52f642e4b433f112cde070185c55ff9e56eb6dd3d7c5e2d53d7060807d456615": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYRLkMA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6033",
+      "text": "## Proposed change\n\nExpose the power-on state and backlight selects on all the multi-gang switches and on `TuyaSingleSwitchGP`.\n\nZHA only creates a select once it has a value for it, so a switch that has never reported or been given one still won't show the select after this change.\n\n## Additional information\n\nAn earlier version also queried the datapoints at configuration. I removed that because my switches accept the query but don't report DP 14 or 15 (logs in #6030).\n\nI tested this on my own switches as a custom quirk, together with the changes in my other open PRs. That quirk still had the query in it.\n\nPart of #6030\n\n## Device diagnostics\n\nThe diagnostics are in the linked issue.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n",
+      "at": "2026-12-20T12:13:10Z",
+      "kind": "body_changed",
+      "excerpted": false
+    },
+    "7eadd816cd9f46a6e8edb2dcdc02309711d48dfdaca7ac7f9869135dfce074cf": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYRLkMA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/5dcf69ca51336dd41c5c64683cff14be2e62eb5b",
+      "text": "Remove the data query from the Tuya TS0601 switches\n\nSigned-off-by: Ricky Tsai <ricky@rtnztech.com>",
+      "at": "2026-12-20T12:10:48Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABqHz0LQ:a077f013a2894343420d23e67f1f1ab8580e4afc858d0dc17e8460fe88a680cd": {
+      "itemId": "I_kwDOCWxUHM8AAAABqHz0LQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6030",
+      "text": "[BUG] Power-on state and backlight selects missing on Tuya TS0601 switches\n### Bug description\n\nThe power-on state and backlight mode selects are missing on many of my Tuya TS0601 switches, so I can't set them to restore the last state after a power cut.\n\n- `_TZE204_gbagoilo` and `_TZE200_jwsjbxjs`: no switch has them, because the quirk doesn't expose `TUYA_PLUG_MANUFACTURER`.\n- `_TZE204_nh9m9emk`: 10 of my 22 switches miss one or both. ZHA only creates a select after the device has reported a value, and the switch only reports it when it changes or when it is queried.\n\n### Steps to reproduce\n\n1. Pair one of these switches.\n2. Open the device page and look for the power-on state and backlight mode selects.\n\n### Expected behavior\n\nBoth selects are there after pairing.\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n</details>\n\n### Diagnostics information\n\n<details><summary>Diagnostics information</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"arch\": \"aarch64\",\n    \"dev\": false,\n    \"docker\": true,\n    \"hassio\": true,\n    \"installation_type\": \"Home Assistant OS\",\n    \"os_name\": \"Linux\",\n    \"os_version\": \"6.18.58-haos\",\n    \"python_version\": \"3.14.10\",\n    \"timezone\": \"Pacific/Auckland\",\n    \"version\": \"2026.11.1\",\n    \"virtualenv\": false,\n    \"container_arch\": \"aarch64\",\n    \"supervisor\": \"2026.12.4\",\n    \"host_os\": \"Home Assistant OS 18.4\",\n    \"docker_version\": \"29.8.2\",\n    \"chassis\": \"embedded\",\n    \"run_as_root\": true\n  },\n  \"custom_components\": {\n    \"univers_ems\": {\n      \"documentation\": \"https://www.home-assistant.io/integrations/univers_ems\"",
+      "at": "2026-12-20T12:11:01Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "cad3d45284f267ff12a14103f7073808d887f993a9cdd0ee4ed3bb5ae4a4efce": {
+      "itemId": "I_kwDOCWxUHM8AAAABqHz0LQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6030#issuecomment-7886060135",
+      "text": "The logs settle it: each of the three switches acknowledged the data query with a Default Response (status SUCCESS), and the only datapoints it sent afterwards were DP 21, 22 and 23. So what I wrote earlier about a Reconfigure doesn't hold for these switches: the query doesn't bring DP 14 or 15, and once zigpy/zha-device-handlers#6033 is released a select only appears on a switch whose value is already cached, after the next restart or a Reconfigure (ZHA creates entities only when it initializes a device).\n\nYour explanation for the power-on state fits the code: a write to `power_on_state` or `backlight_mode` caches the value locally before the datapoint is sent to the switch ([zhaquirks/__init__.py L167-L183](https://github.com/zigpy/zha-device-handlers/blob/e8729f67bce19422e890f5df0a19ecb65f721892/zhaquirks/__init__.py#L167-L183), called from [mcu/__init__.py L118](https://github.com/zigpy/zha-device-handlers/blob/e8729f67bce19422e890f5df0a19ecb65f721892/zhaquirks/tuya/mcu/__init__.py#L118)), so a value written once is enough for the select to be created.\n\nOn taking the query out of zigpy/zha-device-handlers#6033: the query is the only thing the `BaseEnchantedDevice` base of `TuyaSingleSwitchGP` and the `TuyaQueriedSwitch` device class in `_add_gangs` do there (`tuya_spell_read_attributes` is off). Those two are also the parts that overlap with zigpy/zha-device-handlers#6031, whose current head still sets its own device class in `_add_gangs` and changes the base classes of `TuyaSingleSwitchGP`. The feature exposure alone is what created the selects on your switches with a ",
+      "at": "2026-12-20T11:42:49Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "f81eff3ea07857ec554ed464a748638554b33839cb70efbabc61df5f24c16ef6": {
+      "itemId": "I_kwDOCWxUHM8AAAABqHz0LQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6030#issuecomment-7886446519",
+      "text": "I took the query out of #6033, along with the two class changes that were only there for it. It now only exposes the feature on the multi-gang switches and `TuyaSingleSwitchGP`.\n\nThat doesn't help a switch with no cached value, so I changed \"Fixes\" to \"Part of\" in the PR and this issue can stay open for that.\n\nI haven't power-cycled or re-paired one of the three with debug logging on yet, so I can't say if they report DP 14, 15 or 16 on their own.\n\n#6031 no longer needs a combined device class with #6033. They still edit the same lines in `_add_gangs`, so I'll fix that conflict in whichever is merged second.\n",
+      "at": "2026-12-20T12:11:00Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOByrqxs8AAAABllS_bw": {
+      "id": "I_kwDOByrqxs8AAAABllS_bw",
+      "repo": "zigpy/zigpy",
+      "number": 2028,
+      "type": "issue",
+      "title": "ZHA Green Power: PTM 215Z commissions fine on a TI/znp coordinator, but button presses are dropped as \"Unknown device\"",
+      "url": "https://github.com/zigpy/zigpy/issues/2028",
+      "status": "open",
+      "createdAt": "2026-12-05T20:24:36Z",
+      "updatedAt": "2026-12-20T11:54:55Z",
+      "labels": [],
+      "author": "jurrjuna-art",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1964"
+      ]
+    },
+    "PR_kwDOLeEdzc8AAAABYZ64Pw": {
+      "id": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "repo": "zigpy/zha",
+      "number": 1157,
+      "type": "pr",
+      "title": "fix: do not turn a light on at the off-transition placeholder level",
+      "url": "https://github.com/zigpy/zha/pull/1157",
+      "status": "open",
+      "createdAt": "2026-12-20T06:19:01Z",
+      "updatedAt": "2026-12-20T06:53:08Z",
+      "labels": [
+        "bot-watch: review",
+        "bugfix"
+      ],
+      "author": "sean797",
+      "bot": false,
+      "links": [],
+      "head": "e42e39ba26189712af6abadfb8e3ca44c9c18530",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABVcLsvw": {
+      "id": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5957,
+      "type": "pr",
+      "title": "Keep IAS Zone cluster in Aqara T1 door sensor quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957",
+      "status": "open",
+      "createdAt": "2026-12-09T13:01:13Z",
+      "updatedAt": "2026-12-20T10:04:54Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "bot: small PR",
+        "bugfix"
+      ],
+      "author": "mzanders",
+      "bot": false,
+      "links": [],
+      "head": "3504f157b170b40d2733e0868413d6149e049d0a",
+      "draft": false
+    },
+    "I_kwDOCWxUHM5JvkSr": {
+      "id": "I_kwDOCWxUHM5JvkSr",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 1567,
+      "type": "issue",
+      "title": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "status": "open",
+      "createdAt": "2022-05-16T13:59:48Z",
+      "updatedAt": "2026-12-20T08:35:30Z",
+      "labels": [
+        "Tuya",
+        "device support request"
+      ],
+      "author": "X52p",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM7jjYeS": {
+      "id": "PR_kwDOCWxUHM7jjYeS",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5064,
+      "type": "pr",
+      "title": "Add Aqara W500 floor heating thermostat (lumi.airrtc.aeu001)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5064",
+      "status": "open",
+      "createdAt": "2026-06-07T02:14:02Z",
+      "updatedAt": "2026-12-20T11:27:59Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "jelmer",
+      "bot": false,
+      "links": [],
+      "head": "f2d172a8d567afc5afb8276dd13e49d2b1e6fe1c",
+      "draft": false
+    },
+    "I_kwDOCWxUHM67UZPS": {
+      "id": "I_kwDOCWxUHM67UZPS",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4125,
+      "type": "issue",
+      "title": "[Device Support Request] Shelly 1 (PM) Gen 4 Specific Clusters",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/4125",
+      "status": "open",
+      "createdAt": "2025-06-13T08:12:01Z",
+      "updatedAt": "2026-12-20T11:13:32Z",
+      "labels": [
+        "device support request"
+      ],
+      "author": "h1ghrise",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-20T08:18:50Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "6a360f6cad11a314259bedaab51cd36a0a2ce7e1",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABYRLfIw": {
+      "id": "PR_kwDOCWxUHM8AAAABYRLfIw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6031,
+      "type": "pr",
+      "title": "Send Tuya Default Responses without queueing",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6031",
+      "status": "open",
+      "createdAt": "2026-12-19T13:07:30Z",
+      "updatedAt": "2026-12-20T11:02:26Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "bugfix"
+      ],
+      "author": "RT530",
+      "bot": false,
+      "links": [],
+      "head": "021040ad541a789c0f8182c8653071e2d4f190da",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABYRLkMA": {
+      "id": "PR_kwDOCWxUHM8AAAABYRLkMA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6033,
+      "type": "pr",
+      "title": "Create the power-on state and backlight selects on Tuya TS0601 switches",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6033",
+      "status": "open",
+      "createdAt": "2026-12-19T13:07:39Z",
+      "updatedAt": "2026-12-20T12:13:10Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bugfix"
+      ],
+      "author": "RT530",
+      "bot": false,
+      "links": [],
+      "head": "5dcf69ca51336dd41c5c64683cff14be2e62eb5b",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABqHz0LQ": {
+      "id": "I_kwDOCWxUHM8AAAABqHz0LQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6030,
+      "type": "issue",
+      "title": "[BUG] Power-on state and backlight selects missing on Tuya TS0601 switches",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6030",
+      "status": "open",
+      "createdAt": "2026-12-19T13:05:53Z",
+      "updatedAt": "2026-12-20T12:11:01Z",
+      "labels": [
+        "Tuya",
+        "bot: PR open",
+        "bot: needs maintainer",
+        "waiting for reply"
+      ],
+      "author": "RT530",
+      "bot": false,
+      "links": []
+    }
+  }
+}
