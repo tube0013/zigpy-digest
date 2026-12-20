@@ -1,0 +1,319 @@
+{
+  "id": "2026-12-20T06-41-34-825Z",
+  "generatedAt": "2026-12-20T06:41:34.815Z",
+  "bundleHash": "f42e9f6bef1436c275f02b05d21cc7b18c62c50545b4cda0ebf94b8110a4dc98",
+  "throughSequence": 6319,
+  "overview": "A ZHA pull request addresses lights that stay off when turned back on after a fade.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABYZ64Pw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The author reports that fading a light off leaves a stored brightness of 1, which the next turn-on can reuse and leave the bulb off.",
+        "evidenceIds": [
+          "75effa75463739dbd058810e3003460a8259c440cd79b2b672b4e12c4a115f01"
+        ]
+      },
+      "changed": {
+        "text": "A new pull request proposes skipping that placeholder level on the next turn-on.",
+        "evidenceIds": [
+          "3b412eb50eb6be4df97d01ed44f60e84ab0c3d71f2e0375bc48c53d8ffd80891",
+          "75effa75463739dbd058810e3003460a8259c440cd79b2b672b4e12c4a115f01"
+        ]
+      },
+      "why": {
+        "text": "The fix targets lights that fail to come back on after a fade-out.",
+        "evidenceIds": [
+          "75effa75463739dbd058810e3003460a8259c440cd79b2b672b4e12c4a115f01"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7jjYeS"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara W500 floor-heating thermostat quirk is still settling how to set the manual preset.",
+        "evidenceIds": [
+          "1e618744102db389bfa0e7614ecb5166a669c0aac5e1b3bd5e4f796b946d52d7"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports that firmware 0x00000a1a accepted code 8 but switched to preset 7 at 5 °C. Writing 255 restored manual mode.",
+        "evidenceIds": [
+          "1e618744102db389bfa0e7614ecb5166a669c0aac5e1b3bd5e4f796b946d52d7"
+        ]
+      },
+      "why": {
+        "text": "On the tested firmware, using code 8 for manual could set the thermostat to 5 °C.",
+        "evidenceIds": [
+          "1e618744102db389bfa0e7614ecb5166a669c0aac5e1b3bd5e4f796b946d52d7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM62I5UH"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The HOBEIAN ZG-303Z quirk proposes separate humidity and soil moisture readings.",
+        "evidenceIds": [
+          "95eb1eb0abee99cad4d0b51bc6966fc391a1ac3e8eb006dbf79297de33700a79"
+        ]
+      },
+      "changed": {
+        "text": "The revised description explains why humidity uses endpoint 2 and says a general write retry for sleepy Tuya devices would be separate work.",
+        "evidenceIds": [
+          "95eb1eb0abee99cad4d0b51bc6966fc391a1ac3e8eb006dbf79297de33700a79"
+        ]
+      },
+      "why": {
+        "text": "The endpoint split keeps soil moisture reports from also updating humidity. The author still reports that threshold writes can be lost while the sensor sleeps.",
+        "evidenceIds": [
+          "95eb1eb0abee99cad4d0b51bc6966fc391a1ac3e8eb006dbf79297de33700a79"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7Oor_k"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The HOBEIAN ZG-101ZL proposal adds a quirk for the wireless button.",
+        "evidenceIds": [
+          "f9f9f82ae432398f2b842d87743a67d92ee95b9719c407d5f5ffc2dd7007d1fd"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports that adding the ZG-101ZL to the existing TS004F quirk produced a button event entity on their unit.",
+        "evidenceIds": [
+          "f9f9f82ae432398f2b842d87743a67d92ee95b9719c407d5f5ffc2dd7007d1fd"
+        ]
+      },
+      "why": {
+        "text": "The matching input and output clusters point to a smaller support change. The test report establishes that the entity appears.",
+        "evidenceIds": [
+          "f9f9f82ae432398f2b842d87743a67d92ee95b9719c407d5f5ffc2dd7007d1fd"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABXd0Idg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBL quirk includes a climate schedule editor.",
+        "evidenceIds": [
+          "86551c7c4ce9173210e1c70a60282f09f9d4cccb4f4d43e4fa0a5a3bae2d7bc3",
+          "46b90bbd1db135b65060d1a817688412a78fc772089cfc986ebc791b44c4f2cb"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up review says schedule fetch fills the editor again and apply works. The author confirmed on the valve that selecting a group to edit also changes its active group.",
+        "evidenceIds": [
+          "46b90bbd1db135b65060d1a817688412a78fc772089cfc986ebc791b44c4f2cb",
+          "9a9786285bbc13b37854c15ba38b22cb8ac64a1cab0a68896323ff1c57ca6efa"
+        ]
+      },
+      "why": {
+        "text": "Selecting a group to edit currently changes which schedule the valve runs. The author favors keeping the two selections aligned.",
+        "evidenceIds": [
+          "46b90bbd1db135b65060d1a817688412a78fc772089cfc986ebc791b44c4f2cb",
+          "9a9786285bbc13b37854c15ba38b22cb8ac64a1cab0a68896323ff1c57ca6efa"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "75effa75463739dbd058810e3003460a8259c440cd79b2b672b4e12c4a115f01": {
+      "itemId": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "url": "https://github.com/zigpy/zha/commit/e42e39ba26189712af6abadfb8e3ca44c9c18530",
+      "text": "fix: do not turn a light on at the off-transition placeholder level\n\nA faded turn_off stores brightness 1, and the next turn_on was sending\nMove to Level with On/Off at that level, which leaves the bulb off.",
+      "at": "2026-12-20T06:05:30Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "3b412eb50eb6be4df97d01ed44f60e84ab0c3d71f2e0375bc48c53d8ffd80891": {
+      "itemId": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "url": "https://github.com/zigpy/zha/pull/1157",
+      "text": "fix: do not turn a light on at the off-transition placeholder level",
+      "at": "2026-12-20T06:19:01Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "1e618744102db389bfa0e7614ecb5166a669c0aac5e1b3bd5e4f796b946d52d7": {
+      "itemId": "PR_kwDOCWxUHM7jjYeS",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5064#issuecomment-7877707353",
+      "text": "I quickly tested it on firmware 0x00000a1a: writing 8 to 0x0311 doesn't select manual. The device accepts it, but switches to preset 7, with the target temperature set to 5.0 °C. Don't know what this preset is, maybe frost protection? Writing 255 puts it back into manual.\r\n\r\nFor comparison, Z2M's W600 code never writes a manual value to 0x0311. It treats 255 (\"none\") as read-only, and leaves a preset by changing the setpoint hold instead. Maybe that's the safest option here too: treat manual as read-only, or write 255, but not 8.",
+      "at": "2026-12-20T00:45:31Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "95eb1eb0abee99cad4d0b51bc6966fc391a1ac3e8eb006dbf79297de33700a79": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "text": "## Proposed change\nThis allows soil moisture and humidity to both been seen. Previously, only temperature, soil moisture, and battery were shown. Even worse, soil moisture was incorrectly displayed as humidity due to it being reported under cluster 0x405.\n\n## Additional information\n<img width=\"246\" height=\"649\" alt=\"image\" src=\"https://github.com/user-attachments/assets/79c7b4c3-f919-41df-9c77-67e06f8188f0\" />\n\nThis PR replaces #4510 and #4160\n\n### Notes on the implementation\n\n- **Humidity entity cleanup**: the quirk calls `.removes(RelativeHumidity.cluster_id)`, which leaves the pre-quirk humidity entity `unavailable` in Home Assistant. It must be deleted by hand after updating; otherwise the replacement entity lands as `..._humidity_2` instead of replacing it.\n- **Humidity on endpoint 2**: the device reports soil moisture via its real `0x0405` (Relative Humidity) cluster. The added local humidity cluster is placed on endpoint 2 (`adds_endpoint(2)` / `endpoint_id=2` for DP 109), because a local humidity cluster on endpoint 1 would also receive those `0x0405` reports and corrupt the soil moisture reading.\n- **Known limitation — writes to the sleeping device**: this is a pre-existing limitation of all Tuya MCU quirks (Zigpy sends `set_data` fire-and-forget and reports success), not something this PR introduces. On this battery-powered device, writes can be lost while the device is asleep: e.g. the alarm stays stuck at `Dry`, and a set value reverts to 20 % after a ZHA reload. See [nschimme/zha-device-handlers#13](https://github.com/nschimme/zha-device-handlers/issues/13) for",
+      "at": "2026-12-20T01:54:50Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "f9f9f82ae432398f2b842d87743a67d92ee95b9719c407d5f5ffc2dd7007d1fd": {
+      "itemId": "PR_kwDOCWxUHM7Oor_k",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4880#issuecomment-7877765707",
+      "text": "> Sorry, I'll come back to this later. Z2M has a different definition for this and does appear to support more actions. It might be worth for us to do the same: https://github.com/Koenkk/zigbee-herdsman-converters/blob/b87c1e3e507b6f9c30d140856a470c396a667522/src/devices/moes.ts#L1395-L1429\r\n\r\nIf look at the Z2M conversation https://github.com/Koenkk/zigbee2mqtt/issues/33696, it seems that `TS004F _TZ3000_ja5osu5g` and  `HOBEIAN ZG-101ZL` are related hardware.  \r\nThe diagnostic I got from my `HOBEIAN ZG-101ZL` shows the same input and output clusters as  the `TS004F _TZ3000_ja5osu5g` entry in ` tuya/ts004f.py`.  \r\nI have applied the patch below to `tuya/ts004f.py`, and it gave me a device with a button event entity.  \r\n```\r\n$ diff -u ts004f.py.org ts004f.py\r\n--- ts004f.py.org       2026-12-19 16:32:06.196996353 -0800\r\n+++ ts004f.py   2026-12-19 16:16:55.248713956 -0800\r\n@@ -520,6 +520,7 @@\r\n         # SizePrefixedSimpleDescriptor(endpoint=1, profile=260, device_type=260, device_version=1, input_clusters=[0, 1, 3, 4, 6, 4096, 57345], output_clusters=[25, 10, 3, 4, 6, 8, 4096])\r\n         MODELS_INFO: [\r\n             (\"_TZ3000_ja5osu5g\", \"TS004F\"),\r\n+            (\"HOBEIAN\", \"ZG-101ZL\"),\r\n         ],\r\n         ENDPOINTS: {\r\n```\r\n\r\nWouldn't it be easier to have this limited change instead of a brand new quirk?",
+      "at": "2026-12-20T00:50:02Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "86551c7c4ce9173210e1c70a60282f09f9d4cccb4f4d43e4fa0a5a3bae2d7bc3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/1c81bd4d5a030b014505063a6c3ba6af946c8a17",
+      "text": "Restore TRV-ZBL schedule compatibility\n\nRestore schedule fetch, cache and readback behavior while preserving safeguards and bounding active-group reads.\n\nRemove redundant sensor entities without removing their local attributes.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+      "at": "2026-12-20T05:06:50Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "46b90bbd1db135b65060d1a817688412a78fc772089cfc986ebc791b44c4f2cb": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#pullrequestreview-6428500044",
+      "text": "Verdict: nearly ready. \"Schedule fetch\" fills the editor again and \"Schedule apply\" works, so the must-address item of my last review is fixed. One new question: choosing a group in \"Schedule group\" also switches the valve to that group. Which of the two TRV-ZBL PRs to continue with is still a maintainer's call.\n\nThis review is of 1c81bd4d5a030b014505063a6c3ba6af946c8a17, read against ae3d3f80b2b7e367aed5a9631561c5f2301306a7, the head of my last review.\n\n### Fixed since my last review\n\n- **\"Schedule apply\" works again.** A fetch response for the requested group and day that arrives within the fetch window, and fills the editor, now counts as confirmed (`zhaquirks/sonoff/trvzbl.py:3359-3370`), and `schedule_apply()` accepts it (:2461-2470). The readback of an uncertain group now ends as \"applied\" when it matches (:3325-3342). `test_active_group_read_timeout_allows_fetch_and_apply` runs a real fetch and then a successful apply, without setting the key by hand. As before a12efee8, a fetch is tied to its response only by group, day and the 15 s window. I'm fine with that for a fetch the user starts.\n\n### Should address\n\n1. **Choosing a group to edit also switches the valve's active schedule group.** Writing \"Schedule group\" first writes `weekly_schedule_active_num` to the device (:3073-3087), so to edit group 2 while the valve runs group 1, the user has to switch the valve to group 2. That was removed in a12efee8 and is back in this commit. This write goes out even when the valve already runs that group. When the valve can't be reached, the select fails, so the cached groups ca",
+      "at": "2026-12-20T05:18:36Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "9a9786285bbc13b37854c15ba38b22cb8ac64a1cab0a68896323ff1c57ca6efa": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7881871590",
+      "text": "@zigpy-review-bot \nThanks for clarifying the HA error-handling path. However, I don't think adding a 15-second wait and another error path is justified. This is a hypothetical edge case, not a demonstrated problem. The current implementation is safe: an unconfirmed fetch cannot be applied, and existing editor data is preserved. The user can simply retry. I would keep the current implementation simple.\n\nRegarding `weekly_schedule_active_num` (0x601D), I have carried out a series of tests on the actual valve and confirmed that changing the editor's group selection changes this attribute. This is verified firmware behaviour.\n\nI consider keeping the active group aligned with the editor selection essential for a clear and consistent user experience. Otherwise, users could edit one group without knowing which group will receive the changes. An alternative would require an additional way to select the target group at Apply time in ZHA, duplicating the editor's existing selection and creating unnecessary confusion.\n\nAlthough the command payloads explicitly carry the selected group and the response handlers match it, updating 0x601D still serves an important purpose: keeping the editor selection and the valve's active schedule aligned.\n\nThese conclusions are based on actual device testing and analysis of the ZHA command handling, not assumptions based on Z2M. I would keep the current behaviour.",
+      "at": "2026-12-20T06:26:27Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOLeEdzc8AAAABYZ64Pw": {
+      "id": "PR_kwDOLeEdzc8AAAABYZ64Pw",
+      "repo": "zigpy/zha",
+      "number": 1157,
+      "type": "pr",
+      "title": "fix: do not turn a light on at the off-transition placeholder level",
+      "url": "https://github.com/zigpy/zha/pull/1157",
+      "status": "open",
+      "createdAt": "2026-12-20T06:19:01Z",
+      "updatedAt": "2026-12-20T06:37:53Z",
+      "labels": [
+        "bot-watch: review"
+      ],
+      "author": "sean797",
+      "bot": false,
+      "links": [],
+      "head": "e42e39ba26189712af6abadfb8e3ca44c9c18530",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7jjYeS": {
+      "id": "PR_kwDOCWxUHM7jjYeS",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5064,
+      "type": "pr",
+      "title": "Add Aqara W500 floor heating thermostat (lumi.airrtc.aeu001)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5064",
+      "status": "open",
+      "createdAt": "2026-06-07T02:14:02Z",
+      "updatedAt": "2026-12-20T00:45:31Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "jelmer",
+      "bot": false,
+      "links": [],
+      "head": "3b5dd6a0a17036c3caeda32d77e1795479e4d34d",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM62I5UH": {
+      "id": "PR_kwDOCWxUHM62I5UH",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4536,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "status": "open",
+      "createdAt": "2025-11-29T18:02:55Z",
+      "updatedAt": "2026-12-20T01:54:50Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk",
+        "priority: medium",
+        "smash"
+      ],
+      "author": "nschimme",
+      "bot": false,
+      "links": [
+        "https://github.com/nschimme/zha-device-handlers/issues/13",
+        "https://github.com/zigpy/zha-device-handlers/issues/4144"
+      ],
+      "head": "f52d63b6557a6c9219211e70dbb2fbe2232de7bc",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7Oor_k": {
+      "id": "PR_kwDOCWxUHM7Oor_k",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4880,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-101ZL button variant",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4880",
+      "status": "open",
+      "createdAt": "2026-03-30T14:09:51Z",
+      "updatedAt": "2026-12-20T00:50:02Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration needed",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "bot: small PR",
+        "enhancement",
+        "needs reviewer answer"
+      ],
+      "author": "Ivoz",
+      "bot": false,
+      "links": [],
+      "head": "97fde1b96eda2031931a85f6ff859f1391f666a6",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABXd0Idg": {
+      "id": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6015,
+      "type": "pr",
+      "title": "Add Sonoff TRV-ZBL quirk support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+      "status": "open",
+      "createdAt": "2026-12-16T16:47:36Z",
+      "updatedAt": "2026-12-20T06:37:27Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "3jam3",
+      "bot": false,
+      "links": [],
+      "head": "b7253ec1b6496d531161d69df7365dd9ab93c5ab",
+      "draft": false
+    }
+  }
+}
