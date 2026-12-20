@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-20T00-43-19-186Z",
+  "generatedAt": "2026-12-20T00:43:19.178Z",
+  "bundleHash": "083a8a464aaef74d3b75f2f2dda4e49a158358078aaee73ee8779162ee8cc2fb",
+  "throughSequence": 6253,
+  "overview": "No new Discover milestones in this edition.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM62I5UH"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed quirk exposes separate soil moisture and humidity readings on the HOBEIAN ZG-303Z and related sensors.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM62I5UH:693c405f8f72a573c7a4a476470249c1c14b9b3752456509cc83899317c0cf58"
+        ]
+      },
+      "changed": {
+        "text": "A commenter asked why the sleepy-device handling is specific to this quirk and pointed to the Zosung IR blaster’s different timeout mechanism.",
+        "evidenceIds": [
+          "c67261b1694bcac583aaf220afa852f7d751fc3f412018411af930652d4a9638"
+        ]
+      },
+      "why": {
+        "text": "The open design question is whether the same handling could be shared by other sleepy devices.",
+        "evidenceIds": [
+          "c67261b1694bcac583aaf220afa852f7d751fc3f412018411af930652d4a9638"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM62I5UH:693c405f8f72a573c7a4a476470249c1c14b9b3752456509cc83899317c0cf58": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "text": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z\n## Proposed change\r\nThis allows soil moisture and humidity to both been seen. Previously, only temperature, soil moisture, and battery were shown. Even worse, soil moisture was incorrectly displayed as humidity due to it being reported under cluster 0x405.\r\n\r\n## Additional information\r\n<img width=\"246\" height=\"649\" alt=\"image\" src=\"https://github.com/user-attachments/assets/79c7b4c3-f919-41df-9c77-67e06f8188f0\" />\r\n\r\nThis PR replaces #4510 and #4160\r\n\r\n\r\n## Device diagnostics\r\n[zha-01K8BQMJSKZFPA3YC43C2Q4TB0-HOBEIAN ZG-303Z-aee38a7af56551153037cf883271628f.json](https://github.com/user-attachments/files/23835168/zha-01K8BQMJSKZFPA3YC43C2Q4TB0-HOBEIAN.ZG-303Z-aee38a7af56551153037cf883271628f.json)\r\n\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk\npriority: medium\nsmash",
+      "at": "2026-12-19T23:56:40Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "c67261b1694bcac583aaf220afa852f7d751fc3f412018411af930652d4a9638": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536#issuecomment-7877045615",
+      "text": "@boazwasserman why is only this device having this sleepy quirk? From what I can tell, only the Zosung IR blaster (zhaquirks/tuya/ts1201.py:48-50), which uses a PendingIRSend + timeout mechanism with a different shape. It feels like this should be a general solution rather than specific to this device?",
+      "at": "2026-12-19T23:56:40Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM62I5UH": {
+      "id": "PR_kwDOCWxUHM62I5UH",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4536,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "status": "open",
+      "createdAt": "2025-11-29T18:02:55Z",
+      "updatedAt": "2026-12-19T23:56:40Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk",
+        "priority: medium",
+        "smash"
+      ],
+      "author": "nschimme",
+      "bot": false,
+      "links": [],
+      "head": "8f5d8c26567c40c913342fe69a35dc14bef7a616",
+      "draft": false
+    }
+  }
+}
