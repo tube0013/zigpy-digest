@@ -1,111 +1,62 @@
 {
-  "id": "2026-12-21T00-44-28-374Z",
-  "generatedAt": "2026-12-21T00:44:28.364Z",
-  "bundleHash": "2b67b587797b27f26a5d8437febb40edfa58c8108393c9d9dcfa8fdf66fbacea",
-  "throughSequence": 6721,
-  "overview": "New pull requests address Zigpy OTA image size checks and ZHA light groups that leave individual lights in the wrong color mode.",
+  "id": "2026-12-21T06-48-22-297Z",
+  "generatedAt": "2026-12-21T06:48:22.287Z",
+  "bundleHash": "4d7cba77f79ef272d4ca66cbab8cfb339941fba88cdbc70f3cf8f6ab3394f21e",
+  "throughSequence": 6791,
+  "overview": "A new ZHA quirk proposal adds energy monitoring and outdoor-temperature support for the Stello HT402 and Hilo STLO-34 thermostats.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABYiHSMw"
+        "PR_kwDOCWxUHM8AAAABYkpWwA"
       ],
       "audience": "discover",
       "context": {
-        "text": "The author reports two size-handling errors in Zigpy’s OTA parser, including rejection of IKEA containers whose payload ends exactly at the end of the file.",
+        "text": "An earlier Stello HT402 proposal focused on power and energy monitoring. The new proposal replaces that work with the current QuirkBuilder and adds the Hilo STLO-34 model.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABYiHSMw:d541bc8696334d2b95c63a40364733066d9ef77fbc019e635d94ccb3a123f52c"
+          "item:PR_kwDOCWxUHM8AAAABYkpWwA:21e8516fbaa50437b686c1a5bd640209d63db60efffe61c81790d0773b7c6fa6",
+          "1cb75a193d6bdc2bbd99cfb0b8021c57fdc42e85876c4c5572ffd7cb33ab8e10"
         ]
       },
       "changed": {
-        "text": "A new pull request proposes rejecting inconsistent OTA headers and accepting exact-fit IKEA containers. The author added a regression test for each case.",
+        "text": "The new pull request proposes power and energy sensors, an outdoor-temperature setting, and peak-demand icon support. A follow-up commit corrects the outdoor-temperature range.",
         "evidenceIds": [
-          "d6e80bea26e0a7a351151b41dc7566a855d18e9b72671708b7f9de0775cf6e1b",
-          "item:PR_kwDOByrqxs8AAAABYiHSMw:d541bc8696334d2b95c63a40364733066d9ef77fbc019e635d94ccb3a123f52c"
+          "1cb75a193d6bdc2bbd99cfb0b8021c57fdc42e85876c4c5572ffd7cb33ab8e10",
+          "item:PR_kwDOCWxUHM8AAAABYkpWwA:21e8516fbaa50437b686c1a5bd640209d63db60efffe61c81790d0773b7c6fa6",
+          "c20be538e3c2d28dc45f3c72f5eb22c4bb1976a93305f4f0e1429599f2b1614b",
+          "2ff99f49f66041b8ad69c4283bc8a5db4811d36950effc872524d600e610f788"
         ]
       },
       "why": {
-        "text": "The changes aim to reject malformed images early and let valid IKEA containers load without extra trailing bytes.",
+        "text": "The quirk would expose thermostat energy use in Home Assistant for both models. The range correction keeps the displayed temperature limits within the device attribute’s writable range.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABYiHSMw:d541bc8696334d2b95c63a40364733066d9ef77fbc019e635d94ccb3a123f52c"
+          "1cb75a193d6bdc2bbd99cfb0b8021c57fdc42e85876c4c5572ffd7cb33ab8e10",
+          "c20be538e3c2d28dc45f3c72f5eb22c4bb1976a93305f4f0e1429599f2b1614b",
+          "2ff99f49f66041b8ad69c4283bc8a5db4811d36950effc872524d600e610f788"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOLeEdzc8AAAABLmpucA",
-        "PR_kwDOLeEdzc8AAAABYg7QOQ"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A ZHA report traces how a group color-temperature command can update the member’s temperature while leaving its previous color mode in place.",
-        "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABLmpucA:c801156859d3c41d81c47f7ddb63dec53c50cbfa1cdf27135fdd6a677d579733"
-        ]
-      },
-      "changed": {
-        "text": "A linked pull request computes the assumed mode once. The author reports that a new XY-to-color-temperature regression case failed before the fix and passed afterward.",
-        "evidenceIds": [
-          "4803084d1dad60c41e107b55eb960f79c394da22a40f045acbfa76933bb62aa5",
-          "item:PR_kwDOLeEdzc8AAAABYg7QOQ:14a3669e32d647d5d408f05a2deefc26d71b31ae15735f3cfe3ccb027777b923"
-        ]
-      },
-      "why": {
-        "text": "A member light would report the color mode that matches the group’s command while retaining the existing device capability checks.",
-        "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABYg7QOQ:14a3669e32d647d5d408f05a2deefc26d71b31ae15735f3cfe3ccb027777b923"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOLeEdzc8AAAABLAGVWg"
+        "PR_kwDOCWxUHM7fmDgE"
       ],
       "audience": "following",
       "context": {
-        "text": "A ZHA issue reports that color changes sent by an individual light do not update its Home Assistant state.",
+        "text": "The Zemismart TS0601 variant identified as `_TZE284_fzo2pocs` advertises a smart-plug device type, so the existing window-cover quirks miss it.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABLAGVWg:bbb0f8b500f32211ca49386e508ea06943f5d0e1d242b4df49b2012c14fdd1f9"
+          "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d"
         ]
       },
       "changed": {
-        "text": "A contributor reproduced the stale XY state in a simulated test and reports that the light and number tests passed with the existing branch applied. They asked whether a refreshed pull request would be useful.",
+        "text": "The updated branch adds a dedicated match for the newer endpoint signature and links two related device reports.",
         "evidenceIds": [
-          "4703af8bfe31aef5915b3cd2cbe55713e808e97991ad478f30c5061192807fad"
+          "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d",
+          "31b77f25f125b491ee3968d0ce03214a2d0fcc24bf81026362b22a8b4a376932"
         ]
       },
       "why": {
-        "text": "The simulation gives the proposed change a regression case. The commenter offered possible follow-up testing with two bulb models.",
+        "text": "A matching quirk exposes the cover controls. The author reports that opening, closing, and setting a position worked on physical hardware after restarting ZHA.",
         "evidenceIds": [
-          "4703af8bfe31aef5915b3cd2cbe55713e808e97991ad478f30c5061192807fad"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABYd8xvg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Shelly Gen4 proposal adds a Wi-Fi switch and status diagnostics to ZHA.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABYd8xvg:6a98c1f3a677b76c4d82025d8cf2e081a808c029eb3a7501dd28737fb3306b3f"
-        ]
-      },
-      "changed": {
-        "text": "The proposal now retries delayed reads after temporary errors or incomplete Wi-Fi status and IP responses. The author reports running it on several Shelly 1L Gen4 units.",
-        "evidenceIds": [
-          "6e4a3ed5434122c98637c2d7ae556a46ec1916d8a2e390a99bba00272130e608",
-          "e48915ef10d5259489818dcc01a256fdee47ca816e6047b5aba61491377d9e70",
-          "612254e98f3a241dc76211069e031e4c7b78d208148e115c474d2c10031bdbcc",
-          "a7e5393191feaebc3301f360c79281fb97649e00d66ae4cc2ea9a10cf2624708"
-        ]
-      },
-      "why": {
-        "text": "Retrying gives ZHA another chance to refresh diagnostics while Wi-Fi connects. The author uses the switch to turn Wi-Fi on for firmware updates.",
-        "evidenceIds": [
-          "20a95f9569b5999c8a73305153492470faa64cd95b3995fcb4329441474d15cd",
-          "6e4a3ed5434122c98637c2d7ae556a46ec1916d8a2e390a99bba00272130e608",
-          "a7e5393191feaebc3301f360c79281fb97649e00d66ae4cc2ea9a10cf2624708"
+          "item:PR_kwDOCWxUHM7fmDgE:a941a4b76721a43dcf935d7681aed042460ee4ba2dadf3037aa1f718ba428217"
         ]
       }
     },
@@ -115,242 +66,197 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The SONOFF TRV-ZBL proposal adds a ZHA editor for schedules that run on the valve.",
+        "text": "In the proposed SONOFF TRV-ZBL editor, fetching a schedule group also activates it on the valve.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABXd0Idg:a46865e707945b6992662bba2b6a8ffb66ddecfa057dcd3da229e599848c649c"
+          "ba6d46718775c043aa38b83efc4083311cad881ca8ebc52327fc77ae8f85d685"
         ]
       },
       "changed": {
-        "text": "A reviewer reports that the new validation prevents invalid linkage values from switching the valve’s schedule group. They also report identical decoded schedule results with the old and new response handling.",
+        "text": "The reviewer confirmed the behavior and requested no change. The author plans to ask SONOFF whether firmware could support selecting a group for editing independently.",
         "evidenceIds": [
-          "a46902272fccf3cd7249ad57d22cc4cc6d06ba1463878a70574d818d8d5682b0"
+          "fdfd1b58188228e7dedd1c599f07a619622d9ad528989abdfe4f018c10237e0d",
+          "7a35f44c2b1687f835a0f346237ad9320bc01d91e4663ac49a27c6507025e4ad"
         ]
       },
       "why": {
-        "text": "Selecting a valid group to edit still activates that group on the valve. The reviewer left that behavior for maintainers to decide.",
+        "text": "Separate selection could let someone edit a schedule while leaving the currently active schedule running.",
         "evidenceIds": [
-          "a46902272fccf3cd7249ad57d22cc4cc6d06ba1463878a70574d818d8d5682b0"
+          "7a35f44c2b1687f835a0f346237ad9320bc01d91e4663ac49a27c6507025e4ad"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYiHSMw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Zigpy OTA parser proposal adds a check for inconsistent image and header lengths.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYiHSMw:19171c9363fb93ff86aa393079d134e8cc682f393c7bb6e5b148b439307832b0"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up commit extends the header-length regression test to cover the previous silent acceptance case.",
+        "evidenceIds": [
+          "91dbe1363da96cc7cd06b63d9388b09e40e74d56e72e3b8c6e5b0e518e235822"
+        ]
+      },
+      "why": {
+        "text": "The test now checks the parser behavior the proposed length validation is intended to prevent.",
+        "evidenceIds": [
+          "91dbe1363da96cc7cd06b63d9388b09e40e74d56e72e3b8c6e5b0e518e235822",
+          "item:PR_kwDOByrqxs8AAAABYiHSMw:19171c9363fb93ff86aa393079d134e8cc682f393c7bb6e5b148b439307832b0"
         ]
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOByrqxs8AAAABYiHSMw:d541bc8696334d2b95c63a40364733066d9ef77fbc019e635d94ccb3a123f52c": {
+    "item:PR_kwDOCWxUHM8AAAABYkpWwA:21e8516fbaa50437b686c1a5bd640209d63db60efffe61c81790d0773b7c6fa6": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYkpWwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6038",
+      "text": "Add power, energy and outdoor temperature to Stello HT402 and STLO-34\n## Proposed change\n<!--\n  Explain your proposed change below.\n-->\nAdd Stella HT402/Hilo STLO-34 thermostat support.\n\n## Additional information\n<!--\n  Please include any additional information that is important to this PR.\n  For example, if this PR is a potentially breaking change, mention that here.\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\n-->\nReplaces PR #4453 with latest QuirkBuilder, adds Hilo STLO-34 (rebrand for Hydro-Québec's Hilo program) and support for peak icon.\n\n\n## Device diagnostics\n<!--\n  Diagnostics data is used by ZHA unit tests to make sure quirks create the expected\n  entities and we do not have regressions. For all new quirks, we require device\n  diagnostics.\n\n  You can find the diagnostics information by going to the device page, clicking the\n  three dots, and then by clicking on \"Download diagnostics\". Drag-and-drop the\n  downloaded file into this section.\n-->\n[zha-01J60CH9M26T6VRXNAVBZ1EW8C-Stello STLO-34-daae2948fb0dfe2d69345d29206920d8.json](https://github.com/user-attachments/files/36629017/zha-01J60CH9M26T6VRXNAVBZ1EW8C-Stello.STLO-34-daae2948fb0dfe2d69345d29206920d8.json)\n\n\n\n## Checklist\n<!--\n  Put an 'x' in all boxes that apply.\n  Note: You do not need to tick all boxes before creating a PR.\n-->\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that",
+      "at": "2026-12-21T03:23:12Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1cb75a193d6bdc2bbd99cfb0b8021c57fdc42e85876c4c5572ffd7cb33ab8e10": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYkpWwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6038",
+      "text": "Add power, energy and outdoor temperature to Stello HT402 and STLO-34",
+      "at": "2026-12-21T02:39:03Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "c20be538e3c2d28dc45f3c72f5eb22c4bb1976a93305f4f0e1429599f2b1614b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYkpWwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6038#pullrequestreview-6434211938",
+      "text": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe temperature limits use raw centidegrees instead of displayed °C, allowing writes that overflow the int16s attribute; scale the limits to -32 and 199 °C.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Scale temperature limits to fit the int16 raw range](https://github.com/zigpy/zha-device-handlers/pull/6038#discussion_r4996453442) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nAdds v2 quirk support for Stello HT402 and Hilo STLO-34 thermostats, extending the earlier power and energy sensor proposal.\n\n**Changes:**\n- Registers both models with a custom thermostat cluster.\n- Exposes temperature, power, and cumulative energy sensors.\n- Adds outdoor-temperature and peak-demand icon duration controls.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `zhaquirks/​stelpro/​allia_ht402.py` | Defines model matching, custom attributes, sensors, and controls. |\r\n| `zhaquirks/​stelpro/​__init__.py` | Introduces the Stelpro quirks package. |\n</details>\n\n<sub>Review effort: Balanced</sub>\nReview state:",
+      "at": "2026-12-21T02:41:46Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "2ff99f49f66041b8ad69c4283bc8a5db4811d36950effc872524d600e610f788": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYkpWwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/8fa98acc69a5bc7550fcb55348278376ed6a6bf5",
+      "text": "Fix outdoor temperature value range",
+      "at": "2026-12-21T02:47:21Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d": {
+      "itemId": "PR_kwDOCWxUHM7fmDgE",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/a4a177ccc7b35c2d9b631ff02da1d9917782e46c",
+      "text": "Add Tuya cover `_TZE284_fzo2pocs` variant\n\nThis `_TZE284_*` variant of the Zemismart TS0601 window opener\nadvertises a different endpoint signature from its `_TZE200_*`\npredecessors handled by `TuyaZemismartSmartCover0601_3`:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input\n  cluster on endpoint 1\n- the device announces itself as `SMART_PLUG` (0x0051) rather than\n  the 0x0033 advertised by earlier variants\n\nWithout a matching quirk, ZHA only exposes a firmware update entity\nand the cover is unusable. Add a fourth Zemismart class mirroring\n`_3` but with the extra input cluster and the new manufacturer string,\nreusing the same replacement.\n\nTested on hardware (`_TZE284_fzo2pocs` window opener, ZHA 1.3.1).",
+      "at": "2026-12-21T01:37:56Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "31b77f25f125b491ee3968d0ce03214a2d0fcc24bf81026362b22a8b4a376932": {
+      "itemId": "PR_kwDOCWxUHM7fmDgE",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5035",
+      "text": "## Proposed change\n\nAdd a new `TuyaZemismartSmartCover0601_4` quirk for the `_TZE284_fzo2pocs`\nvariant of the Zemismart TS0601 window opener. It mirrors the existing\n`TuyaZemismartSmartCover0601_3` class but matches the signature actually\nadvertised by this newer Tuya firmware:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input cluster\n  on endpoint 1\n- the device announces device type `SMART_PLUG` (0x0051), so the existing\n  Zemismart classes do not match\n- the replacement is the same as `_3`: window covering device type with\n  `TuyaManufacturerWindowCover` + `TuyaWindowCoverControl`\n\nWithout a matching quirk, ZHA only exposes a firmware update entity and\nthe cover cannot be operated.\n\n## Additional information\n\nTested on hardware: a `_TZE284_fzo2pocs` window opener paired through a\nConbee II, ZHA 1.3.1, HA 2026.5.4. Cover entity is created on restart\nwithout re-pairing once the quirk matches; open / close / set-position\nwork correctly.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n    \"friendly_model\": \"TS0601\",\n    \"name\": ",
+      "at": "2026-12-21T01:49:07Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM7fmDgE:a941a4b76721a43dcf935d7681aed042460ee4ba2dadf3037aa1f718ba428217": {
+      "itemId": "PR_kwDOCWxUHM7fmDgE",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5035",
+      "text": "Add Tuya cover `_TZE284_fzo2pocs` variant\n## Proposed change\n\nAdd a new `TuyaZemismartSmartCover0601_4` quirk for the `_TZE284_fzo2pocs`\nvariant of the Zemismart TS0601 window opener. It mirrors the existing\n`TuyaZemismartSmartCover0601_3` class but matches the signature actually\nadvertised by this newer Tuya firmware:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input cluster\n  on endpoint 1\n- the device announces device type `SMART_PLUG` (0x0051), so the existing\n  Zemismart classes do not match\n- the replacement is the same as `_3`: window covering device type with\n  `TuyaManufacturerWindowCover` + `TuyaWindowCoverControl`\n\nWithout a matching quirk, ZHA only exposes a firmware update entity and\nthe cover cannot be operated.\n\n## Additional information\n\nTested on hardware: a `_TZE284_fzo2pocs` window opener paired through a\nConbee II, ZHA 1.3.1, HA 2026.5.4. Cover entity is created on restart\nwithout re-pairing once the quirk matches; open / close / set-position\nwork correctly.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n  ",
+      "at": "2026-12-21T01:49:07Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "ba6d46718775c043aa38b83efc4083311cad881ca8ebc52327fc77ae8f85d685": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7900971983",
+      "text": "@zigpy-review-bot Thanks for raising this point. After considering the behaviour more broadly, I believe the current implementation is consistent with the scheduling model used by both SONOFF TRV-ZBL and TRV-ZBT.\n\nEach valve stores three independent, user-defined schedule groups. They have no predefined meaning or purpose, and users may use only one group or switch between several manually or through automations.\n\nOn the actual TRV-ZBL, selecting a group in the schedule editor changes `weekly_schedule_active_num` (0x601D). Importantly, this happens when fetching the existing schedule, even if the user does not press Apply. The same overall behaviour is present on TRV-ZBT: editing a selected schedule is reflected in the active schedule, and the user selects the group they want to use after editing.\n\nFor someone using only group 1, this is effectively transparent: they remain in the same schedule. Someone who creates additional groups does so for a reason and can choose which one should be active after editing. For example, different groups might be used for different heating conditions or selected by an automation.\n\nI understand the alternative of editing one group while another remains active. It could be a valid design, but it is not how these devices currently behave. Supporting that workflow would require a different device-side interaction model and, potentially, firmware changes. Given that schedule editing is occasional, I don't see a sufficient practical benefit to adding a separate editing state and extra complexity.\n\nMy intention is not to argue that the current de",
+      "at": "2026-12-21T03:51:38Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "fdfd1b58188228e7dedd1c599f07a619622d9ad528989abdfe4f018c10237e0d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7901023764",
+      "text": "Thanks, that's clear. The code at 6a360f6c does what you describe: selecting a group in the editor writes it to `weekly_schedule_active_num` (0x601D) before anything else happens (`zhaquirks/sonoff/trvzbl.py` :3113-3127). I'm not asking for a change. Your reasoning is now on the thread for the maintainers' call I mentioned, and the verdict from my last review stands.\n",
+      "at": "2026-12-21T03:54:59Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "7a35f44c2b1687f835a0f346237ad9320bc01d91e4663ac49a27c6507025e4ad": {
+      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7901160629",
+      "text": "@zigpy-review-bot I believe that this is ultimately a matter of personal preference and workflow. The current behaviour works perfectly well for me, and I'm happy with this approach. However, others might prefer to edit a different group while keeping the currently active one running. I'll ask the SONOFF team about the possibility of independently selecting a group for editing the next time I speak with them.\n\nThanks for the constructive discussion!",
+      "at": "2026-12-21T04:03:39Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABYiHSMw:19171c9363fb93ff86aa393079d134e8cc682f393c7bb6e5b148b439307832b0": {
       "itemId": "PR_kwDOByrqxs8AAAABYiHSMw",
       "url": "https://github.com/zigpy/zigpy/pull/2048",
       "text": "Reject OTA images smaller than their header, accept exact-fit IKEA containers\nTwo size-handling bugs in the OTA image parser:\n\n1. A header whose `header_length` is larger than `image_size` was not\n   rejected. `OTAImage.deserialize` computed a negative\n   `elements_len = image_size - header_length`, sliced with it, and\n   silently returned an image with no subelements and the payload as\n   trailing data. The header is now rejected in\n   `OTAImageHeader.deserialize` when `image_size < header_length`,\n   which covers the OTA, Telink and Hue paths.\n\n2. An IKEA (NGIS) container that ends exactly at `offset + size` —\n   i.e. no trailing signature bytes — was rejected as \"too short\"\n   because the check used `<=`. It now uses `<`, so an exact-fit\n   container unwraps normally. Containers with a trailer are\n   unaffected.\n\nTests: added `test_ota_image_size_smaller_than_header_length` and\n`test_parse_ota_ikea_exact_fit`. Focused file: 27 passed (2\npre-existing failures from external OTA fixtures that could not be\ndownloaded in my environment, reproduced on a clean tree). Full\nsuite: 1912 passed, 1 skipped; remaining failures are the external\nfixtures and a serial-environment test, also reproduced on a clean\ntree. Ruff and mypy clean on the changed module. Host-side parsing\nonly; no hardware tested.\nbot-watch: review\nbugfix",
-      "at": "2026-12-20T22:51:35Z",
+      "at": "2026-12-21T05:31:29Z",
       "kind": "snapshot",
       "excerpted": false
     },
-    "d6e80bea26e0a7a351151b41dc7566a855d18e9b72671708b7f9de0775cf6e1b": {
+    "91dbe1363da96cc7cd06b63d9388b09e40e74d56e72e3b8c6e5b0e518e235822": {
       "itemId": "PR_kwDOByrqxs8AAAABYiHSMw",
-      "url": "https://github.com/zigpy/zigpy/pull/2048",
-      "text": "Reject OTA images smaller than their header, accept exact-fit IKEA containers",
-      "at": "2026-12-20T22:07:24Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:I_kwDOLeEdzc8AAAABLmpucA:c801156859d3c41d81c47f7ddb63dec53c50cbfa1cdf27135fdd6a677d579733": {
-      "itemId": "I_kwDOLeEdzc8AAAABLmpucA",
-      "url": "https://github.com/zigpy/zha/issues/858",
-      "text": "Group \"assume member state\": colour-temperature commands never update members' colour mode\nIn `_make_members_assume_group_state()`, the colour-temperature and xy-colour blocks both write `assumed_color_mode`, and the second unconditionally overwrites the first:\n\nhttps://github.com/zigpy/zha/blob/dev/zha/application/platforms/light/__init__.py#L1582-L1594\n\n```python\nif color_temp is not None:\n    assumed_color_mode = self._color_mode\n    assumed_color_temp = self._color_temp\nelse:\n    assumed_color_mode = None\n    assumed_color_temp = None\n\nif xy_color is not None:\n    assumed_color_mode = self._color_mode\n    assumed_xy_color = self._xy_color\nelse:\n    assumed_color_mode = None\n    assumed_xy_color = None\n```\n\nA colour-temperature command has `xy_color is None`, so the second `else` resets `assumed_color_mode` to `None` after the first block has just set it.\n\nThat value is consumed further down:\n\nhttps://github.com/zigpy/zha/blob/dev/zha/application/platforms/light/__init__.py#L1643-L1644\n\n```python\nif assumed_color_mode is not None and assumed_color_mode in supported_modes:\n    platform_entity._color_mode = assumed_color_mode\n```\n\nso the guard fails and members never have their colour mode switched. `assumed_color_temp` survives and is applied by its own separate guard, so the member ends up with an updated colour temperature while still reporting whatever colour mode it had before.\n\nThis only affects the \"assume member group state\" path, and only for colour-temperature commands — an xy command sets the mode last and is unaffected.\n\n## Suggested fix\n\nOnly reset `assumed_co",
-      "at": "2026-12-20T20:57:26Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "4803084d1dad60c41e107b55eb960f79c394da22a40f045acbfa76933bb62aa5": {
-      "itemId": "PR_kwDOLeEdzc8AAAABYg7QOQ",
-      "url": "https://github.com/zigpy/zha/pull/1159",
-      "text": "Update group members' color mode on color temperature commands",
-      "at": "2026-12-20T19:58:15Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:PR_kwDOLeEdzc8AAAABYg7QOQ:14a3669e32d647d5d408f05a2deefc26d71b31ae15735f3cfe3ccb027777b923": {
-      "itemId": "PR_kwDOLeEdzc8AAAABYg7QOQ",
-      "url": "https://github.com/zigpy/zha/pull/1159",
-      "text": "Update group members' color mode on color temperature commands\nFixes #858\n\nWhen group members assume the group state, a color temperature command updates the members' color temperature but leaves their previous color mode unchanged.\n\nThe XY color handling resets the assumed color mode when no XY color is supplied, overriding the mode set by the color temperature handling.\n\nDetermine the assumed color mode once when either color temperature or XY color is supplied, while preserving existing member capability checks.\n\n### Testing\n\nExtended the group member state regression test to switch from XY color to color temperature and verify that the member reports both the requested temperature and the correct color mode.\n\n- Regression test failed before the fix and passed afterward.\n- 46 lighting and group-related tests passed.\n- Ruff lint and formatting passed.\n\nbugfix",
-      "at": "2026-12-20T20:52:33Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:I_kwDOLeEdzc8AAAABLAGVWg:bbb0f8b500f32211ca49386e508ea06943f5d0e1d242b4df49b2012c14fdd1f9": {
-      "itemId": "I_kwDOLeEdzc8AAAABLAGVWg",
-      "url": "https://github.com/zigpy/zha/issues/855",
-      "text": "Lights don't get their color state updated on reports\nCurrently, it seems that color-change reports for light endpoints aren't properly handled.\nI'm trying to let my Zigbee device report its changed color, but (in my case) Home Assistant doesn't update its state.\n\nFor the on/off and level clusters, event listeners [are properly created](https://github.com/zigpy/zha/blob/dev/zha/application/platforms/light/__init__.py#L1015).\nHowever, for color clusters they aren't, despite the cluster [being created inside the constructor](https://github.com/zigpy/zha/blob/dev/zha/application/platforms/light/__init__.py#L1000C14-L1000C28).\n\nI assume this is the root cause of the behavior I'm seeing, but I didn't get to verify it yet.\n\nIs there a reason color clusters don't get event listeners assigned or is that eventually a bug?\nentities",
-      "at": "2026-12-20T20:54:00Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "4703af8bfe31aef5915b3cd2cbe55713e808e97991ad478f30c5061192807fad": {
-      "itemId": "I_kwDOLeEdzc8AAAABLAGVWg",
-      "url": "https://github.com/zigpy/zha/issues/855#issuecomment-7894362514",
-      "text": "I reproduced this on `dev` at cf7ebc0 using `test_color_reports_update_state` from the [existing color reports branch](https://github.com/zigpy/zha/compare/dev...zigpy-bot/light-color-reports). After the simulated XY report, the entity still showed `(0, 0)` instead of the reported coordinates.\n\nI then applied the branch changes through b4b1ff3 locally on that same `dev` revision. The production changes applied cleanly; I only had to move the insertion point for the new light tests. All 70 tests in `tests/test_light.py` and `tests/test_number.py` passed, as did Ruff lint and formatting. This was simulated testing, not a hardware run.\n\nWould a refreshed PR based on that branch, preserving the original commits and attribution, be helpful, or is someone already taking it forward? I also have access to Third Reality 3RCB1095Z and Philips Hue LCA014 bulbs for possible follow-up testing if there's a particular reporting scenario you'd like checked.",
-      "at": "2026-12-20T20:54:00Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABYd8xvg:6a98c1f3a677b76c4d82025d8cf2e081a808c029eb3a7501dd28737fb3306b3f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037",
-      "text": "Add Wi-Fi setup entities to Shelly Gen4 devices\n## Proposed change\n\nExpose Shelly Wi-Fi setup as native ZHA entities for devices using the existing Wi-Fi Setup cluster:\n\n- Add the Enable attribute as a configuration switch using the staged `Action=0` → Enable write → `Action=1` sequence.\n- Add Status and IP diagnostic sensors.\n- Refresh cluster values at startup and after switch actions, with a delayed read to capture Wi-Fi association changes.\n- Apply the same entities to the Shelly Presence quirk, which has a separate device definition.\n\n## Additional information\n\nRelated to #4125; this builds on the existing cluster support in #4990. Tested through a local ZHA custom-quirk install, including Wi-Fi on/off and status refresh. Reporting is not configured because the device returns `UNREPORTABLE_ATTRIBUTE` for these attributes.\n\n## Device diagnostics\n\nA redacted, device-scoped ZHA diagnostics extract is attached in [this follow-up comment](https://github.com/zigpy/zha-device-handlers/pull/6037#issuecomment-7896438199). Household identifiers and Zigbee network topology are omitted; the device signature and Wi-Fi cluster/entity data are retained.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit run --all-files` passes\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: needs changes\nenhancement",
-      "at": "2026-12-20T23:25:07Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "6e4a3ed5434122c98637c2d7ae556a46ec1916d8a2e390a99bba00272130e608": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037#discussion_r4995256448",
-      "text": "Addressed in commit `358b024`: the delayed reconciliation worker now catches and logs transient refresh exceptions, backs off and retries while the device remains available, and still propagates cancellation. Added tests for a transient read failure followed by recovery and for cancellation. Local checks: 74 focused Shelly tests and 5,514 full-suite tests passed; pre-commit passed.",
-      "at": "2026-12-20T22:09:30Z",
-      "kind": "inline_review",
-      "excerpted": false
-    },
-    "e48915ef10d5259489818dcc01a256fdee47ca816e6047b5aba61491377d9e70": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/77a80f6bedaac9d2a6066112452f19a4746c790e",
-      "text": "fix(shelly): retry partial Wi-Fi diagnostics readbacks",
-      "at": "2026-12-20T21:21:30Z",
+      "url": "https://github.com/zigpy/zigpy/commit/3dc08df559d5644c9d40d851bed2ee33bde8cc03",
+      "text": "Cover the silent-accept case in the OTA header-length test",
+      "at": "2026-12-21T05:31:26Z",
       "kind": "commit",
       "excerpted": false
-    },
-    "612254e98f3a241dc76211069e031e4c7b78d208148e115c474d2c10031bdbcc": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/ab0d24d979321a34c5a8f4bed4e61554a1d2ef52",
-      "text": "fix(shelly): retry partial Wi-Fi IP readbacks",
-      "at": "2026-12-20T22:02:04Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "a7e5393191feaebc3301f360c79281fb97649e00d66ae4cc2ea9a10cf2624708": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037#issuecomment-7896620197",
-      "text": "Alright, I think this is done. As often when listening to copilot the PR has tripled in volume, but I suppose these were mostly valid.\r\nLet me know, happy to drop anything if this went too far.\r\n\r\nI am running this myself on a few Shelly 1L gen4 and it seems to work well so far.\r\n\r\nFor context, this is helpful because having WiFi enabled seems to make ZigBee horribly unreliable on these. So I disable WiFi, but having a toggle easy to reach is handy to do firmware updates.",
-      "at": "2026-12-20T23:25:07Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "20a95f9569b5999c8a73305153492470faa64cd95b3995fcb4329441474d15cd": {
-      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/e8079a77db2e941bece2f0217bb09ac6b585b582",
-      "text": "fix(shelly): retry Wi-Fi diagnostics while connecting",
-      "at": "2026-12-20T20:06:54Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABXd0Idg:a46865e707945b6992662bba2b6a8ffb66ddecfa057dcd3da229e599848c649c": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
-      "text": "Add Sonoff TRV-ZBL quirk support\n## Summary\n\nThis PR introduces ZHA support for the **SONOFF TRV-ZBL Zigbee thermostatic radiator valve**.\n\nThe development started from a ZHA quirk implementation provided directly by SONOFF for development and testing. As far as I know, this original vendor-provided implementation has not been published publicly.\n\nBuilding on that starting point, I independently adapted, extended, and tested the quirk. This work was not derived from PR #5740. The development also benefited from ongoing technical discussions and information exchanged with SONOFF engineers, whose clarifications about the protocol, firmware behaviour, and native device functionality helped guide several aspects of the implementation.\n\nThe resulting implementation has been tested with a physical TRV-ZBL device and exposes its native functionality through ZHA, including its built-in schedule management capabilities.\n\n## Implementation\n\nThe quirk provides support for TRV-ZBL-specific functionality, including:\n\n- Native schedule retrieval and editing.\n- Schedule configuration and application through the device's own firmware.\n- Schedule editor state management and validation.\n- Temporary operating modes and their associated duration settings.\n- Temperature calibration and related attribute handling.\n- Synchronization and protection against overwriting newer local editor changes with outdated schedule data.\n- Background read management, retry handling, and operation lifecycle management.\n\nThe implementation is designed to work with the device's existing firmware functionality rathe",
-      "at": "2026-12-20T23:26:01Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "a46902272fccf3cd7249ad57d22cc4cc6d06ba1463878a70574d818d8d5682b0": {
-      "itemId": "PR_kwDOCWxUHM8AAAABXd0Idg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6015#issuecomment-7896665144",
-      "text": "Thanks. The fetch wait is settled: it was optional, and the current behaviour stays.\n\nOn `weekly_schedule_active_num` (0x601D): your valve test shows that the quirk's write lands, so picking a group in the editor activates it on the valve. That much is settled. Whether picking a group to edit should also switch the schedule the valve runs is a product decision, and I'll leave it to the maintainers. Here's the trade-off as I see it. Your way, the active group and the group being edited always match. The cost is that you can't prepare group 2 while group 1 keeps running, because selecting group 2 switches the valve to it. I'm not raising this again. It's listed with the other maintainer call on this PR, not as a blocker.\n\nI also checked the three new commits (6a360f6c and the two before it). The linkage inputs are now validated before the schedule group write, using the same conditions and cached fallbacks as the write branches. Your new test shows that an invalid value no longer leaves the group switched. The `args.data` change in `handle_cluster_request` does no harm. It wasn't needed either: zigpy's `CommandSchema` is a one-element tuple, so the old path already reached the payload and decoded the same response. The verdict from my last review is unchanged.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Full quirks suite at 6a360f6c: 5899 passed, 2 xfailed.\n- Decoded a `schedule_group_response` `CommandSchema` through `parse_sonoff_trvzbl_schedule_group` with the old and new argument. Both give the same read result (group 2, Monday, 00:00/20).\n- Second-opinion pass on",
-      "at": "2026-12-20T23:26:01Z",
-      "kind": "comment",
-      "excerpted": true
     }
   },
   "items": {
-    "PR_kwDOByrqxs8AAAABYiHSMw": {
-      "id": "PR_kwDOByrqxs8AAAABYiHSMw",
-      "repo": "zigpy/zigpy",
-      "number": 2048,
-      "type": "pr",
-      "title": "Reject OTA images smaller than their header, accept exact-fit IKEA containers",
-      "url": "https://github.com/zigpy/zigpy/pull/2048",
-      "status": "open",
-      "createdAt": "2026-12-20T22:07:24Z",
-      "updatedAt": "2026-12-20T22:51:35Z",
-      "labels": [
-        "bot-watch: review",
-        "bugfix"
-      ],
-      "author": "Blaxk-C137",
-      "bot": false,
-      "links": [],
-      "head": "fb2818f8598e83650ccbccaed0fbc52347944b9c",
-      "draft": false
-    },
-    "I_kwDOLeEdzc8AAAABLmpucA": {
-      "id": "I_kwDOLeEdzc8AAAABLmpucA",
-      "repo": "zigpy/zha",
-      "number": 858,
-      "type": "issue",
-      "title": "Group \"assume member state\": colour-temperature commands never update members' colour mode",
-      "url": "https://github.com/zigpy/zha/issues/858",
-      "status": "open",
-      "createdAt": "2026-08-05T17:48:27Z",
-      "updatedAt": "2026-12-20T20:57:26Z",
-      "labels": [],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha/issues/1159"
-      ]
-    },
-    "PR_kwDOLeEdzc8AAAABYg7QOQ": {
-      "id": "PR_kwDOLeEdzc8AAAABYg7QOQ",
-      "repo": "zigpy/zha",
-      "number": 1159,
-      "type": "pr",
-      "title": "Update group members' color mode on color temperature commands",
-      "url": "https://github.com/zigpy/zha/pull/1159",
-      "status": "open",
-      "createdAt": "2026-12-20T19:58:15Z",
-      "updatedAt": "2026-12-20T20:52:33Z",
-      "labels": [
-        "bugfix"
-      ],
-      "author": "focusedmuse",
-      "bot": false,
-      "links": [],
-      "head": "842984ba27a85597a5190b60fe0af0f628dc61b5",
-      "draft": false
-    },
-    "I_kwDOLeEdzc8AAAABLAGVWg": {
-      "id": "I_kwDOLeEdzc8AAAABLAGVWg",
-      "repo": "zigpy/zha",
-      "number": 855,
-      "type": "issue",
-      "title": "Lights don't get their color state updated on reports",
-      "url": "https://github.com/zigpy/zha/issues/855",
-      "status": "open",
-      "createdAt": "2026-07-31T20:48:33Z",
-      "updatedAt": "2026-12-20T20:54:00Z",
-      "labels": [
-        "entities"
-      ],
-      "author": "JojiiOfficial",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOCWxUHM8AAAABYd8xvg": {
-      "id": "PR_kwDOCWxUHM8AAAABYd8xvg",
+    "PR_kwDOCWxUHM8AAAABYkpWwA": {
+      "id": "PR_kwDOCWxUHM8AAAABYkpWwA",
       "repo": "zigpy/zha-device-handlers",
-      "number": 6037,
+      "number": 6038,
       "type": "pr",
-      "title": "Add Wi-Fi setup entities to Shelly Gen4 devices",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037",
+      "title": "Add power, energy and outdoor temperature to Stello HT402 and STLO-34",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6038",
       "status": "open",
-      "createdAt": "2026-12-20T14:42:45Z",
-      "updatedAt": "2026-12-20T23:25:07Z",
+      "createdAt": "2026-12-21T02:39:03Z",
+      "updatedAt": "2026-12-21T03:23:12Z",
       "labels": [
         "bot: 2.0 migration done",
-        "bot: needs changes",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "jfsimoneau",
+      "bot": false,
+      "links": [],
+      "head": "f64b17ee6ec40c4eac15431161cadcc41c6e6ebc",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7fmDgE": {
+      "id": "PR_kwDOCWxUHM7fmDgE",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5035,
+      "type": "pr",
+      "title": "Add Tuya cover `_TZE284_fzo2pocs` variant",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5035",
+      "status": "open",
+      "createdAt": "2026-05-26T22:17:19Z",
+      "updatedAt": "2026-12-21T01:49:07Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "bot: new variant",
         "enhancement"
       ],
-      "author": "Ulrar",
+      "author": "jelmer",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zha-device-handlers/pull/6037"
+        "https://github.com/zigpy/zha-device-handlers/issues/3270",
+        "https://github.com/zigpy/zha-device-handlers/issues/3574"
       ],
-      "head": "33f58e353dbb54d8f39cf1ee38fb6616b32edc2f",
+      "head": "a4a177ccc7b35c2d9b631ff02da1d9917782e46c",
       "draft": false
     },
     "PR_kwDOCWxUHM8AAAABXd0Idg": {
@@ -362,7 +268,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
       "status": "open",
       "createdAt": "2026-12-16T16:47:36Z",
-      "updatedAt": "2026-12-20T23:26:01Z",
+      "updatedAt": "2026-12-21T04:03:39Z",
       "labels": [
         "bot-watch: review",
         "bot: 2.0 migration done",
@@ -375,6 +281,26 @@
       "bot": false,
       "links": [],
       "head": "6a360f6cad11a314259bedaab51cd36a0a2ce7e1",
+      "draft": false
+    },
+    "PR_kwDOByrqxs8AAAABYiHSMw": {
+      "id": "PR_kwDOByrqxs8AAAABYiHSMw",
+      "repo": "zigpy/zigpy",
+      "number": 2048,
+      "type": "pr",
+      "title": "Reject OTA images smaller than their header, accept exact-fit IKEA containers",
+      "url": "https://github.com/zigpy/zigpy/pull/2048",
+      "status": "open",
+      "createdAt": "2026-12-20T22:07:24Z",
+      "updatedAt": "2026-12-21T05:31:29Z",
+      "labels": [
+        "bot-watch: review",
+        "bugfix"
+      ],
+      "author": "Blaxk-C137",
+      "bot": false,
+      "links": [],
+      "head": "3dc08df559d5644c9d40d851bed2ee33bde8cc03",
       "draft": false
     }
   }
