@@ -2693,50 +2693,59 @@
   "I_kwDOByrqxs8AAAABnW07DQ": {
     "summary": {
       "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbYtA",
         "I_kwDOByrqxs8AAAABnW07DQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "A new zigpy report describes a gap late in Zigbee device discovery.",
+        "text": "A zigpy report says a failed model or firmware-version read can leave a device interview stuck after endpoint discovery.",
         "evidenceIds": [
-          "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b",
-          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf"
         ]
       },
       "changed": {
-        "text": "The report says an interview can fail while reading model information or firmware after endpoint discovery, and later traffic can leave the interview stuck.",
+        "text": "A linked draft proposes tracking failed interviews so later packets or rejoins can retry discovery.",
         "evidenceIds": [
-          "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b",
-          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+          "83b7bd5b43d903a8aaff27dfcbb5768e8977d79b680ec116ba87c1a90a51a581"
         ]
       },
       "why": {
-        "text": "An affected device may join the network without becoming usable in ZHA.",
+        "text": "A successful retry could let ZHA announce a device that joined without getting entities.",
         "evidenceIds": [
-          "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd"
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf"
         ]
       }
     },
     "evidence": {
-      "11b23eca7a41dad08cea1fc8f05fbab285f9e1c026a2f4a785cdfba840fcdb5b": {
-        "itemId": "I_kwDOByrqxs8AAAABnW07DQ",
-        "url": "https://github.com/zigpy/zigpy/issues/2042",
-        "text": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview",
-        "at": "2026-12-11T03:30:03Z",
-        "kind": "new",
+      "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+        "url": "https://github.com/zigpy/zigpy/pull/2050",
+        "text": "Retry Zigbee device interviews after late discovery failures\nFixes #2042.\n\nWhen a device interview fails after endpoint discovery, for example while reading the model, manufacturer or OTA firmware version, the device can already be considered initialized despite never completing the interview.\n\nAs a result, subsequent packets and rejoins do not trigger another initialization attempt, leaving the device unavailable to the application.\n\nTrack failed initialization attempts so that the existing packet and rejoin handlers can retry discovery. Clear the failure state when discovery succeeds.\n\nAlso tolerate fast-polling timeouts and delivery errors during retries, consistent with initial endpoint discovery.\n\nThis uses the existing initialization scheduling mechanism without introducing additional timers or background retries.\n\n### Testing\n\nAdded regression tests covering:\n\n- Model and OTA firmware version read failures.\n- Recovery through subsequent packets and device rejoins.\n- Fast-polling timeouts and delivery errors during recovery.\n- Successful initialization after retry.\n\nAll 241 device and application tests passed locally. Ruff lint and formatting checks passed.\n\nbugfix",
+        "at": "2026-12-21T17:00:28Z",
+        "kind": "snapshot",
         "excerpted": false
       },
-      "item:I_kwDOByrqxs8AAAABnW07DQ:5c210ac91d30374c51a2611517ceb37ca2bed19820800432ba82dcf724bd33fd": {
+      "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf": {
         "itemId": "I_kwDOByrqxs8AAAABnW07DQ",
         "url": "https://github.com/zigpy/zigpy/issues/2042",
         "text": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview\n### Problem\n\nSeverity: medium (the audit's estimate)\n\n`ZigbeeDevice._discover()` reads the node descriptor, discovers and initializes the endpoints, then reads the model and manufacturer (`Endpoint.get_model_info()`) and, for a device with an OTA client cluster, its `current_file_version` (added in zigpy/zigpy#1631) ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L1195-L1301)). When one of these last two reads fails, for example a `TimeoutError` from a sleepy device that stopped polling, `initialize()` fires `device_init_failure` and returns. At that point `is_initialized` is already `True`: it only checks the node descriptor and the endpoint status ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L897-L899)).\n\nNothing retries the interview after that:\n\n- `ControllerApplication.packet_received()` hands every packet of an `is_initialized` device straight to it. Only a device that isn't `is_initialized` gets `schedule_initialize()` from its traffic ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/application.py#L1639-L1691)).\n- `handle_join()` re-initializes only devices that aren't `is_initialized` (\"Re-initialize partially-initialized devices\"), so a re-announcement with the same NWK address only rescans its groups ([zigpy/application.py](https://github.com/zigpy/zigpy",
-        "at": "2026-12-11T03:30:03Z",
+        "at": "2026-12-21T17:08:59Z",
         "kind": "snapshot",
         "excerpted": true
+      },
+      "83b7bd5b43d903a8aaff27dfcbb5768e8977d79b680ec116ba87c1a90a51a581": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+        "url": "https://github.com/zigpy/zigpy/pull/2050",
+        "text": "Retry Zigbee device interviews after late discovery failures",
+        "at": "2026-12-21T16:36:09Z",
+        "kind": "new",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-11T14:09:56.960Z",
-    "throughSequence": 3431
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
   },
   "I_kwDOByrqxs8AAAABnTZ9mg": {
     "summary": {
@@ -5954,44 +5963,53 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The SONOFF TRV-ZBT proposal combines basic valve control with temporary modes and a weekly schedule editor.",
+        "text": "The SONOFF TRV-ZBT quirk review is weighing standard ZHA entities against device-specific handling.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM772oLv:cc4f056fc78dce0c7d0122c2bfb798707a8ef9cdd58ac5df1947fd3aeec067f5"
+          "item:PR_kwDOCWxUHM772oLv:5cad710242c96f2ee9690d5162a677a0ce992c31cc32b3ec135d5b01966b8b51"
         ]
       },
       "changed": {
-        "text": "A contributor suggested reusing native ZHA and zigpy features for attributes and entities, and splitting the weekly schedule editor into a separate pull request.",
+        "text": "A contributor shared a prototype without hardware testing. The author asked whether standard thermostat writes calibrate this model and which climate controls require overrides.",
         "evidenceIds": [
-          "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207"
+          "e7a626a3f636c67abc6a854778c1634f5ea095e381d4652b03af22d016cd63ae",
+          "a9b8bdd903ae391801c1626fdc5f161f401173b49530e15f8372d85bcb90eb21"
         ]
       },
       "why": {
-        "text": "The proposed split would let basic device support and schedule editor design be reviewed independently.",
+        "text": "Calibration writes and weekly schedule acknowledgments are behaviors the quirk needs to preserve.",
         "evidenceIds": [
-          "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207"
+          "a9b8bdd903ae391801c1626fdc5f161f401173b49530e15f8372d85bcb90eb21"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM772oLv:cc4f056fc78dce0c7d0122c2bfb798707a8ef9cdd58ac5df1947fd3aeec067f5": {
+      "item:PR_kwDOCWxUHM772oLv:5cad710242c96f2ee9690d5162a677a0ce992c31cc32b3ec135d5b01966b8b51": {
         "itemId": "PR_kwDOCWxUHM772oLv",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
         "text": "Add quirk for SONOFF TRV-ZBT\n## Proposed change\r\n\r\nAdds a quirk for the SONOFF TRV-ZBT thermostatic radiator valve.\r\n\r\nThe quirk replaces the standard Basic, Thermostat, and SONOFF private `0xFC11`\r\nclusters and exposes thermostat controls, device configuration, diagnostics,\r\ntemporary mode, weekly schedule, Bluetooth pairing, and motor calibration.\r\n\r\n## Additional information\r\n\r\nNo breaking changes and no dependent PRs.\r\n\r\n## Device diagnostics\r\n[zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF TRV-ZBT-35dbdd55e1706bfd8e75407990309c84 (5).json](https://github.com/user-attachments/files/30811849/zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF.TRV-ZBT-35dbdd55e1706bfd8e75407990309c84.5.json)\r\n\r\nValidated with a physical SONOFF TRV-ZBT using Home Assistant Core 2026.8.0,\r\nZHA 2.1.0, and zha-quirks 2.2.0.\r\n\r\nThe device reports `quirk_applied: true` with\r\n`quirk_class: trv_zbt:(SONOFF / TRV-ZBT)`.\r\n\r\nVerified thermostat control, target temperature, system mode, child lock,\r\nopen-window settings, temperature sensor selection, valve settings, temporary\r\nmode, weekly schedule read/write, and motor calibration.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
-        "at": "2026-12-21T12:15:10Z",
+        "at": "2026-12-21T15:46:19Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207": {
+      "e7a626a3f636c67abc6a854778c1634f5ea095e381d4652b03af22d016cd63ae": {
         "itemId": "PR_kwDOCWxUHM772oLv",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7911660970",
-        "text": "Thank you for your work, @RtiTek!\n\nI noticed a few places where existing ZHA and zigpy functionality could be used, along with a few architectural suggestions.\n\n| Current | Suggested |\n| --- | --- |\n| `SonoffDeviceWorkMode` and `SonoffMotorTravelCalibrationStatus` + lookup tables + converters | Use `.enum()` with `entity_platform=EntityPlatform.SENSOR` directly. |\n| `SonoffHvacMessageNotification` | Use zigpy's native `foundation.Array` instead of custom serialization and normalization. |\n| `_sonoff_trvzbt_uint8()`, `_sonoff_trvzbt_uint16()`, `_sonoff_trvzbt_int16()` | Use native zigpy integer types instead of duplicating integer range validation. |\n| `_sonoff_trvzbt_get_attr()` | Use `LocalDataCluster.get()` and `_DEFAULT_VALUES` for static defaults. |\n| Virtual attributes defined in `CustomSonoffCluster` | Move virtual attributes to a separate `LocalDataCluster` to keep local settings separate from physical device attributes. |\n| `CustomSonoffCluster.read_attributes()` and `write_attributes()` | Use the existing `LocalDataCluster` mechanisms for local attribute handling, retaining only device-specific forwarding where necessary. |\n| Virtual `local_temperature_offset` attribute and custom read/write forwarding | Use `.replaces_entity()` with a subclass of `ThermostatLocalTempCalibration` that changes only the range and step, preserving the native entity and unique ID. |\n| `_sonoff_trvzbt_is_replaced_default_entity()` | Use explicit `EntityFilter` definitions instead of substring matching across entity properties. |\n\n### Attribute initialization and refresh\n\nIs there a reas",
-        "at": "2026-12-21T12:15:10Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7914493192",
+        "text": "@3jam3 I think there was a misunderstanding. My suggestions were primarily about how the existing functionality is implemented, not about changing device behaviour or removing any device-specific requirements.\n\nFor example:\n\n- `_sonoff_trvzbt_uint8()`, `_sonoff_trvzbt_uint16()` and `_sonoff_trvzbt_int16()` only perform integer conversion and range checks, which zigpy's native types already handle. I'm not suggesting removing any device-specific validation.\n- For `local_temperature_offset`, I'm suggesting a subclass of `ThermostatLocalTempCalibration` that changes only the range and step, so there's no need for the virtual attribute or custom read/write forwarding in the first place.\n\nAs for `LocalDataCluster`, separating virtual attributes from physical device attributes is a common pattern in the repository. Any necessary device-specific logic can still be retained.\n\nHere is my experimental TRV-ZBT quirk, which I developed based on the Zigbee2MQTT implementation. Although some of its logic differs from the approach taken in this PR, I'm sharing it simply to illustrate the suggestions above. I haven't tested it on physical hardware yet, as my devices are still on their way.\n\n[trv_zbt.py](https://github.com/user-attachments/files/36654873/trv_zbt.py)\n\n",
+        "at": "2026-12-21T14:01:16Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "a9b8bdd903ae391801c1626fdc5f161f401173b49530e15f8372d85bcb90eb21": {
+        "itemId": "PR_kwDOCWxUHM772oLv",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7917715742",
+        "text": "\r\n\r\n@norkside\r\n\r\nThanks for sharing your implementation. Having actual code to compare is much more useful than discussing architectural alternatives in the abstract.\r\n\r\nI understand that your suggestions are primarily about implementation structure rather than intentionally changing device behaviour. However, I think we should be careful not to assume that replacing custom logic with standard abstractions is automatically an improvement.\r\n\r\nI have already experimented with similar refactoring approaches in Codespaces, but those attempts did not produce a satisfactory result and were eventually reverted. This experience does not invalidate the proposed abstractions, but it does suggest that adopting them is not necessarily as straightforward as it may appear.\r\n\r\nI also encountered a relevant example in my TRV-ZBL PR #6015. During review, the bot initially suggested removing the custom `system_mode` enum and `occupied_heating_setpoint` number because they appeared to duplicate functionality provided by the standard Thermostat and Climate entities. After examining the actual device behaviour, the bot acknowledged that this was a mistake: the standard Thermostat cluster does not cover Auto mode on this device. The standard climate entity offered only Off and Heat, and did not expose a target temperature in Auto mode. I therefore had to restore the custom entities and provide the necessary device-specific handling.\r\n\r\nThis is a good illustration of why an abstraction that appears redundant at the code level may still be necessary to represent the actual device behaviour.\r\n\r\n###",
+        "at": "2026-12-21T15:46:19Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-21T12:43:30.486Z",
-    "throughSequence": 6857
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
   },
   "PR_kwDOBLhC9c8AAAABWupODQ": {
     "summary": {
@@ -6783,44 +6801,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The earlier Home Assistant fix preserves a configured radio path when an adapter lacks a unique serial number.",
+        "text": "The startup migration fix preserves configured links for radios that lack unique IDs. The issue has follow-ups for USB discovery and reconnect.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABoc4aGw:1a7d1e7a055293342b2fbd5e5ed0adbc785b4ff5a52f5c8a998f0bf47bbd6806"
+          "item:I_kwDOLeEdzc8AAAABoc4aGw:fd01b5fa093a2f3b83e39d619904564f9fe09b4e25993fea92108df3848d514a"
         ]
       },
       "changed": {
-        "text": "A follow-up confirms the startup migration fix in Core dev and identifies remaining discovery and reconnect issues.",
+        "text": "A new comment links two Core branches that compare resolved local paths. One targets duplicate discovery cards and the other setup retries when a radio returns.",
         "evidenceIds": [
-          "86ec443ba0f2edfa697110d563f6d89b2ccd5160fb6965bcebcbdf4171d6f1b3"
+          "1ee6e62079df3f2b1e2067465d98ad6c6eee6c366ce718917c1c63bf589183fe"
         ]
       },
       "why": {
-        "text": "Adapters using retained paths can still show a redundant discovery card or reconnect more slowly, according to the follow-up.",
+        "text": "Resolving links can match a configured symlink to the same serial port reported by USB discovery.",
         "evidenceIds": [
-          "86ec443ba0f2edfa697110d563f6d89b2ccd5160fb6965bcebcbdf4171d6f1b3"
+          "1ee6e62079df3f2b1e2067465d98ad6c6eee6c366ce718917c1c63bf589183fe"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOLeEdzc8AAAABoc4aGw:1a7d1e7a055293342b2fbd5e5ed0adbc785b4ff5a52f5c8a998f0bf47bbd6806": {
+      "item:I_kwDOLeEdzc8AAAABoc4aGw:fd01b5fa093a2f3b83e39d619904564f9fe09b4e25993fea92108df3848d514a": {
         "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
         "url": "https://github.com/zigpy/zha/issues/1146",
         "text": "ZHA's startup migration rewrites the radio path to a by-id link that identical adapters share\n### Problem\n\nWhen ZHA sets up, it replaces the configured radio path with the path `usb_device_from_path()` reports for the same port ([`__init__.py` lines 186–196 at e6643d4279a1aff90d3efc47ab3f2415c56e590f](https://github.com/home-assistant/core/blob/e6643d4279a1aff90d3efc47ab3f2415c56e590f/homeassistant/components/zha/__init__.py#L186-L196), added in home-assistant/core#155019):\n\n```python\nusb_device = await hass.async_add_executor_job(usb_device_from_path, device_path)\n\nif usb_device is not None and device_path != usb_device.device:\n    _LOGGER.info(\n        \"Migrating ZHA device path from %s to %s\", device_path, usb_device.device\n    )\n    async_update_device_path(hass, config_entry, usb_device.device)\n```\n\nFor a USB serial adapter, that path is the `/dev/serial/by-id/` link that currently resolves to the port, or the bare `/dev/ttyUSBx` node when no link does (serialx 1.15.1, `linux_list_serial_ports`). Nothing checks whether the by-id link is unique. Two adapters with the same non-unique serial number (`0001` on unprogrammed CP2102s, or no serial number at all on CH340s) get a single by-id link between them, which can point to either adapter depending on the order udev handled them. So a `/dev/serial/by-path/` link (the one stable name such adapters have), a custom udev link or a `/dev/ttyUSBx` node is rewritten to the shared by-id link or to `/dev/ttyUSBx`, and either can name the other adapter after a reboot, or as soon as the other adapter is plugged in.\n\nThe rewrite runs",
-        "at": "2026-12-19T09:58:33Z",
+        "at": "2026-12-21T17:06:12Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "86ec443ba0f2edfa697110d563f6d89b2ccd5160fb6965bcebcbdf4171d6f1b3": {
+      "1ee6e62079df3f2b1e2067465d98ad6c6eee6c366ce718917c1c63bf589183fe": {
         "itemId": "I_kwDOLeEdzc8AAAABoc4aGw",
-        "url": "https://github.com/zigpy/zha/issues/1146#issuecomment-7864647023",
-        "text": "The reported problem is fixed in HA Core `dev`, but the fix leaves two gaps it opened itself, so I left the issue open.\n\n**Fixed in `dev`:** home-assistant/core#198493 (merge commit a25d4641a953d9e12c361ac47868c4107c0a19cc) is in `dev` at 9626cde196b681b4ec4a402eb81037d09a9c675d. The startup migration in `zha/__init__.py` (lines 192–198) now also requires `has_unique_serial_number(usb_device)`, and `test_device_path_not_migrated_without_unique_serial_number` is in `tests/components/zha/test_init.py`. No release tag contains it yet; it is milestoned for 2026.12.3.\n\n**Still missing.** None of the open items in the body has been addressed: no commit to `zha` or `usb` in `dev` since the merge, and no open HA Core PR for them. Two of them are side effects of the fix, because an adapter without a unique serial number is now kept on a by-path, custom or tty path:\n\n- **Spurious discovery card.** The confirm step in `config_flow.py` (lines 808–847) resolves the discovered port with `usb.get_serial_by_id()` and aborts only when an entry's path equals that by-id link, or when `async_find_moved_serial_port()` maps the entry to it. The second check skips adapters without a unique serial number. So a radio that matches ZHA's USB matchers and is kept on such a path (an early ZBDongle-P with serial `0001`, a ZiGate+) can show a discovery card while it is in use. Comparing resolved paths there would fix it.\n- **Slower reconnect.** The port-event callback in `__init__.py` (lines 158–166) reloads an entry in setup retry only when its path equals an added port's `device` or `resolved_device`, ",
-        "at": "2026-12-19T09:28:49Z",
+        "url": "https://github.com/zigpy/zha/issues/1146#issuecomment-7918325329",
+        "text": "I pushed fix branches for the two side effects of home-assistant/core#198493. Each is one commit on HA Core dev at 5a63c794bc090a323708dab90f1b7d00383b6fd4, authored as TheJulianJES. No PRs are open; those are for you to open.\n\n- **Discovery card for a radio kept on a link:** [zigpy-bot/zha-discovery-resolved-path](https://github.com/TheJulianJES/core/tree/zigpy-bot/zha-discovery-resolved-path) at df14b0f682e4712d78e90cdb6f78ff365150b21c ([compare with HA Core dev](https://github.com/home-assistant/core/compare/dev...TheJulianJES:core:zigpy-bot/zha-discovery-resolved-path)). The confirm step in `config_flow.py` used to compare an entry's path with the discovered path as strings only. It now also aborts the discovery when both local paths resolve to the same port (`os.path.realpath`, run in the executor). URLs (socket, serial proxy) are still compared as strings only, and the moved-radio check runs as before.\n- **Reconnect retry for a radio kept on a link:** [zigpy-bot/zha-port-event-resolved-path](https://github.com/TheJulianJES/core/tree/zigpy-bot/zha-port-event-resolved-path) at 3e2c85f53ed88ea7c2a2e009edc316b88b1c430f ([compare with HA Core dev](https://github.com/home-assistant/core/compare/dev...TheJulianJES:core:zigpy-bot/zha-port-event-resolved-path)). When no added port matches an entry in setup retry directly, the port-event callback starts an entry background task. The task resolves the entry's local path in the executor and reloads the entry if the path points to an added port's tty node and the entry is still in setup retry.\n\nI didn't open new issues. The other ",
+        "at": "2026-12-21T16:05:45Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-19T23:52:00.179Z",
-    "throughSequence": 6248
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
   },
   "PR_kwDOCWxUHM8AAAABW4Z_sw": {
     "summary": {
@@ -9324,45 +9342,62 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The discussion concerns exposing Shelly’s manufacturer-specific Zigbee clusters through ZHA.",
+        "text": "The Shelly discussion tracks device-specific Zigbee features and firmware distribution through ZHA.",
         "evidenceIds": [
-          "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b"
+          "item:D_kwDOLeEdzc4AgXGv:b4fe2353907b066147e6280649cab167031e528d63f96ba8d81f3dc27401078b"
         ]
       },
       "changed": {
-        "text": "A newly collected reply asks whether work on those clusters can resume after the quirk API changes and points to the Open Home Foundation roadmap.",
+        "text": "A new reply links Shelly’s request to raise the zigpy-ota submission limit from 2 MB so the project can accept its roughly 4 MB firmware images.",
         "evidenceIds": [
-          "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c"
+          "17ec45f3f1d1a4fffad59f75edd5bc431c09b6d454c049bc4e3e49924f318c4a",
+          "0756869a14682f882a8c111a52908ffa054f88afb0f3ea697bee09255d6c9443",
+          "d89c147ba5f8d46780077ee03dff3c4247206d796ff011584ecd96441f76d1c0"
         ]
       },
       "why": {
-        "text": "The follow-up revisits whether ZHA can expose device-specific features such as Shelly’s Wi-Fi setup and RPC controls.",
+        "text": "The submission limit affects whether these images can be distributed through the ZHA OTA catalog.",
         "evidenceIds": [
-          "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b",
-          "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c"
+          "17ec45f3f1d1a4fffad59f75edd5bc431c09b6d454c049bc4e3e49924f318c4a"
         ]
       }
     },
     "evidence": {
-      "item:D_kwDOLeEdzc4AgXGv:6a64a1f55744bc9247769ea440c2bc3212536529a97b922d04d72cb03cf3241b": {
+      "item:D_kwDOLeEdzc4AgXGv:b4fe2353907b066147e6280649cab167031e528d63f96ba8d81f3dc27401078b": {
         "itemId": "D_kwDOLeEdzc4AgXGv",
         "url": "https://github.com/zigpy/zha/discussions/470",
         "text": "Shelly devices custom Zigbee clusters? Does all of Shelly's Zigbee devices require support for custom Shelly clusters + non-Zigbee OTA and should all those new features be fully exposed in ZHA?\nDoes all of Shelly's new Zigbee devices require support for custom Shelly clusters and if so how can and should zha & zigpy support those?\r\n\r\nCan all features from Shelly's custom cluster be fully exposed in the ZHA integration? -> https://www.home-assistant.io/integrations/zha\r\n\r\nI think that the best outcome would be if ZHA could some day expose 100% of all of Shelly's manufacture-specific funtions in an easy way.\r\n\r\nThe premises is that [Shelly Group SE (the IoT device company that was formely part of Allterco JSCo)](https://info.shelly.cloud/company-info/) has recently released a few new IoT devices with native Zigbee support under their Shelly brand and since then some devlopers working on Zigbee2MQTT device handlers (zigbee-herdsman converters) has raised these questions regarding \"_**Shelly RPC Cluster**_\" and \"_**Shelly WiFi Setup Cluster**_\" which uses custom Zigbee manufacturer specific cluster endpoints to give access to low-level and high-level features which are unique to Shelly devices; so will these new Shelly's Zigbee devices need/require to use custom manufacturer specific clusters to be fully supported nativly via [zigpy’s zha library](https://github.com/zigpy/zha) + new [ZHA Device Handlers (a.k.a. zha-quirks)](https://github.com/zigpy/zha-device-handlers) as well as Home Assistant's [ZHA integration](https://www.home-assistant.io/integrations/zha) (both the core z",
-        "at": "2026-11-01T09:17:27Z",
+        "at": "2026-12-21T16:21:28Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "2842543e7692822e25764c487efcd89907058287eb9ee8fbae41121eca07320c": {
+      "17ec45f3f1d1a4fffad59f75edd5bc431c09b6d454c049bc4e3e49924f318c4a": {
         "itemId": "D_kwDOLeEdzc4AgXGv",
-        "url": "https://github.com/zigpy/zha/discussions/470#discussioncomment-19329480",
-        "text": "@teodor-hristov can implementation of all custom clusters be picked up again now that zha quirks API has been revamped? See reference:\r\n\r\n- https://github.com/OpenHomeFoundation/roadmap/issues/194",
-        "at": "2026-12-11T11:09:23Z",
+        "url": "https://github.com/zigpy/zha/discussions/470#discussioncomment-20599233",
+        "text": "FYI, for reference, @teodor-hristov from Shelly posted this questions under discussions in the zigpy-ota that I think you probably missed:\r\n\r\n* https://github.com/zigpy/zigpy-ota/discussions/437\r\n\r\n_Originally posted by @teodor-hristov in https://github.com/zigpy/zigpy-ota/discussions/437_\r\n> Hi @TheJulianJES, we are Shelly. We would like to publish our Zigbee OTA images to zigpy-ota\r\nso they are offered through ZHA.\r\n>\r\n>Our images are about 4 MB, and the submission bot currently limits OTA images\r\nto 2 MB (`MAX_FILE_SIZE` in `zigpy_ota/actions/pr/download_utils.py`).\r\n>\r\n>Would it be possible to increase this limit? Thanks!\r\n_Originally posted by @teodor-hristov in https://github.com/zigpy/zigpy-ota/discussions/437_\r\n\r\nPing @TheJulianJES ",
+        "at": "2026-12-21T17:11:16Z",
         "kind": "discussion_comment",
+        "excerpted": false
+      },
+      "0756869a14682f882a8c111a52908ffa054f88afb0f3ea697bee09255d6c9443": {
+        "itemId": "D_kwDOLeEdzc4AgXGv",
+        "url": "https://github.com/zigpy/zha/discussions/470#discussioncomment-20600006",
+        "text": "@Hedda Irrelevant here - a limitation in zigpy.  A user can IMHO bypass this by downloading to the directory.  The issue is in the zigpy_ota repository action.",
+        "at": "2026-12-21T16:18:16Z",
+        "kind": "discussion_comment",
+        "excerpted": false
+      },
+      "d89c147ba5f8d46780077ee03dff3c4247206d796ff011584ecd96441f76d1c0": {
+        "itemId": "D_kwDOLeEdzc4AgXGv",
+        "url": "https://github.com/zigpy/zha/discussions/470#discussioncomment-20600078",
+        "text": "@mdeweerd I know, that is why I linked to the discussed they seemed to have missed there 😜  -> https://github.com/zigpy/zigpy-ota/discussions/437\r\n\r\nOnly posted it here for reference since this whole discussion is about bringing full-stack support for Shelly's Zigbee devices to zigpy and zha.",
+        "at": "2026-12-21T17:10:41Z",
+        "kind": "discussion_reply",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-17T00:49:16.471Z",
-    "throughSequence": 4886
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
   },
   "PR_kwDOOz5jyc8AAAABXnNXTQ": {
     "summary": {
@@ -13496,5 +13531,725 @@
     },
     "generatedAt": "2026-12-21T12:43:30.486Z",
     "throughSequence": 6857
+  },
+  "PR_kwDOByrqxs8AAAABYwbYtA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbYtA",
+        "I_kwDOByrqxs8AAAABnW07DQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy report says a failed model or firmware-version read can leave a device interview stuck after endpoint discovery.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft proposes tracking failed interviews so later packets or rejoins can retry discovery.",
+        "evidenceIds": [
+          "83b7bd5b43d903a8aaff27dfcbb5768e8977d79b680ec116ba87c1a90a51a581"
+        ]
+      },
+      "why": {
+        "text": "A successful retry could let ZHA announce a device that joined without getting entities.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7",
+          "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABYwbYtA:a0cfdbb6292420fb5aa6f2d90a956852222d08513d466d982331bf2e1f7f9aa7": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+        "url": "https://github.com/zigpy/zigpy/pull/2050",
+        "text": "Retry Zigbee device interviews after late discovery failures\nFixes #2042.\n\nWhen a device interview fails after endpoint discovery, for example while reading the model, manufacturer or OTA firmware version, the device can already be considered initialized despite never completing the interview.\n\nAs a result, subsequent packets and rejoins do not trigger another initialization attempt, leaving the device unavailable to the application.\n\nTrack failed initialization attempts so that the existing packet and rejoin handlers can retry discovery. Clear the failure state when discovery succeeds.\n\nAlso tolerate fast-polling timeouts and delivery errors during retries, consistent with initial endpoint discovery.\n\nThis uses the existing initialization scheduling mechanism without introducing additional timers or background retries.\n\n### Testing\n\nAdded regression tests covering:\n\n- Model and OTA firmware version read failures.\n- Recovery through subsequent packets and device rejoins.\n- Fast-polling timeouts and delivery errors during recovery.\n- Successful initialization after retry.\n\nAll 241 device and application tests passed locally. Ruff lint and formatting checks passed.\n\nbugfix",
+        "at": "2026-12-21T17:00:28Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:I_kwDOByrqxs8AAAABnW07DQ:5a1ae3ef3db942e606208589bbb29e7d7ada70be4f010542ea360b4b2e6422cf": {
+        "itemId": "I_kwDOByrqxs8AAAABnW07DQ",
+        "url": "https://github.com/zigpy/zigpy/issues/2042",
+        "text": "A device whose interview fails after endpoint discovery is never announced, and its later traffic doesn't retry the interview\n### Problem\n\nSeverity: medium (the audit's estimate)\n\n`ZigbeeDevice._discover()` reads the node descriptor, discovers and initializes the endpoints, then reads the model and manufacturer (`Endpoint.get_model_info()`) and, for a device with an OTA client cluster, its `current_file_version` (added in zigpy/zigpy#1631) ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L1195-L1301)). When one of these last two reads fails, for example a `TimeoutError` from a sleepy device that stopped polling, `initialize()` fires `device_init_failure` and returns. At that point `is_initialized` is already `True`: it only checks the node descriptor and the endpoint status ([zigpy/device.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/device.py#L897-L899)).\n\nNothing retries the interview after that:\n\n- `ControllerApplication.packet_received()` hands every packet of an `is_initialized` device straight to it. Only a device that isn't `is_initialized` gets `schedule_initialize()` from its traffic ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/5bb78cb441fabaa0cfe0f6dc88c4c4fc9d2b3cee/zigpy/application.py#L1639-L1691)).\n- `handle_join()` re-initializes only devices that aren't `is_initialized` (\"Re-initialize partially-initialized devices\"), so a re-announcement with the same NWK address only rescans its groups ([zigpy/application.py](https://github.com/zigpy/zigpy",
+        "at": "2026-12-21T17:08:59Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "83b7bd5b43d903a8aaff27dfcbb5768e8977d79b680ec116ba87c1a90a51a581": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+        "url": "https://github.com/zigpy/zigpy/pull/2050",
+        "text": "Retry Zigbee device interviews after late discovery failures",
+        "at": "2026-12-21T16:36:09Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDOByrqxs8AAAABYwbbSQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "I_kwDOByrqxs8AAAABWs886A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy timeout test can fail on a busy machine because its assertions depend on 10 ms timing margins.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995",
+          "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft replaces real sleeps with a controlled event loop clock and checks that the callback fires once at the rescheduled deadline.",
+        "evidenceIds": [
+          "a5c8c7f018f59e73c33d2e056dc9636492a3b365dbaafe167ac5646734edca4c"
+        ]
+      },
+      "why": {
+        "text": "Controlling the clock tests deadline behavior without depending on runner load.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995",
+          "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2051",
+        "text": "Test rescheduled timeout deadlines with a controlled event loop clock\nFixes #1911.\n\n`test_reschedulable_timeout_reschedule` relies on real-time sleeps with a 10 ms margin around the expected deadline. On a busy system, scheduling delays can cause the callback to fire before the first assertion runs, producing a spurious failure.\n\nUse a controlled event loop clock instead of relying on elapsed wall-clock time.\n\nThe test verifies that the callback:\n\n- Does not fire at the original deadline.\n- Does not fire immediately before the rescheduled deadline.\n- Fires exactly once at the rescheduled deadline.\n\nNo production code changes.\n\n### Testing\n\nAll 27 data structure tests passed locally. Ruff lint and formatting checks passed.\n\ncode quality",
+        "at": "2026-12-21T17:00:34Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd": {
+        "itemId": "I_kwDOByrqxs8AAAABWs886A",
+        "url": "https://github.com/zigpy/zigpy/issues/1911",
+        "text": "Flaky test: test_reschedulable_timeout_reschedule relies on 10 ms margins\n`tests/test_datastructures.py::test_reschedulable_timeout_reschedule` (line 385) reschedules a `ReschedulableTimeout` to 0.2 s, sleeps 0.19 s and asserts that the callback hasn't fired yet, then sleeps another 0.02 s and asserts that it has. Both assertions depend on 10 ms wall-clock margins.\n\nIt failed once in a local full run on a loaded machine while working on #1907, and passed in isolation (10 of 10 runs). A slow CI runner can hit the same thing.\n\nPossible fix: keep the logic but widen the margins (e.g. not fired at 0.1 s, fired by 0.4 s), or drive the loop's clock instead of real sleeps. Similar timing-based tests were made deterministic in #1901 and #1904.\n\nStatus: zigpy/zigpy#2051 (open, from a contributor) takes the second route: it patches the event loop clock in the test instead of sleeping, with no production code change.\n\ncode quality",
+        "at": "2026-12-21T17:07:17Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "a5c8c7f018f59e73c33d2e056dc9636492a3b365dbaafe167ac5646734edca4c": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2051",
+        "text": "Test rescheduled timeout deadlines with a controlled event loop clock",
+        "at": "2026-12-21T16:36:11Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDOByrqxs8AAAABWs886A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "I_kwDOByrqxs8AAAABWs886A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy timeout test can fail on a busy machine because its assertions depend on 10 ms timing margins.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995",
+          "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft replaces real sleeps with a controlled event loop clock and checks that the callback fires once at the rescheduled deadline.",
+        "evidenceIds": [
+          "a5c8c7f018f59e73c33d2e056dc9636492a3b365dbaafe167ac5646734edca4c"
+        ]
+      },
+      "why": {
+        "text": "Controlling the clock tests deadline behavior without depending on runner load.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995",
+          "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABYwbbSQ:1895c527bbeea665854c051bf8be81b9fab3bc551ed4107a29cd0065aaa07995": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2051",
+        "text": "Test rescheduled timeout deadlines with a controlled event loop clock\nFixes #1911.\n\n`test_reschedulable_timeout_reschedule` relies on real-time sleeps with a 10 ms margin around the expected deadline. On a busy system, scheduling delays can cause the callback to fire before the first assertion runs, producing a spurious failure.\n\nUse a controlled event loop clock instead of relying on elapsed wall-clock time.\n\nThe test verifies that the callback:\n\n- Does not fire at the original deadline.\n- Does not fire immediately before the rescheduled deadline.\n- Fires exactly once at the rescheduled deadline.\n\nNo production code changes.\n\n### Testing\n\nAll 27 data structure tests passed locally. Ruff lint and formatting checks passed.\n\ncode quality",
+        "at": "2026-12-21T17:00:34Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:I_kwDOByrqxs8AAAABWs886A:cc862547fc342ec3c602d5e7d7d8a755558fcbdc9d03edc639777e4d60484abd": {
+        "itemId": "I_kwDOByrqxs8AAAABWs886A",
+        "url": "https://github.com/zigpy/zigpy/issues/1911",
+        "text": "Flaky test: test_reschedulable_timeout_reschedule relies on 10 ms margins\n`tests/test_datastructures.py::test_reschedulable_timeout_reschedule` (line 385) reschedules a `ReschedulableTimeout` to 0.2 s, sleeps 0.19 s and asserts that the callback hasn't fired yet, then sleeps another 0.02 s and asserts that it has. Both assertions depend on 10 ms wall-clock margins.\n\nIt failed once in a local full run on a loaded machine while working on #1907, and passed in isolation (10 of 10 runs). A slow CI runner can hit the same thing.\n\nPossible fix: keep the logic but widen the margins (e.g. not fired at 0.1 s, fired by 0.4 s), or drive the loop's clock instead of real sleeps. Similar timing-based tests were made deterministic in #1901 and #1904.\n\nStatus: zigpy/zigpy#2051 (open, from a contributor) takes the second route: it patches the event loop clock in the test instead of sleeping, with no production code change.\n\ncode quality",
+        "at": "2026-12-21T17:07:17Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "a5c8c7f018f59e73c33d2e056dc9636492a3b365dbaafe167ac5646734edca4c": {
+        "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2051",
+        "text": "Test rescheduled timeout deadlines with a controlled event loop clock",
+        "at": "2026-12-21T16:36:11Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDOByrqxs8AAAABqo2aHw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABqo2aHw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy stores cached attributes in a local SQLite database.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABqo2aHw:3f5372311d24a1f01cb3eb106c45cd44d28e40ef969aa52e8a5724e5e5da30a8"
+        ]
+      },
+      "changed": {
+        "text": "A new report says zigpy cannot persist attribute clears on SQLite 3.31 through 3.38 because the delete statement uses syntax added in SQLite 3.39.",
+        "evidenceIds": [
+          "44d9da84eb2f962d26bc6833132dbece27d57ef2803cdff84f8f8c4686e83f7a"
+        ]
+      },
+      "why": {
+        "text": "The report says a restart can restore a stale cached value, including an old firmware version when an update is followed by a failed version read.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABqo2aHw:3f5372311d24a1f01cb3eb106c45cd44d28e40ef969aa52e8a5724e5e5da30a8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOByrqxs8AAAABqo2aHw:3f5372311d24a1f01cb3eb106c45cd44d28e40ef969aa52e8a5724e5e5da30a8": {
+        "itemId": "I_kwDOByrqxs8AAAABqo2aHw",
+        "url": "https://github.com/zigpy/zigpy/issues/2049",
+        "text": "Clearing an attribute is not saved on SQLite 3.31 to 3.38, so the cleared value comes back after a restart\n### Problem\n\nSeverity: low (the audit's estimate)\n\nOn SQLite 3.31 to 3.38, clearing a cached attribute is never written to `zigbee.db`, so the cleared value comes back after a restart. This affects installs whose Python is linked against an older system SQLite, for example Ubuntu 22.04 (3.37.2), Debian 11 and RHEL 9 (3.34.1) or Ubuntu 20.04 (3.31.1). zigpy/zigpy#1772 names Ubuntu 20.04 as the oldest distribution it considers relevant, and its SQLite as new enough. Home Assistant OS and the container images ship a newer SQLite and are not affected.\n\n[`PersistingListener._clear_attribute`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/appdb.py#L797-L820) matches the manufacturer code with `IS NOT DISTINCT FROM`. SQLite added that operator in 3.39.0. On older releases the `DELETE` fails with `sqlite3.OperationalError: near \"DISTINCT\": syntax error`. The database worker catches `sqlite3.Error` and logs it only at debug level, so nothing visible happens and the row stays.\n\nzigpy itself clears an attribute this way after every successful OTA update: [`update_firmware`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/device.py#L1763-L1796) clears the Ota cluster's `current_file_version`, reads it again and then re-interviews the device, which rewrites the device's rows. If the read times out or can't be delivered (the device is still rebooting, or is a sleepy end device), `update_firmware` stops before th",
+        "at": "2026-12-21T12:47:43Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "44d9da84eb2f962d26bc6833132dbece27d57ef2803cdff84f8f8c4686e83f7a": {
+        "itemId": "I_kwDOByrqxs8AAAABqo2aHw",
+        "url": "https://github.com/zigpy/zigpy/issues/2049",
+        "text": "Clearing an attribute is not saved on SQLite 3.31 to 3.38, so the cleared value comes back after a restart",
+        "at": "2026-12-21T12:47:43Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDOCWxUHM8AAAABYxzu0A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYxzu0A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The AOYAN AY-303Z soil sensor delivers measurements through Tuya datapoints.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposes soil moisture, temperature, humidity and battery entities plus calibration and sampling controls. The author reports several weeks of hardware testing.",
+        "evidenceIds": [
+          "b5dccc3de48c953ce3a9055a6db37ddfe80b1d5b3b0c3e4e38902f7e1e34c42b"
+        ]
+      },
+      "why": {
+        "text": "The quirk uses the humidity datapoint because the device sends soil moisture through its native humidity cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYxzu0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6042",
+        "text": "Add AOYAN AY-303Z soil moisture sensor quirk\n## Summary\n\nAdds support for the AOYAN AY-303Z Zigbee soil moisture sensor (manufacturer `AOYAN  `, model `AY-303Z`, device type `0x0302`).\n\nEndpoint 1 exposes Basic, Power Configuration, Identify, Temperature Measurement (`0x0402`), Relative Humidity (`0x0405`), Soil Moisture (`0x0408`) and the Tuya MCU cluster (`0xEF00`). All measurements arrive as Tuya data points:\n\n| DP | Meaning |\n|---|---|\n| 3 | Soil moisture (%) |\n| 5 | Temperature (0.1 °C) |\n| 9 | Temperature unit (C/F enum) |\n| 15 | Battery (%) |\n| 102 | Soil moisture calibration |\n| 104 | Temperature calibration (0.1 °C) |\n| 105 | Humidity calibration |\n| 106 | Dry-soil binary sensor |\n| 109 | Relative humidity (%) |\n| 110 | Dry-soil warning threshold (%) |\n| 111 | Temperature/humidity sampling interval (s) |\n| 112 | Soil sampling interval (s) |\n\nThe device misleadingly reports soil moisture on the native Relative Humidity cluster, so the quirk replaces that cluster with one that ignores native reports and feeds real humidity from DP 109 instead.\n\n## Testing\n\n- Ran on a real AY-303Z in Home Assistant (as a custom quirk) for several weeks: temperature, humidity, soil moisture, battery and all config entities behave correctly.\n- `pytest tests/test_quirks.py`: 3732 passed.\n- `ruff check` / `ruff format` clean for the changed file.\n",
+        "at": "2026-12-21T18:01:52Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "b5dccc3de48c953ce3a9055a6db37ddfe80b1d5b3b0c3e4e38902f7e1e34c42b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYxzu0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6042",
+        "text": "Add AOYAN AY-303Z soil moisture sensor quirk",
+        "at": "2026-12-21T17:59:08Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDOCWxUHM8AAAABYxd-EA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYxd-EA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Tuya and OWON THS317-ET probe sensors use the TS0201 model identifier and report via Tuya datapoints.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYxd-EA:64f721ff6ab5b61ad387d9601919fdda8ebba87ee0aa286e5e3d843678afdbbd"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposes temperature and battery reporting for two variants. The author tested the THS317-ET-TY on hardware.",
+        "evidenceIds": [
+          "58fe1e0a578f1cad88d9c667b58a8d3ebadb88f4df53513c38c5f016c6a3de2b"
+        ]
+      },
+      "why": {
+        "text": "Removing the advertised humidity cluster avoids creating an empty humidity entity on a probe without a humidity sensor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYxd-EA:64f721ff6ab5b61ad387d9601919fdda8ebba87ee0aa286e5e3d843678afdbbd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABYxd-EA:64f721ff6ab5b61ad387d9601919fdda8ebba87ee0aa286e5e3d843678afdbbd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYxd-EA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6041",
+        "text": "Add Tuya _TZE200_iq4ygaai temperature sensor with probe\n## Proposed change\nAdds support for the Tuya / OWON THS317-ET-TY temperature sensor with a 2 m probe (`_TZE200_iq4ygaai`, model `TS0201`).\n\nAlthough the model is `TS0201`, the device reports its values as Tuya datapoints:\n- DP 1 – temperature (0.1 °C)\n- DP 4 – battery (%), 2× AAA\n\nThe device also lists a `RelativeHumidity` cluster, but it has no humidity sensor. That cluster is removed so no empty humidity entity is created.\n\nThe quirk also applies to `_TZE200_01fvxamo` (OWON THS317-ET-EY), which zigbee2mqtt handles with the same definition. I could not test that variant myself.\n\n## Additional information\nDP map matches the zigbee2mqtt definition (THS317-ET-TY).\n\nTested on a real `_TZE200_iq4ygaai` (firmware 0x81): the temperature matches a second sensor on the same pipe (58 °C) and the battery is reported correctly.\n\nNo tests added: the quirk is definition-only.\n\n## Device diagnostics\n[zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE200_iq4ygaai TS0201-1cd8c85fee52c470a149edceab00e330.json](https://github.com/user-attachments/files/36666761/zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE200_iq4ygaai.TS0201-1cd8c85fee52c470a149edceab00e330.json)\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nRelated: zigpy/zha-device-handlers#3159\n\nTuya\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nnew quirk",
+        "at": "2026-12-21T17:50:28Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "58fe1e0a578f1cad88d9c667b58a8d3ebadb88f4df53513c38c5f016c6a3de2b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYxd-EA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6041",
+        "text": "Add Tuya _TZE200_iq4ygaai temperature sensor with probe",
+        "at": "2026-12-21T17:38:05Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDOCWxUHM8AAAABYvZxmg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYvZxmg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Tuya and ONENUO 288WZ smoke detector reports a successful self-test as true.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYvZxmg:f7e2bcb3b218b47772169b672c1bcf4076410e624892da16c417d77099f577d7"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk fix proposes interpreting a passed self-test correctly and renaming the motion sensitivity control to Sensitivity. The author reports verifying both on hardware.",
+        "evidenceIds": [
+          "05486e3dd85c13d7aa6e6dca9d27ab67ecd02c1b66ac47f60eaab5dd10ab4b59"
+        ]
+      },
+      "why": {
+        "text": "The change would prevent a successful self-test from displaying Problem.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYvZxmg:f7e2bcb3b218b47772169b672c1bcf4076410e624892da16c417d77099f577d7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABYvZxmg:f7e2bcb3b218b47772169b672c1bcf4076410e624892da16c417d77099f577d7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYvZxmg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6040",
+        "text": "Fix inverted self test result and sensitivity name for Tuya _TZE204_kgaxpvxr\n## Proposed change\nTwo fixes for the Tuya / ONENUO 288WZ smoke detector `_TZE204_kgaxpvxr`:\n\n- **Self test result (DP 101) was inverted.** The device reports `True` for a passed self test (zigbee2mqtt maps it the same way: `true` = success). It was exposed as a `PROBLEM` binary sensor without conversion, so HA showed \"Problem\" after every successful test. It now uses `attribute_converter=lambda x: not x`, the same pattern as the Tuya gas sensor quirks.\n- **DP 102 is smoke detection sensitivity, not motion sensitivity.** `translation_key` and `fallback_name` are renamed to `sensitivity` / \"Sensitivity\".\n\n## Additional information\nNot a breaking change: the attribute names stay the same, so the entity unique IDs do not change.\n\nTested on a real device: after a self test the sensor shows \"OK\", and the sensitivity set from HA is confirmed by the device's DP 102 report.\n\nThe new `translation_key` (`sensitivity`) may need a translation in HA Core.\n\nNo tests added: this is a definition-only change.\n\n## Device diagnostics\n[zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE204_kgaxpvxr TS0601-8d51b05712d6cc18330a8811fa7ac937.json](https://github.com/user-attachments/files/36659716/zha-01JJSHRKS1HMBB69C51KQ81TN1-_TZE204_kgaxpvxr.TS0601-8d51b05712d6cc18330a8811fa7ac937.json)\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\nTuya\nbot",
+        "at": "2026-12-21T16:56:26Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "05486e3dd85c13d7aa6e6dca9d27ab67ecd02c1b66ac47f60eaab5dd10ab4b59": {
+        "itemId": "PR_kwDOCWxUHM8AAAABYvZxmg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6040",
+        "text": "Fix inverted self test result and sensitivity name for Tuya _TZE204_kgaxpvxr",
+        "at": "2026-12-21T15:38:36Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDOCWxUHM8AAAABc8nnSw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABc8nnSw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Schneider Electric PowerTag device request tracks Green Power energy metering in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABc8nnSw:9764f651d49c7e7a1f8ab0dd85f7cbff5ad5a00d355b93ce62c443758b1c4e47"
+        ]
+      },
+      "changed": {
+        "text": "A tester identified two firmware families on Connect ZBT-2 and reported that both use the commissioning path that needs a prompt radio firmware reply.",
+        "evidenceIds": [
+          "64b5121ce7f734326c6a4c3c8da3ea55d95de4b2ce314190136306205da20841"
+        ]
+      },
+      "why": {
+        "text": "The report narrows which tested PowerTag variants depend on the radio handling the reply.",
+        "evidenceIds": [
+          "64b5121ce7f734326c6a4c3c8da3ea55d95de4b2ce314190136306205da20841"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABc8nnSw:9764f651d49c7e7a1f8ab0dd85f7cbff5ad5a00d355b93ce62c443758b1c4e47": {
+        "itemId": "I_kwDOCWxUHM8AAAABc8nnSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5665",
+        "text": "[Device Support Request] Schneider Electric PowerTag A9MEM1570 (Green Power energy sensor)\n### Problem description\n\nSchneider Electric PowerTag A9MEM1570 is an Acti 9 energy sensor that talks Zigbee Green Power. Zigbee2MQTT has supported it since 2022 ([zigbee-herdsman-converters#4082](https://github.com/Koenkk/zigbee-herdsman-converters/pull/4082)). Now that ZHA has Green Power support in 2026.11, it's one of the devices keeping me on Z2M.\n\nI couldn't find an existing request for it. zigpy/zigpy#341 mentions a PowerTag Link C, which is a different device.\n\n### Solution description\n\nWhat Z2M does for this device ([schneider_electric.ts](https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/schneider_electric.ts), `fzLocal.schneider_powertag`):\n\n- Fingerprint: `modelID: \"GreenPower_254\"`, IEEE matching `0x00000000e.......`\n- Data arrives as GPD command 0xA1 (manufacturer-specific attribute reporting):\n  - `haElectricalMeasurement` (0x0B04): rmsVoltage/PhB/PhC, rmsCurrent/PhB/PhC, activePower/PhB/PhC, totalActivePower, totalApparentPower, acFrequency, powerFactor, plus phase-to-phase voltages on 0x4B00, 0x4C00 and 0x4D00. The divisors come in the same report.\n  - `seMetering` (0x0702): currentSummDelivered, plus per-phase energy on 0x410C, 0x420C and 0x430C.\n- When a data frame has RxAfterTx set, Z2M replies with a GP Response carrying GPD command 0xFE and a single zero byte. tempMaster is the proxy address (or the coordinator) and tempMasterTx is the channel minus 11. The code comment says this is a \"Schneider specific ACK to make PowerTag happy\". I do",
+        "at": "2026-12-21T13:58:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "64b5121ce7f734326c6a4c3c8da3ea55d95de4b2ce314190136306205da20841": {
+        "itemId": "I_kwDOCWxUHM8AAAABc8nnSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5665#issuecomment-7914407242",
+        "text": "Thanks @hillmar, that matches what I see. All my tags are on the encrypted path: ZHA commissioned them at security level 3 with an individual key (key type 4). The firmware is R9M70 3P+N `004.000.424` (×3) and R9M60 1P+N `004.002.000` (×1), on a ZBT-2 / EmberZNet 7.5.1. So it's the firmware-side reply (incoming FC at ~25 ms) that's needed for these.\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+        "at": "2026-12-21T13:58:08Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDOBLhC9c8AAAABqp9J9g": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOBLhC9c8AAAABqp9J9g",
+        "PR_kwDOBLhC9c8AAAABYtWpBw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows report says EZSP v14 and later can store placeholder short addresses in network backups.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af",
+          "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes skipping entries whose short address is unknown, still being discovered, or unused.",
+        "evidenceIds": [
+          "b7efd504a281e267bd03d43957e1de7ab962dce2fcab538985e904e6e86f11c3",
+          "fc7107ee0d4dc02623b0580d3da79f5b96a2cc1fee10665d753782b0adb09a46"
+        ]
+      },
+      "why": {
+        "text": "Filtering those entries would keep a placeholder from overwriting a valid address learned from the child table.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af",
+          "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af": {
+        "itemId": "I_kwDOBLhC9c8AAAABqp9J9g",
+        "url": "https://github.com/zigpy/bellows/issues/801",
+        "text": "EZSP v14+ network backups store unknown address table NWK addresses (0xFFFD, 0xFFFC) as device addresses\n### Problem\n\nSeverity: low (the audit's estimate)\n\nOn EZSP v14 and later (EmberZNet 8.0+, Simplicity SDK 2024.6+), `read_address_table` yields address table entries whose NWK address is one of EmberZNet's distinguished node IDs: `0xFFFD` (`UNKNOWN`), `0xFFFC` (`DISCOVERY_ACTIVE`) and `0xFFFF` (`TABLE_ENTRY_UNUSED`). Those entries are skipped only when their EUI64 is all zeros or all ones. The EZSP v5 reader skips these node IDs (\"Ignore invalid NWK entries\"), and the v14 rewrite dropped that check when it moved to `getAddressTableInfo`.\n\nThe Simplicity SDK documents exactly these entries: `sl_zigbee_get_address_table_info` returns `SL_ZIGBEE_UNKNOWN_NODE_ID` when \"the EUI64 stored in the address table at the given index is valid but the short ID is currently unknown\", and `SL_ZIGBEE_DISCOVERY_ACTIVE_NODE_ID` when the EUI64 is valid and network address discovery is underway. The stack can leave such an entry when it runs address discovery for it, or when it removes a short ID from its tables after an ID conflict, including the entries bellows writes with `replaceAddressTableEntry` for the extended timeout. The audit did not observe one on hardware.\n\n`load_network_info` stores every yielded entry in `network_info.nwk_addresses`, after the child table has been read. What a user gets:\n\n- The network backup (and the ZHA diagnostics' `network_info`) records `0xFFFD` or `0xFFFC` as the device's NWK address. A backup restored onto another adapter carries that address over.\n- If ",
+        "at": "2026-12-21T15:00:23Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYtWpBw",
+        "url": "https://github.com/zigpy/bellows/pull/802",
+        "text": "Skip address table entries without a known NWK address on EZSP v14+\n### Summary\n\nSeverity: low (the audit's estimate)\n\nOn EZSP v14 and later, `read_address_table` yields address table entries whose NWK address is `0xFFFD` (unknown), `0xFFFC` (address discovery underway) or `0xFFFF` (unused), as long as their EUI64 isn't all zeros or all ones. The EZSP v5 reader skips these distinguished node IDs; the v14 reader lost that check. Network backups then record such a value as the device's NWK address. If the device is also one of the coordinator's children, it replaces the valid address from the child table, and a restore would write it back to the child table.\n\nThis PR skips those entries in the v14 reader, which EZSP v16 to v19 inherit.\n\n### Changes\n\n- `bellows/ezsp/v14/__init__.py`: `read_address_table` skips an entry whose NWK address is an `EmberDistinguishedNodeId`, the same check as the v5 reader.\n- `tests/test_ezsp_v14.py`: a parametrized test with an entry holding a valid EUI64 and each distinguished node ID.\n\n### Testing\n\n- The new test fails at the current `dev` (the reader yields the entry with `0xFFFC`, `0xFFFD` and `0xFFFF`) and passes with the fix.\n- The full bellows test suite passes (819 tests), and the repository's pre-commit hooks pass on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/bellows#801\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+        "at": "2026-12-21T13:45:56Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "b7efd504a281e267bd03d43957e1de7ab962dce2fcab538985e904e6e86f11c3": {
+        "itemId": "I_kwDOBLhC9c8AAAABqp9J9g",
+        "url": "https://github.com/zigpy/bellows/issues/801",
+        "text": "EZSP v14+ network backups store unknown address table NWK addresses (0xFFFD, 0xFFFC) as device addresses",
+        "at": "2026-12-21T13:42:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "fc7107ee0d4dc02623b0580d3da79f5b96a2cc1fee10665d753782b0adb09a46": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYtWpBw",
+        "url": "https://github.com/zigpy/bellows/pull/802",
+        "text": "Skip address table entries without a known NWK address on EZSP v14+",
+        "at": "2026-12-21T13:43:04Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDOBLhC9c8AAAABYtWpBw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOBLhC9c8AAAABqp9J9g",
+        "PR_kwDOBLhC9c8AAAABYtWpBw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Bellows report says EZSP v14 and later can store placeholder short addresses in network backups.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af",
+          "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request proposes skipping entries whose short address is unknown, still being discovered, or unused.",
+        "evidenceIds": [
+          "b7efd504a281e267bd03d43957e1de7ab962dce2fcab538985e904e6e86f11c3",
+          "fc7107ee0d4dc02623b0580d3da79f5b96a2cc1fee10665d753782b0adb09a46"
+        ]
+      },
+      "why": {
+        "text": "Filtering those entries would keep a placeholder from overwriting a valid address learned from the child table.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af",
+          "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOBLhC9c8AAAABqp9J9g:3ddf8aeecda9e1c71a51e764e683a8b4a457dd83e997268f02ecb3f6f9be24af": {
+        "itemId": "I_kwDOBLhC9c8AAAABqp9J9g",
+        "url": "https://github.com/zigpy/bellows/issues/801",
+        "text": "EZSP v14+ network backups store unknown address table NWK addresses (0xFFFD, 0xFFFC) as device addresses\n### Problem\n\nSeverity: low (the audit's estimate)\n\nOn EZSP v14 and later (EmberZNet 8.0+, Simplicity SDK 2024.6+), `read_address_table` yields address table entries whose NWK address is one of EmberZNet's distinguished node IDs: `0xFFFD` (`UNKNOWN`), `0xFFFC` (`DISCOVERY_ACTIVE`) and `0xFFFF` (`TABLE_ENTRY_UNUSED`). Those entries are skipped only when their EUI64 is all zeros or all ones. The EZSP v5 reader skips these node IDs (\"Ignore invalid NWK entries\"), and the v14 rewrite dropped that check when it moved to `getAddressTableInfo`.\n\nThe Simplicity SDK documents exactly these entries: `sl_zigbee_get_address_table_info` returns `SL_ZIGBEE_UNKNOWN_NODE_ID` when \"the EUI64 stored in the address table at the given index is valid but the short ID is currently unknown\", and `SL_ZIGBEE_DISCOVERY_ACTIVE_NODE_ID` when the EUI64 is valid and network address discovery is underway. The stack can leave such an entry when it runs address discovery for it, or when it removes a short ID from its tables after an ID conflict, including the entries bellows writes with `replaceAddressTableEntry` for the extended timeout. The audit did not observe one on hardware.\n\n`load_network_info` stores every yielded entry in `network_info.nwk_addresses`, after the child table has been read. What a user gets:\n\n- The network backup (and the ZHA diagnostics' `network_info`) records `0xFFFD` or `0xFFFC` as the device's NWK address. A backup restored onto another adapter carries that address over.\n- If ",
+        "at": "2026-12-21T15:00:23Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOBLhC9c8AAAABYtWpBw:65092d72da8d0caa8cf083118af7d3c43946969466a63e97425c9b9c1d28302a": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYtWpBw",
+        "url": "https://github.com/zigpy/bellows/pull/802",
+        "text": "Skip address table entries without a known NWK address on EZSP v14+\n### Summary\n\nSeverity: low (the audit's estimate)\n\nOn EZSP v14 and later, `read_address_table` yields address table entries whose NWK address is `0xFFFD` (unknown), `0xFFFC` (address discovery underway) or `0xFFFF` (unused), as long as their EUI64 isn't all zeros or all ones. The EZSP v5 reader skips these distinguished node IDs; the v14 reader lost that check. Network backups then record such a value as the device's NWK address. If the device is also one of the coordinator's children, it replaces the valid address from the child table, and a restore would write it back to the child table.\n\nThis PR skips those entries in the v14 reader, which EZSP v16 to v19 inherit.\n\n### Changes\n\n- `bellows/ezsp/v14/__init__.py`: `read_address_table` skips an entry whose NWK address is an `EmberDistinguishedNodeId`, the same check as the v5 reader.\n- `tests/test_ezsp_v14.py`: a parametrized test with an entry holding a valid EUI64 and each distinguished node ID.\n\n### Testing\n\n- The new test fails at the current `dev` (the reader yields the entry with `0xFFFC`, `0xFFFD` and `0xFFFF`) and passes with the fix.\n- The full bellows test suite passes (819 tests), and the repository's pre-commit hooks pass on the changed files.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/bellows#801\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+        "at": "2026-12-21T13:45:56Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "b7efd504a281e267bd03d43957e1de7ab962dce2fcab538985e904e6e86f11c3": {
+        "itemId": "I_kwDOBLhC9c8AAAABqp9J9g",
+        "url": "https://github.com/zigpy/bellows/issues/801",
+        "text": "EZSP v14+ network backups store unknown address table NWK addresses (0xFFFD, 0xFFFC) as device addresses",
+        "at": "2026-12-21T13:42:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "fc7107ee0d4dc02623b0580d3da79f5b96a2cc1fee10665d753782b0adb09a46": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYtWpBw",
+        "url": "https://github.com/zigpy/bellows/pull/802",
+        "text": "Skip address table entries without a known NWK address on EZSP v14+",
+        "at": "2026-12-21T13:43:04Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDODojvD88AAAABqq52RQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABqq52RQ",
+        "PR_kwDODojvD88AAAABYuJ2qQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp report says Z-Stack can deliver the header of a long incoming message separately from its payload.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557",
+          "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft proposes retrieving the buffered payload and delivering it through the normal incoming-message handler.",
+        "evidenceIds": [
+          "6abf23247651b5ea24eb96f8d4d09ad0a557e2979d5129efcd713b2eb389f2e7",
+          "0696ffdfcda31c46e7cff0f12c8aa4676020d0539ba04ce98c7a622ac38a526a"
+        ]
+      },
+      "why": {
+        "text": "That could let zigpy receive responses that are currently dropped during parsing.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557",
+          "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557": {
+        "itemId": "I_kwDODojvD88AAAABqq52RQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/311",
+        "text": "Incoming messages longer than about 220 bytes fail to parse and are dropped\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAn incoming message whose data is longer than about 220 bytes is dropped. Z-Stack hands such a message to the host as `AF.IncomingMsgExt` without its data, and zigpy-znp fails to parse that frame. Each such message logs `Received an exception while passing frame to API` with `ValueError: Data is too short to contain N bytes of data`, and zigpy never sees the message, so a request waiting for that response times out.\n\nMessages this long reach the coordinator through APS fragmentation, which Z-Stack reassembles before handing them to the host: for example a read attribute response with a long character string. A Zigbee2MQTT user with a CC2652-based Z-Stack 3 coordinator ran into the same Z-Stack behaviour with a fragmented read response ([Koenkk/zigbee2mqtt discussion 28395](https://github.com/Koenkk/zigbee2mqtt/discussions/28395)), and zigbee-herdsman's Z-Stack adapter has handled it since Koenkk/zigbee-herdsman#1492.\n\n### Evidence\n\n`MT_AfIncomingMsg` in Z-Stack's [mt_af.c](https://github.com/TexasInstruments/simplelink-lowpower-f2-sdk/blob/main/source/ti/zstack/mt/mt_af.c) switches to `AF_INCOMING_MSG_EXT` when the message does not fit into an MT frame (`respLen > (uint16_t)(MT_RPC_DATA_MAX - MT_AF_INC_MSG_EXT)`, that is more than 220 data bytes), and when it still does not fit, it sends the 16-bit data length with zero data bytes (`respLen -= dataLen;  // Zero data bytes are sent with an over-sized incoming indication.`). It keeps the data for abou",
+        "at": "2026-12-21T14:28:07Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8": {
+        "itemId": "PR_kwDODojvD88AAAABYuJ2qQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/312",
+        "text": "Retrieve incoming messages too large for an MT frame\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen an incoming message's data does not fit into an MT frame (more than about 220 bytes, for example a reassembled APS-fragmented read attribute response), Z-Stack sends `AF.IncomingMsgExt` with the data length but without the data, and keeps the data for `AF.DataRetrieve` (`MT_AfIncomingMsg` in Z-Stack's [mt_af.c](https://github.com/TexasInstruments/simplelink-lowpower-f2-sdk/blob/main/source/ti/zstack/mt/mt_af.c)). zigpy-znp failed to parse that frame (`Data is too short to contain N bytes of data`), logged the exception and dropped the message.\n\n### Changes\n\n- `zigpy_znp/commands/af.py`: `AF.IncomingMsgExt`'s data is now an `IncomingMsgExtData`, which also parses the length-only form and records the length Z-Stack holds in `retrieve_length` (shown in its repr).\n- `zigpy_znp/zigbee/application.py`: a new `AF.IncomingMsgExt` callback reads the data of such a message with `AF.DataRetrieve` in 240-byte chunks (a response frame carries at most 248 data bytes) and passes the message to `on_af_message` as an `AF.IncomingMsg`. A failed or short read is logged as a warning and the message dropped.\n- The held data is not freed with a zero-length `AF.DataRetrieve`: Z-Stack frees it on its own after about 15 seconds, and its early free corrupts the list of held messages when a newer one is queued (`MT_AfDataRetrieve` sets `pPrev` to the matching item itself, so the newer message keeps a pointer to the freed one).\n- `AF.IncomingMsgExt` frames that carry their data (inter-PAN messa",
+        "at": "2026-12-21T14:30:42Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "6abf23247651b5ea24eb96f8d4d09ad0a557e2979d5129efcd713b2eb389f2e7": {
+        "itemId": "I_kwDODojvD88AAAABqq52RQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/311",
+        "text": "Incoming messages longer than about 220 bytes fail to parse and are dropped",
+        "at": "2026-12-21T14:27:55Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0696ffdfcda31c46e7cff0f12c8aa4676020d0539ba04ce98c7a622ac38a526a": {
+        "itemId": "PR_kwDODojvD88AAAABYuJ2qQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/312",
+        "text": "Retrieve incoming messages too large for an MT frame",
+        "at": "2026-12-21T14:28:05Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "PR_kwDODojvD88AAAABYuJ2qQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABqq52RQ",
+        "PR_kwDODojvD88AAAABYuJ2qQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp report says Z-Stack can deliver the header of a long incoming message separately from its payload.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557",
+          "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft proposes retrieving the buffered payload and delivering it through the normal incoming-message handler.",
+        "evidenceIds": [
+          "6abf23247651b5ea24eb96f8d4d09ad0a557e2979d5129efcd713b2eb389f2e7",
+          "0696ffdfcda31c46e7cff0f12c8aa4676020d0539ba04ce98c7a622ac38a526a"
+        ]
+      },
+      "why": {
+        "text": "That could let zigpy receive responses that are currently dropped during parsing.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557",
+          "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABqq52RQ:e0967982c7c18864c99f61b531e36ea1fa9e13ce6712286b42760a9a81fc6557": {
+        "itemId": "I_kwDODojvD88AAAABqq52RQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/311",
+        "text": "Incoming messages longer than about 220 bytes fail to parse and are dropped\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAn incoming message whose data is longer than about 220 bytes is dropped. Z-Stack hands such a message to the host as `AF.IncomingMsgExt` without its data, and zigpy-znp fails to parse that frame. Each such message logs `Received an exception while passing frame to API` with `ValueError: Data is too short to contain N bytes of data`, and zigpy never sees the message, so a request waiting for that response times out.\n\nMessages this long reach the coordinator through APS fragmentation, which Z-Stack reassembles before handing them to the host: for example a read attribute response with a long character string. A Zigbee2MQTT user with a CC2652-based Z-Stack 3 coordinator ran into the same Z-Stack behaviour with a fragmented read response ([Koenkk/zigbee2mqtt discussion 28395](https://github.com/Koenkk/zigbee2mqtt/discussions/28395)), and zigbee-herdsman's Z-Stack adapter has handled it since Koenkk/zigbee-herdsman#1492.\n\n### Evidence\n\n`MT_AfIncomingMsg` in Z-Stack's [mt_af.c](https://github.com/TexasInstruments/simplelink-lowpower-f2-sdk/blob/main/source/ti/zstack/mt/mt_af.c) switches to `AF_INCOMING_MSG_EXT` when the message does not fit into an MT frame (`respLen > (uint16_t)(MT_RPC_DATA_MAX - MT_AF_INC_MSG_EXT)`, that is more than 220 data bytes), and when it still does not fit, it sends the 16-bit data length with zero data bytes (`respLen -= dataLen;  // Zero data bytes are sent with an over-sized incoming indication.`). It keeps the data for abou",
+        "at": "2026-12-21T14:28:07Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDODojvD88AAAABYuJ2qQ:3560b41fd9b2bf8a68dfd988d4da0c6829bdeaee7f999f646a9fa72d6455fad8": {
+        "itemId": "PR_kwDODojvD88AAAABYuJ2qQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/312",
+        "text": "Retrieve incoming messages too large for an MT frame\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen an incoming message's data does not fit into an MT frame (more than about 220 bytes, for example a reassembled APS-fragmented read attribute response), Z-Stack sends `AF.IncomingMsgExt` with the data length but without the data, and keeps the data for `AF.DataRetrieve` (`MT_AfIncomingMsg` in Z-Stack's [mt_af.c](https://github.com/TexasInstruments/simplelink-lowpower-f2-sdk/blob/main/source/ti/zstack/mt/mt_af.c)). zigpy-znp failed to parse that frame (`Data is too short to contain N bytes of data`), logged the exception and dropped the message.\n\n### Changes\n\n- `zigpy_znp/commands/af.py`: `AF.IncomingMsgExt`'s data is now an `IncomingMsgExtData`, which also parses the length-only form and records the length Z-Stack holds in `retrieve_length` (shown in its repr).\n- `zigpy_znp/zigbee/application.py`: a new `AF.IncomingMsgExt` callback reads the data of such a message with `AF.DataRetrieve` in 240-byte chunks (a response frame carries at most 248 data bytes) and passes the message to `on_af_message` as an `AF.IncomingMsg`. A failed or short read is logged as a warning and the message dropped.\n- The held data is not freed with a zero-length `AF.DataRetrieve`: Z-Stack frees it on its own after about 15 seconds, and its early free corrupts the list of held messages when a newer one is queued (`MT_AfDataRetrieve` sets `pPrev` to the matching item itself, so the newer message keeps a pointer to the freed one).\n- `AF.IncomingMsgExt` frames that carry their data (inter-PAN messa",
+        "at": "2026-12-21T14:30:42Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "6abf23247651b5ea24eb96f8d4d09ad0a557e2979d5129efcd713b2eb389f2e7": {
+        "itemId": "I_kwDODojvD88AAAABqq52RQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/311",
+        "text": "Incoming messages longer than about 220 bytes fail to parse and are dropped",
+        "at": "2026-12-21T14:27:55Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0696ffdfcda31c46e7cff0f12c8aa4676020d0539ba04ce98c7a622ac38a526a": {
+        "itemId": "PR_kwDODojvD88AAAABYuJ2qQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/312",
+        "text": "Retrieve incoming messages too large for an MT frame",
+        "at": "2026-12-21T14:28:05Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
+  },
+  "I_kwDOOG-yEs8AAAABqriymw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABqriymw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Dynamic Link Key exchange is a Zigbee R23 commissioning feature.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABqriymw:4c9380ab4e1022938641882d1cefb80e261183667a2e170c959071f86aaade27"
+        ]
+      },
+      "changed": {
+        "text": "A new Ziggurat issue proposes adding it separately. A maintainer noted that using it would require advertising R23 support and that the commissioning specification requires a pre-shared secret.",
+        "evidenceIds": [
+          "5c5d51b5c29223e6dce43ac3597510c1067b126aa3e03818c8d9270c2076986d",
+          "70c3c492d82866c8841cd2c681876b77bc3aea66c703c251878d28f6db99c0d1"
+        ]
+      },
+      "why": {
+        "text": "Those constraints affect interoperability and which devices could use the proposed commissioning mode.",
+        "evidenceIds": [
+          "70c3c492d82866c8841cd2c681876b77bc3aea66c703c251878d28f6db99c0d1"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOG-yEs8AAAABqriymw:4c9380ab4e1022938641882d1cefb80e261183667a2e170c959071f86aaade27": {
+        "itemId": "I_kwDOOG-yEs8AAAABqriymw",
+        "url": "https://github.com/zigpy/ziggurat/issues/177",
+        "text": "Add support for Dynamic Link Key / DLK exchange (without supporting other Zigbee R23 features?)?\nPlease note that this is a separate narrow very scope feature request for just Dynamic Link Key (DLK) exchange that was introduced Zigbee Pro R23.\n\nThe Ziggurat README states that Zigbee R23, R23.1, and R23.2 support (i.e. Zigbee 4.0) are low on the priority list ut planned for the future.\n\nI think that \"Dynamic Link Key\" (DLK) exchange support should be considered seperatly as an exception since it should be self-contained and improve security while remaining Zigbee 3.0 compatible. Only change is keys are agreed during onboarding and can be rotated later, which blocks passive attacks.\n\nZiggurat's trust centre already gives each device its own link key (the Zigbee 3.0 Request Key / Verify Key flow) and has zigpy save those keys. So DLK mostly adds a new way to create that key; it doesn't need new key storage. So this can be seen as a security gain, not a compatibility fix.\n\n This ensures that the trust center can hold onto the network key for as long as possible before sharing it with the new device. \"_If both Trust Center and joining device support Dynamic Link Key (DLK) exchange, a new link key can be securely established before the device is fully joined on the network and sent the Network Key. At minimum this provides protection against passive attacks, listening for network keys sent with known keys, since key values are generated during commissioning and are unique to each negotiation session._\"\n\nAs for a real word use case, it seems like several device Zigbee SDKs have ad",
+        "at": "2026-12-21T16:46:03Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "5c5d51b5c29223e6dce43ac3597510c1067b126aa3e03818c8d9270c2076986d": {
+        "itemId": "I_kwDOOG-yEs8AAAABqriymw",
+        "url": "https://github.com/zigpy/ziggurat/issues/177",
+        "text": "Add support for Dynamic Link Key / DLK exchange (without supporting other Zigbee R23 features?)?",
+        "at": "2026-12-21T14:59:04Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "70c3c492d82866c8841cd2c681876b77bc3aea66c703c251878d28f6db99c0d1": {
+        "itemId": "I_kwDOOG-yEs8AAAABqriymw",
+        "url": "https://github.com/zigpy/ziggurat/issues/177#issuecomment-7917747016",
+        "text": "I'd love to implement DLK support but as it stands right now, DLK is not very useful. There are four ways to join a device to a Zigbee network:\n- **Anonymous Join with Well-known Key**: this is what 99.9% of people use. You permit joins, click a pinhole button or turn a light on/off a bunch of times, and the device joins the network. The key exchange is protected with `ZigBeeAlliance09`, which makes it insecure. This has the unfortunate side effect of broadcasting your network key to any passive attacker, allowing them to read all past and future Zigbee traffic, inject packets, etc.\n- **Install Code join**: for the few people that find an install code on their device box, `ZigBeeAlliance09` is replaced with a secret key derived from the install code. You communicate this out-of-band so it's not possible for a passive attacker to figure this out. This still has a security hole, however: an attacker that _later_ figures out the install code (e.g. you post a photo of it online) can decrypt the original key exchange and figure out your network key. This is a much, much more active attack but still a flaw nonetheless.\n- **DLK with an install code**: DLK with an install code works the same as a normal install code join but due to a proper key exchange actually happening, it's secure and immune to a passive attacker that later learns the install code.\n- **DLK without an install code**: DLK without an install code is what would have upgraded the security of 99.9% of people joining Zigbee devices, since it would prevent passive sniffing of the network key and would require a passive",
+        "at": "2026-12-21T15:46:00Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-21T18:49:28.650Z",
+    "throughSequence": 6982
   }
 }
