@@ -1,0 +1,508 @@
+{
+  "id": "2026-12-21T12-43-30-495Z",
+  "generatedAt": "2026-12-21T12:43:30.486Z",
+  "bundleHash": "e74f2840c255e0051510ebe47b06b310acfeb3f2c8980251be8b996973e540b1",
+  "throughSequence": 6857,
+  "overview": "Two new ZHA reports describe repair-flow problems after radio detection and on Connect ZBT-2. A linked zigpy-ziggurat pull request proposes fixing the relay order in startup source route hints.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqmwqLg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA opens a repair when an adapter’s Zigbee network settings differ from the most recent backup.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqmwqLg:f85c065edd6e2dcc5e180ac047c34d86822664d3a2b78a1c9c5c038d01d6cc29"
+        ]
+      },
+      "changed": {
+        "text": "A new report says that starting another setup flow and canceling after radio detection removes the repair while ZHA is still unable to start.",
+        "evidenceIds": [
+          "3bddce9f6f6075fe8f131ab795c106959c553107910f9b13944c696be9a61286",
+          "item:I_kwDOLeEdzc8AAAABqmwqLg:f85c065edd6e2dcc5e180ac047c34d86822664d3a2b78a1c9c5c038d01d6cc29"
+        ]
+      },
+      "why": {
+        "text": "The repair is where users can choose whether to restore the backup or keep the adapter’s current settings.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqmwqLg:f85c065edd6e2dcc5e180ac047c34d86822664d3a2b78a1c9c5c038d01d6cc29"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqmwWJg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA shows a repair with firmware recovery instructions when a Silicon Labs adapter cannot start because it is running the wrong firmware.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqmwWJg:b619adee861597e9424d6d8f9e58c7f2d342a3dbb92ddab95a6615b569dc5e1f"
+        ]
+      },
+      "changed": {
+        "text": "A new report says Home Assistant Connect ZBT-2 is treated as a third-party adapter and gets generic repair instructions.",
+        "evidenceIds": [
+          "1e6f930abcf03aa3f7911b44ee5c3fab4dd28f8826d434de339b96f6644f8aac",
+          "item:I_kwDOLeEdzc8AAAABqmwWJg:b619adee861597e9424d6d8f9e58c7f2d342a3dbb92ddab95a6615b569dc5e1f"
+        ]
+      },
+      "why": {
+        "text": "Recognizing the ZBT-2 would let the repair direct owners to the firmware options already available in Home Assistant.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqmwWJg:b619adee861597e9424d6d8f9e58c7f2d342a3dbb92ddab95a6615b569dc5e1f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOz5jyc8AAAABqj-jCA",
+        "PR_kwDOOz5jyc8AAAABYoQ_gw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "With source routing enabled, zigpy-ziggurat can supply relay hints while the stack rebuilds its routes after startup.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABqj-jCA:7e3b34b7f96128c4ddf997384bfa89a7eba615b4defabbd76621d593fd3e0986",
+          "item:PR_kwDOOz5jyc8AAAABYoQ_gw:29802b5b97c20db86e9c60187d725fc897effb09bc5357096afdfd9cc9c2dc92"
+        ]
+      },
+      "changed": {
+        "text": "A new report says multi-relay hints can send packets to the wrong first hop. The linked pull request proposes matching the stack’s relay order and adds a three-relay regression case.",
+        "evidenceIds": [
+          "55a7c1a21a7cf0f5cfcccdeef956bc43ec979ef9dd6e516791d8d1f6db0a1365",
+          "a79f6c851ef9d3c475e80d86c9e07b4ee873cd89df8d0cfd4de3cd71da91ca05",
+          "item:I_kwDOOz5jyc8AAAABqj-jCA:7e3b34b7f96128c4ddf997384bfa89a7eba615b4defabbd76621d593fd3e0986",
+          "item:PR_kwDOOz5jyc8AAAABYoQ_gw:29802b5b97c20db86e9c60187d725fc897effb09bc5357096afdfd9cc9c2dc92"
+        ]
+      },
+      "why": {
+        "text": "The proposed fix could avoid failed first attempts and route discovery retries on multi-relay paths.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABqj-jCA:7e3b34b7f96128c4ddf997384bfa89a7eba615b4defabbd76621d593fd3e0986"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM5JvkSr"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Lidl Livarno Lux LED bar issue tracks incorrect color behavior in ZHA.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM5JvkSr:527153412be6e9a40ed163da6f218aa1441f4ba3051594cd0a01a95e023eea0f"
+        ]
+      },
+      "changed": {
+        "text": "Another user confirms the shared custom quirk works after moving back to ZHA.",
+        "evidenceIds": [
+          "7045ee068d0a07ff43733d7f8522eced118b4aa2ff1ea25b623cae10b2a2689e"
+        ]
+      },
+      "why": {
+        "text": "The reply adds a second reported success with the community quirk.",
+        "evidenceIds": [
+          "7045ee068d0a07ff43733d7f8522eced118b4aa2ff1ea25b623cae10b2a2689e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABPuvjlA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBL proposal includes a weekly schedule editor and device-specific controls.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABPuvjlA:5ce208af584578f3f40481eaf4e1c147d4b91ebaf3a2b27776ccfdcd67a3de30"
+        ]
+      },
+      "changed": {
+        "text": "SONOFF confirmed incomplete schedule responses and an incorrect temporary-mode update when a device-mode read fails. A contributor linked a separately tested implementation that validates responses and protects pending edits.",
+        "evidenceIds": [
+          "aed62ec8211508789857a7b29dae4522895b754d0495570de1e984844841e206",
+          "ca67409e42a5724aece2551d3d641d42e42642682878693b99b38cd1123c5126"
+        ]
+      },
+      "why": {
+        "text": "Requiring a confirmed fetch for the selected group and day before applying changes would help prevent stale values from overwriting the valve’s schedule.",
+        "evidenceIds": [
+          "aed62ec8211508789857a7b29dae4522895b754d0495570de1e984844841e206"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM772oLv"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF TRV-ZBT proposal combines basic valve control with temporary modes and a weekly schedule editor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM772oLv:cc4f056fc78dce0c7d0122c2bfb798707a8ef9cdd58ac5df1947fd3aeec067f5"
+        ]
+      },
+      "changed": {
+        "text": "A contributor suggested reusing native ZHA and zigpy features for attributes and entities, and splitting the weekly schedule editor into a separate pull request.",
+        "evidenceIds": [
+          "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207"
+        ]
+      },
+      "why": {
+        "text": "The proposed split would let basic device support and schedule editor design be reviewed independently.",
+        "evidenceIds": [
+          "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABVcLsvw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara T1 door sensor proposal tries to account for units that report through IAS Zone instead of OnOff.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABVcLsvw:374cbb52ce4bec9d3c08e254fb84f04095f949ee7466962946ad3fb2e3200198"
+        ]
+      },
+      "changed": {
+        "text": "The reporter supplied the coordinator and firmware version and plans to re-pair on newer firmware with the stock quirk. The reviewer suggested pairing directly to the coordinator and checking the resulting diagnostics.",
+        "evidenceIds": [
+          "b471d5c8fd5ff6c09bd459b854831dcbaa43a84a60bc84031b108213e8167b74",
+          "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab"
+        ]
+      },
+      "why": {
+        "text": "The retest could show whether the existing Opening entity updates and which cluster carries the state.",
+        "evidenceIds": [
+          "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOLeEdzc8AAAABqmwqLg:f85c065edd6e2dcc5e180ac047c34d86822664d3a2b78a1c9c5c038d01d6cc29": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "url": "https://github.com/zigpy/zha/issues/1161",
+      "text": "Starting to add ZHA again deletes the network settings repair while ZHA still fails to set up\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen the adapter's network settings no longer match ZHA's most recent backup (for example after Zigbee2MQTT formed its own network on it), ZHA in [home-assistant/core](https://github.com/home-assistant/core) fails to set up and opens the \"Zigbee network settings have changed\" repair, whose fix flow offers to restore the backup or keep the new settings. That repair disappears as soon as a ZHA config flow detects the radio type of an adapter: start adding ZHA again (\"Add integration\"), pick the adapter, and close the flow at the next menu. ZHA stays \"Failed to set up\", and the repair that would fix it is gone until Home Assistant is restarted or the entry is reloaded.\n\n### Evidence\n\nAfter a successful probe, [`ZhaRadioManager.detect_radio_type`](https://github.com/home-assistant/core/blob/6aff90117c186fd6245c19eecdf16d6caea3c8bc/homeassistant/components/zha/radio_manager.py#L274-L295) calls [`repairs.async_delete_blocking_issues`](https://github.com/home-assistant/core/blob/6aff90117c186fd6245c19eecdf16d6caea3c8bc/homeassistant/components/zha/repairs/__init__.py#L17-L20). That function is meant for a successful start (its docstring says so, and `async_setup_entry` calls it after the gateway initialized), and it deletes both the wrong firmware repair and the network settings one. Finding a radio on the picked port says nothing about the network settings matching the most recent backup. The probe call predates the network settings repa",
+      "at": "2026-12-21T11:56:57Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "3bddce9f6f6075fe8f131ab795c106959c553107910f9b13944c696be9a61286": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "url": "https://github.com/zigpy/zha/issues/1161",
+      "text": "Starting to add ZHA again deletes the network settings repair while ZHA still fails to set up",
+      "at": "2026-12-21T10:50:26Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABqmwWJg:b619adee861597e9424d6d8f9e58c7f2d342a3dbb92ddab95a6615b569dc5e1f": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "url": "https://github.com/zigpy/zha/issues/1160",
+      "text": "The ZHA wrong firmware repair gives a Home Assistant Connect ZBT-2 the generic third-party adapter text\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ZHA in [home-assistant/core](https://github.com/home-assistant/core) can't start because the adapter runs other firmware than Zigbee (OpenThread RCP, multiprotocol, router, or stuck in the bootloader), it opens the \"Zigbee adapter in incorrect state\" repair. Its instructions depend on the hardware: on Nabu Casa hardware they point to Settings > System > Hardware > Configure and the \"Migrate Zigbee to a new adapter\" option; anything else gets \"follow your Zigbee adapter manufacturer's instructions\". The hardware detection only knows the Home Assistant Yellow and the SkyConnect / Connect ZBT-1, so a Home Assistant Connect ZBT-2 is treated as a third-party adapter, and its users get the generic text instead of the steps their adapter offers. The Connect ZBT-2 integration has the same firmware options flow as the ZBT-1.\n\n### Evidence\n\n[`_detect_radio_hardware`](https://github.com/home-assistant/core/blob/6aff90117c186fd6245c19eecdf16d6caea3c8bc/homeassistant/components/zha/repairs/wrong_silabs_firmware.py#L41-L63) checks the Yellow's hardware info and the `homeassistant_sky_connect` config entries, then returns `HardwareType.OTHER`. [`warn_on_wrong_silabs_firmware`](https://github.com/home-assistant/core/blob/6aff90117c186fd6245c19eecdf16d6caea3c8bc/homeassistant/components/zha/repairs/wrong_silabs_firmware.py#L110-L122) picks the `_nabucasa` translation for every type but `OTHER`. A `homeassistant_connect_zbt2` config e",
+      "at": "2026-12-21T11:56:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1e6f930abcf03aa3f7911b44ee5c3fab4dd28f8826d434de339b96f6644f8aac": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "url": "https://github.com/zigpy/zha/issues/1160",
+      "text": "The ZHA wrong firmware repair gives a Home Assistant Connect ZBT-2 the generic third-party adapter text",
+      "at": "2026-12-21T10:50:10Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOOz5jyc8AAAABqj-jCA:7e3b34b7f96128c4ddf997384bfa89a7eba615b4defabbd76621d593fd3e0986": {
+      "itemId": "I_kwDOOz5jyc8AAAABqj-jCA",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/38",
+      "text": "Source route hints send the relays in reverse, so the stack transmits to the wrong first hop\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWith `source_routing: true` in the zigpy config, zigpy-ziggurat sends the Ziggurat stack a source route hint during the first 10 minutes after startup. For a device two or more relays away, the hint carries the relays in reverse order. When the stack uses it, the frame goes to the relay next to the destination instead of the relay next to the coordinator, which is usually out of range, so the attempt fails and zigpy retries with route discovery. The stack uses a hint when it has no usable route of its own, and every startup begins that way: `start_network` sends `Configure`, which replaces the stack's network, and no route table or source routes are loaded back into it. Until the stack has a route to a device again (from its route record, or from the discovery the retry triggers), a message to it can fail this way and cost a route discovery, which is the startup churn the hints are meant to avoid. Devices one relay away, direct neighbours and the default configuration (`source_routing: false`, next-hop hints only) are not affected.\n\n### Evidence\n\nThe relays reach zigpy through the stack's `RouteRecord` notification (`handle_relays`) in the order the route record lists them: the relay next to the device first, the relay next to the coordinator last. Zigbee R23.2 §3.4.5.3.2 has each relay append its address. The stack sends the same order to the client ([`store_route_record`](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78",
+      "at": "2026-12-21T09:01:27Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOOz5jyc8AAAABYoQ_gw:29802b5b97c20db86e9c60187d725fc897effb09bc5357096afdfd9cc9c2dc92": {
+      "itemId": "PR_kwDOOz5jyc8AAAABYoQ_gw",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/39",
+      "text": "Send source route hints in the stack's relay order\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWith `source_routing: true`, `send_packet` hints a source route to the stack during the first 10 minutes after startup. For a device two or more relays away, the hint carried the relays in reverse order. The stack transmits a host source route to its last relay, which is the relay next to the coordinator in the route record order it reports. With the list reversed, the frame went to the relay next to the destination, usually out of range, and the attempt failed until zigpy retried with route discovery. The stack takes a hint only when it has no usable route of its own, and every startup begins that way: `start_network` sends `Configure`, which replaces the stack's network, and no route table or source routes are loaded back into it.\n\n### Changes\n\n- `zigpy_ziggurat/zigbee/application.py`: `HINT_SOURCE_ROUTE` now sends the relays in the stored route record order, the relay next to the coordinator last (Zigbee R23.2 §3.3.1.8.3 and §3.4.5.3.2). `build_source_route_to` returns them from the coordinator's end, so its list is reversed back. The next-hop hint still takes its first entry.\n- `tests/test_application.py`: the source routing case of `test_send_packet_route_hints` now expects that order, and a three-relay case is added.\n\n### Testing\n\n- `test_send_packet_route_hints`: both source routing cases fail at df7c13673d60e484adfc62c79e3cec85c50d767f (the relays arrive reversed, `[0x3333, 0x2222, 0x1111]` for `[0x1111, 0x2222, 0x3333]`) and pass with the fix.\n- The full suite pass",
+      "at": "2026-12-21T08:10:36Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "55a7c1a21a7cf0f5cfcccdeef956bc43ec979ef9dd6e516791d8d1f6db0a1365": {
+      "itemId": "I_kwDOOz5jyc8AAAABqj-jCA",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/38",
+      "text": "Source route hints send the relays in reverse, so the stack transmits to the wrong first hop",
+      "at": "2026-12-21T08:08:34Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "a79f6c851ef9d3c475e80d86c9e07b4ee873cd89df8d0cfd4de3cd71da91ca05": {
+      "itemId": "PR_kwDOOz5jyc8AAAABYoQ_gw",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/39",
+      "text": "Send source route hints in the stack's relay order",
+      "at": "2026-12-21T08:08:44Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM5JvkSr:527153412be6e9a40ed163da6f218aa1441f4ba3051594cd0a01a95e023eea0f": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "text": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)\n**Is your feature request related to a problem? Please describe.**\r\n\r\nChanging the brightness or color temperature on the LED bar, leads to the color net being set correctly. (can be fixed temporarily by cutting power to the device for a moment)\r\n\r\nIt seems like the white LEDs never turn off after they have been turned on once (they turn off when the device is switched off in HA, but always turn on again when the device is switched on. This way the colors seem washed out when setting a color)\r\n\r\n**Describe the solution you'd like**\r\na quirk for the device, so the colors behave as they should\r\n\r\n<details>\r\n<summary>Device signature - this can be acquired by clicking on the \"Zigbee Device Signature\" button in the device settings</summary>\r\n\r\n```\r\n{\r\n  \"node_descriptor\": \"NodeDescriptor(logical_type=<LogicalType.Router: 1>, complex_descriptor_available=0, user_descriptor_available=0, reserved=0, aps_flags=0, frequency_band=<FrequencyBand.Freq2400MHz: 8>, mac_capability_flags=<MACCapabilityFlags.AllocateAddress|RxOnWhenIdle|MainsPowered|FullFunctionDevice: 142>, manufacturer_code=4098, maximum_buffer_size=82, maximum_incoming_transfer_size=82, server_mask=11264, maximum_outgoing_transfer_size=82, descriptor_capability_field=<DescriptorCapability.NONE: 0>, *allocate_address=True, *is_alternate_pan_coordinator=False, *is_coordinator=False, *is_end_device=False, *is_full_function_device=True, *is_mains_powered=True, *is_receiver_on_when_idle=True, *is_router=True, *is_security_capable=False)\",\r\n  \"endpoints\": {\r\n    \"1\": {\r\n     ",
+      "at": "2026-12-21T07:37:05Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7045ee068d0a07ff43733d7f8522eced118b4aa2ff1ea25b623cae10b2a2689e": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567#issuecomment-7905110369",
+      "text": "> > **Working solution for Lidl TS0505B!**\n> \n> Thank you for your great effort!! I tried already a lot to fix this problem. I even tried myself to implement a quirk. But this was not possible for me... I now tried your quirk. At the beginning it wasn´t working, because there are some additional lines in your file. They generate python syntax errors.\n> \n> [@varsketulis](https://github.com/varsketulis) Please remove line 1:\n> \n> ```\n> cat > /config/custom_zha_quirks/lidl_lightbar.py <<'PY' \n> ```\n> \n> and the lines 67+68:\n> \n> ```\n> python /config/custom_zha_quirks/lidl_lightbar.pyvel()gs, **kwargs))\n> aviete:/config# deivdocker exec homeassistant cat /config/custom_zha_quirks/lidl_lightbar.pylidl_lightbar.py\n> from your code. \n> ```\n> \n> I removed this lines and now the quirk is working! Great job! Thanks!!!\n> \n> Also great thank for the good instructions how to \"install\" the quirk.\n\n### Can confirm!\nmaved back from h2m to ZHA, quirk is working! \n\n```\nimport colorsys\nimport zigpy.types as t\n\nfrom zigpy.zcl import foundation\nfrom zigpy.zcl.clusters.lighting import Color\nfrom zigpy.zcl.clusters.general import LevelControl, OnOff\nfrom homeassistant.util.color import color_xy_to_RGB, color_RGB_to_xy\n\ntry:\n    from zhaquirks.clusters import CustomCluster\n    from zhaquirks.builder import QuirkBuilder\nexcept ImportError:\n    from zigpy.quirks import CustomCluster\n    from zigpy.quirks.v2 import QuirkBuilder\n\n\ndef success(result):\n    return result is not None and result[1] == foundation.Status.SUCCESS\n\n\nclass LidlColorCluster(CustomCluster, Color):\n    rgb_mode = True\n    last_hs",
+      "at": "2026-12-21T07:37:05Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABPuvjlA:5ce208af584578f3f40481eaf4e1c147d4b91ebaf3a2b27776ccfdcd67a3de30": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740",
+      "text": "Add SONOFF TRV-ZBL thermostatic radiator valve support\n## Proposed change\n\nAdd a v2 quirk for the SONOFF TRV-ZBL thermostatic radiator valve.\n\nThe quirk exposes manufacturer-specific controls for weekly schedules, temporary modes, holiday and night settings, direct valve control, and external temperature linkage.\n\n## Additional information\n\nIncludes tests for protocol serialization, attribute handling, schedule editing, temporary modes, entity metadata, and device rejection responses.\n\n## Device diagnostics\n\nNot attached yet.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [ ] Device diagnostics data has been attached\r\n\nbot: 2.0 migration needed\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-21T08:23:26Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "aed62ec8211508789857a7b29dae4522895b754d0495570de1e984844841e206": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740#issuecomment-7905375683",
+      "text": "Hi @3jam3,\r\n\r\nThank you again for taking the time to review the TRV-ZBL implementation so thoroughly and for providing such detailed and constructive feedback.\r\n\r\nWe've reviewed your observations and confirmed the issues with incomplete schedule response handling and the incorrect update of temporary_mode when reading device_work_mode fails.\r\n\r\nWe also agree with your suggestion to require a successful, user-initiated schedule fetch for the selected group and day before allowing Schedule apply. This would help prevent accidental overwriting of existing schedules with stale or default values.\r\n\r\nWe're also reviewing task lifecycle management and state synchronization after device reconfiguration, along with a few related issues identified during our internal review.\r\n\r\nThe TRV-ZBL is currently undergoing external beta testing. In parallel, we're working on fixes internally and actively collecting feedback from our beta testers. We plan to address these issues together before the official product launch. Once our QA team has completed testing and verified the fixes, we'll update this PR with all the changes for review.\r\n\r\nWe really appreciate your careful review and valuable suggestions. They are very helpful in improving the reliability and user experience of the TRV-ZBL integration.\r\n\r\nThanks again for your support!",
+      "at": "2026-12-21T07:49:01Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "ca67409e42a5724aece2551d3d641d42e42642682878693b99b38cd1123c5126": {
+      "itemId": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740#issuecomment-7906121990",
+      "text": "Hello @viys\n\nThank you for the update.\n\nSince you're currently working on the lifecycle management, schedule handling, and state synchronization improvements, I'd also like to point you to my own TRV-ZBL implementation in [PR #6015](https://github.com/zigpy/zha-device-handlers/pull/6015).\n\nIt was developed independently, starting from the original TRV-ZBL quirk provided by SONOFF. I've spent considerable time implementing and testing several of the areas you mentioned, including:\n\n- Lifecycle-managed background tasks and cleanup.\n- Schedule fetch validation and protection against stale or unsolicited responses.\n- Synchronization between device state and the schedule editor.\n- Protection against overwriting pending editor changes.\n- Validation and error handling for device-backed operations.\n\nThe implementation has been tested with a physical TRV-ZBL and includes extensive regression coverage.\n\nI realise that your internal implementation may have different design requirements, and I'm not suggesting that you should adopt my code wholesale. However, I thought it might be useful for your developers and QA team to examine it as a reference when working on the upcoming fixes.\n\nThere may be some already implemented solutions that could save time or help identify edge cases during your development and testing.\n\nThanks again for the open and constructive communication!",
+      "at": "2026-12-21T08:23:26Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM772oLv:cc4f056fc78dce0c7d0122c2bfb798707a8ef9cdd58ac5df1947fd3aeec067f5": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "text": "Add quirk for SONOFF TRV-ZBT\n## Proposed change\r\n\r\nAdds a quirk for the SONOFF TRV-ZBT thermostatic radiator valve.\r\n\r\nThe quirk replaces the standard Basic, Thermostat, and SONOFF private `0xFC11`\r\nclusters and exposes thermostat controls, device configuration, diagnostics,\r\ntemporary mode, weekly schedule, Bluetooth pairing, and motor calibration.\r\n\r\n## Additional information\r\n\r\nNo breaking changes and no dependent PRs.\r\n\r\n## Device diagnostics\r\n[zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF TRV-ZBT-35dbdd55e1706bfd8e75407990309c84 (5).json](https://github.com/user-attachments/files/30811849/zha-01KT0MGQZ3BK88VP2QKHGDK787-SONOFF.TRV-ZBT-35dbdd55e1706bfd8e75407990309c84.5.json)\r\n\r\nValidated with a physical SONOFF TRV-ZBT using Home Assistant Core 2026.8.0,\r\nZHA 2.1.0, and zha-quirks 2.2.0.\r\n\r\nThe device reports `quirk_applied: true` with\r\n`quirk_class: trv_zbt:(SONOFF / TRV-ZBT)`.\r\n\r\nVerified thermostat control, target temperature, system mode, child lock,\r\nopen-window settings, temperature sensor selection, valve settings, temporary\r\nmode, weekly schedule read/write, and motor calibration.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: huge PR\nbot: needs changes\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-21T12:15:10Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "13c7cbe40d5930748824a5db810b52602cd04452ab922f970ecddfa9968b8207": {
+      "itemId": "PR_kwDOCWxUHM772oLv",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234#issuecomment-7911660970",
+      "text": "Thank you for your work, @RtiTek!\n\nI noticed a few places where existing ZHA and zigpy functionality could be used, along with a few architectural suggestions.\n\n| Current | Suggested |\n| --- | --- |\n| `SonoffDeviceWorkMode` and `SonoffMotorTravelCalibrationStatus` + lookup tables + converters | Use `.enum()` with `entity_platform=EntityPlatform.SENSOR` directly. |\n| `SonoffHvacMessageNotification` | Use zigpy's native `foundation.Array` instead of custom serialization and normalization. |\n| `_sonoff_trvzbt_uint8()`, `_sonoff_trvzbt_uint16()`, `_sonoff_trvzbt_int16()` | Use native zigpy integer types instead of duplicating integer range validation. |\n| `_sonoff_trvzbt_get_attr()` | Use `LocalDataCluster.get()` and `_DEFAULT_VALUES` for static defaults. |\n| Virtual attributes defined in `CustomSonoffCluster` | Move virtual attributes to a separate `LocalDataCluster` to keep local settings separate from physical device attributes. |\n| `CustomSonoffCluster.read_attributes()` and `write_attributes()` | Use the existing `LocalDataCluster` mechanisms for local attribute handling, retaining only device-specific forwarding where necessary. |\n| Virtual `local_temperature_offset` attribute and custom read/write forwarding | Use `.replaces_entity()` with a subclass of `ThermostatLocalTempCalibration` that changes only the range and step, preserving the native entity and unique ID. |\n| `_sonoff_trvzbt_is_replaced_default_entity()` | Use explicit `EntityFilter` definitions instead of substring matching across entity properties. |\n\n### Attribute initialization and refresh\n\nIs there a reas",
+      "at": "2026-12-21T12:15:10Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABVcLsvw:374cbb52ce4bec9d3c08e254fb84f04095f949ee7466962946ad3fb2e3200198": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957",
+      "text": "Keep IAS Zone cluster in Aqara T1 door sensor quirk\nSome lumi.magnet.agl02 units (e.g. firmware 0x0000001e) report open/close only via IAS Zone status change notifications. The quirk removed IasZone, so ZHA never enrolled the zone and the sensor never updated. Keep IasZone next to the OnOff client cluster, so units reporting either way work.\r\n\r\n## Proposed change\r\n\r\nKeep the IAS Zone cluster (0x0500) in the `MagnetT1` quirk for the Aqara T1 door/window sensor (`lumi.magnet.agl02`).\r\n\r\nThe quirk removed IAS Zone and only exposed an OnOff client cluster, expecting the sensor to report open/close as OnOff attribute reports. Some units, like mine on firmware `0x0000001e`, report open/close only via IAS Zone `status_change_notification`. Without the IAS Zone cluster, ZHA never writes the CIE address or sends an enroll response, and the open/close messages are dropped. The door sensor never changes state.\r\n\r\nWith IAS Zone kept, ZHA enrolls the zone and creates an IAS binary sensor. Debug log after re-pairing with this change:\r\n\r\n```\r\n[0x0500]: wrote cie_addr: ... to 'ias_zone' cluster\r\n[0x0500]: Sending pro-active IAS enroll response\r\nDecoded ZCL frame: IasZone:status_change_notification(zone_status=<ZoneStatus.Alarm_1|Restore_reports: 33>, ...)   # open\r\nDecoded ZCL frame: IasZone:status_change_notification(zone_status=<ZoneStatus.Restore_reports: 32>, ...)           # closed\r\n```\r\n\r\nThis unit sends no OnOff or 0xFCC0 messages when the door opens or closes.\r\n\r\nThe OnOff client cluster stays, so units that report through OnOff attribute reports keep working, as covered by `test_x",
+      "at": "2026-12-21T07:52:51Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b471d5c8fd5ff6c09bd459b854831dcbaa43a84a60bc84031b108213e8167b74": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r4998298108",
+      "text": "Sonoff ZBDongle-P (CC2652P), Z-Stack 20210708, sensor IEEE prefix 54:EF:44. That build predates Koenkk's 0x115F node descriptor patch (20211217), which would explain the IAS-only reporting. I'll update to 20250321, re-pair with the stock quirk and report back.",
+      "at": "2026-12-21T07:49:02Z",
+      "kind": "inline_review",
+      "excerpted": false
+    },
+    "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab": {
+      "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r4998327938",
+      "text": "That fits. The coordinator patch that answers Node_Desc_req with 0x115F first appears in Koenkk's 20211217 build (`ZDO_ProcessNodeDescReq` in [firmware.patch at that release](https://github.com/Koenkk/Z-Stack-firmware/blob/3275288c3a9497b4073604156e887778485c1b34/coordinator/Z-Stack_3.x.0/firmware.patch), \"Fix Xiaomi E1 devices not (fully) working\" in its changelog), and 20210708 doesn't have it. It answers 0x115F to the 04:CF:8C and 54:EF:44 prefixes only when the coordinator can look up the requester's IEEE address, and 0x0000 otherwise.\n\nTwo things would make the re-pair result decisive:\n- Pair the sensor directly to the coordinator, not through a router. In home-assistant/core#158489 a reporter on 20250321 saw no change after re-pairing, and another user there only got it working by pairing directly, which fits that lookup condition.\n- With the stock quirk, success means the existing `Opening` sensor follows the door. Either way, device diagnostics after a few open/close cycles would show whether the OnOff cluster now has a cached `on_off`, so we know which path the unit reports through.\n",
+      "at": "2026-12-21T07:52:51Z",
+      "kind": "inline_review",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOLeEdzc8AAAABqmwqLg": {
+      "id": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "repo": "zigpy/zha",
+      "number": 1161,
+      "type": "issue",
+      "title": "Starting to add ZHA again deletes the network settings repair while ZHA still fails to set up",
+      "url": "https://github.com/zigpy/zha/issues/1161",
+      "status": "open",
+      "createdAt": "2026-12-21T10:50:26Z",
+      "updatedAt": "2026-12-21T11:56:57Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/99482",
+        "https://github.com/home-assistant/core/issues/199312"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqmwWJg": {
+      "id": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "repo": "zigpy/zha",
+      "number": 1160,
+      "type": "issue",
+      "title": "The ZHA wrong firmware repair gives a Home Assistant Connect ZBT-2 the generic third-party adapter text",
+      "url": "https://github.com/zigpy/zha/issues/1160",
+      "status": "open",
+      "createdAt": "2026-12-21T10:50:10Z",
+      "updatedAt": "2026-12-21T11:56:50Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/199311"
+      ]
+    },
+    "I_kwDOOz5jyc8AAAABqj-jCA": {
+      "id": "I_kwDOOz5jyc8AAAABqj-jCA",
+      "repo": "zigpy/zigpy-ziggurat",
+      "number": 38,
+      "type": "issue",
+      "title": "Source route hints send the relays in reverse, so the stack transmits to the wrong first hop",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/issues/38",
+      "status": "open",
+      "createdAt": "2026-12-21T08:08:34Z",
+      "updatedAt": "2026-12-21T09:01:27Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1981",
+        "https://github.com/zigpy/zigpy-ziggurat/issues/39"
+      ]
+    },
+    "PR_kwDOOz5jyc8AAAABYoQ_gw": {
+      "id": "PR_kwDOOz5jyc8AAAABYoQ_gw",
+      "repo": "zigpy/zigpy-ziggurat",
+      "number": 39,
+      "type": "pr",
+      "title": "Send source route hints in the stack's relay order",
+      "url": "https://github.com/zigpy/zigpy-ziggurat/pull/39",
+      "status": "open",
+      "createdAt": "2026-12-21T08:08:44Z",
+      "updatedAt": "2026-12-21T08:10:36Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-ziggurat/issues/38"
+      ],
+      "head": "73db45cafd6137935a3bd9e0df1837ae80eda8ee",
+      "draft": false
+    },
+    "I_kwDOCWxUHM5JvkSr": {
+      "id": "I_kwDOCWxUHM5JvkSr",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 1567,
+      "type": "issue",
+      "title": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "status": "open",
+      "createdAt": "2022-05-16T13:59:48Z",
+      "updatedAt": "2026-12-21T07:37:05Z",
+      "labels": [
+        "Tuya",
+        "device support request"
+      ],
+      "author": "X52p",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABPuvjlA": {
+      "id": "PR_kwDOCWxUHM8AAAABPuvjlA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5740,
+      "type": "pr",
+      "title": "Add SONOFF TRV-ZBL thermostatic radiator valve support",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5740",
+      "status": "open",
+      "createdAt": "2026-11-17T04:21:58Z",
+      "updatedAt": "2026-12-21T08:23:26Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "xiaoliu0001",
+      "bot": false,
+      "links": [],
+      "head": "58f2b9217e6347a91880a17b1a7b367db2f29be4",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM772oLv": {
+      "id": "PR_kwDOCWxUHM772oLv",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5234,
+      "type": "pr",
+      "title": "Add quirk for SONOFF TRV-ZBT",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+      "status": "open",
+      "createdAt": "2026-08-07T03:26:04Z",
+      "updatedAt": "2026-12-21T12:15:10Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "QuAnnan2019",
+      "bot": false,
+      "links": [],
+      "head": "eccbe3eb4829ad24e31cee8946a82873aabdc674",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABVcLsvw": {
+      "id": "PR_kwDOCWxUHM8AAAABVcLsvw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5957,
+      "type": "pr",
+      "title": "Keep IAS Zone cluster in Aqara T1 door sensor quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5957",
+      "status": "open",
+      "createdAt": "2026-12-09T13:01:13Z",
+      "updatedAt": "2026-12-21T07:52:51Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "bot: small PR",
+        "bugfix"
+      ],
+      "author": "mzanders",
+      "bot": false,
+      "links": [],
+      "head": "3504f157b170b40d2733e0868413d6149e049d0a",
+      "draft": false
+    }
+  }
+}
