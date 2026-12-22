@@ -104,7 +104,10 @@ export function validatePlan(raw: unknown, s: State) {
       if (
         !evidence ||
         !entry.itemIds.includes(evidence.itemId) ||
-        !evidence.text.includes(entry.request.quote)
+        !evidence.text.includes(entry.request.quote) ||
+        !publicEvidenceText(evidence.kind, evidence.text).includes(
+          entry.request.quote,
+        )
       )
         throw new Error("Request quote must match source exactly");
       if (
@@ -140,6 +143,15 @@ export function validatePlan(raw: unknown, s: State) {
   }
   return { plan, b };
 }
+function publicEvidenceText(kind: string, text: string) {
+  return kind === "commit"
+    ? text.replace(
+        /^((?:Signed-off-by|Co-authored-by): [^\r\n<>]+) <[^\s<>]+@[^\s<>]+>\r?$/gim,
+        "$1",
+      )
+    : text;
+}
+
 export function publicData(
   s: State,
   policy: Retention = defaultRetention,
@@ -163,7 +175,10 @@ export function publicData(
           e.at >= retainedFrom ||
           e.observedAt >= retainedFrom,
       )
-      .map(({ previous, ...e }) => ({ ...e, text: e.text.slice(0, 1600) }))
+      .map(({ previous, ...e }) => ({
+        ...e,
+        text: publicEvidenceText(e.kind, e.text).slice(0, 1600),
+      }))
       .sort((a, b) => b.sequence - a.sequence),
   };
 }
@@ -180,11 +195,12 @@ export function selectedEvidence(plan: Plan, b: ReturnType<typeof bundle>) {
     for (const id of ids) {
       const e = b.evidence[id];
       const quote = s.request?.evidenceId === id ? s.request.quote : undefined;
-      const start = quote ? Math.max(0, e.text.indexOf(quote) - 200) : 0;
+      const text = publicEvidenceText(e.kind, e.text);
+      const start = quote ? Math.max(0, text.indexOf(quote) - 200) : 0;
       result[id] = {
         ...e,
-        text: e.text.slice(start, start + Math.max(1600, quote?.length || 0)),
-        excerpted: e.text.length > 1600,
+        text: text.slice(start, start + Math.max(1600, quote?.length || 0)),
+        excerpted: text.length > 1600,
       };
     }
   }

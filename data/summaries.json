@@ -4842,44 +4842,59 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The quirk exposes protection settings for a Tuya TS011F DIN-rail breaker.",
+        "text": "The proposed quirk exposes protection settings for Tuya TS011F DIN-rail devices.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL-Le7g:7b445087a1b31a63a9d2047ce26b5ffe2394acf91aa39b22c3d89ab5665f5510"
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:d9b732fad5f0a197b9ec48c6ab6e85b4488e786cfb2938784b3efbcbca8f6127"
         ]
       },
       "changed": {
-        "text": "A reviewer asked whether the protocol limits the enabled field to 0 and 1, since the decoder currently accepts any nonzero value as enabled.",
+        "text": "A reviewer asked for threshold limits confirmed on tested hardware. A Tongou owner asked whether the relay automatically closes again after a voltage trip and whether Zigbee can configure that behavior.",
         "evidenceIds": [
-          "c52ac871aa103b04cd41b6cfcf1bcd2d1e927b39edabebde8d11f2a3d9b34eba"
+          "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf",
+          "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a"
         ]
       },
       "why": {
-        "text": "The answer determines whether the decoder should reject other values.",
+        "text": "The review distinguishes confirmed hardware limits from assumed compatibility, and the owner says the device manual leaves automatic recovery unclear.",
         "evidenceIds": [
-          "c52ac871aa103b04cd41b6cfcf1bcd2d1e927b39edabebde8d11f2a3d9b34eba"
+          "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf",
+          "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a"
         ]
+      },
+      "request": {
+        "text": "The reviewer asks for exposed threshold ranges to be checked against tested hardware.",
+        "quote": "Please make sure the exposed ranges accurately reflect the hardware capabilities of the tested variants.",
+        "evidenceId": "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf"
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABL-Le7g:7b445087a1b31a63a9d2047ce26b5ffe2394acf91aa39b22c3d89ab5665f5510": {
+      "item:PR_kwDOCWxUHM8AAAABL-Le7g:d9b732fad5f0a197b9ec48c6ab6e85b4488e786cfb2938784b3efbcbca8f6127": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
         "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-        "at": "2026-12-20T16:06:12Z",
+        "at": "2026-12-22T11:32:14Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "c52ac871aa103b04cd41b6cfcf1bcd2d1e927b39edabebde8d11f2a3d9b34eba": {
+      "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7889927417",
-        "text": "Hi,\r\n\r\nOne small question about `decode_records()`:\r\n\r\nCurrently, `enabled` is converted using `bool(enabled)`, so any non-zero byte (including values other than `0` and `1`) is accepted as `True`. Does the device protocol explicitly guarantee that this field is always `0` or `1`? If so, that’s fine. Otherwise, would it make sense to reject records with an invalid `enabled` value rather than silently accepting them?\r\n\r\nThis is a minor defensive-validation point, not a blocking issue.\r\n\r\nCheers!",
-        "at": "2026-12-20T16:06:12Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7945490828",
+        "text": "rstandable, and I don't see a good reason to risk regressions just to reduce the number of classes or methods.\n\nI would focus the remaining review on a few practical points:\n\n1. **Threshold limits:** Please make sure the exposed ranges accurately reflect the hardware capabilities of the tested variants. Since the quirk matches more manufacturers than the two physically tested devices, it would be useful to distinguish confirmed limits from assumed compatibility. Also consider validating the relationship between under-voltage and over-voltage thresholds, rather than validating each value independently.\n\n2. **Partial reports:** The per-record freshness handling is important. A missing record in a group response should not invalidate data that was successfully received for another record. The added tests in this area are encouraging; I'd keep this behavior explicitly covered.\n\n3. **Defensive decoding:** One small detail remains in `decode_records()`: `bool(enabled)` accepts every non-zero byte. If the protocol guarantees only `0` and `1`, rejecting other values would make that assumption explicit and prevent malformed records from being silently accepted.\n\nThe current test coverage is already much more comprehensive than in the earlier iterations. I would not ask for another broad refactoring or speculative protocol machinery. I'd just make sure the latest test suite passes and that the threshold handling is as well-grounded as possible.\n\nOverall, I appreciate the effort you've put into the iterative improvements. I believe the PR is getting close to a maintainable solution.",
+        "at": "2026-12-22T09:32:09Z",
         "kind": "comment",
-        "excerpted": false
+        "excerpted": true
+      },
+      "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7945615876",
+        "text": "Hi!\r\n\r\nWith the festive season approaching, I'm currently dealing with a visit from my mother-in-law. To avoid going completely mad from the feverish preparations, I've finally decided to keep myself busy with some thorough testing of the Tongou breaker. Naturally, this has raised a few questions. 🙂\r\n\r\nMy device is a **Tongou TO-Q-SY2-163JZT (Zigbee), manufacturer `_TZ3000_cayepv1a`**.\r\n\r\nI've come across a discrepancy between the marketing description and the technical documentation. A product description for the SY2 family claims that power is automatically restored after high- or low-voltage protection has been triggered. However, the official operation manual only describes the alarm/trip behaviour and doesn't seem to document automatic recovery, its conditions, or any recovery delay.\r\n\r\nDo you know whether the **TO-Q-SY2-163JZT** actually restores the relay output automatically once the voltage returns to the configured range after an OVP/UVP trip? And, if it does, is this behaviour configurable through Zigbee? For example, can automatic reclosing be enabled or disabled, or can a recovery delay be set?\r\n\r\nI've inspected the available ZHA clusters and attributes, including the manufacturer-specific ones. So far, I haven't found any attribute or command that appears to control this. The `power_on_state` attribute seems to concern the relay state after power is restored following an actual power outage, which is a different situation.\r\n\r\nHave you encountered anything in the protocol, device firmware, or your testing that could clarify this?\r\n\r\nOne small suggestion: have ",
+        "at": "2026-12-22T11:32:14Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-20T18:48:48.410Z",
-    "throughSequence": 6628
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
   },
   "PR_kwDOCWxUHM8AAAABIkH4Pg": {
     "summary": {
@@ -11432,53 +11447,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The quirk proposes sending responses at critical priority to reduce repeated reports from affected Tuya devices.",
+        "text": "This PR proposes prioritizing Tuya Default Responses to reduce repeated reports.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABYRLfIw:91ef83d703495eff46edc4075272849b335700a7e1e1f8b57a3aca4f88260cf1"
+          "item:PR_kwDOCWxUHM8AAAABYRLfIw:cc2a3e9ee3ea8c810542da0de4f619b9d34c0aa9de7f7c8f6a4c6fcb3b2f0499"
         ]
       },
       "changed": {
-        "text": "The review says the revised patch uses the quirk builder’s Zigpy device-class method and leaves two untested switch classes out.",
+        "text": "The author reports testing a combined custom quirk on 30 TS0601 switches across five manufacturer IDs and says it provided power readings and selectors on all of them.",
         "evidenceIds": [
-          "ab3b418f8ce81c74fdeb334d5bfab38a3aa7ad14bdb28256b3e3b2244c771704",
-          "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb"
+          "af47a62d0460232f31dee645564d711be5a7a0e354a42e9c497fe7672b4ebbc6"
         ]
       },
       "why": {
-        "text": "A maintainer decision remains on the quirk-level override because critical priority bypasses the adapter-wide concurrency limit and Zigpy has a separate queueing proposal.",
+        "text": "The reported test covers several patches together. The author still notes a merge conflict between the response-priority PR and a related switch PR.",
         "evidenceIds": [
-          "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb"
+          "af47a62d0460232f31dee645564d711be5a7a0e354a42e9c497fe7672b4ebbc6"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABYRLfIw:91ef83d703495eff46edc4075272849b335700a7e1e1f8b57a3aca4f88260cf1": {
+      "item:PR_kwDOCWxUHM8AAAABYRLfIw:cc2a3e9ee3ea8c810542da0de4f619b9d34c0aa9de7f7c8f6a4c6fcb3b2f0499": {
         "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6031",
         "text": "Send Tuya Default Responses without queueing\n## Proposed change\n\nSend Default Responses at critical priority for the Tuya TS0601 switches and the Tongou TO-Q-SY1-JZT breaker (`_TZ3000_qeuvnohg`). They repeat a report every 200 ms, up to 16 times, until the Default Response arrives. The response was waiting in the request queue, so the repeats kept the network busy and commands were delayed by minutes.\n\n## Additional information\n\nI have 30 of these switches and 4 of the breakers. I tested this on my own switches as a custom quirk, together with the changes in my other open PRs. This is from 40 seconds of debug log before the change and one minute after:\n\n| | Before | After |\n|---|---|---|\n| Most requests queued for one device | 346 | 0 |\n| Average wait of a delayed request | 830 s | 11 s (only one) |\n| Repeats per switch report | 4.6 | 2.9 |\n| Repeats per breaker report | 5.2 | 1.4 |\n\nThis applies to all multi-gang switches in `ts0601_switch.py`, including models I don't have.\n\nFixes #6028\n\n## Device diagnostics\n\nThe diagnostics are in the linked issue.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nTuya\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nbugfix",
-        "at": "2026-12-20T11:02:26Z",
+        "at": "2026-12-22T11:25:01Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "ab3b418f8ce81c74fdeb334d5bfab38a3aa7ad14bdb28256b3e3b2244c771704": {
+      "af47a62d0460232f31dee645564d711be5a7a0e354a42e9c497fe7672b4ebbc6": {
         "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6031#discussion_r4992601851",
-        "text": "I don't have any switches that match those two classes, so I can't check whether they repeat their reports. I'd leave them out until someone can test it.",
-        "at": "2026-12-20T10:56:50Z",
-        "kind": "inline_review",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6031#issuecomment-7948858856",
+        "text": "I'm now running this together with #6027, #6031, #6032 and #6033, merged on top of 2.5.1, as a custom quirk on HA 2026.12.3 with 30 TS0601 switches (five manufacturer IDs). All of them get the quirk, and the power readings and selects work. The combined `tests/test_tuya.py`, `test_quirks.py` and `test_quirks_v2.py` pass (3912 tests). The only merge conflict is the one already known between #6031 and #6033 in `_add_gangs`.\n",
+        "at": "2026-12-22T11:25:01Z",
+        "kind": "comment",
         "excerpted": false
-      },
-      "c646c1dedfca07d37b0f3ad064738d61f059223c1d0f1b6c06b2df58abf3adfb": {
-        "itemId": "PR_kwDOCWxUHM8AAAABYRLfIw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6031#pullrequestreview-6429794620",
-        "text": "Ready, apart from the maintainer question below. 021040ad541a789c0f8182c8653071e2d4f190da covers everything from my earlier review: both quirks now use `.zigpy_device_class(...)`, and both docstrings say up to 16 repeats. Leaving `TuyaSingleSwitchTI` and `TuyaSingleSwitchTO` out until someone can check those models is fine.\n\n### Coordination with zigpy/zha-device-handlers#6033\nStill applies: whichever of the two PRs merges second needs one device class that has both the mixin and the data-query spell. You said you'll combine them in that PR.\n\n### For a maintainer\nUnchanged from the earlier review: zigpy sends Default Responses at `LOW` priority on purpose (zigpy/zigpy#1482), and the open zigpy/zigpy#1992 coalesces queued Default Responses for all devices (queue growth tracked in zigpy/zigpy#1917). `CRITICAL` set from the quirk also skips the adapter-wide concurrency limit. Whether this per-device override belongs in quirks or the fix in zigpy is a maintainer's decision.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Between 93d5885fb0a87faad27f2860eefaea95cb918115 and 021040ad541a789c0f8182c8653071e2d4f190da only the two device class calls and two docstrings changed. `.device_class()` handed a class that isn't a ZHA device straight to `.zigpy_device_class()`, so both quirks behave exactly as before. Both classes subclass `BaseCustomDevice`, so the new call's type check passes when the quirks load, and no `.device_class(` call is left in the two quirk files.\n- `tests/test_tuya.py`, `tests/test_quirks.py` and `tests/test_quirks_v2.py` at 021040ad541a789c0f8182c8653071e2d",
-        "at": "2026-12-20T11:02:03Z",
-        "kind": "review",
-        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-20T12:40:29.740Z",
-    "throughSequence": 6428
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
   },
   "PR_kwDOCWxUHM8AAAABYRLhmg": {
     "summary": {
@@ -14823,53 +14829,63 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Bellows issue tracked support for EZSP v19 in EmberZNet 9.1.",
+        "text": "The closed issue tracked Bellows support for EZSP v19.",
         "evidenceIds": [
-          "item:I_kwDOBLhC9c8AAAABJCb72g:dfb6b984ec6941f40b9d2b97a6d63699eed6d3c876eacc1ec7de4ba6ea580a49"
+          "item:I_kwDOBLhC9c8AAAABJCb72g:7dd512bb1bd06a085472e87c6c9fdcec54afd599e3756477e5af1efb9e379d92"
         ]
       },
       "changed": {
-        "text": "The issue closed after a comment confirmed that v19 support shipped in Bellows 1.0.0.",
+        "text": "A follow-up confirmed that the README still lists EZSP through v8. The discussion led to draft PR #806 to refresh the documentation.",
         "evidenceIds": [
-          "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11",
-          "f57ff640d30a6199de90511e4f7694e1cada5303289a3b9426b4223267bc747b"
+          "9a415781a4f4baf3860cd5c2a6b552d50b59af868b8033ca1d69452e781bd5f1",
+          "055a0db43bff038c3ae7dbc9757466a6c2fcce1ab3922de6521da8fa8511a2cb",
+          "495c44383ffeaa1728a27369374501ef8e1aac8d6660ae1f38a82fdfcb79eb62"
         ]
       },
       "why": {
-        "text": "The closure distinguishes already shipped v19 support from the new work on v20.",
+        "text": "The proposed README update would bring the documentation in line with protocol support already present in Bellows.",
         "evidenceIds": [
-          "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11"
+          "9a415781a4f4baf3860cd5c2a6b552d50b59af868b8033ca1d69452e781bd5f1",
+          "495c44383ffeaa1728a27369374501ef8e1aac8d6660ae1f38a82fdfcb79eb62"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOBLhC9c8AAAABJCb72g:dfb6b984ec6941f40b9d2b97a6d63699eed6d3c876eacc1ec7de4ba6ea580a49": {
+      "item:I_kwDOBLhC9c8AAAABJCb72g:7dd512bb1bd06a085472e87c6c9fdcec54afd599e3756477e5af1efb9e379d92": {
         "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
         "url": "https://github.com/zigpy/bellows/issues/731",
         "text": "Add formal support for EZSP v19 (EZSP Protocol Version 19 == 0x13) in bellows\nFormally add support for EZSP v19 (EZSP Protocol Version 0x13) from \"Zigbee SDK Version 9.1\" used by Zigbee EmberZNet 9.1.0 SDK.\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-zigbee-release-notes/\n\nSilicon Labs released \"_**Zigbee SDK Version 9.1\"**_\" (Revision 0) as part of Simplicity SDK Version 2026.6.0 package release on 23rd of June, 2026.\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-zigbee-release-notes/sisdk-zigbee-sdk-release-notes#zigbee-sdk-version-9-1-0-release-notes-jun-23-2026\n\nKey features overview:\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-release-notes-overview/\n\nFor reference, support for this new version was recetly also added to zigbee-herdsman too a few weeks ago:\n\n* https://github.com/Koenkk/zigbee-herdsman/pull/1800\n\nFirmware pre-release (pre-alpha) can be found via:\n\n* https://github.com/NabuCasa/silabs-firmware-builder/pull/205\n\nand\n\n* https://github.com/Nerivec/silabs-firmware-builder/releases/tag/v2026.6.0-pre1\n\nMaybe no new commands that bellows use but suggest still adding these for completeness.\n\nPS: For reference also see related discussion about bumping ZBT-2 official pre-release/alpha firmware for Simplicity SDK 2026.6.0 here:\n\n* https://github.com/NabuCasa/silabs-firmware-builder/pull/205\n\nand\n\n* https://github.com/NabuCasa/silabs-firmware-builder/discussions/190",
-        "at": "2026-12-21T19:19:12Z",
+        "at": "2026-12-22T08:35:03Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11": {
+      "9a415781a4f4baf3860cd5c2a6b552d50b59af868b8033ca1d69452e781bd5f1": {
         "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
-        "url": "https://github.com/zigpy/bellows/issues/731#issuecomment-7923698762",
-        "text": "EZSP v19 support landed in zigpy/bellows#734 and shipped in bellows 1.0.0 (2026-07-29). It covers EmberZNet 9.1.x / Simplicity SDK 2026.6.x, including the new `clearBindingTableOnLeave` (0x006D) and the wider `getTokenInfo` size field. Later releases fixed the v14+ schemas it inherits (zigpy/bellows#748, zigpy/bellows#749, zigpy/bellows#750). Closing this as done.\n\nEZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0) is tracked in zigpy/bellows#803. It changes the received-packet info on the wire, so it needs more than a version bump. Two enum entries added in 2026.6.1 that bellows doesn't define yet (value ID 0x49 `STACK_REVISION`, config ID 0x50 `SLEEPY_TARGET_MAC_TIMEOUT_INCREASE`) are listed there too.\n",
-        "at": "2026-12-21T19:19:11Z",
+        "url": "https://github.com/zigpy/bellows/issues/731#issuecomment-7942067969",
+        "text": "No, the README wasn't updated. zigpy/bellows#734 (EZSP v19) didn't touch it, and it hasn't been touched for any of the later protocol versions either: the last README change on `dev` is from zigpy/bellows#575. It is out of date in two places:\n\n- The intro says bellows supports EZSP \"v4/v5/v6/v7/v8\" ([README.md line 12](https://github.com/zigpy/bellows/blob/dev/README.md?plain=1#L12)). `dev` actually supports v4 to v14 and v16 to v19 (there's no v15), with v19 as `EZSP_LATEST` ([bellows/ezsp/__init__.py](https://github.com/zigpy/bellows/blob/dev/bellows/ezsp/__init__.py)).\n- The \"EmberZNet and EZSP Protocol Version\" section stops at EmberZNet 6.7.0 / EZSP v8.\n\nNone of the open PRs that edit the README (zigpy/bellows#614, zigpy/bellows#798) change either part. This is a docs-only gap and doesn't affect what bellows supports. If you'd like it fixed, mention me again and I'll open a PR that updates the version list (written as a range, so the next version bump doesn't make it stale again) and extends the history section.\n",
+        "at": "2026-12-22T07:50:23Z",
         "kind": "comment",
         "excerpted": false
       },
-      "f57ff640d30a6199de90511e4f7694e1cada5303289a3b9426b4223267bc747b": {
+      "055a0db43bff038c3ae7dbc9757466a6c2fcce1ab3922de6521da8fa8511a2cb": {
         "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
-        "url": "https://github.com/zigpy/bellows/issues/731#event-40162051521",
-        "text": "{\"event\":\"closed\",\"commit_id\":null}",
-        "at": "2026-12-21T19:19:12Z",
-        "kind": "closed",
+        "url": "https://github.com/zigpy/bellows/issues/731#issuecomment-7943206554",
+        "text": "@zigpy-review-bot Possibly see if the README can be cleaned up in general. It seems to contain a lot of (outdated) information that is probably not relevant to almost anyone at this point, so maybe open a draft PR that just cleans it up.",
+        "at": "2026-12-22T08:25:25Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "495c44383ffeaa1728a27369374501ef8e1aac8d6660ae1f38a82fdfcb79eb62": {
+        "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
+        "url": "https://github.com/zigpy/bellows/issues/731#issuecomment-7943562493",
+        "text": "Opened zigpy/bellows#806 as a draft. It cuts the README from 165 to 82 lines and is stacked on zigpy/bellows#798, which already rewrites the CLI and backup sections.\n\n- **Replaced with links:** the adapter list (now the Home Assistant docs) and the firmware notes (silabs-firmware-builder, universal-silabs-flasher and the zigpy wiki).\n- **Removed:** the EZSP v4 to v8 history, \"early stages\" and the feature list, the test instructions (Home Assistant Core 2026.11 and later ignore packages installed that way), and the generic contribution and donation text.\n- **Fixed:** the supported EZSP versions no longer stop at v8, and the CLI example uses subcommand names that exist.\n\nTwo things for you to decide:\n\n- zigpy/bellows#614 updates the adapter list that this removes, so only one of the two can go in as is.\n- `bellows config`, `info`, `bootloader`, `tone`, `stream`, `join` and `leave` ignore `--flow-control` and always use software flow control. I only documented that. Mention me again if you want a fix.\n\nReview rounds: 1 (Fable 5.2 + Copilot), its findings are folded in.\n",
+        "at": "2026-12-22T08:35:03Z",
+        "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-22T00:45:46.082Z",
-    "throughSequence": 7138
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
   },
   "I_kwDODojvD88AAAABq6yM9g": {
     "summary": {
@@ -15053,5 +15069,298 @@
     },
     "generatedAt": "2026-12-22T06:49:07.893Z",
     "throughSequence": 7205
+  },
+  "I_kwDOCWxUHM8AAAABrCPi5A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABrCPi5A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says affected Tuya TS0011, TS0012 and TS0013 no-neutral switches support power-on state and backlight settings that ZHA does not show.",
+        "evidenceIds": [
+          "10b6d40e05c4f44617e73a978e17b054eaee7f5b4f69fd91daf0d4f77687a920",
+          "5475b1e2b4cb53b4f08a59785e7a6d26a0beef589d216be84c01d98c4a650c11"
+        ]
+      },
+      "changed": {
+        "text": "A new report says ZHA omits both selectors on the affected switches.",
+        "evidenceIds": [
+          "10b6d40e05c4f44617e73a978e17b054eaee7f5b4f69fd91daf0d4f77687a920"
+        ]
+      },
+      "why": {
+        "text": "A review confirms the affected quirk classes lack the ID that ZHA uses to expose the selectors.",
+        "evidenceIds": [
+          "5475b1e2b4cb53b4f08a59785e7a6d26a0beef589d216be84c01d98c4a650c11"
+        ]
+      }
+    },
+    "evidence": {
+      "10b6d40e05c4f44617e73a978e17b054eaee7f5b4f69fd91daf0d4f77687a920": {
+        "itemId": "I_kwDOCWxUHM8AAAABrCPi5A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6048",
+        "text": "[BUG] Power-on state and backlight selects missing on Tuya TS0011/TS0012/TS0013 no neutral switches",
+        "at": "2026-12-22T11:24:41Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "5475b1e2b4cb53b4f08a59785e7a6d26a0beef589d216be84c01d98c4a650c11": {
+        "itemId": "I_kwDOCWxUHM8AAAABrCPi5A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6048#issuecomment-7949420617",
+        "text": "Your diagnosis is right, and zigpy/zha-device-handlers#6049 fixes it for all three models: ZHA only creates these two selects when the quirk exposes `TUYA_PLUG_ONOFF`, and none of the classes in [ts001x.py](https://github.com/zigpy/zha-device-handlers/blob/e8729f67bce19422e890f5df0a19ecb65f721892/zhaquirks/tuya/ts001x.py) does. With that PR, your TS0012 diagnostics give both selects from the built-in quirk.\n\nThree things to know about it:\n\n- **Already paired switches may need a Reconfigure after the update.** ZHA only creates a select once it has a value for the attribute, and at startup it reads missing values only from devices that report being mains powered. These switches report \"Battery or Unknown\". So a switch whose two values were never read gets the selects after a Reconfigure from its device page, or when it comes back after being unavailable. Switches that already show the selects with your custom quirk have the values stored.\n- **zigpy/zha-device-handlers#5018 wouldn't cover your switches.** Its TS0011, TS0012 and TS0013 quirks are limited to a list of manufacturer IDs, and `_TZ3000_kea5qgnd`, `_TZ3000_toaaawnr` and `_TZ3000_tqwydnqn` aren't in it.\n- **zigpy/zha-device-handlers#6049 covers three of the 14 classes in that file.** The other 11, for switches with a different cluster layout, use the same `TuyaZBOnOffAttributeCluster` and still won't expose the selects. At least one of those switches has both attributes: the ZHA diagnostics of `_TZ3000_idhkkbqj` TS0012 (`TuyaDoubleNoNeutralSwitch`) hold a value for each.\n\n<details><summary>Verified (5 checks)</summary",
+        "at": "2026-12-22T11:43:01Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
+  },
+  "PR_kwDOCWxUHM8AAAABZBwMYg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZBwMYg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The quirk proposal covers three Tuya no-neutral switch classes for TS0011, TS0012 and TS0013 devices.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZBwMYg:448d26c0bff268544574c5cdf106504e0bdf58ec18c1b645c796cd0074cd6297"
+        ]
+      },
+      "changed": {
+        "text": "The PR proposes setting the quirk ID that enables the power-on state and backlight selectors in ZHA.",
+        "evidenceIds": [
+          "65b63cd3e842edbfac4356209b33d2582518cfcb30cc683a446354830cf27718",
+          "item:PR_kwDOCWxUHM8AAAABZBwMYg:448d26c0bff268544574c5cdf106504e0bdf58ec18c1b645c796cd0074cd6297"
+        ]
+      },
+      "why": {
+        "text": "The author reports testing the custom quirk on 21 switches across the three models.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZBwMYg:448d26c0bff268544574c5cdf106504e0bdf58ec18c1b645c796cd0074cd6297"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABZBwMYg:448d26c0bff268544574c5cdf106504e0bdf58ec18c1b645c796cd0074cd6297": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZBwMYg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6049",
+        "text": "Expose the power-on state and backlight selects on Tuya no neutral switches\n## Proposed change\n\nSet `quirk_id = TUYA_PLUG_ONOFF` on `TuyaSingleNoNeutralSwitch_2`, `TuyaDoubleNoNeutralSwitch_2` and `TuyaTripleNoNeutralSwitch_2`, so ZHA creates the power-on state and backlight mode selects for them, as it does for the TS000x switches.\n\n## Additional information\n\nI tested this as a custom quirk on 21 switches (`_TZ3000_kea5qgnd` TS0011, `_TZ3000_toaaawnr` TS0012, `_TZ3000_tqwydnqn` TS0013).\n\nFixes #6048\n\n## Device diagnostics\n\nThe diagnostics are in the linked issue.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\n\nRelated: zigpy/zha-device-handlers#2204\nTuya\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nbot: small PR\nenhancement",
+        "at": "2026-12-22T11:57:58Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "65b63cd3e842edbfac4356209b33d2582518cfcb30cc683a446354830cf27718": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZBwMYg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6049",
+        "text": "Expose the power-on state and backlight selects on Tuya no neutral switches",
+        "at": "2026-12-22T11:24:55Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
+  },
+  "PR_kwDOBLhC9c8AAAABY-qDKQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABY-qDKQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Bellows README lists EZSP support through v8 and carries older adapter and firmware instructions.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABY-qDKQ:a3da559d844e633ca8422342d40f1afb4ef25bdea23e5445109fed72d872ff8f"
+        ]
+      },
+      "changed": {
+        "text": "A draft replaces those sections with maintained references and corrects the CLI examples.",
+        "evidenceIds": [
+          "54ab77e0ff21dc90380f2f4bc0416f037ed7f33e78b95cafe2c2877946f643ee",
+          "35d314386de59d67ade6b77d0d6bafde42442654bb5b35cd765b745b2adfc10e",
+          "item:PR_kwDOBLhC9c8AAAABY-qDKQ:a3da559d844e633ca8422342d40f1afb4ef25bdea23e5445109fed72d872ff8f"
+        ]
+      },
+      "why": {
+        "text": "Readers would get current adapter guidance and working example command names.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABY-qDKQ:a3da559d844e633ca8422342d40f1afb4ef25bdea23e5445109fed72d872ff8f",
+          "35d314386de59d67ade6b77d0d6bafde42442654bb5b35cd765b745b2adfc10e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABY-qDKQ:a3da559d844e633ca8422342d40f1afb4ef25bdea23e5445109fed72d872ff8f": {
+        "itemId": "PR_kwDOBLhC9c8AAAABY-qDKQ",
+        "url": "https://github.com/zigpy/bellows/pull/806",
+        "text": "Clean up the README\n### Summary\n\nCuts the README down to what is still useful. Most of it dates from years ago: a hand-kept adapter list, build-it-yourself firmware notes, EZSP version history that stops at v8, and test instructions that no longer work.\n\nStacked on zigpy/bellows#798, which already rewrites the CLI and backup sections. This PR covers the rest, plus two small corrections in the CLI section.\n\nRelated: zigpy/bellows#731\n\n### Changes\n\n- **Intro:** shorter, and no longer lists the supported EZSP versions as \"v4/v5/v6/v7/v8\". The firmware section links the `bellows/ezsp` directory instead, which has one module per supported version, so new versions don't make it stale.\n- **Adapters:** the list is replaced with a link to the Home Assistant docs, which keep both the recommended and the no longer recommended adapters.\n- **Firmware:** links to silabs-firmware-builder, universal-silabs-flasher and the zigpy wiki. The wiki covers the older adapters the README listed, including the Elelabs and HUSBZB-1 flashing tools it linked.\n- **Connection settings:** three short points for the path, baud rate and flow control. The manual `cp210x` driver steps are gone: the kernel driver knows that adapter's USB ID.\n- **CLI:** the example now uses `get-endpoint` and `read-attribute`. Click has turned the underscores into dashes since 7.0, so the old names fail. The section also says which baud rate and flow control the command defaults to, and which commands follow `--flow-control`.\n- **Development:** a short setup section replaces the generic contribution links and the donation note.",
+        "at": "2026-12-22T09:44:20Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "54ab77e0ff21dc90380f2f4bc0416f037ed7f33e78b95cafe2c2877946f643ee": {
+        "itemId": "PR_kwDOBLhC9c8AAAABY-qDKQ",
+        "url": "https://github.com/zigpy/bellows/pull/806",
+        "text": "Clean up the README",
+        "at": "2026-12-22T08:34:37Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "35d314386de59d67ade6b77d0d6bafde42442654bb5b35cd765b745b2adfc10e": {
+        "itemId": "PR_kwDOBLhC9c8AAAABY-qDKQ",
+        "url": "https://github.com/zigpy/bellows/commit/8e3a4abe804c6d1b8cbd1a17663a99d079dc118d",
+        "text": "Clean up the README\n\nDrop the outdated adapter list, firmware notes, EZSP version history and\ntest instructions, and link to the pages that are kept up to date instead.\nFix the CLI example, whose subcommand names use dashes.",
+        "at": "2026-12-22T08:30:04Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
+  },
+  "I_kwDOOG-yEs8AAAABrATFEw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABrATFEw",
+        "PR_kwDOOG-yEs8AAAABZAHOLw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says address-conflict and network-update broadcasts can stop at a Ziggurat node.",
+        "evidenceIds": [
+          "6cd6d1641dbba36844da799061c43080cc7a2d09fd0ffe0da4c6338114894618",
+          "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft proposes relaying both broadcasts. The review reports a passing simulator test for address-conflict relay.",
+        "evidenceIds": [
+          "c4e25864d38b14c66d90bfaa32169c39f72eda3869160026f8afd233b477b487",
+          "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1",
+          "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647"
+        ]
+      },
+      "why": {
+        "text": "The review flags a remaining design question because Ziggurat would forward a PAN ID change while staying on the old PAN ID itself.",
+        "evidenceIds": [
+          "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1"
+        ]
+      },
+      "request": {
+        "text": "A reviewer asks maintainers to decide whether this draft should relay PAN ID changes.",
+        "quote": "Relaying the Network Update is the open point, and it needs a maintainer's decision before this leaves draft",
+        "evidenceId": "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1"
+      }
+    },
+    "evidence": {
+      "6cd6d1641dbba36844da799061c43080cc7a2d09fd0ffe0da4c6338114894618": {
+        "itemId": "I_kwDOOG-yEs8AAAABrATFEw",
+        "url": "https://github.com/zigpy/ziggurat/issues/178",
+        "text": "Address conflict reports and PAN ID updates from other routers are not relayed",
+        "at": "2026-12-22T09:55:10Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179",
+        "text": "Relay Network Status and Network Update broadcasts\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`maybe_relay_broadcast` returned early for everything but data frames. The Network Status command that reports an address conflict and the Network Update command that announces a new PAN ID are for the whole network too (R23.2 3.6.1.10.5, 3.6.1.13.3). Devices that are only reachable through the ziggurat node never heard them, so an address conflict there could stay unresolved.\n\nThis relays both commands like data frames.\n\n### Changes\n\n- `maybe_relay_broadcast` relays Network Status and Network Update commands as well as data frames. All other NWK commands are handled as before.\n- A Network Update is broadcast to 0xFFFF, so it is now also queued for our sleepy children, as 3.6.6 asks for every such broadcast.\n- New simulator test: a coordinator between two routers relays an address conflict report.\n\n### Open items\n\n- Ziggurat still doesn't act on a Network Update itself. After a PAN ID change it stays on the old PAN ID, as before, but the devices that only hear the change through it, including its sleepy children, now move to the new one.\n- A ziggurat node running as a router still keeps its own address when it hears of a conflict on it.\n- A relayed command is written again from its parsed form, as for unicasts we relay, so TLVs after the known fields are lost. R23.2 doesn't require any TLV on an address conflict report or a Network Update.\n\n### Testing\n\n- `test_address_conflict_report_is_relayed` fails at 86662bd97e0c3bee7b78306281dbdbe928edd01b and passes with the fix.\n- `",
+        "at": "2026-12-22T10:03:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "c4e25864d38b14c66d90bfaa32169c39f72eda3869160026f8afd233b477b487": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179",
+        "text": "Relay Network Status and Network Update broadcasts",
+        "at": "2026-12-22T09:55:20Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179#pullrequestreview-6457477288",
+        "text": "The address conflict half looks ready. Relaying the Network Update is the open point, and it needs a maintainer's decision before this leaves draft (details inline): ziggurat passes a PAN ID change on but stays on the old PAN ID itself.\n\n<details><summary>Verified (5 checks)</summary>\n\n- `cargo test --workspace` passes at cdcc40d408206bacd31f42082ec41f1bd76becad, and so do `cargo fmt --check` and clippy with the pre-commit flags. CI is green.\n- `test_address_conflict_report_is_relayed` fails with `nwk.rs` from 86662bd97e0c3bee7b78306281dbdbe928edd01b (the listener keeps the old owner) and passes with the fix.\n- A throwaway simulator test handed the coordinator one broadcast of each kind. It relayed the address conflict report and the Network Update, but not a Network Report or an unknown command. The Network Update's bytes were unchanged after parsing and writing, and the coordinator's PAN ID stayed the same.\n- A relayed conflict report can't start a report loop: the broadcast table drops repeats, and a node that learns of a conflict from the network doesn't send its own report.\n- R23.2: the conflict report goes to 0xFFFD (3.6.1.10.5), the Network Update to 0xFFFF (3.4.10.2), and routers relay both (3.6.6).\n\n</details>\n\nReview state: COMMENTED",
+        "at": "2026-12-22T10:03:34Z",
+        "kind": "review",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
+  },
+  "PR_kwDOOG-yEs8AAAABZAHOLw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABrATFEw",
+        "PR_kwDOOG-yEs8AAAABZAHOLw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says address-conflict and network-update broadcasts can stop at a Ziggurat node.",
+        "evidenceIds": [
+          "6cd6d1641dbba36844da799061c43080cc7a2d09fd0ffe0da4c6338114894618",
+          "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647"
+        ]
+      },
+      "changed": {
+        "text": "A linked draft proposes relaying both broadcasts. The review reports a passing simulator test for address-conflict relay.",
+        "evidenceIds": [
+          "c4e25864d38b14c66d90bfaa32169c39f72eda3869160026f8afd233b477b487",
+          "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1",
+          "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647"
+        ]
+      },
+      "why": {
+        "text": "The review flags a remaining design question because Ziggurat would forward a PAN ID change while staying on the old PAN ID itself.",
+        "evidenceIds": [
+          "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1"
+        ]
+      },
+      "request": {
+        "text": "A reviewer asks maintainers to decide whether this draft should relay PAN ID changes.",
+        "quote": "Relaying the Network Update is the open point, and it needs a maintainer's decision before this leaves draft",
+        "evidenceId": "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1"
+      }
+    },
+    "evidence": {
+      "6cd6d1641dbba36844da799061c43080cc7a2d09fd0ffe0da4c6338114894618": {
+        "itemId": "I_kwDOOG-yEs8AAAABrATFEw",
+        "url": "https://github.com/zigpy/ziggurat/issues/178",
+        "text": "Address conflict reports and PAN ID updates from other routers are not relayed",
+        "at": "2026-12-22T09:55:10Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZAHOLw:82530c7adfd9cf048d1166f5293f9191f571d74db407a074970f1c3cfb11a647": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179",
+        "text": "Relay Network Status and Network Update broadcasts\n### Summary\n\nSeverity: low (the audit's estimate)\n\n`maybe_relay_broadcast` returned early for everything but data frames. The Network Status command that reports an address conflict and the Network Update command that announces a new PAN ID are for the whole network too (R23.2 3.6.1.10.5, 3.6.1.13.3). Devices that are only reachable through the ziggurat node never heard them, so an address conflict there could stay unresolved.\n\nThis relays both commands like data frames.\n\n### Changes\n\n- `maybe_relay_broadcast` relays Network Status and Network Update commands as well as data frames. All other NWK commands are handled as before.\n- A Network Update is broadcast to 0xFFFF, so it is now also queued for our sleepy children, as 3.6.6 asks for every such broadcast.\n- New simulator test: a coordinator between two routers relays an address conflict report.\n\n### Open items\n\n- Ziggurat still doesn't act on a Network Update itself. After a PAN ID change it stays on the old PAN ID, as before, but the devices that only hear the change through it, including its sleepy children, now move to the new one.\n- A ziggurat node running as a router still keeps its own address when it hears of a conflict on it.\n- A relayed command is written again from its parsed form, as for unicasts we relay, so TLVs after the known fields are lost. R23.2 doesn't require any TLV on an address conflict report or a Network Update.\n\n### Testing\n\n- `test_address_conflict_report_is_relayed` fails at 86662bd97e0c3bee7b78306281dbdbe928edd01b and passes with the fix.\n- `",
+        "at": "2026-12-22T10:03:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "c4e25864d38b14c66d90bfaa32169c39f72eda3869160026f8afd233b477b487": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179",
+        "text": "Relay Network Status and Network Update broadcasts",
+        "at": "2026-12-22T09:55:20Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "e54d018a95f213068af7747c537e438c2922f9fa2d2cad557067ceeedb5221f1": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZAHOLw",
+        "url": "https://github.com/zigpy/ziggurat/pull/179#pullrequestreview-6457477288",
+        "text": "The address conflict half looks ready. Relaying the Network Update is the open point, and it needs a maintainer's decision before this leaves draft (details inline): ziggurat passes a PAN ID change on but stays on the old PAN ID itself.\n\n<details><summary>Verified (5 checks)</summary>\n\n- `cargo test --workspace` passes at cdcc40d408206bacd31f42082ec41f1bd76becad, and so do `cargo fmt --check` and clippy with the pre-commit flags. CI is green.\n- `test_address_conflict_report_is_relayed` fails with `nwk.rs` from 86662bd97e0c3bee7b78306281dbdbe928edd01b (the listener keeps the old owner) and passes with the fix.\n- A throwaway simulator test handed the coordinator one broadcast of each kind. It relayed the address conflict report and the Network Update, but not a Network Report or an unknown command. The Network Update's bytes were unchanged after parsing and writing, and the coordinator's PAN ID stayed the same.\n- A relayed conflict report can't start a report loop: the broadcast table drops repeats, and a node that learns of a conflict from the network doesn't send its own report.\n- R23.2: the conflict report goes to 0xFFFD (3.6.1.10.5), the Network Update to 0xFFFF (3.4.10.2), and routers relay both (3.6.6).\n\n</details>\n\nReview state: COMMENTED",
+        "at": "2026-12-22T10:03:34Z",
+        "kind": "review",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T12:45:47.369Z",
+    "throughSequence": 7287
   }
 }
