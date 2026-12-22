@@ -1,0 +1,1067 @@
+{
+  "id": "2026-12-22T18-42-34-044Z",
+  "generatedAt": "2026-12-22T18:42:34.032Z",
+  "bundleHash": "ce0e8f56e5133c367504a6a5b7a5eb60befccf4e99c57d3d445a7124831b4171",
+  "throughSequence": 7412,
+  "overview": "ZHA has a proposal to let users keep multi-gang switches as one device. New reports describe a siren Stop regression and two attribute-write problems. Four Aqara proposals cover the T2 bulb, H1 EU wall switches, H2 EU outlet and T1 strip.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABZJW8EA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA can present the gangs of one wall switch as separate child devices.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZJW8EA:f281ca0040988c80d62fe3cbee95c6811dc5f9ca61488637ae2f01ba0d3d1464"
+        ]
+      },
+      "changed": {
+        "text": "The PR proposes a library setting to disable child devices globally. Splitting would stay enabled by default.",
+        "evidenceIds": [
+          "dcca29a42aabb3dd15bac75ca681450f3486f0cc5b8cd7726fc2e22cfde75d4a",
+          "890669d7e58bef48784a8f84bdd48aa771c8cbedbc12613ae86e61d9a22019c9",
+          "item:PR_kwDOLeEdzc8AAAABZJW8EA:f281ca0040988c80d62fe3cbee95c6811dc5f9ca61488637ae2f01ba0d3d1464"
+        ]
+      },
+      "why": {
+        "text": "Users could keep entities on the main device. Home Assistant would need a separate change to expose the setting.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZJW8EA:f281ca0040988c80d62fe3cbee95c6811dc5f9ca61488637ae2f01ba0d3d1464"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABrLRq9A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA user reports that upgrading Home Assistant split multi-gang wall switches at two sites.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrLRq9A:874b05316347097c9872da005b3a7b7597347d17d4d7c261cb6763c166567d7f"
+        ]
+      },
+      "changed": {
+        "text": "The new issue describes the lack of a user setting to keep switches together across the installation.",
+        "evidenceIds": [
+          "6389d997a9372cd58305c6805bd2b0a1460953487917c06d998d7723e5415183",
+          "item:I_kwDOLeEdzc8AAAABrLRq9A:874b05316347097c9872da005b3a7b7597347d17d4d7c261cb6763c166567d7f"
+        ]
+      },
+      "why": {
+        "text": "The reporter had built automations, dashboards and areas around one device per switch.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrLRq9A:874b05316347097c9872da005b3a7b7597347d17d4d7c261cb6763c166567d7f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABrG31ww"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report describes how the ZHA warning action handles Stop on basic and full-featured sirens.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG31ww:e4717417d21c8add97388adbc8208203b5a115874a3f5f73967d363d307ef59b"
+        ]
+      },
+      "changed": {
+        "text": "The report says Stop can sound affected Frient and Heiman sirens. On full-featured sirens, the hardware can stop while the entity still shows as on.",
+        "evidenceIds": [
+          "aa4fcc0bb44023c9bd81912b035e1a73d18e33a4906328b41f932c967b544373",
+          "item:I_kwDOLeEdzc8AAAABrG31ww:e4717417d21c8add97388adbc8208203b5a115874a3f5f73967d363d307ef59b"
+        ]
+      },
+      "why": {
+        "text": "According to the report, an automation meant to silence an affected basic siren can start it again.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG31ww:e4717417d21c8add97388adbc8208203b5a115874a3f5f73967d363d307ef59b"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABrG4iuQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A device can reject a Zigbee attribute write with a status such as read-only or invalid value.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG4iuQ:df466fdcf97e0eaac2a20a86f2e6f8896fb0c98d8cfad3a6ffd1adf0404e79cb"
+        ]
+      },
+      "changed": {
+        "text": "A report says the ZHA action logs the rejection and finishes without an error.",
+        "evidenceIds": [
+          "e4f4b8b089ec0b27dfc97e0284e00cf957a11bfb0162366f14416a8887abf91a",
+          "item:I_kwDOLeEdzc8AAAABrG4iuQ:df466fdcf97e0eaac2a20a86f2e6f8896fb0c98d8cfad3a6ffd1adf0404e79cb"
+        ]
+      },
+      "why": {
+        "text": "An automation can proceed as if the write succeeded while the device retains its old value.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG4iuQ:df466fdcf97e0eaac2a20a86f2e6f8896fb0c98d8cfad3a6ffd1adf0404e79cb"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABrG4FAg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA accepts numbers and named options for Zigbee attribute writes.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG4FAg:a436932d2cd3fa63183af438f742866202dcc10813d4eaa221cbf5a8200e1f5a"
+        ]
+      },
+      "changed": {
+        "text": "A report says validation can coerce decimals and option names such as On and Off to booleans before the attribute type is applied.",
+        "evidenceIds": [
+          "7021de4517a2521c6874a88dda5dce1e61c3bbc9c2b3f0e294087e689a9a337b",
+          "item:I_kwDOLeEdzc8AAAABrG4FAg:a436932d2cd3fa63183af438f742866202dcc10813d4eaa221cbf5a8200e1f5a"
+        ]
+      },
+      "why": {
+        "text": "The report gives examples where this sends an unintended thermostat setpoint or fan mode.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABrG4FAg:a436932d2cd3fa63183af438f742866202dcc10813d4eaa221cbf5a8200e1f5a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZEs71Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The PR covers Aqara LED Bulb T2 variants in Zigbee mode.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEs71Q:1f0a3ec2dc7ef86535fddad22d351e1cb82b2d71440c40980d0d294cebbc9c09"
+        ]
+      },
+      "changed": {
+        "text": "The new quirk proposes power-on behavior, brightness and transition controls, plus temperature and outage diagnostics.",
+        "evidenceIds": [
+          "cc91afeb1735ad6f3f1e1fc66198d8022c785286ecc34cf778ee58b444458bc3",
+          "item:PR_kwDOCWxUHM8AAAABZEs71Q:1f0a3ec2dc7ef86535fddad22d351e1cb82b2d71440c40980d0d294cebbc9c09"
+        ]
+      },
+      "why": {
+        "text": "The author reports that one model restored its previous on or off state after a power cut.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEs71Q:1f0a3ec2dc7ef86535fddad22d351e1cb82b2d71440c40980d0d294cebbc9c09"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZEtNfA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The proposal covers single- and double-rocker Aqara H1 EU switches without neutral.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEtNfA:d90d988de61260bed07d917628e27776bf8d8c3ec2e9fcc2719d3f5534b97570"
+        ]
+      },
+      "changed": {
+        "text": "It proposes per-rocker relay or decoupled mode, power outage memory and indicator settings while preserving button and trigger IDs.",
+        "evidenceIds": [
+          "fabbd5067ff2ee2be1362ca6b98a8542517909650a6db9d2ea860bd960a0db6f",
+          "item:PR_kwDOCWxUHM8AAAABZEtNfA:d90d988de61260bed07d917628e27776bf8d8c3ec2e9fcc2719d3f5534b97570"
+        ]
+      },
+      "why": {
+        "text": "The author reports testing both rocker layouts and flags that the double switch would lose its power, voltage and energy entities because this version has no metering.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEtNfA:d90d988de61260bed07d917628e27776bf8d8c3ec2e9fcc2719d3f5534b97570"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZEtcLA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Aqara Wall Outlet H2 EU proposal builds on an earlier quirk.",
+        "evidenceIds": [
+          "7cfb75acc3349e2617d45ae26be25a12ae584a426af9a3e3adc955d1227364ee",
+          "item:PR_kwDOCWxUHM8AAAABZEtcLA:81d5244b286ae2b69c515b29a418c3149cf96af20a69d43b6ead26119d79d89a"
+        ]
+      },
+      "changed": {
+        "text": "The new PR keeps both OnOff clusters and adds current and power outage count.",
+        "evidenceIds": [
+          "f55b8546422ef23e1920d781b24635ba9fd82d726b5e6405fac548708f412b39",
+          "item:PR_kwDOCWxUHM8AAAABZEtcLA:81d5244b286ae2b69c515b29a418c3149cf96af20a69d43b6ead26119d79d89a"
+        ]
+      },
+      "why": {
+        "text": "The author reports that endpoint 2 switches the outlet on the tested firmware. Current measurement under load remains unverified.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEtcLA:81d5244b286ae2b69c515b29a418c3149cf96af20a69d43b6ead26119d79d89a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZEtohw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Aqara LED Strip T1 includes device temperature and outage count in its heartbeat.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEtohw:2b20242c3f7f66e036697d30609adae51b646afdaa668605c05b84a9d759b87e"
+        ]
+      },
+      "changed": {
+        "text": "The PR proposes exposing those two values while preserving the existing entities.",
+        "evidenceIds": [
+          "fe9cd767d1c73e0ce2a83fa89fa589dc7a46fb78a54fb1feb62949c335cd84d7",
+          "item:PR_kwDOCWxUHM8AAAABZEtohw:2b20242c3f7f66e036697d30609adae51b646afdaa668605c05b84a9d759b87e"
+        ]
+      },
+      "why": {
+        "text": "The author reports testing the added diagnostics on two strips.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZEtohw:2b20242c3f7f66e036697d30609adae51b646afdaa668605c05b84a9d759b87e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbYtA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR proposes retrying device discovery after a late interview failure.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:570d3695c58256a32c688e88fa94e7d86158cc235da3b1aab686a2f4c968d40a"
+        ]
+      },
+      "changed": {
+        "text": "The PR moved out of draft and is ready for review.",
+        "evidenceIds": [
+          "bee11a6549daabf25f360e4781e3a854968c0c9ef2436e671fbfaf1666849c1c"
+        ]
+      },
+      "why": {
+        "text": "The author reports regression coverage for recovery through subsequent packets and rejoins.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbYtA:570d3695c58256a32c688e88fa94e7d86158cc235da3b1aab686a2f4c968d40a"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABYwbbSQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR replaces real-time sleeps with a controlled clock in the rescheduled-timeout test.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:00f43342274bdc6f3f0ad1c6a43370af9a33b7350288c4f9cb6a9457f4292cd6"
+        ]
+      },
+      "changed": {
+        "text": "The PR moved out of draft and is ready for review.",
+        "evidenceIds": [
+          "9528180722fcb56c2a9d4ee6672e9aae91df449db8d122d1a0258d62bfee0256"
+        ]
+      },
+      "why": {
+        "text": "The test checks that the callback fires once at the new deadline without depending on runner timing.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABYwbbSQ:00f43342274bdc6f3f0ad1c6a43370af9a33b7350288c4f9cb6a9457f4292cd6"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM6z7_rb"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposal adds a quirk for the Tuya MatSeePlus PJ-1203A dual-CT energy meter.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM6z7_rb:516ffa84b1eb2742be5694e096e0b0ec64baca1d7e99feee8f0af9e9a3f9b415"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reported that the quirk appeared to work in a ten-minute trial on a meter sold as Mulcort.",
+        "evidenceIds": [
+          "30ebf8bdc4e3169b15f7112dcf2906a93ad7696171595256cd26f56e791d7564"
+        ]
+      },
+      "why": {
+        "text": "The trial adds a report from another branded unit.",
+        "evidenceIds": [
+          "30ebf8bdc4e3169b15f7112dcf2906a93ad7696171595256cd26f56e791d7564"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABKZkDwA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This issue tracks periodic data queries for Tuya TS0601 devices.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABKZkDwA:aa95b49fc69415540eb0f30723c338a26f8649dd84193d4fb3bfea4085eb2b4b"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reports that a 24 GHz presence sensor acknowledged the initial query without reporting values, then returned datapoints when queried later.",
+        "evidenceIds": [
+          "f619e4ee22207cd2abe108a3402ec5832f6d0b2823da282f50ebb6a28b7fc693"
+        ]
+      },
+      "why": {
+        "text": "The commenter asks whether an opt-in delayed and periodic query would be welcome for mains-powered devices.",
+        "evidenceIds": [
+          "f619e4ee22207cd2abe108a3402ec5832f6d0b2823da282f50ebb6a28b7fc693"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABLx6_CQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft resends a data query when a Tuya ZTH05 sensor announces itself.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABLx6_CQ:4827027a578b7754770c23545e34725dd86f320b761117609072ab557d5f183e"
+        ]
+      },
+      "changed": {
+        "text": "After a report about a different Tuya sensor acknowledging an early query without returning data, the draft now calls for checking that data follows the ZTH05 query.",
+        "evidenceIds": [
+          "f78251e9f99b32634833f47db607db5e3321eb7a8d0958f21190505d3df03e95",
+          "aa1661cd5c46bebfc9f8262bf94ed533a2b6ac47e2ac13f82769a7b73f3f426a"
+        ]
+      },
+      "why": {
+        "text": "The draft enables the behavior only for the ZTH05 quirk. Its author still wants to confirm the timing on hardware.",
+        "evidenceIds": [
+          "aa1661cd5c46bebfc9f8262bf94ed533a2b6ac47e2ac13f82769a7b73f3f426a"
+        ]
+      },
+      "request": {
+        "text": "The draft author asks for a real ZTH05 test that checks for data reports after the query.",
+        "quote": "it still needs a test on a real sensor.",
+        "evidenceId": "aa1661cd5c46bebfc9f8262bf94ed533a2b6ac47e2ac13f82769a7b73f3f426a"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABV0y0lA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR proposed on-device temperature and humidity calibration for the SONOFF SNZB-02B.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABV0y0lA:e5af8e0b266451c108d8759147aeccb0a6527224e31aa6ba1226c0147b1b5c1d"
+        ]
+      },
+      "changed": {
+        "text": "This PR closed in favor of the earlier PR #5783, which proposes the same two controls.",
+        "evidenceIds": [
+          "d0d100f6015c9bd06799e06639ddb8cb35fb74fd4288dd35faf8f87a90d1fa7c",
+          "bc5d5359cecb0a9e21fb782612f5d9377cfdc58f309e820742b02c36a1bc2e41",
+          "7df60f6d79c9a40d86deb4cabaa56d3d75d0116da64441c7604fc9c88989312f"
+        ]
+      },
+      "why": {
+        "text": "The author reports that changing both offsets shifted subsequent readings on a physical sensor.",
+        "evidenceIds": [
+          "8ef58170a3400bb0518da65c85194abf3c2fb3869ff744df1f5dc5401630ec57"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYd8xvg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Shelly Gen4 proposal adds a Wi-Fi switch and status diagnostics to ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABYd8xvg:d66c5d15167a6952cee573501809b834cf4a9d097e84a13711a613d01a2a8513"
+        ]
+      },
+      "changed": {
+        "text": "The author asked a maintainer whether the needs-changes label still reflects outstanding work.",
+        "evidenceIds": [
+          "f6f8b86156f06b9e75b1ae73da4d8844d4aefdca445036a5a4bf2364a65535c3"
+        ]
+      },
+      "why": {
+        "text": "The author points to a favorable automated review and green CI checks while seeking a maintainer decision.",
+        "evidenceIds": [
+          "f6f8b86156f06b9e75b1ae73da4d8844d4aefdca445036a5a4bf2364a65535c3"
+        ]
+      },
+      "request": {
+        "text": "The author asks the maintainer to clarify whether more changes are needed.",
+        "quote": "Could you clarify whether the label is stale, or if there’s still something you need from me?",
+        "evidenceId": "f6f8b86156f06b9e75b1ae73da4d8844d4aefdca445036a5a4bf2364a65535c3"
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOLeEdzc8AAAABZJW8EA:f281ca0040988c80d62fe3cbee95c6811dc5f9ca61488637ae2f01ba0d3d1464": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZJW8EA",
+      "url": "https://github.com/zigpy/zha/pull/1169",
+      "text": "Add a device option to turn child devices off\n## Proposed change\n\nThis adds `DeviceOptions.enable_child_devices`, on by default. When it is off, no device is split into child devices. That covers the allowlist and child devices defined by quirks, and every entity stays on the main device the way it did before #947.\n\nI updated to HA 2026.12.3 at two sites and every multi-gang wall switch was split, 31 TS0601 switches at one and 21 TS0012/TS0013 at the other. The gangs of a wall switch are one physical thing in one room to me, and the automations, dashboards and areas were all built on one device per switch. Getting back meant editing the quirks at one site and patching `CHILD_DEVICE_ALLOWLIST` from a custom quirk at the other. A quirk can already turn the split off for its own device with an empty `_quirk_child_devices()`, but there is no way for a user to turn it off everywhere.\n\nHome Assistant needs a matching option in the ZHA config schema and options flow, next to `enable_mains_startup_polling`. I'll open that PR once this is in a release. Changing the option reloads the integration, so the next setup moves the entities back, and core's cleanup of child devices that no longer exist removes the empty ones.\n\n## Additional information\n\n- `tests/test_child_device.py::test_child_devices_turned_off` joins an allowlisted TS0003 and a device with quirk child devices with the option off, and checks that neither is split.\n- `uv run pytest tests`: 1902 passed. ruff and mypy are clean.\n\nFixes #1168\n\nnew feature",
+      "at": "2026-12-22T18:05:25Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "dcca29a42aabb3dd15bac75ca681450f3486f0cc5b8cd7726fc2e22cfde75d4a": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZJW8EA",
+      "url": "https://github.com/zigpy/zha/pull/1169",
+      "text": "Add a device option to turn child devices off",
+      "at": "2026-12-22T17:41:01Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "890669d7e58bef48784a8f84bdd48aa771c8cbedbc12613ae86e61d9a22019c9": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZJW8EA",
+      "url": "https://github.com/zigpy/zha/commit/728c13c10aa5c9d1b543edc8f29f7ae1961aae62",
+      "text": "Add a device option to turn child devices off\n\nSplitting a device into child devices changes how its entities are presented. Users who prefer one device per wall switch, as before, can now turn the split off for all devices, including child devices defined by quirks.\n\nSigned-off-by: Ricky Tsai",
+      "at": "2026-12-22T17:36:02Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABrLRq9A:874b05316347097c9872da005b3a7b7597347d17d4d7c261cb6763c166567d7f": {
+      "itemId": "I_kwDOLeEdzc8AAAABrLRq9A",
+      "url": "https://github.com/zigpy/zha/issues/1168",
+      "text": "No way to turn child devices off for all devices\n## Problem\n\nSince #947, multi-gang wall switches are split into child devices, one per gang. I updated to HA 2026.12.3 at two sites and every multi-gang wall switch was split: 31 TS0601 switches at one site and 21 TS0012/TS0013 at the other. The automations, dashboards and areas there were all built on one device per switch.\n\nA quirk can turn the split off for its own device with an empty `_quirk_child_devices()`, but a user has no setting for it. Getting back to one device per switch meant editing the quirks at one site and patching `CHILD_DEVICE_ALLOWLIST` from a custom quirk at the other.\n\n## Proposal\n\nA device option, on by default, that turns the split off for all devices, both the allowlist and child devices defined by quirks. Home Assistant would show it in the ZHA options next to \"Refresh state for mains-powered devices on startup\".\n\nHA core",
+      "at": "2026-12-22T18:05:17Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "6389d997a9372cd58305c6805bd2b0a1460953487917c06d998d7723e5415183": {
+      "itemId": "I_kwDOLeEdzc8AAAABrLRq9A",
+      "url": "https://github.com/zigpy/zha/issues/1168",
+      "text": "No way to turn child devices off for all devices",
+      "at": "2026-12-22T17:40:58Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABrG31ww:e4717417d21c8add97388adbc8208203b5a115874a3f5f73967d363d307ef59b": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG31ww",
+      "url": "https://github.com/zigpy/zha/issues/1165",
+      "text": "ZHA's warning device action with mode Stop starts the siren of Frient and Heiman alarms\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nCalling the `zha.warning_device_warn` action with `mode: 0` (\"Stop\") sounds the siren of a device with a basic siren instead of stopping it. That affects the Frient and Heiman alarms whose quirk marks the siren as basic, for example the Frient SMSZB-120 smoke alarm and the Heiman HS1SA-E-PLUS. An automation that silences the siren this way starts it again, for 5 seconds by default.\n\nThis is a regression in Home Assistant 2026.6 (home-assistant/core#172357): before that, the action sent the given mode to the device.\n\nOn a device with a full siren, `mode: 0` with `strobe: 0` sends the right Stop command, but Home Assistant shows the siren entity as on until the duration of the call has passed.\n\nThe bug is in the ZHA integration of [home-assistant/core](https://github.com/home-assistant/core).\n\n### Evidence\n\n[`_warning_device_warn`](https://github.com/home-assistant/core/blob/29300711e982e39d2b35c97a8ff538949fc880eb/homeassistant/components/zha/services.py#L435-L456) calls `siren.async_turn_on()` for every mode, \"Stop\" included. What that does depends on the siren class in the ZHA library:\n\n- [`BasicSiren.async_turn_on`](https://github.com/zigpy/zha/blob/2.5.2/zha/application/platforms/siren.py#L359-L392) ignores the tone it is given and always sends the \"Burglar\" warning, so the request to stop becomes a request to sound the alarm.\n- [`AdvancedSiren.async_turn_on`](https://github.com/zigpy/zha/blob/2.5.2/zha/application/platforms/siren.",
+      "at": "2026-12-22T16:36:48Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "aa4fcc0bb44023c9bd81912b035e1a73d18e33a4906328b41f932c967b544373": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG31ww",
+      "url": "https://github.com/zigpy/zha/issues/1165",
+      "text": "ZHA's warning device action with mode Stop starts the siren of Frient and Heiman alarms",
+      "at": "2026-12-22T14:41:15Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABrG4iuQ:df466fdcf97e0eaac2a20a86f2e6f8896fb0c98d8cfad3a6ffd1adf0404e79cb": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG4iuQ",
+      "url": "https://github.com/zigpy/zha/issues/1167",
+      "text": "zha.set_zigbee_cluster_attribute reports success when the device rejects the write\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThe `zha.set_zigbee_cluster_attribute` action reports success when the device rejects the write. A device that answers with \"read only\", \"invalid value\" or \"unsupported attribute\" keeps its old value, but the action finishes without an error, and only the debug log shows the status. Automations and people using the action in the developer tools can't tell that nothing was changed.\n\n`zha.issue_zigbee_cluster_command` does fail when the device rejects a command.\n\nThe bug is in the ZHA integration of [home-assistant/core](https://github.com/home-assistant/core).\n\n### Evidence\n\nzigpy doesn't raise when a device rejects a write: it returns a status record per attribute, and the ZHA library passes that on ([`write_zigbee_attribute`](https://github.com/zigpy/zha/blob/2.5.2/zha/zigbee/device.py#L1713-L1756)). [`_set_zigbee_cluster_attributes`](https://github.com/home-assistant/core/blob/29300711e982e39d2b35c97a8ff538949fc880eb/homeassistant/components/zha/services.py#L290-L332) writes that response to the debug log and never looks at the status. For commands, the library checks the status itself and raises.\n\nA new test in tests/components/zha/test_services.py (part of the proposed fix) lets the device answer the write with each of these three statuses. At dev (29300711e982e39d2b35c97a8ff538949fc880eb) the action raises nothing:\n\n<details><summary>Test output at dev</summary>\n\n```\nE       Failed: DID NOT RAISE HomeAssistantError\nFAILED tests/component",
+      "at": "2026-12-22T14:41:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "e4f4b8b089ec0b27dfc97e0284e00cf957a11bfb0162366f14416a8887abf91a": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG4iuQ",
+      "url": "https://github.com/zigpy/zha/issues/1167",
+      "text": "zha.set_zigbee_cluster_attribute reports success when the device rejects the write",
+      "at": "2026-12-22T14:41:41Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABrG4FAg:a436932d2cd3fa63183af438f742866202dcc10813d4eaa221cbf5a8200e1f5a": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG4FAg",
+      "url": "https://github.com/zigpy/zha/issues/1166",
+      "text": "zha.set_zigbee_cluster_attribute writes 1 for a decimal, and a wrong value for names such as On and Off\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe `zha.set_zigbee_cluster_attribute` action writes a wrong value for some inputs, without an error:\n\n- **A decimal is written as 1.** `value: 2100.0` writes 1. A template such as `{{ states('sensor.target') | float * 100 }}` gives such a value, so an automation that writes a thermostat setpoint that way writes 0.01 °C. `2.5` to a floating point attribute writes 1.0.\n- **The names \"On\" and \"Off\" can select the wrong option.** The action accepts the name of an option for an enum attribute, but these two become 1 and 0 first. `value: \"On\"` for the fan mode writes 1 (`Low`) instead of 4 (`On`), and `\"Off\"` for the pilot wire mode of the Legrand cable outlet writes 0 (`Comfort`) instead of 5 (`Off`).\n- **Some text is replaced.** `\"1\"` or `\"off\"` written to a text attribute, such as the Basic cluster's location description, becomes `True` or `False`.\n\nThe bug is in the ZHA integration of [home-assistant/core](https://github.com/home-assistant/core).\n\n### Evidence\n\nThe [schema of the action](https://github.com/home-assistant/core/blob/29300711e982e39d2b35c97a8ff538949fc880eb/homeassistant/components/zha/services.py#L100-L102) validates the value with `Any(int, cv.boolean, cv.string)`. [`cv.boolean`](https://github.com/home-assistant/core/blob/29300711e982e39d2b35c97a8ff538949fc880eb/homeassistant/helpers/config_validation.py#L217-L230) comes before `cv.string`, and it turns every number that isn't an int into True (False fo",
+      "at": "2026-12-22T14:41:24Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7021de4517a2521c6874a88dda5dce1e61c3bbc9c2b3f0e294087e689a9a337b": {
+      "itemId": "I_kwDOLeEdzc8AAAABrG4FAg",
+      "url": "https://github.com/zigpy/zha/issues/1166",
+      "text": "zha.set_zigbee_cluster_attribute writes 1 for a decimal, and a wrong value for names such as On and Off",
+      "at": "2026-12-22T14:41:24Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABZEs71Q:1f0a3ec2dc7ef86535fddad22d351e1cb82b2d71440c40980d0d294cebbc9c09": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEs71Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6050",
+      "text": "Add Aqara LED Bulb T2\n## Proposed change\r\nAdds a quirk for the Aqara LED Bulb T2 in Zigbee mode (`lumi.light.agl001` to `agl008`): power-on behavior, minimum and maximum brightness, transition curve and initial brightness, plus device temperature and power outage count from the heartbeat. The power and energy sensors are removed, as they always read 0.\r\n\r\n## Additional information\r\nAttribute ids and ranges follow zigbee-herdsman-converters. Related to #4116 and #4640. The power-on values differ from #4640: on this bulb 0 is off, 1 is on, 2 is toggle and 3 is previous.\r\n\r\nTested on `lumi.light.agl004`, firmware 0x0000001f. The other models are untested. With the power-on behavior set to previous, the bulb came back on after a power cut when it was on, and stayed off when it was off. The other power-on values were not tested.\r\n\r\n## Device diagnostics\r\n[diagnostics_lumi.light.agl004.json](https://github.com/aliseychik/zha-device-handlers/blob/diagnostics/diagnostics_lumi.light.agl004.json)\r\n\r\n## Checklist\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nAqara\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-22T16:34:22Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "cc91afeb1735ad6f3f1e1fc66198d8022c785286ecc34cf778ee58b444458bc3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEs71Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6050",
+      "text": "Add Aqara LED Bulb T2",
+      "at": "2026-12-22T13:56:24Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABZEtNfA:d90d988de61260bed07d917628e27776bf8d8c3ec2e9fcc2719d3f5534b97570": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtNfA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6051",
+      "text": "Add settings to the Aqara H1 EU wall switches without neutral\n## Proposed change\r\nConverts the quirks for `lumi.switch.l1aeu1` and `lumi.switch.l2aeu1` to v2 and adds operation mode (relay or decoupled, per rocker), power outage memory, LED off at night, flipped indicator, anti-flicker/quick mode and power outage count. Device triggers and button events keep their unique IDs.\r\n\r\n## Additional information\r\nPotentially breaking: the double switch no longer has power, voltage and energy sensors. The v1 quirk added them, but this version has no metering.\r\n\r\nRelated to #4315 and #2907. Tested on two `lumi.switch.l1aeu1` (settings, relay control and button events) and one `lumi.switch.l2aeu1` (settings, both relays, decoupled mode on both rockers, single and double press, both buttons together). The double switch reports a signature that none of the v1 quirks match: endpoint 1 without the manufacturer cluster, endpoint 2 with it.\r\n\r\n## Device diagnostics\r\n[diagnostics_lumi.switch.l1aeu1.json](https://github.com/aliseychik/zha-device-handlers/blob/diagnostics/diagnostics_lumi.switch.l1aeu1.json)\r\n\r\n## Checklist\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nAqara\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nenhancement",
+      "at": "2026-12-22T16:17:32Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "fabbd5067ff2ee2be1362ca6b98a8542517909650a6db9d2ea860bd960a0db6f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtNfA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6051",
+      "text": "Add settings to the Aqara H1 EU wall switches without neutral",
+      "at": "2026-12-22T13:56:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "7cfb75acc3349e2617d45ae26be25a12ae584a426af9a3e3adc955d1227364ee": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtcLA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/c8f656d7573e52b1146ddaeb506113cb458a2e34",
+      "text": "Add Aqara Wall Outlet H2 EU\n\nBased on the quirk by Andrei B in zigpy/zha-device-handlers#3653.",
+      "at": "2026-12-22T13:05:36Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABZEtcLA:81d5244b286ae2b69c515b29a418c3149cf96af20a69d43b6ead26119d79d89a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtcLA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6052",
+      "text": "Add Aqara Wall Outlet H2 EU\n## Proposed change\r\nAdds `lumi.plug.aeu001`, based on #3653 by @andreibsk. Differences: both OnOff clusters are kept, because on firmware 0x00000021 endpoint 2 switches the outlet; the charging limit is written as a float; current and power outage count are added.\r\n\r\n## Additional information\r\nRelated to #3187. Tested on firmware 0x00000021: switching, power, voltage, device temperature and power outage count work. The current reading was not verified with a load. The settings are read but were not changed.\r\n\r\n## Device diagnostics\r\n[diagnostics_lumi.plug.aeu001.json](https://github.com/aliseychik/zha-device-handlers/blob/diagnostics/diagnostics_lumi.plug.aeu001.json)\r\n\r\n## Checklist\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nAqara\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-22T16:03:58Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "f55b8546422ef23e1920d781b24635ba9fd82d726b5e6405fac548708f412b39": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtcLA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6052",
+      "text": "Add Aqara Wall Outlet H2 EU",
+      "at": "2026-12-22T13:56:47Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABZEtohw:2b20242c3f7f66e036697d30609adae51b646afdaa668605c05b84a9d759b87e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtohw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6053",
+      "text": "Add device temperature and power outage count to Aqara LED Strip T1\n## Proposed change\r\nBoth values come from the Aqara heartbeat. Existing entities are unchanged. Tested on two `lumi.light.acn132`.\r\n\r\n## Additional information\r\nNone\r\n\r\n## Device diagnostics\r\n[diagnostics_lumi.light.acn132.json](https://github.com/aliseychik/zha-device-handlers/blob/diagnostics/diagnostics_lumi.light.acn132.json)\r\n\r\n## Checklist\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nAqara\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nenhancement",
+      "at": "2026-12-22T15:57:54Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "fe9cd767d1c73e0ce2a83fa89fa589dc7a46fb78a54fb1feb62949c335cd84d7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZEtohw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6053",
+      "text": "Add device temperature and power outage count to Aqara LED Strip T1",
+      "at": "2026-12-22T13:56:56Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABYwbYtA:570d3695c58256a32c688e88fa94e7d86158cc235da3b1aab686a2f4c968d40a": {
+      "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+      "url": "https://github.com/zigpy/zigpy/pull/2050",
+      "text": "Retry Zigbee device interviews after late discovery failures\nFixes #2042.\n\nWhen a device interview fails after endpoint discovery, for example while reading the model, manufacturer or OTA firmware version, the device can already be considered initialized despite never completing the interview.\n\nAs a result, subsequent packets and rejoins do not trigger another initialization attempt, leaving the device unavailable to the application.\n\nTrack failed initialization attempts so that the existing packet and rejoin handlers can retry discovery. Clear the failure state when discovery succeeds.\n\nAlso tolerate fast-polling timeouts and delivery errors during retries, consistent with initial endpoint discovery.\n\nThis uses the existing initialization scheduling mechanism without introducing additional timers or background retries.\n\n### Testing\n\nAdded regression tests covering:\n\n- Model and OTA firmware version read failures.\n- Recovery through subsequent packets and device rejoins.\n- Fast-polling timeouts and delivery errors during recovery.\n- Successful initialization after retry.\n\nAll 241 device and application tests passed locally. Ruff lint and formatting checks passed.\n\nbugfix",
+      "at": "2026-12-22T15:05:26Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "bee11a6549daabf25f360e4781e3a854968c0c9ef2436e671fbfaf1666849c1c": {
+      "itemId": "PR_kwDOByrqxs8AAAABYwbYtA",
+      "url": "https://github.com/zigpy/zigpy/pull/2050#event-40285202652",
+      "text": "{\"event\":\"ready_for_review\",\"commit_id\":null}",
+      "at": "2026-12-22T15:05:26Z",
+      "kind": "ready_for_review",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABYwbbSQ:00f43342274bdc6f3f0ad1c6a43370af9a33b7350288c4f9cb6a9457f4292cd6": {
+      "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2051",
+      "text": "Test rescheduled timeout deadlines with a controlled event loop clock\nFixes #1911.\n\n`test_reschedulable_timeout_reschedule` relies on real-time sleeps with a 10 ms margin around the expected deadline. On a busy system, scheduling delays can cause the callback to fire before the first assertion runs, producing a spurious failure.\n\nUse a controlled event loop clock instead of relying on elapsed wall-clock time.\n\nThe test verifies that the callback:\n\n- Does not fire at the original deadline.\n- Does not fire immediately before the rescheduled deadline.\n- Fires exactly once at the rescheduled deadline.\n\nNo production code changes.\n\n### Testing\n\nAll 27 data structure tests passed locally. Ruff lint and formatting checks passed.\n\ncode quality",
+      "at": "2026-12-22T15:05:26Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "9528180722fcb56c2a9d4ee6672e9aae91df449db8d122d1a0258d62bfee0256": {
+      "itemId": "PR_kwDOByrqxs8AAAABYwbbSQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2051#event-40285202512",
+      "text": "{\"event\":\"ready_for_review\",\"commit_id\":null}",
+      "at": "2026-12-22T15:05:26Z",
+      "kind": "ready_for_review",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM6z7_rb:516ffa84b1eb2742be5694e096e0b0ec64baca1d7e99feee8f0af9e9a3f9b415": {
+      "itemId": "PR_kwDOCWxUHM6z7_rb",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4498",
+      "text": "Add Tuya MatSeePlus PJ-1203A dual-CT energy meter (TS0601 _TZE204_81yrt3lo/_TZE284_81yrt3lo/_TZE28C1000000_81yrt3lo)\n## Proposed change\n<!--\n  Explain your proposed change below.\n-->\n\nAdds support for MatSeePlus PJ-1203A 2 CT clamp Energy Meter.\n\n### Addresses Device Support Requests\n - Fixes #2549\n - Fixes #3658\n - Fixes #5505\n\n#### Simplifies original pull requests\n - https://github.com/zigpy/zha-device-handlers/pull/2961 \n - https://github.com/zigpy/zha-device-handlers/pull/3824\n\nThe quirk applies to the `_TZE204_81yrt3lo`, `_TZE284_81yrt3lo` and `_TZE28C1000000_81yrt3lo` device revisions, which share the same data points.\n\nSeparated from other Tuya devices to isolate logic handling the power signing and late flow reporting behaviour summarised below:\n\n_There is a known issue on the \\_TZE204_81yrt3lo (with appVersion 74, stackVersion 0 and hwVersion 1).\nThe energy_flow datapoints are (incorrectly) emitted during the next update. This is quite problematic\nbecause that means that the direction can be inverted for up to update_frequency seconds._\n\n**[More detail in the Zigbee2MQTT tuya.ts device handler](https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts)**\n\nThe quirk makes use of common power value signing logic for all device revisions (combining power and energy flow DP values), however the mitigation for the late energy flow bug is **disabled by default**. The mitigation is one setting for the whole meter, as the bug affects both CT clamps, which also keeps the calculated total power consistent.\n\nThis is because it is not required in th",
+      "at": "2026-12-22T18:04:18Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "30ebf8bdc4e3169b15f7112dcf2906a93ad7696171595256cd26f56e791d7564": {
+      "itemId": "PR_kwDOCWxUHM6z7_rb",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4498#issuecomment-7958226926",
+      "text": "<img width=\"894\" height=\"1147\" alt=\"screenshot_20261222_170931\" src=\"https://github.com/user-attachments/assets/0a1808d8-4f69-4a41-87bc-d77d0b9376af\" />\r\n\r\nSold as Mulcort evergy meter. Just tried this quirk for 10m. Seems to work like a charm.",
+      "at": "2026-12-22T16:11:55Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABKZkDwA:aa95b49fc69415540eb0f30723c338a26f8649dd84193d4fb3bfea4085eb2b4b": {
+      "itemId": "I_kwDOCWxUHM8AAAABKZkDwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5212",
+      "text": "Tuya TS0601 EF00 devices: MCU stops processing commands without periodic traffic — request for quirk-level periodic query (Z2M queryIntervalSeconds equivalent)\n## Summary\n\nSeveral Tuya TS0601 multi-gang switches stop **executing** Zigbee commands after ~2h without incoming EF00 traffic, while their Zigbee module keeps ACKing everything (APS ACK + `Default Response SUCCESS`). Physical keys keep working, which masks the failure. Z2M protects users from this via periodic polling (`queryIntervalSeconds` in `tuya.onEvent`); **ZHA/zhaquirks has no equivalent mechanism**, so ZHA users hit this with no diagnostic path.\n\nI ran a structured test campaign (probe calibration, controlled starvation on a 7-device fleet, wake tests with n=2, unsolicited-0x24 experiment with 3 simultaneous controls) and I'm sharing the results + a feature request.\n\n## Environment\n\n- HA 2026.7.3, ZHA, Silabs EZSP coordinator (bellows 0.49.2, zigpy 2.0.1)\n- Quirks built with `TuyaQuirkBuilder` + `tuya_enchantment(read_attr_spell=True, data_query_spell=True)`\n- Mesh: ~40 devices, LQI 255 on affected units, interference ruled out (migrated to a clean channel mid-investigation; behavior persists)\n\n## Affected / unaffected (all respond `version_raw=255` on 0x11 — field appears unpopulated, does not discriminate)\n\n| manufacturerName | Model | Starvation after ~9h idle (n=1 each) |\n|---|---|---|\n| `_TZE204_wskr3up8` (4 keys + 2 sockets, NovaDigital BR) ×2 units | TS0601 | **dies** (+ worse, see below) |\n| `_TZE204_g4au0afs` (6 keys) | TS0601 | **dies** |\n| `_TZE204_unsxl4ir` (4 keys) | TS0601 | survived 9h (n=1) |",
+      "at": "2026-12-22T15:21:11Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f619e4ee22207cd2abe108a3402ec5832f6d0b2823da282f50ebb6a28b7fc693": {
+      "itemId": "I_kwDOCWxUHM8AAAABKZkDwA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5212#issuecomment-7956500366",
+      "text": "Another data point, from a device where the one-shot query is too early rather than the MCU going to sleep.\n\nTuya TS0601 `_TZE28C1000000_qrguyh1k` (`_TZE284_qrguyh1k` is the same product), a mains-powered 24 GHz presence sensor, on ZHA with Core 2026.12.3 and zha-quirks 2.5.1. ZHA sends the data query 0.7 s after the device joins. The module acknowledges it, but no datapoints come back, because the MCU only starts talking about 6 s after the join. A manual query later returns about 15 datapoints in under a second. Presence changes are pushed fine, but the starting values stay `unknown` until a query is sent, and the target distance only updates while someone moves. In a Zigbee2MQTT converter I poll this model every 60 s with `queryIntervalSeconds`, and that fills both in.\n\nWould you want an opt-in builder option for this? Something like a first query after a short delay, then every N seconds with a bit of jitter, only for mains-powered devices. #5643 (query on announce) is related, but I'd keep the two separate. I have a local branch and can test on real hardware. I won't open a PR before you say whether it's wanted.\n",
+      "at": "2026-12-22T15:21:11Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABLx6_CQ:4827027a578b7754770c23545e34725dd86f320b761117609072ab557d5f183e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABLx6_CQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5643",
+      "text": "Resend Tuya data query when ZTH05 sensors re-announce\n### Summary\nThe Tuya ZTH05 temperature/humidity sensors (`_TZE204_upagmta9` and the other models sharing that quirk, such as ZTH01, ZTH02, SZTH02 and ZTH08-E) only report and go back to sleep after the gateway has sent them a Tuya data query (`0xEF00` command `0x03`). zha-quirks sends it once, during device configuration (pairing, or Reconfigure). A rejoin with a new NWK address configures the device again, but after a reboot, typically a battery change, the sensor usually rejoins and announces itself with its old NWK address: zigpy then only rescans its groups and ZHA runs no configuration, so the query is never sent again and the sensor stays awake until the new battery is flat as well.\n\nFixes zigpy/zha-device-handlers#4260\n\n### Changes\n- `BaseEnchantedDevice` gets a `tuya_spell_data_query_on_announce` flag. When it is set, the device listens for its own ZDO `device_announce` event and casts the data query spell again, as a task. A send that fails (the device already asleep again) is logged at debug level. On a rejoin with a new NWK address the query is then sent twice, once from the announcement and once from the configuration ZHA runs, which is harmless (Zigbee2MQTT does the same with `queryOnConfigure` + `queryOnDeviceAnnounce`).\n- `TuyaQuirkBuilder.tuya_enchantment()` gets `data_query_on_announce=False` to set the flag.\n- The ZTH05 quirk in `zhaquirks/tuya/tuya_sensor.py` enables it, for all 19 manufacturer IDs it covers. Zigbee2MQTT does the same for all of them (`queryOnDeviceAnnounce: true` in its `TS0601_temper",
+      "at": "2026-12-22T15:28:47Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f78251e9f99b32634833f47db607db5e3321eb7a8d0958f21190505d3df03e95": {
+      "itemId": "PR_kwDOCWxUHM8AAAABLx6_CQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5643#issuecomment-7956507863",
+      "text": "I can't test this PR, I don't have a ZTH05-type sensor. But I hit a related problem on another Tuya device, and it might matter if this flag gets reused.\n\nTuya TS0601 `_TZE28C1000000_qrguyh1k`, a mains-powered 24 GHz presence sensor, on ZHA with Core 2026.12.3 and zha-quirks 2.5.1. ZHA sends the data query 0.7 s after the device joins. The module acknowledges it within 50 ms, but no datapoints follow. The MCU starts talking about 6 s after the join. A manual query an hour later gets about 15 datapoints back in under a second. The first pairing and a re-pair looked the same, so the entities stay `unknown` until their first change.\n\nSo a query sent at announce or configure time can be acknowledged and still get lost if the MCU needs a few seconds to boot. That may not apply to the ZTH05 sensors, but a mains-powered device using this flag could need a delay. I'm working on an opt-in interval option along the lines of #5212, kept separate from this PR. Happy to test either one on my hardware.\n",
+      "at": "2026-12-22T15:21:24Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "aa1661cd5c46bebfc9f8262bf94ed533a2b6ac47e2ac13f82769a7b73f3f426a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABLx6_CQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5643#issuecomment-7956760897",
+      "text": "announce without a delay](https://github.com/Koenkk/zigbee-herdsman-converters/blob/ceb3f3a64175e08df0bda517618f9085130ad45b/src/lib/tuya.ts#L4963-L4975). That suggests the timing works for them, but it still needs a test on a real sensor.\n- I agree that a delayed or repeated query is better kept separate, as an opt-in option. Whether to add one is for a maintainer to decide on zigpy/zha-device-handlers#5212.\n\nI updated the PR description: a device test should check that data reports follow the query, not just an acknowledgement. I also corrected the Zigbee2MQTT comparison, since it now queries all 19 of these models on announce.\n",
+      "at": "2026-12-22T15:28:47Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABV0y0lA:e5af8e0b266451c108d8759147aeccb0a6527224e31aa6ba1226c0147b1b5c1d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968",
+      "text": "Add Sonoff SNZB-02B temperature and humidity offsets\n## Proposed change\n\nAdds a v2 quirk for the SONOFF SNZB-02B temperature and humidity sensor.\n\nThe quirk replaces the Sonoff manufacturer cluster `0xFC11` and exposes the on-device calibration attributes as number entities:\n\n- Temperature offset (`0x2003`, `int16s`, 0.01 °C, -50 to 50 °C)\n- Humidity offset (`0x2004`, `int16s`, 0.01 %, -50 to 50 %)\n\nThe attributes are the same as on the SNZB-02D / SNZB-02WD quirks and match the Zigbee2MQTT definition for SNZB-02B.\n\n## Additional information\n\nThe SNZB-02B is a sleepy end device. Press the button on top to wake it before changing an offset, otherwise the write times out.\n\n## Device diagnostics\n\n[zha-diag-SONOFF-SNZB-02B.json](https://github.com/user-attachments/files/36176895/zha-diag-SONOFF-SNZB-02B.json)\n\n## Testing\n\nVerified on a physical SONOFF SNZB-02B (firmware `0x00001007`) in Home Assistant 2026.12.1, loaded as a custom quirk:\n\n- Quirk is applied, and the Temperature offset and Humidity offset entities are created.\n- Writing 0.2 °C and 1.3 % shifted the next temperature and humidity reports by the expected amounts, compared against a reference SHT45 sensor placed next to it.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [ ] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nbot-watch: review\nbot: 2.0 migration done\nbot: needs maintainer\nbot: ready\nnew quirk",
+      "at": "2026-12-22T15:44:43Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "d0d100f6015c9bd06799e06639ddb8cb35fb74fd4288dd35faf8f87a90d1fa7c": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968",
+      "text": "\"closed\"",
+      "at": "2026-12-22T15:44:43Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "bc5d5359cecb0a9e21fb782612f5d9377cfdc58f309e820742b02c36a1bc2e41": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968#issuecomment-7957306052",
+      "text": "Closing in favor of #5783.",
+      "at": "2026-12-22T15:44:42Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "7df60f6d79c9a40d86deb4cabaa56d3d75d0116da64441c7604fc9c88989312f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968#pullrequestreview-6462828369",
+      "text": "Verdict: ready. The approval is left to a maintainer, who first has to pick between the open PRs that add this same quirk (below).\n\nThe code is correct and needs no changes: the attribute IDs, type, scaling, range and entity metadata match the existing SONOFF SNZB-02D / SNZB-02WD quirks and Zigbee2MQTT's definition for the SNZB-02B.\n\n### Overlap with other open PRs\n\n- zigpy/zha-device-handlers#5783, opened 2026-11-22, adds the same new file, `zhaquirks/sonoff/snzb02b.py`, with the same cluster and the same two offset entities. The code differs only in the module docstring and in this PR passing `attribute_name=` / `cluster_id=` as keywords. It already has the `smash` label (\"close to be merged soon\").\n- zigpy/zha-device-handlers#5340 adds that file too, with the same two offsets plus calculated dew point / VPD sensors and an SNZB-02UL quirk.\n\nOnly one of them can add the file. The two offset entities get the same unique IDs from this PR and zigpy/zha-device-handlers#5783, so users see no difference whichever of those two is merged.\n\n**For a maintainer:** which PR should add the SNZB-02B offsets, this one or zigpy/zha-device-handlers#5783?\n\n**For the author:** if this PR is meant to cover something zigpy/zha-device-handlers#5783 doesn't, please add that to the description.\n\n<details><summary>Verified (8 checks)</summary>\n\n- Zigbee2MQTT defines the same attributes for this model: 0x2003 / 0x2004 on cluster 0xFC11 as INT16, scale 100, range -50 to 50, step 0.1 ([sonoff.ts](https://github.com/Koenkk/zigbee-herdsman-converters/blob/ceb3f3a64175e08df0bda517618f9085130ad45b/src/de",
+      "at": "2026-12-22T15:19:31Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "8ef58170a3400bb0518da65c85194abf3c2fb3869ff744df1f5dc5401630ec57": {
+      "itemId": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968#issuecomment-7957253024",
+      "text": "Thanks for the review. I missed #5783, which adds the same quirk and was opened first. This PR doesn't cover anything extra, so I'm happy for #5783 to be merged and this one closed. For reference, I tested the same attributes on a physical SNZB-02B (firmware 0x00001007): writing both offsets works and shifts the reported values as expected. Diagnostics are attached above.",
+      "at": "2026-12-22T15:43:09Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABYd8xvg:d66c5d15167a6952cee573501809b834cf4a9d097e84a13711a613d01a2a8513": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037",
+      "text": "Add Wi-Fi setup entities to Shelly Gen4 devices\n## Proposed change\n\nExpose Shelly Wi-Fi setup as native ZHA entities for devices using the existing Wi-Fi Setup cluster:\n\n- Add the Enable attribute as a configuration switch using the staged `Action=0` → Enable write → `Action=1` sequence.\n- Add Status and IP diagnostic sensors.\n- Refresh cluster values at startup and after switch actions, with a delayed read to capture Wi-Fi association changes.\n- Apply the same entities to the Shelly Presence quirk, which has a separate device definition.\n\n## Additional information\n\nRelated to #4125; this builds on the existing cluster support in #4990. Tested through a local ZHA custom-quirk install, including Wi-Fi on/off and status refresh. Reporting is not configured because the device returns `UNREPORTABLE_ATTRIBUTE` for these attributes.\n\n## Device diagnostics\n\nA redacted, device-scoped ZHA diagnostics extract is attached in [this follow-up comment](https://github.com/zigpy/zha-device-handlers/pull/6037#issuecomment-7896438199). Household identifiers and Zigbee network topology are omitted; the device signature and Wi-Fi cluster/entity data are retained.\n\n## Checklist\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit run --all-files` passes\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\nbot: 2.0 migration done\nbot: needs changes\nenhancement",
+      "at": "2026-12-22T17:18:33Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "f6f8b86156f06b9e75b1ae73da4d8844d4aefdca445036a5a4bf2364a65535c3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYd8xvg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037#issuecomment-7960481769",
+      "text": "taking a look when you have a chance? I noticed the `bot: needs changes` label is still on the PR, while the latest Copilot review recommends approval with no open issues and all CI checks are green. Could you clarify whether the label is stale, or if there’s still something you need from me? Thanks.",
+      "at": "2026-12-22T17:18:32Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOLeEdzc8AAAABZJW8EA": {
+      "id": "PR_kwDOLeEdzc8AAAABZJW8EA",
+      "repo": "zigpy/zha",
+      "number": 1169,
+      "type": "pr",
+      "title": "Add a device option to turn child devices off",
+      "url": "https://github.com/zigpy/zha/pull/1169",
+      "status": "open",
+      "createdAt": "2026-12-22T17:41:01Z",
+      "updatedAt": "2026-12-22T18:05:25Z",
+      "labels": [
+        "new feature"
+      ],
+      "author": "RT530",
+      "bot": false,
+      "links": [],
+      "head": "728c13c10aa5c9d1b543edc8f29f7ae1961aae62",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABrLRq9A": {
+      "id": "I_kwDOLeEdzc8AAAABrLRq9A",
+      "repo": "zigpy/zha",
+      "number": 1168,
+      "type": "issue",
+      "title": "No way to turn child devices off for all devices",
+      "url": "https://github.com/zigpy/zha/issues/1168",
+      "status": "open",
+      "createdAt": "2026-12-22T17:40:58Z",
+      "updatedAt": "2026-12-22T18:05:17Z",
+      "labels": [
+        "HA core"
+      ],
+      "author": "RT530",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABrG31ww": {
+      "id": "I_kwDOLeEdzc8AAAABrG31ww",
+      "repo": "zigpy/zha",
+      "number": 1165,
+      "type": "issue",
+      "title": "ZHA's warning device action with mode Stop starts the siren of Frient and Heiman alarms",
+      "url": "https://github.com/zigpy/zha/issues/1165",
+      "status": "open",
+      "createdAt": "2026-12-22T14:41:15Z",
+      "updatedAt": "2026-12-22T16:36:48Z",
+      "labels": [
+        "HA core",
+        "bot: code audit",
+        "regression"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/172357"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABrG4iuQ": {
+      "id": "I_kwDOLeEdzc8AAAABrG4iuQ",
+      "repo": "zigpy/zha",
+      "number": 1167,
+      "type": "issue",
+      "title": "zha.set_zigbee_cluster_attribute reports success when the device rejects the write",
+      "url": "https://github.com/zigpy/zha/issues/1167",
+      "status": "open",
+      "createdAt": "2026-12-22T14:41:41Z",
+      "updatedAt": "2026-12-22T14:41:41Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABrG4FAg": {
+      "id": "I_kwDOLeEdzc8AAAABrG4FAg",
+      "repo": "zigpy/zha",
+      "number": 1166,
+      "type": "issue",
+      "title": "zha.set_zigbee_cluster_attribute writes 1 for a decimal, and a wrong value for names such as On and Off",
+      "url": "https://github.com/zigpy/zha/issues/1166",
+      "status": "open",
+      "createdAt": "2026-12-22T14:41:24Z",
+      "updatedAt": "2026-12-22T14:41:24Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1133"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABZEs71Q": {
+      "id": "PR_kwDOCWxUHM8AAAABZEs71Q",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6050,
+      "type": "pr",
+      "title": "Add Aqara LED Bulb T2",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6050",
+      "status": "open",
+      "createdAt": "2026-12-22T13:56:24Z",
+      "updatedAt": "2026-12-22T16:34:22Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "aliseychik",
+      "bot": false,
+      "links": [],
+      "head": "783d1f97707d8e42df0ab7a65c22c13dea2edb5b",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABZEtNfA": {
+      "id": "PR_kwDOCWxUHM8AAAABZEtNfA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6051,
+      "type": "pr",
+      "title": "Add settings to the Aqara H1 EU wall switches without neutral",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6051",
+      "status": "open",
+      "createdAt": "2026-12-22T13:56:37Z",
+      "updatedAt": "2026-12-22T16:17:32Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "aliseychik",
+      "bot": false,
+      "links": [],
+      "head": "100bc0b0bad3b3bbd6eb5c73c4c9f350fdea02f1",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABZEtcLA": {
+      "id": "PR_kwDOCWxUHM8AAAABZEtcLA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6052,
+      "type": "pr",
+      "title": "Add Aqara Wall Outlet H2 EU",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6052",
+      "status": "open",
+      "createdAt": "2026-12-22T13:56:47Z",
+      "updatedAt": "2026-12-22T16:03:58Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "aliseychik",
+      "bot": false,
+      "links": [],
+      "head": "c8f656d7573e52b1146ddaeb506113cb458a2e34",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABZEtohw": {
+      "id": "PR_kwDOCWxUHM8AAAABZEtohw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6053,
+      "type": "pr",
+      "title": "Add device temperature and power outage count to Aqara LED Strip T1",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6053",
+      "status": "open",
+      "createdAt": "2026-12-22T13:56:56Z",
+      "updatedAt": "2026-12-22T15:57:54Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "aliseychik",
+      "bot": false,
+      "links": [],
+      "head": "32b8c61eefe83555acc2b3b22112d5c5d892a80f",
+      "draft": false
+    },
+    "PR_kwDOByrqxs8AAAABYwbYtA": {
+      "id": "PR_kwDOByrqxs8AAAABYwbYtA",
+      "repo": "zigpy/zigpy",
+      "number": 2050,
+      "type": "pr",
+      "title": "Retry Zigbee device interviews after late discovery failures",
+      "url": "https://github.com/zigpy/zigpy/pull/2050",
+      "status": "open",
+      "createdAt": "2026-12-21T16:36:09Z",
+      "updatedAt": "2026-12-22T15:05:26Z",
+      "labels": [
+        "bugfix"
+      ],
+      "author": "focusedmuse",
+      "bot": false,
+      "links": [],
+      "head": "1a18400d9f7f7195ab4427aa6af5f8e2ff7247e5",
+      "draft": false
+    },
+    "PR_kwDOByrqxs8AAAABYwbbSQ": {
+      "id": "PR_kwDOByrqxs8AAAABYwbbSQ",
+      "repo": "zigpy/zigpy",
+      "number": 2051,
+      "type": "pr",
+      "title": "Test rescheduled timeout deadlines with a controlled event loop clock",
+      "url": "https://github.com/zigpy/zigpy/pull/2051",
+      "status": "open",
+      "createdAt": "2026-12-21T16:36:11Z",
+      "updatedAt": "2026-12-22T15:05:26Z",
+      "labels": [
+        "code quality"
+      ],
+      "author": "focusedmuse",
+      "bot": false,
+      "links": [],
+      "head": "7abab4176248edd46c7368e87bc53ca756cc5a55",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM6z7_rb": {
+      "id": "PR_kwDOCWxUHM6z7_rb",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4498,
+      "type": "pr",
+      "title": "Add Tuya MatSeePlus PJ-1203A dual-CT energy meter (TS0601 _TZE204_81yrt3lo/_TZE284_81yrt3lo/_TZE28C1000000_81yrt3lo)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4498",
+      "status": "open",
+      "createdAt": "2025-11-17T20:05:29Z",
+      "updatedAt": "2026-12-22T18:04:18Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "jeverley",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/2961",
+        "https://github.com/zigpy/zha-device-handlers/pull/3824",
+        "https://github.com/zigpy/zha-device-handlers/pull/4498"
+      ],
+      "head": "518ee87c64e5670abd8cf5d149a142f4743c433f",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABKZkDwA": {
+      "id": "I_kwDOCWxUHM8AAAABKZkDwA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5212,
+      "type": "issue",
+      "title": "Tuya TS0601 EF00 devices: MCU stops processing commands without periodic traffic — request for quirk-level periodic query (Z2M queryIntervalSeconds equivalent)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5212",
+      "status": "open",
+      "createdAt": "2026-07-27T22:27:52Z",
+      "updatedAt": "2026-12-22T15:21:11Z",
+      "labels": [],
+      "author": "psychosb",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/28113"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABLx6_CQ": {
+      "id": "PR_kwDOCWxUHM8AAAABLx6_CQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5643,
+      "type": "pr",
+      "title": "Resend Tuya data query when ZTH05 sensors re-announce",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5643",
+      "status": "open",
+      "createdAt": "2026-10-30T13:56:31Z",
+      "updatedAt": "2026-12-22T15:28:47Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4260"
+      ],
+      "head": "4ffd37014cd70c01501767385f5593110a03fd2a",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABV0y0lA": {
+      "id": "PR_kwDOCWxUHM8AAAABV0y0lA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5968,
+      "type": "pr",
+      "title": "Add Sonoff SNZB-02B temperature and humidity offsets",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5968",
+      "status": "closed",
+      "createdAt": "2026-12-10T17:30:15Z",
+      "updatedAt": "2026-12-22T15:44:43Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "afterdesign",
+      "bot": false,
+      "links": [],
+      "head": "64dfbf23d6c652fe3abf047dba2687c98ad9db4a",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABYd8xvg": {
+      "id": "PR_kwDOCWxUHM8AAAABYd8xvg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6037,
+      "type": "pr",
+      "title": "Add Wi-Fi setup entities to Shelly Gen4 devices",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6037",
+      "status": "open",
+      "createdAt": "2026-12-20T14:42:45Z",
+      "updatedAt": "2026-12-22T17:18:33Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "enhancement"
+      ],
+      "author": "Ulrar",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/6037"
+      ],
+      "head": "33f58e353dbb54d8f39cf1ee38fb6616b32edc2f",
+      "draft": false
+    }
+  }
+}
