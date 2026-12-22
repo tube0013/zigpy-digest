@@ -12019,49 +12019,49 @@
       ],
       "audience": "input",
       "context": {
-        "text": "The Aqara H2 proposal covers several regional switch models.",
+        "text": "The Aqara H2 quirk proposal adds configuration controls and button events across regional switch models.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABHqx76Q:73019d1d2b1e040c439e084caa923dbfadae3737e4e2f2446178569ea5a7847a"
+          "item:PR_kwDOCWxUHM8AAAABHqx76Q:ec57b44ee3f429ba700cc87171a6465b0a11278ee2b777b36f1efbad3c228af9"
         ]
       },
       "changed": {
-        "text": "A commenter confirmed boolean LED writes on agl009 and agl010 using a local quirk and flagged a possible missing cluster replacement for the agl009 multi-click control.",
+        "text": "A new comment asks for hardware feedback from owners of UK variants after a code review raised a question about the agl009 multi-click control.",
         "evidenceIds": [
-          "e24e9aa61a72b659ef82272b317740775d43005d54b382c7bd3fd851801ace10"
+          "9b9a197a423eb348dad8102b4100edaa38c1b1ccf782d556ca1094a8ce8c5dcf"
         ]
       },
       "why": {
-        "text": "The commenter has yet to verify the pull request on hardware.",
+        "text": "The thread has results from a separate local quirk. A branch test would help establish whether the proposed agl009 control works.",
         "evidenceIds": [
-          "e24e9aa61a72b659ef82272b317740775d43005d54b382c7bd3fd851801ace10"
+          "9b9a197a423eb348dad8102b4100edaa38c1b1ccf782d556ca1094a8ce8c5dcf"
         ]
       },
       "request": {
-        "text": "Check whether the agl009 multi-click control needs the manufacturer cluster replaced on endpoint 4.",
-        "quote": "Could you check whether that `.replaces(...)` is needed?",
-        "evidenceId": "e24e9aa61a72b659ef82272b317740775d43005d54b382c7bd3fd851801ace10"
+        "text": "Test the proposed Aqara H2 quirk on a UK agl009 and report any issues.",
+        "quote": "please give it a try and let us know if you really do have issues with agl009 variants.",
+        "evidenceId": "9b9a197a423eb348dad8102b4100edaa38c1b1ccf782d556ca1094a8ce8c5dcf"
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABHqx76Q:73019d1d2b1e040c439e084caa923dbfadae3737e4e2f2446178569ea5a7847a": {
+      "item:PR_kwDOCWxUHM8AAAABHqx76Q:ec57b44ee3f429ba700cc87171a6465b0a11278ee2b777b36f1efbad3c228af9": {
         "itemId": "PR_kwDOCWxUHM8AAAABHqx76Q",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5431",
         "text": "Add Aqara H2 EU/US/Global switches\n## Proposed change\n\nAdded full support for Aqara H2 EU/US/Global non-dimmer variants.\n\nOut-of-the-box, these switches are missing mode, LED and multi-click controls, as well as event reporting for button presses.\n\n## Additional information\n\nSupersedes #4008 and #4141, thanks to @jerry0317 and @lonevvolf for laying the groundwork!\n\nI own all variants of the US/Global variants of these switches, and can confirm everything is WAI. EU variants have been tested by many (including the authors) of the linked PRs above.\n\n## Device diagnostics\n\nUS/Global 2 button 1 channel: \n[zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara lumi.switch.agl004-c1cd20c52067ca53ee4e79a3d22b027b.json](https://github.com/user-attachments/files/33277383/zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara.lumi.switch.agl004-c1cd20c52067ca53ee4e79a3d22b027b.json)\n\nUS/Global 2 button 2 channel: \n[zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara lumi.switch.agl005-1547a4b36f9baed6da72a5dffb6d1c68.json](https://github.com/user-attachments/files/33277441/zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara.lumi.switch.agl005-1547a4b36f9baed6da72a5dffb6d1c68.json)\n\nUS/Global 4 button 3 channel: \n[zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara lumi.switch.agl006-f58d54acecfb0706acdcf554474debd3.json](https://github.com/user-attachments/files/33277580/zha-01M0RCYC29YSR2A2NKFYFBXQN0-Aqara.lumi.switch.agl006-f58d54acecfb0706acdcf554474debd3.json)\n\n## Checklist\n<!--\n  Put an 'x' in all boxes that apply.\n  Note: You do not need to tick all boxes before creating a PR.\n-->\n\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pa",
-        "at": "2026-12-19T00:59:33Z",
+        "at": "2026-12-21T21:58:02Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "e24e9aa61a72b659ef82272b317740775d43005d54b382c7bd3fd851801ace10": {
+      "9b9a197a423eb348dad8102b4100edaa38c1b1ccf782d556ca1094a8ce8c5dcf": {
         "itemId": "PR_kwDOCWxUHM8AAAABHqx76Q",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5431#issuecomment-7857924737",
-        "text": ", and with it the\nmulti-click entity reports state on both of my agl009s. Z2M also binds the Lumi\ncluster on endpoint 4 for this model. I haven't tested your branch, so this is\nfrom reading the code. Could you check whether that `.replaces(...)` is needed?\n\n**2. LED indicator as boolean: confirmed on real devices.**\nWriting `0x0203` as a boolean (off, then on) was accepted by both agl009s and\nthe agl010. The #4141 version used `uint8`, which users reported \"does nothing\",\nso your choice of type looks right.\n",
-        "at": "2026-12-19T00:59:33Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5431#issuecomment-7927962599",
+        "text": "s accepted by both agl009s and\n> the agl010. The #4141 version used `uint8`, which users reported \"does nothing\",\n> so your choice of type looks right.\n> \n\nI don't own UK variants to test. If you do, please give it a try and let us know if you really do have issues with agl009 variants.",
+        "at": "2026-12-21T21:58:02Z",
         "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-19T23:52:00.179Z",
-    "throughSequence": 6248
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
   },
   "PR_kwDOCWxUHM8AAAABRnnUyw": {
     "summary": {
@@ -12412,53 +12412,54 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Aqara T1 door sensor proposal tries to account for units that report through IAS Zone instead of OnOff.",
+        "text": "The Aqara T1 door sensor PR proposed keeping IAS Zone available for open and close updates.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABVcLsvw:374cbb52ce4bec9d3c08e254fb84f04095f949ee7466962946ad3fb2e3200198"
+          "1fbfaa07096048dc0a188260e5c588c92806a110fce2b170ed2ef91da3766412"
         ]
       },
       "changed": {
-        "text": "The reporter supplied the coordinator and firmware version and plans to re-pair on newer firmware with the stock quirk. The reviewer suggested pairing directly to the coordinator and checking the resulting diagnostics.",
+        "text": "The reporter says the sensor now works after a coordinator firmware update. The PR was closed.",
         "evidenceIds": [
-          "b471d5c8fd5ff6c09bd459b854831dcbaa43a84a60bc84031b108213e8167b74",
-          "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab"
+          "02c85e64a69bcab97fb062ce52523b284ae051171faf1817d2fe6d3633bb2e85",
+          "1fbfaa07096048dc0a188260e5c588c92806a110fce2b170ed2ef91da3766412"
         ]
       },
       "why": {
-        "text": "The retest could show whether the existing Opening entity updates and which cluster carries the state.",
+        "text": "The retest supports checking coordinator firmware when the stock quirk shows no state changes.",
         "evidenceIds": [
-          "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab"
+          "02c85e64a69bcab97fb062ce52523b284ae051171faf1817d2fe6d3633bb2e85",
+          "61d03e3c37b914ae2b534134bc16afe09f0784a36f77eea2ec8d2a1cc7d787ee"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABVcLsvw:374cbb52ce4bec9d3c08e254fb84f04095f949ee7466962946ad3fb2e3200198": {
+      "1fbfaa07096048dc0a188260e5c588c92806a110fce2b170ed2ef91da3766412": {
         "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5957",
-        "text": "Keep IAS Zone cluster in Aqara T1 door sensor quirk\nSome lumi.magnet.agl02 units (e.g. firmware 0x0000001e) report open/close only via IAS Zone status change notifications. The quirk removed IasZone, so ZHA never enrolled the zone and the sensor never updated. Keep IasZone next to the OnOff client cluster, so units reporting either way work.\r\n\r\n## Proposed change\r\n\r\nKeep the IAS Zone cluster (0x0500) in the `MagnetT1` quirk for the Aqara T1 door/window sensor (`lumi.magnet.agl02`).\r\n\r\nThe quirk removed IAS Zone and only exposed an OnOff client cluster, expecting the sensor to report open/close as OnOff attribute reports. Some units, like mine on firmware `0x0000001e`, report open/close only via IAS Zone `status_change_notification`. Without the IAS Zone cluster, ZHA never writes the CIE address or sends an enroll response, and the open/close messages are dropped. The door sensor never changes state.\r\n\r\nWith IAS Zone kept, ZHA enrolls the zone and creates an IAS binary sensor. Debug log after re-pairing with this change:\r\n\r\n```\r\n[0x0500]: wrote cie_addr: ... to 'ias_zone' cluster\r\n[0x0500]: Sending pro-active IAS enroll response\r\nDecoded ZCL frame: IasZone:status_change_notification(zone_status=<ZoneStatus.Alarm_1|Restore_reports: 33>, ...)   # open\r\nDecoded ZCL frame: IasZone:status_change_notification(zone_status=<ZoneStatus.Restore_reports: 32>, ...)           # closed\r\n```\r\n\r\nThis unit sends no OnOff or 0xFCC0 messages when the door opens or closes.\r\n\r\nThe OnOff client cluster stays, so units that report through OnOff attribute reports keep working, as covered by `test_x",
-        "at": "2026-12-21T07:52:51Z",
-        "kind": "snapshot",
+        "text": "\"closed\"",
+        "at": "2026-12-21T20:06:40Z",
+        "kind": "closed",
+        "excerpted": false
+      },
+      "02c85e64a69bcab97fb062ce52523b284ae051171faf1817d2fe6d3633bb2e85": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r5006870243",
+        "text": "As expected, after updating the firmware on the dongle, the sensor just works\r\nSorry for the noise.",
+        "at": "2026-12-21T19:43:34Z",
+        "kind": "inline_review",
+        "excerpted": false
+      },
+      "61d03e3c37b914ae2b534134bc16afe09f0784a36f77eea2ec8d2a1cc7d787ee": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r5007193428",
+        "text": "Opened zigpy/zha#1162 (type Feature, label \"HA core\"), with the reference branch [zigpy-bot/outdated-coordinator-firmware](https://github.com/zigpy/zha/compare/dev...zigpy-bot/outdated-coordinator-firmware) on [zigpy/zha](https://github.com/zigpy/zha) linked from it. There's no PR yet.\n\nOn where the list lives: the issue proposes the ZHA library. It's the one place that knows both the radio type and the firmware version each radio library reports (`NodeInfo.version`), and it ships with every HA release. The branch adds `zha/application/coordinator_firmware.py` with a table of builds with known problems, each entry naming the first build that fixes it. `Gateway.outdated_coordinator_firmware` returns the current version, the minimum fixed version and the problems, and the gateway logs a warning at startup. HA Core would raise a non-fixable warning repair from that after `async_initialize()`, next to the two coordinator repairs it already raises there. The alternative, structured versions from each radio library through zigpy, is in the issue too: it's sturdier than parsing the free-form version strings, but needs zigpy and radio library releases.\n\nThe table starts with the two Z-Stack 3.x.0 cases that reporters confirmed were fixed by a coordinator update: before 20210708 (zigpy/zha-device-handlers#4652) and before 20211217, this PR's case. EmberZNet and deCONZ entries, recommending the minimum vs the newest build, and one repair text per problem are listed as open questions. The issue also notes that the 20211217 entry would flag many ZBDongle-P users who have no affected Aq",
+        "at": "2026-12-21T20:06:40Z",
+        "kind": "inline_review",
         "excerpted": true
-      },
-      "b471d5c8fd5ff6c09bd459b854831dcbaa43a84a60bc84031b108213e8167b74": {
-        "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r4998298108",
-        "text": "Sonoff ZBDongle-P (CC2652P), Z-Stack 20210708, sensor IEEE prefix 54:EF:44. That build predates Koenkk's 0x115F node descriptor patch (20211217), which would explain the IAS-only reporting. I'll update to 20250321, re-pair with the stock quirk and report back.",
-        "at": "2026-12-21T07:49:02Z",
-        "kind": "inline_review",
-        "excerpted": false
-      },
-      "7facc385953c49e0272d5447c8f242c0400035f7d75ccab5ee43614dbf2095ab": {
-        "itemId": "PR_kwDOCWxUHM8AAAABVcLsvw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5957#discussion_r4998327938",
-        "text": "That fits. The coordinator patch that answers Node_Desc_req with 0x115F first appears in Koenkk's 20211217 build (`ZDO_ProcessNodeDescReq` in [firmware.patch at that release](https://github.com/Koenkk/Z-Stack-firmware/blob/3275288c3a9497b4073604156e887778485c1b34/coordinator/Z-Stack_3.x.0/firmware.patch), \"Fix Xiaomi E1 devices not (fully) working\" in its changelog), and 20210708 doesn't have it. It answers 0x115F to the 04:CF:8C and 54:EF:44 prefixes only when the coordinator can look up the requester's IEEE address, and 0x0000 otherwise.\n\nTwo things would make the re-pair result decisive:\n- Pair the sensor directly to the coordinator, not through a router. In home-assistant/core#158489 a reporter on 20250321 saw no change after re-pairing, and another user there only got it working by pairing directly, which fits that lookup condition.\n- With the stock quirk, success means the existing `Opening` sensor follows the door. Either way, device diagnostics after a few open/close cycles would show whether the OnOff cluster now has a cached `on_off`, so we know which path the unit reports through.\n",
-        "at": "2026-12-21T07:52:51Z",
-        "kind": "inline_review",
-        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-21T12:43:30.486Z",
-    "throughSequence": 6857
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
   },
   "I_kwDOCWxUHM5JvkSr": {
     "summary": {
@@ -13256,53 +13257,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Zemismart TS0601 variant identified as `_TZE284_fzo2pocs` advertises a smart-plug device type, so the existing window-cover quirks miss it.",
+        "text": "The _TZE284_fzo2pocs variant of the Zemismart ZM90E advertises a signature the existing cover quirks miss.",
         "evidenceIds": [
-          "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d"
+          "item:PR_kwDOCWxUHM7fmDgE:10ba5d4216bffeedf056b2ef41c00019c9df923c8b95a78912b0f8524eeefe7c"
         ]
       },
       "changed": {
-        "text": "The updated branch adds a dedicated match for the newer endpoint signature and links two related device reports.",
+        "text": "The updated PR describes a TuyaQuirkBuilder definition for cover movement and position, motor direction and a motor fault sensor.",
         "evidenceIds": [
-          "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d",
-          "31b77f25f125b491ee3968d0ce03214a2d0fcc24bf81026362b22a8b4a376932"
+          "e99316d1ff1232c1ec57c83c90f0a8d7ee9460883f59a6856ce6c7e444ab4eb5"
         ]
       },
       "why": {
-        "text": "A matching quirk exposes the cover controls. The author reports that opening, closing, and setting a position worked on physical hardware after restarting ZHA.",
+        "text": "The proposed entities cover Zigbee controls and fault reporting. The author says the travel limits are set on the motor.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM7fmDgE:a941a4b76721a43dcf935d7681aed042460ee4ba2dadf3037aa1f718ba428217"
+          "e99316d1ff1232c1ec57c83c90f0a8d7ee9460883f59a6856ce6c7e444ab4eb5"
         ]
       }
     },
     "evidence": {
-      "4ca73eea8cb748b4da90da9262587162d9565b1dcd9e08d1d77878235d65632d": {
-        "itemId": "PR_kwDOCWxUHM7fmDgE",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/a4a177ccc7b35c2d9b631ff02da1d9917782e46c",
-        "text": "Add Tuya cover `_TZE284_fzo2pocs` variant\n\nThis `_TZE284_*` variant of the Zemismart TS0601 window opener\nadvertises a different endpoint signature from its `_TZE200_*`\npredecessors handled by `TuyaZemismartSmartCover0601_3`:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input\n  cluster on endpoint 1\n- the device announces itself as `SMART_PLUG` (0x0051) rather than\n  the 0x0033 advertised by earlier variants\n\nWithout a matching quirk, ZHA only exposes a firmware update entity\nand the cover is unusable. Add a fourth Zemismart class mirroring\n`_3` but with the extra input cluster and the new manufacturer string,\nreusing the same replacement.\n\nTested on hardware (`_TZE284_fzo2pocs` window opener, ZHA 1.3.1).",
-        "at": "2026-12-21T01:37:56Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "31b77f25f125b491ee3968d0ce03214a2d0fcc24bf81026362b22a8b4a376932": {
+      "item:PR_kwDOCWxUHM7fmDgE:10ba5d4216bffeedf056b2ef41c00019c9df923c8b95a78912b0f8524eeefe7c": {
         "itemId": "PR_kwDOCWxUHM7fmDgE",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5035",
-        "text": "## Proposed change\n\nAdd a new `TuyaZemismartSmartCover0601_4` quirk for the `_TZE284_fzo2pocs`\nvariant of the Zemismart TS0601 window opener. It mirrors the existing\n`TuyaZemismartSmartCover0601_3` class but matches the signature actually\nadvertised by this newer Tuya firmware:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input cluster\n  on endpoint 1\n- the device announces device type `SMART_PLUG` (0x0051), so the existing\n  Zemismart classes do not match\n- the replacement is the same as `_3`: window covering device type with\n  `TuyaManufacturerWindowCover` + `TuyaWindowCoverControl`\n\nWithout a matching quirk, ZHA only exposes a firmware update entity and\nthe cover cannot be operated.\n\n## Additional information\n\nTested on hardware: a `_TZE284_fzo2pocs` window opener paired through a\nConbee II, ZHA 1.3.1, HA 2026.5.4. Cover entity is created on restart\nwithout re-pairing once the quirk matches; open / close / set-position\nwork correctly.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n    \"friendly_model\": \"TS0601\",\n    \"name\": ",
-        "at": "2026-12-21T01:49:07Z",
-        "kind": "body_changed",
+        "text": "Add Tuya cover `_TZE284_fzo2pocs` variant\n## Proposed change\n\nThe `_TZE284_fzo2pocs` variant of the Zemismart ZM90E window opener advertises a\ndifferent signature from its `_TZE200_*` predecessor, so no existing quirk\nmatches. ZHA then only exposes a firmware update entity and the cover is unusable.\n\nAdd a `TuyaQuirkBuilder` quirk for it, matching the zigbee2mqtt definition:\n\n- cover (DP 1, 2 and 3)\n- motor direction select (DP 5)\n- motor fault binary sensor (DP 12)\n\n## Additional information\n\nThe device has no stroke-limit datapoints; its end stops are set on the motor\nitself.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n    \"friendly_model\": \"TS0601\",\n    \"name\": \"_TZE284_fzo2pocs TS0601\",\n    \"quirk_applied\": false,\n    \"quirk_class\": \"zigpy.device.Device\",\n    \"exposes_features\": [],\n    \"manufacturer_code\": 4098,\n    \"power_source\": \"Mains\",\n    \"lqi\": 255,\n    \"rssi\": -55,\n    \"last_seen\": \"2026-05-26T22:01:16.651503+00:00\",\n    \"available\": true,\n    \"device_type\": \"Router\",\n    \"active_coordinator\": false,\n    \"node_descriptor\": {\n  ",
+        "at": "2026-12-21T22:54:38Z",
+        "kind": "snapshot",
         "excerpted": true
       },
-      "item:PR_kwDOCWxUHM7fmDgE:a941a4b76721a43dcf935d7681aed042460ee4ba2dadf3037aa1f718ba428217": {
+      "e99316d1ff1232c1ec57c83c90f0a8d7ee9460883f59a6856ce6c7e444ab4eb5": {
         "itemId": "PR_kwDOCWxUHM7fmDgE",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5035",
-        "text": "Add Tuya cover `_TZE284_fzo2pocs` variant\n## Proposed change\n\nAdd a new `TuyaZemismartSmartCover0601_4` quirk for the `_TZE284_fzo2pocs`\nvariant of the Zemismart TS0601 window opener. It mirrors the existing\n`TuyaZemismartSmartCover0601_3` class but matches the signature actually\nadvertised by this newer Tuya firmware:\n\n- the Tuya data-report cluster `0xED00` appears as an extra input cluster\n  on endpoint 1\n- the device announces device type `SMART_PLUG` (0x0051), so the existing\n  Zemismart classes do not match\n- the replacement is the same as `_3`: window covering device type with\n  `TuyaManufacturerWindowCover` + `TuyaWindowCoverControl`\n\nWithout a matching quirk, ZHA only exposes a firmware update entity and\nthe cover cannot be operated.\n\n## Additional information\n\nTested on hardware: a `_TZE284_fzo2pocs` window opener paired through a\nConbee II, ZHA 1.3.1, HA 2026.5.4. Cover entity is created on restart\nwithout re-pairing once the quirk matches; open / close / set-position\nwork correctly.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n  ",
-        "at": "2026-12-21T01:49:07Z",
-        "kind": "snapshot",
+        "text": "## Proposed change\n\nThe `_TZE284_fzo2pocs` variant of the Zemismart ZM90E window opener advertises a\ndifferent signature from its `_TZE200_*` predecessor, so no existing quirk\nmatches. ZHA then only exposes a firmware update entity and the cover is unusable.\n\nAdd a `TuyaQuirkBuilder` quirk for it, matching the zigbee2mqtt definition:\n\n- cover (DP 1, 2 and 3)\n- motor direction select (DP 5)\n- motor fault binary sensor (DP 12)\n\n## Additional information\n\nThe device has no stroke-limit datapoints; its end stops are set on the motor\nitself.\n\n## Device diagnostics\n\nSanitized to the fields relevant for the quirk match (signature,\nendpoints, clusters, node descriptor).\n\n<details>\n<summary>zha-device-diagnostics.json</summary>\n\n```json\n{\n  \"home_assistant\": {\n    \"version\": \"2026.5.4\",\n    \"installation_type\": \"Home Assistant OS\"\n  },\n  \"integration_manifest\": {\n    \"domain\": \"zha\",\n    \"requirements\": [\n      \"zha==1.3.1\"\n    ]\n  },\n  \"data\": {\n    \"version\": 1,\n    \"ieee\": \"**REDACTED**\",\n    \"nwk\": \"0x31A3\",\n    \"manufacturer\": \"_TZE284_fzo2pocs\",\n    \"model\": \"TS0601\",\n    \"friendly_manufacturer\": \"_TZE284_fzo2pocs\",\n    \"friendly_model\": \"TS0601\",\n    \"name\": \"_TZE284_fzo2pocs TS0601\",\n    \"quirk_applied\": false,\n    \"quirk_class\": \"zigpy.device.Device\",\n    \"exposes_features\": [],\n    \"manufacturer_code\": 4098,\n    \"power_source\": \"Mains\",\n    \"lqi\": 255,\n    \"rssi\": -55,\n    \"last_seen\": \"2026-05-26T22:01:16.651503+00:00\",\n    \"available\": true,\n    \"device_type\": \"Router\",\n    \"active_coordinator\": false,\n    \"node_descriptor\": {\n      \"logical_type\": \"Router\",\n      \"compl",
+        "at": "2026-12-21T22:54:38Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-21T06:48:22.287Z",
-    "throughSequence": 6791
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
   },
   "I_kwDOLeEdzc8AAAABqmwqLg": {
     "summary": {
@@ -13754,46 +13746,47 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABYxzu0A"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "The AOYAN AY-303Z soil sensor delivers measurements through Tuya datapoints.",
+        "text": "The AOYAN AY-303Z quirk proposal gets relative humidity from a Tuya datapoint.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618"
+          "item:PR_kwDOCWxUHM8AAAABYxzu0A:038cc8a4e166309c09cc86be7491ff1e317e30d6e28f7f51da323ef9aa2ea0cb"
         ]
       },
       "changed": {
-        "text": "A new quirk proposes soil moisture, temperature, humidity and battery entities plus calibration and sampling controls. The author reports several weeks of hardware testing.",
+        "text": "A new test checks that native humidity reports are dropped and still receive the expected default response.",
         "evidenceIds": [
-          "b5dccc3de48c953ce3a9055a6db37ddfe80b1d5b3b0c3e4e38902f7e1e34c42b"
+          "b74ecf393dba40f46a362a007d3eda8c4524cafb3d46346d3e4ee426a8d83985"
         ]
       },
       "why": {
-        "text": "The quirk uses the humidity datapoint because the device sends soil moisture through its native humidity cluster.",
+        "text": "That guard prevents a native report carrying soil moisture from overwriting the datapoint's humidity reading.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618"
+          "item:PR_kwDOCWxUHM8AAAABYxzu0A:038cc8a4e166309c09cc86be7491ff1e317e30d6e28f7f51da323ef9aa2ea0cb",
+          "b74ecf393dba40f46a362a007d3eda8c4524cafb3d46346d3e4ee426a8d83985"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABYxzu0A:18741487fd6fcd1803dd1fbd1952d279a0d383aaf6e29da0cf49524b03cd0618": {
+      "item:PR_kwDOCWxUHM8AAAABYxzu0A:038cc8a4e166309c09cc86be7491ff1e317e30d6e28f7f51da323ef9aa2ea0cb": {
         "itemId": "PR_kwDOCWxUHM8AAAABYxzu0A",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6042",
-        "text": "Add AOYAN AY-303Z soil moisture sensor quirk\n## Summary\n\nAdds support for the AOYAN AY-303Z Zigbee soil moisture sensor (manufacturer `AOYAN  `, model `AY-303Z`, device type `0x0302`).\n\nEndpoint 1 exposes Basic, Power Configuration, Identify, Temperature Measurement (`0x0402`), Relative Humidity (`0x0405`), Soil Moisture (`0x0408`) and the Tuya MCU cluster (`0xEF00`). All measurements arrive as Tuya data points:\n\n| DP | Meaning |\n|---|---|\n| 3 | Soil moisture (%) |\n| 5 | Temperature (0.1 °C) |\n| 9 | Temperature unit (C/F enum) |\n| 15 | Battery (%) |\n| 102 | Soil moisture calibration |\n| 104 | Temperature calibration (0.1 °C) |\n| 105 | Humidity calibration |\n| 106 | Dry-soil binary sensor |\n| 109 | Relative humidity (%) |\n| 110 | Dry-soil warning threshold (%) |\n| 111 | Temperature/humidity sampling interval (s) |\n| 112 | Soil sampling interval (s) |\n\nThe device misleadingly reports soil moisture on the native Relative Humidity cluster, so the quirk replaces that cluster with one that ignores native reports and feeds real humidity from DP 109 instead.\n\n## Testing\n\n- Ran on a real AY-303Z in Home Assistant (as a custom quirk) for several weeks: temperature, humidity, soil moisture, battery and all config entities behave correctly.\n- `pytest tests/test_quirks.py`: 3732 passed.\n- `ruff check` / `ruff format` clean for the changed file.\n",
-        "at": "2026-12-21T18:01:52Z",
+        "text": "Add AOYAN AY-303Z soil moisture sensor quirk\n## Summary\n\nAdds support for the AOYAN AY-303Z Zigbee soil moisture sensor (manufacturer `AOYAN  `, model `AY-303Z`, device type `0x0302`).\n\nEndpoint 1 exposes Basic, Power Configuration, Identify, Temperature Measurement (`0x0402`), Relative Humidity (`0x0405`), Soil Moisture (`0x0408`) and the Tuya MCU cluster (`0xEF00`). All measurements arrive as Tuya data points:\n\n| DP | Meaning |\n|---|---|\n| 3 | Soil moisture (%) |\n| 5 | Temperature (0.1 °C) |\n| 9 | Temperature unit (C/F enum) |\n| 15 | Battery (%) |\n| 102 | Soil moisture calibration |\n| 104 | Temperature calibration (0.1 °C) |\n| 105 | Humidity calibration |\n| 106 | Dry-soil binary sensor |\n| 109 | Relative humidity (%) |\n| 110 | Dry-soil warning threshold (%) |\n| 111 | Temperature/humidity sampling interval (s) |\n| 112 | Soil sampling interval (s) |\n\nThe device misleadingly reports soil moisture on the native Relative Humidity cluster, so the quirk replaces that cluster with one that ignores native reports and feeds real humidity from DP 109 instead.\n\n## Testing\n\n- Ran on a real AY-303Z in Home Assistant (as a custom quirk) for several weeks: temperature, humidity, soil moisture, battery and all config entities behave correctly.\n- `pytest tests/test_quirks.py`: 3732 passed.\n- `ruff check` / `ruff format` clean for the changed file.\n\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk",
+        "at": "2026-12-21T19:12:09Z",
         "kind": "snapshot",
         "excerpted": false
       },
-      "b5dccc3de48c953ce3a9055a6db37ddfe80b1d5b3b0c3e4e38902f7e1e34c42b": {
+      "b74ecf393dba40f46a362a007d3eda8c4524cafb3d46346d3e4ee426a8d83985": {
         "itemId": "PR_kwDOCWxUHM8AAAABYxzu0A",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6042",
-        "text": "Add AOYAN AY-303Z soil moisture sensor quirk",
-        "at": "2026-12-21T17:59:08Z",
-        "kind": "new",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6042#issuecomment-7923509899",
+        "text": "- A test covers the humidity-report guard: native reports are dropped (with the default response honoured) and cannot overwrite the datapoint-109 humidity, while other general commands still reach the standard handling.",
+        "at": "2026-12-21T19:11:48Z",
+        "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-21T18:49:28.650Z",
-    "throughSequence": 6982
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
   },
   "PR_kwDOCWxUHM8AAAABYxd-EA": {
     "summary": {
@@ -14251,5 +14244,631 @@
     },
     "generatedAt": "2026-12-21T18:49:28.650Z",
     "throughSequence": 6982
+  },
+  "I_kwDOLeEdzc8AAAABqzPJtQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqzPJtQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The ZHA network visualization uses a refresh action to scan for updated neighbors.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqzPJtQ:bb7f3bce966885928c6c5d544258c6f39c540b460f00dd423311a759f59c660b"
+        ]
+      },
+      "changed": {
+        "text": "A new report says the scan runs but the visualization only displays its results after a page reload.",
+        "evidenceIds": [
+          "a60ebaad1f357460def4e933747361105f49cb34f6f11aac3665bee4ee2dd3c1",
+          "item:I_kwDOLeEdzc8AAAABqzPJtQ:bb7f3bce966885928c6c5d544258c6f39c540b460f00dd423311a759f59c660b"
+        ]
+      },
+      "why": {
+        "text": "The report proposes returning a result when the scan finishes so the frontend can fetch the updated graph.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqzPJtQ:bb7f3bce966885928c6c5d544258c6f39c540b460f00dd423311a759f59c660b"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABqzPJtQ:bb7f3bce966885928c6c5d544258c6f39c540b460f00dd423311a759f59c660b": {
+        "itemId": "I_kwDOLeEdzc8AAAABqzPJtQ",
+        "url": "https://github.com/zigpy/zha/issues/1164",
+        "text": "The refresh button of ZHA's network visualization never redraws the graph\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThe refresh button on ZHA's network visualization page never redraws the graph. The scan it starts does run in [home-assistant/core](https://github.com/home-assistant/core), but the page only shows the new neighbors after it is reloaded. Each click also leaves a websocket command waiting in the browser that never completes.\n\n### Evidence\n\nThe page's [`_refreshTopology`](https://github.com/home-assistant/frontend/blob/b87f81a63be97e99b88cf0f2c85061075936ca57/src/panels/config/integrations/integration-panels/zha/zha-network-visualization-page.ts#L255-L258) awaits the `zha/topology/update` command and then fetches the devices again (the fetch after the await came with home-assistant/frontend#25457). [`websocket_update_topology`](https://github.com/home-assistant/core/blob/eac7632562415066afc5eafb463f26ed852de8f0/homeassistant/components/zha/websocket_api.py#L536-L548) starts `topology.scan()` as a task and never sends a result, so that await never returns and the fetch after it never runs.\n\nTwo new tests in tests/components/zha/test_websocket_api.py (part of the proposed fix) hold zigpy's scan open, check that no result arrives while it runs, release it and wait for the result; the second one starts a second refresh while the first scan runs and expects a result for both. At dev (eac7632562415066afc5eafb463f26ed852de8f0) no result ever comes:\n\n<details><summary>Test output at dev</summary>\n\n```\n    msg = await zha_client.receive_json()\nE           Failed",
+        "at": "2026-12-21T21:36:13Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "a60ebaad1f357460def4e933747361105f49cb34f6f11aac3665bee4ee2dd3c1": {
+        "itemId": "I_kwDOLeEdzc8AAAABqzPJtQ",
+        "url": "https://github.com/zigpy/zha/issues/1164",
+        "text": "The refresh button of ZHA's network visualization never redraws the graph",
+        "at": "2026-12-21T21:36:13Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "I_kwDOLeEdzc8AAAABqzOz5w": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqzOz5w"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA has separate settings for its alarm panel.",
+        "evidenceIds": [
+          "a6070550caba30b6a0cd11193dba5ff2ef878be4c67382ff401ab395e863764d"
+        ]
+      },
+      "changed": {
+        "text": "A new report says saving ZHA options while the alarm keypad is absent can reset the panel settings to their defaults.",
+        "evidenceIds": [
+          "a6070550caba30b6a0cd11193dba5ff2ef878be4c67382ff401ab395e863764d"
+        ]
+      },
+      "why": {
+        "text": "Preserving the saved settings would keep the user's configuration when a keypad is reconnected.",
+        "evidenceIds": [
+          "a6070550caba30b6a0cd11193dba5ff2ef878be4c67382ff401ab395e863764d"
+        ]
+      }
+    },
+    "evidence": {
+      "a6070550caba30b6a0cd11193dba5ff2ef878be4c67382ff401ab395e863764d": {
+        "itemId": "I_kwDOLeEdzc8AAAABqzOz5w",
+        "url": "https://github.com/zigpy/zha/issues/1163",
+        "text": "Saving the ZHA options without an alarm keypad joined resets the alarm panel options to their defaults",
+        "at": "2026-12-21T21:35:56Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "I_kwDOLeEdzc8AAAABqxhwzQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqxhwzQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The proposal cites device problems that cleared after coordinator firmware updates.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqxhwzQ:f21eb8e15bcc326782da41399081f517fb9d9d2bb8b66ea2a6247cd7e84c2cdf"
+        ]
+      },
+      "changed": {
+        "text": "A new ZHA issue proposes checking coordinator firmware against known affected builds and surfacing a Home Assistant repair warning.",
+        "evidenceIds": [
+          "b19f4448c2d174f96addb5aa8c8a1090674ebcb80d2b86aea039c6ec89d38bb9",
+          "item:I_kwDOLeEdzc8AAAABqxhwzQ:f21eb8e15bcc326782da41399081f517fb9d9d2bb8b66ea2a6247cd7e84c2cdf"
+        ]
+      },
+      "why": {
+        "text": "The warning could help distinguish a coordinator firmware problem from a device quirk problem.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqxhwzQ:f21eb8e15bcc326782da41399081f517fb9d9d2bb8b66ea2a6247cd7e84c2cdf"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABqxhwzQ:f21eb8e15bcc326782da41399081f517fb9d9d2bb8b66ea2a6247cd7e84c2cdf": {
+        "itemId": "I_kwDOLeEdzc8AAAABqxhwzQ",
+        "url": "https://github.com/zigpy/zha/issues/1162",
+        "text": "Raise a Home Assistant repair issue for coordinator firmware with known problems\n### Problem\n\nOutdated coordinator firmware causes device problems that look like quirk or device bugs. Users rarely find out that the firmware is the cause, and maintainers spend time on quirk changes that aren't needed. Two cases from this year, both on Texas Instruments coordinators running Koenkk's Z-Stack builds:\n\n- zigpy/zha-device-handlers#5957: an Aqara T1 door sensor (`lumi.magnet.agl02`) reported open/close only through IAS Zone and never changed state with the stock quirk. The coordinator was a Sonoff ZBDongle-P on Z-Stack 20210708. Builds before 20211217 never answer a Node_Desc_req with Xiaomi's manufacturer code (0x115F); later builds do for devices with the 04:CF:8C and 54:EF:44 IEEE prefixes, when the coordinator can look up the requester's address. After the reporter updated the coordinator firmware, the sensor works, and the quirk change was dropped.\n- zigpy/zha-device-handlers#4652: Innr SP 120 plugs sent no attribute reports on a Z-Stack 20210120 coordinator. On builds before 20210708, zigpy-znp binds ZLL-profile devices to coordinator endpoint 2, and that firmware drops incoming frames whose profile doesn't match the endpoint's. The plugs report with the Home Automation profile, so every report was dropped. After a coordinator firmware update the plug reports (with the quirk from zigpy/zha-device-handlers#5082 applied).\n\nThe radio libraries report the coordinator's firmware version to zigpy at startup (`NodeInfo.version`, also in the diagnostics; bellows leaves it empty when",
+        "at": "2026-12-21T20:06:05Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "b19f4448c2d174f96addb5aa8c8a1090674ebcb80d2b86aea039c6ec89d38bb9": {
+        "itemId": "I_kwDOLeEdzc8AAAABqxhwzQ",
+        "url": "https://github.com/zigpy/zha/issues/1162",
+        "text": "Raise a Home Assistant repair issue for coordinator firmware with known problems",
+        "at": "2026-12-21T20:06:03Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "PR_kwDOCWxUHM8AAAABY2G7Ag": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "I_kwDOCWxUHM8AAAABq0Rwng"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says the Eurotronic Spirit sends heating demand on a 0–255 scale that ZHA displays as a percentage.",
+        "evidenceIds": [
+          "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958",
+          "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes scaling the demand to 0–100 and keeping positive readings at 1% or above.",
+        "evidenceIds": [
+          "6a62c5eff7aaa0ea8c9acdf2eefb1892fdcf837b1df0be8b726e2baa07bdd9bb",
+          "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958",
+          "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232"
+        ]
+      },
+      "why": {
+        "text": "Scaling before caching would give percentage-based automations a usable reading, including when the valve is fully open.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996",
+          "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232"
+        ]
+      }
+    },
+    "evidence": {
+      "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958": {
+        "itemId": "I_kwDOCWxUHM8AAAABq0Rwng",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6046",
+        "text": "Eurotronic Spirit (SPZB0001): PI heating demand shows the raw 0-255 value as a percentage",
+        "at": "2026-12-21T22:30:52Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996": {
+        "itemId": "I_kwDOCWxUHM8AAAABq0Rwng",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6046",
+        "text": "Eurotronic Spirit (SPZB0001): PI heating demand shows the raw 0-255 value as a percentage\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe Eurotronic Spirit (SPZB0001) reports its PI heating demand (Thermostat cluster, attribute 0x0008 `pi_heating_demand`) on a 0-255 scale instead of the 0-100 % that ZCL defines. The quirk in [zhaquirks/eurotronic/__init__.py](https://github.com/zigpy/zha-device-handlers/blob/e8729f67bce19422e890f5df0a19ecb65f721892/zhaquirks/eurotronic/__init__.py) passes the value through unchanged. ZHA shows it on its \"PI heating demand\" sensor, unit %, and in the climate entity's `pi_heating_demand` attribute. A valve at about half demand shows around 130 %, and a fully open valve (raw 255, which is uint8's \"no value\") makes the sensor unknown. Automations or boiler controls that compare the demand against a percentage threshold switch about 2.5 times too early.\n\n### Evidence\n\n- Koenkk/zigbee-herdsman-converters#13981 shows raw values above 100 from real valves: a read response with raw 122, and raw 136 and 143 on two valves (firmware 19055488 and 23259602), which Zigbee2MQTT publishes as 53 % and 56 % after that change. Zigbee2MQTT scales this attribute from 0-255 to 0-100 for the Spirit.\n- The Comet (COZB0001) also identifies as SPZB0001 and reports 0-100 (Zigbee2MQTT tells it apart by date code). Its endpoint signature (input clusters 0x0000, 0x0001, 0x0003, 0x000A, 0x0201; output 0x0019 only, as in zigpy/zha-device-handlers#3523) does not match this quirk, so it is not affected by the fix.\n- ZHA's `PiHeatingDemand` sensor reads the cached a",
+        "at": "2026-12-22T00:39:54Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "6a62c5eff7aaa0ea8c9acdf2eefb1892fdcf837b1df0be8b726e2baa07bdd9bb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6047",
+        "text": "Scale the Eurotronic Spirit's heating demand to percent",
+        "at": "2026-12-21T22:31:02Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6047",
+        "text": "Scale the Eurotronic Spirit's heating demand to percent\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Eurotronic Spirit (SPZB0001) reports its PI heating demand (Thermostat attribute 0x0008) as 0-255 rather than 0-100 %. ZHA's \"PI heating demand\" sensor therefore shows about 2.5 times the real demand, and unknown for a fully open valve (255 is uint8's \"no value\"). Koenkk/zigbee-herdsman-converters#13981 shows raw values 122-143 from real valves. This PR scales the value to 0-100 in the quirk.\n\n### Changes\n\n- `zhaquirks/eurotronic/__init__.py`: `ThermostatCluster._update_attribute` converts `pi_heating_demand` with `round(value * 100 / 255)` before caching it, keeping any demand above 0 at 1 % or more (ZHA's HVAC action shows heating for a demand above 0). Reports and read responses both go through this hook. A raw value cached before the update stays until the next report or read.\n- `tests/test_eurotronic.py`: a test delivering attribute reports with raw values 0, 1, 122, 136, 143 and 255 and checking the cached percentage.\n\nThe Comet (COZB0001) also identifies as SPZB0001 but reports 0-100 %. Its signature (from zigpy/zha-device-handlers#3523) doesn't match this quirk, which ZHA's eurotronic-spzb0001-0x4501001f diagnostics snapshot already shows (quirk not applied), so the Comet's values stay as they are.\n\nThe open zigpy/zha-device-handlers#5842 (Spirit system mode) also creates `tests/test_eurotronic.py`. Whichever PR merges second needs its tests added to the other's file. The changes to `zhaquirks/eurotronic/__init__.py` don't overlap.\n\n### Testing\n\n- The sc",
+        "at": "2026-12-21T22:40:22Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "I_kwDOCWxUHM8AAAABq0Rwng": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "I_kwDOCWxUHM8AAAABq0Rwng"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says the Eurotronic Spirit sends heating demand on a 0–255 scale that ZHA displays as a percentage.",
+        "evidenceIds": [
+          "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958",
+          "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes scaling the demand to 0–100 and keeping positive readings at 1% or above.",
+        "evidenceIds": [
+          "6a62c5eff7aaa0ea8c9acdf2eefb1892fdcf837b1df0be8b726e2baa07bdd9bb",
+          "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958",
+          "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232"
+        ]
+      },
+      "why": {
+        "text": "Scaling before caching would give percentage-based automations a usable reading, including when the valve is fully open.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996",
+          "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232"
+        ]
+      }
+    },
+    "evidence": {
+      "87cb0af730b3cc136f8dc2947d3e2be9facb726aae0dcc61e85f2ae329cf7958": {
+        "itemId": "I_kwDOCWxUHM8AAAABq0Rwng",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6046",
+        "text": "Eurotronic Spirit (SPZB0001): PI heating demand shows the raw 0-255 value as a percentage",
+        "at": "2026-12-21T22:30:52Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOCWxUHM8AAAABq0Rwng:bfbc88f4678f0235f22835ad730733af56aff0f6c85092511c96ec6b938ea996": {
+        "itemId": "I_kwDOCWxUHM8AAAABq0Rwng",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6046",
+        "text": "Eurotronic Spirit (SPZB0001): PI heating demand shows the raw 0-255 value as a percentage\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe Eurotronic Spirit (SPZB0001) reports its PI heating demand (Thermostat cluster, attribute 0x0008 `pi_heating_demand`) on a 0-255 scale instead of the 0-100 % that ZCL defines. The quirk in [zhaquirks/eurotronic/__init__.py](https://github.com/zigpy/zha-device-handlers/blob/e8729f67bce19422e890f5df0a19ecb65f721892/zhaquirks/eurotronic/__init__.py) passes the value through unchanged. ZHA shows it on its \"PI heating demand\" sensor, unit %, and in the climate entity's `pi_heating_demand` attribute. A valve at about half demand shows around 130 %, and a fully open valve (raw 255, which is uint8's \"no value\") makes the sensor unknown. Automations or boiler controls that compare the demand against a percentage threshold switch about 2.5 times too early.\n\n### Evidence\n\n- Koenkk/zigbee-herdsman-converters#13981 shows raw values above 100 from real valves: a read response with raw 122, and raw 136 and 143 on two valves (firmware 19055488 and 23259602), which Zigbee2MQTT publishes as 53 % and 56 % after that change. Zigbee2MQTT scales this attribute from 0-255 to 0-100 for the Spirit.\n- The Comet (COZB0001) also identifies as SPZB0001 and reports 0-100 (Zigbee2MQTT tells it apart by date code). Its endpoint signature (input clusters 0x0000, 0x0001, 0x0003, 0x000A, 0x0201; output 0x0019 only, as in zigpy/zha-device-handlers#3523) does not match this quirk, so it is not affected by the fix.\n- ZHA's `PiHeatingDemand` sensor reads the cached a",
+        "at": "2026-12-22T00:39:54Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "6a62c5eff7aaa0ea8c9acdf2eefb1892fdcf837b1df0be8b726e2baa07bdd9bb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6047",
+        "text": "Scale the Eurotronic Spirit's heating demand to percent",
+        "at": "2026-12-21T22:31:02Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABY2G7Ag:fc46798b5230ccca369fb619b2b78259f994ef689f8b852cd9048cf8f0794232": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY2G7Ag",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6047",
+        "text": "Scale the Eurotronic Spirit's heating demand to percent\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Eurotronic Spirit (SPZB0001) reports its PI heating demand (Thermostat attribute 0x0008) as 0-255 rather than 0-100 %. ZHA's \"PI heating demand\" sensor therefore shows about 2.5 times the real demand, and unknown for a fully open valve (255 is uint8's \"no value\"). Koenkk/zigbee-herdsman-converters#13981 shows raw values 122-143 from real valves. This PR scales the value to 0-100 in the quirk.\n\n### Changes\n\n- `zhaquirks/eurotronic/__init__.py`: `ThermostatCluster._update_attribute` converts `pi_heating_demand` with `round(value * 100 / 255)` before caching it, keeping any demand above 0 at 1 % or more (ZHA's HVAC action shows heating for a demand above 0). Reports and read responses both go through this hook. A raw value cached before the update stays until the next report or read.\n- `tests/test_eurotronic.py`: a test delivering attribute reports with raw values 0, 1, 122, 136, 143 and 255 and checking the cached percentage.\n\nThe Comet (COZB0001) also identifies as SPZB0001 but reports 0-100 %. Its signature (from zigpy/zha-device-handlers#3523) doesn't match this quirk, which ZHA's eurotronic-spzb0001-0x4501001f diagnostics snapshot already shows (quirk not applied), so the Comet's values stay as they are.\n\nThe open zigpy/zha-device-handlers#5842 (Spirit system mode) also creates `tests/test_eurotronic.py`. Whichever PR merges second needs its tests added to the other's file. The changes to `zhaquirks/eurotronic/__init__.py` don't overlap.\n\n### Testing\n\n- The sc",
+        "at": "2026-12-21T22:40:22Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "PR_kwDOCWxUHM8AAAABY0hzCQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABY0hzCQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The NEO NAS-PS10B2 quirk currently treats Tuya datapoint 102 as a light-level reading.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0hzCQ:55800cbf0130a42ed66ba9937d8cb046fae0f3391aef1550303a824ee4df8643"
+        ]
+      },
+      "changed": {
+        "text": "A new PR adds the _TZE284_1youk3hj variant and proposes an illuminance threshold selector for datapoint 102. The author tested the new variant on hardware.",
+        "evidenceIds": [
+          "de1dbe33c202f0b782bb0a3a8b2be6ef7dec8168b9dffaf008fd94bf2fd38cc7",
+          "item:PR_kwDOCWxUHM8AAAABY0hzCQ:55800cbf0130a42ed66ba9937d8cb046fae0f3391aef1550303a824ee4df8643"
+        ]
+      },
+      "why": {
+        "text": "For the existing _TZE204_1youk3hj variant, the selector would replace the illuminance sensor entity.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0hzCQ:55800cbf0130a42ed66ba9937d8cb046fae0f3391aef1550303a824ee4df8643"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABY0hzCQ:55800cbf0130a42ed66ba9937d8cb046fae0f3391aef1550303a824ee4df8643": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0hzCQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6045",
+        "text": "Add _TZE284_1youk3hj to NEO NAS-PS10B2 and fix its DP 102 mapping\n## Proposed change\n- Adds `_TZE284_1youk3hj` to the NEO NAS-PS10B2 human presence sensor quirk (zigbee2mqtt handles `_TZE204`/`_TZE284`/`_TZE28C1000000_1youk3hj` with one definition).\n- **DP 102 is the illuminance threshold setting**, not an illuminance measurement (`lux_value` in zigbee2mqtt: 10 lux / 20 lux / 50 lux / 24h). It was mapped as an illuminance sensor with fake values (10/20/50/100 lux). It is now an **Illuminance threshold** select.\n\n## Additional information\n**Breaking change for `_TZE204_1youk3hj`:** the illuminance sensor entity is removed and replaced by the select. All other entities are unchanged. The test of the old DP 102 mapping is removed; this is now a plain definition.\n\nTested on a real `_TZE284_1youk3hj`.\n\n## Device diagnostics\nDiagnostics of the device running the same definition as a custom quirk (neighbors and routes removed):\n\n<details><summary>_TZE284_1youk3hj diagnostics</summary>\n\n```json\n{\n  \"version\": 3,\n  \"ieee\": \"**REDACTED**\",\n  \"nwk\": \"0x2950\",\n  \"manufacturer\": \"_TZE284_1youk3hj\",\n  \"model\": \"TS0601\",\n  \"friendly_manufacturer\": \"_TZE284_1youk3hj\",\n  \"friendly_model\": \"TS0601\",\n  \"name\": \"_TZE284_1youk3hj TS0601\",\n  \"quirk_applied\": true,\n  \"quirk_class\": \"zhaquirks.tuya.builder:(_TZE284_1youk3hj / TS0601)\",\n  \"exposes_features\": [],\n  \"manufacturer_code\": 4417,\n  \"power_source\": \"Mains\",\n  \"lqi\": 60,\n  \"rssi\": null,\n  \"last_seen\": \"2026-12-21T20:48:32.627994+00:00\",\n  \"available\": true,\n  \"device_type\": \"Router\",\n  \"active_coordinator\": false,\n  \"node_descriptor\": {\n  ",
+        "at": "2026-12-21T20:54:23Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "de1dbe33c202f0b782bb0a3a8b2be6ef7dec8168b9dffaf008fd94bf2fd38cc7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0hzCQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6045",
+        "text": "Add _TZE284_1youk3hj to NEO NAS-PS10B2 and fix its DP 102 mapping",
+        "at": "2026-12-21T20:51:24Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "PR_kwDOCWxUHM8AAAABY0hRGQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABY0hRGQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Tuya _TZ3000_m8f3z8ju two-gang module has no external switch type control in its existing quirk.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0hRGQ:6a2eafde6a7aa62b8969f71b8283bfff64f89b31b5b8f0a988f4406aab47b569"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposes a device-level selector for toggle, state and momentary modes.",
+        "evidenceIds": [
+          "f3ded687b506f351b49bfcdec636dcb072df9bd46d033fa23f76f2dacea0f655",
+          "item:PR_kwDOCWxUHM8AAAABY0hRGQ:6a2eafde6a7aa62b8969f71b8283bfff64f89b31b5b8f0a988f4406aab47b569"
+        ]
+      },
+      "why": {
+        "text": "The author reports that the first endpoint's setting affects both gangs, which is why the proposal exposes one shared control.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0hRGQ:6a2eafde6a7aa62b8969f71b8283bfff64f89b31b5b8f0a988f4406aab47b569"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABY0hRGQ:6a2eafde6a7aa62b8969f71b8283bfff64f89b31b5b8f0a988f4406aab47b569": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0hRGQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6044",
+        "text": "Add external switch type for Tuya _TZ3000_m8f3z8ju 2 gang switch module\n## Proposed change\n`_TZ3000_m8f3z8ju` (TS000F, QS-Zigbee-SEC02-U, 2 gang) was handled by the v1 `ts000f_switch.Tuya_2G_Wall_Switch_Metering` quirk, which adds the `0xE001` cluster on both gangs but exposes no entity.\n\nThis adds a v2 quirk with an **External switch type** select (toggle / state / momentary).\n\n## Additional information\nTested on real devices (rocker wall switches):\n- Changing the value on endpoint 1 changes the behavior of **both** gangs.\n- Changing the value on endpoint 2 (with endpoint 1 unchanged) is stored and read back, but has no effect on either gang.\n\nSo only one select is exposed, from endpoint 1, and it is placed on the main device (`child_device_id=None`) rather than on the gang 1 child device. Note that zigbee2mqtt exposes `switch_type` per gang (l1/l2), which is misleading for this device.\n\nNo tests added: the quirk is definition-only.\n\n## Device diagnostics\nDiagnostics of the device running this quirk (neighbors and routes removed):\n\n<details><summary>_TZ3000_m8f3z8ju diagnostics</summary>\n\n```json\n{\n  \"version\": 3,\n  \"ieee\": \"**REDACTED**\",\n  \"nwk\": \"0x81B2\",\n  \"manufacturer\": \"_TZ3000_m8f3z8ju\",\n  \"model\": \"TS000F\",\n  \"friendly_manufacturer\": \"_TZ3000_m8f3z8ju\",\n  \"friendly_model\": \"TS000F\",\n  \"name\": \"_TZ3000_m8f3z8ju TS000F\",\n  \"quirk_applied\": true,\n  \"quirk_class\": \"zhaquirks.tuya.builder:(_TZ3000_m8f3z8ju / TS000F)\",\n  \"exposes_features\": [],\n  \"manufacturer_code\": 4417,\n  \"power_source\": \"Mains\",\n  \"lqi\": 140,\n  \"rssi\": null,\n  \"last_seen\": \"2026-12-21T20:48:17.95267",
+        "at": "2026-12-21T20:53:20Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f3ded687b506f351b49bfcdec636dcb072df9bd46d033fa23f76f2dacea0f655": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0hRGQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6044",
+        "text": "Add external switch type for Tuya _TZ3000_m8f3z8ju 2 gang switch module",
+        "at": "2026-12-21T20:50:51Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "PR_kwDOCWxUHM8AAAABY0gmOQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABY0gmOQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Tuya _TZ3000_tqlv4ug4 one-gang module has no external switch type control in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0gmOQ:8ccb107faa16293ce31926d962c276ab7588d850b59c431767b4ae95f15bf321"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposes toggle, state and momentary modes while keeping the existing entity identifiers. The author tested Momentary with a physical push button.",
+        "evidenceIds": [
+          "a83821793f819ad90cd9308a67c1d09a993be41707e01aaa09e375306583d49a",
+          "item:PR_kwDOCWxUHM8AAAABY0gmOQ:8ccb107faa16293ce31926d962c276ab7588d850b59c431767b4ae95f15bf321"
+        ]
+      },
+      "why": {
+        "text": "The selector would let users match the module's behavior to their attached switch.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABY0gmOQ:8ccb107faa16293ce31926d962c276ab7588d850b59c431767b4ae95f15bf321"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABY0gmOQ:8ccb107faa16293ce31926d962c276ab7588d850b59c431767b4ae95f15bf321": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0gmOQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6043",
+        "text": "Add external switch type for Tuya _TZ3000_tqlv4ug4 1 gang switch module\n## Proposed change\n`_TZ3000_tqlv4ug4` (TS0001, 1 gang switch module) was handled by the v1 `ts000x.Switch_1G_Metering` quirk. That quirk adds the `0xE001` cluster but exposes no entity for it, so the external switch type could not be changed from ZHA.\n\nThis adds a v2 quirk with the same clusters and Tuya plug features (power on state / backlight selects keep their unique IDs). It also adds an **External switch type** select (toggle / state / momentary, `0xE001`/`0xD030`), as zigbee2mqtt exposes for this device.\n\n## Additional information\nTested on a real device with a momentary (doorbell) push button: it works correctly on Momentary and incorrectly on Toggle, so the setting is applied by the device. I compared the entities with the v1 quirk on zha 2.5.2: the same unique IDs, with only the new select added.\n\nNo tests added: the quirk is definition-only.\n\n## Device diagnostics\nDiagnostics of the device running this quirk (neighbors and routes removed):\n\n<details><summary>_TZ3000_tqlv4ug4 diagnostics</summary>\n\n```json\n{\n  \"version\": 3,\n  \"ieee\": \"**REDACTED**\",\n  \"nwk\": \"0xD9CB\",\n  \"manufacturer\": \"_TZ3000_tqlv4ug4\",\n  \"model\": \"TS0001\",\n  \"friendly_manufacturer\": \"_TZ3000_tqlv4ug4\",\n  \"friendly_model\": \"TS0001\",\n  \"name\": \"_TZ3000_tqlv4ug4 TS0001\",\n  \"quirk_applied\": true,\n  \"quirk_class\": \"zhaquirks.tuya.builder:(_TZ3000_tqlv4ug4 / TS0001)\",\n  \"exposes_features\": [\n    \"tuya.plug_on_off_attributes\"\n  ],\n  \"manufacturer_code\": 4417,\n  \"power_source\": \"Mains\",\n  \"lqi\": 179,\n  \"rssi\": null,\n  \"last_seen\": ",
+        "at": "2026-12-21T20:53:17Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "a83821793f819ad90cd9308a67c1d09a993be41707e01aaa09e375306583d49a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABY0gmOQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6043",
+        "text": "Add external switch type for Tuya _TZ3000_tqlv4ug4 1 gang switch module",
+        "at": "2026-12-21T20:50:09Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "PR_kwDOBLhC9c8AAAABYzzE9Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "I_kwDOBLhC9c8AAAABqwRg3w"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Bellows' current support stops at EZSP v19. EmberZNet 9.2.0 uses v20, which changes the receive packet layout.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqwRg3w:099f45a1930ac6f352f3f8c50e0825ac03bcec8e669f08460819fccd80d72006"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR adds a v20 handler and builds on the open fragment reassembly fix. The author reports unit tests against the SDK layouts, with hardware testing pending.",
+        "evidenceIds": [
+          "2f8ea062bde00539f1fd9b87999db13db14fbc610c98c48526758624abb8ef63",
+          "efd54c1ba567a62a15964e69dddd6ed7b4c1ad88af49d61468c58aa547a82210",
+          "db69c3c6fc6569a1f5dc493e1c3d0de345e87564f3904071627bbceb019616ba"
+        ]
+      },
+      "why": {
+        "text": "Reading the new receive-channel field keeps Bellows aligned with the changed layout when decoding incoming messages.",
+        "evidenceIds": [
+          "dadc7809d56c56dfeef447aaafd1256e082bb4949ccac512d388b49cf659f3f4",
+          "item:PR_kwDOBLhC9c8AAAABYzzE9Q:7c7a0e0e507bd6e15400891ba0cae8380e0a02e36e9149d8c8d57c466ce308ad"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOBLhC9c8AAAABqwRg3w:099f45a1930ac6f352f3f8c50e0825ac03bcec8e669f08460819fccd80d72006": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803",
+        "text": "Support EZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0)\n### Summary\n\nSilicon Labs released Simplicity SDK 2026.12.0 on 2026-12-16, with EmberZNet 9.2.0. Its NCP firmware speaks **EZSP protocol version 20** (`EZSP_PROTOCOL_VERSION 0x14`). bellows stops at v19 today (zigpy/bellows#734).\n\nv20 changes the wire format of a structure that every received APS frame carries, so this is more than adding enum entries. **The current bellows would misparse every incoming message from a v20 NCP.** A bellows release with v20 support should ship before any 2026.12.0-based coordinator firmware reaches users (ZBT-2, SkyConnect, Yellow, or third-party sticks).\n\n### Status\n\nPR open: zigpy/bellows#804, stacked on the draft zigpy/bellows#790, which has to land first. A hardware test follows once a 2026.12.0 firmware build exists (see Testing below).\n\n### What changed in EZSP v20\n\nThe change list below comes from the SDK source: a diff of `zigbee/app/util/ezsp/` between the `v2026.6.2` and `v2026.12.0` tags of [SiliconLabsSoftware/sisdk-release](https://github.com/SiliconLabsSoftware/sisdk-release). It touches 7 files, +29/−1. `command-prototypes.h`, `command-functions.h` and `sl_status.h` are unchanged.\n\n1. **`EZSP_PROTOCOL_VERSION` goes from 0x13 to 0x14** ([ezsp-protocol.h](https://github.com/SiliconLabsSoftware/sisdk-release/blob/2b6329b56aa9f0d96654bcae7a3526bfb059b5f1/zigbee/app/util/ezsp/ezsp-protocol.h#L33)).\n2. **`sl_zigbee_rx_packet_info_t` gets a trailing `uint8_t channel`** (\"Radio channel the packet was received on\"), and it is serialised. `fetch_`/`append_sl_zigbee_rx_packet_in",
+        "at": "2026-12-21T20:49:41Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2f8ea062bde00539f1fd9b87999db13db14fbc610c98c48526758624abb8ef63": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/pull/804",
+        "text": "Support EZSPv20",
+        "at": "2026-12-21T20:05:43Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "efd54c1ba567a62a15964e69dddd6ed7b4c1ad88af49d61468c58aa547a82210": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803",
+        "text": "Support EZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0)",
+        "at": "2026-12-21T18:57:00Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "db69c3c6fc6569a1f5dc493e1c3d0de345e87564f3904071627bbceb019616ba": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803#issuecomment-7924965055",
+        "text": "Opened zigpy/bellows#804 (Support EZSPv20). It is stacked on zigpy/bellows#790 (base branch `zigpy-bot/audit/fix-ezsp-v14-fragment-reassembly`, linked as a GitHub stack), so zigpy/bellows#790 has to land first.\n\nWhat it does, following the plan above: `SlRxPacketInfoV20` with the trailing `channel` byte, an `EZSPv20` handler that redefines the six callbacks carrying the packet info (frame IDs unchanged), an 11-value `incomingMessageHandler` branch in `ControllerApplication` that drops the channel, payload index 10 for v20 fragment reassembly, the version registration, and the optional enum IDs (config 0x43 and 0x50, values 0x49 and 0x4A).\n\nStill open: a hardware test once a 2026.12.0 NCP firmware exists for a Home Assistant adapter (zigpy/backlog#93). Until then the change is verified only by unit tests built from the SDK frame layouts.\n\n<details><summary>Verified (5 checks)</summary>\n\n- All six v20 rx schemas match `fetch_sl_zigbee_rx_packet_info_t` and the field order of the 2026.12.0 SDK's `command-functions.h` byte for byte. A comparison of the v19 and v20 command tables shows exactly these six entries changed, with the same frame IDs and tx schemas.\n- A diff of the 2026.6.2 and 2026.12.0 `app/util/ezsp` sources shows no other wire change. `gpepIncomingMessageHandler` still never sends its packet info: the x86-64 host build of the GP library disassembles identically in both releases.\n- Real v19 and v20 frames, plain and as a two-fragment message, go through the protocol handler and `ezsp_callback_handler` and reach zigpy with the right sender, payload, LQI and RSSI. A v",
+        "at": "2026-12-21T20:06:36Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "dadc7809d56c56dfeef447aaafd1256e082bb4949ccac512d388b49cf659f3f4": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/commit/d658e1de5da1f81e78585aef5d35199fa91c0654",
+        "text": "Support EZSPv20\n\nSimplicity SDK 2026.12.0 (EmberZNet 9.2.0) speaks EZSP protocol version 20.\nIts only wire change is a trailing `channel` byte in\n`sl_zigbee_rx_packet_info_t`, which every received APS frame carries:\n\n- `SlRxPacketInfoV20` adds the receive channel to `SlRxPacketInfo`.\n- `EZSPv20` redefines the six callbacks that carry the packet info:\n  `incomingMessageHandler` (inlined fields, `channel` before `message`),\n  `macPassthroughMessageHandler`, `macFilterMatchMessageHandler`,\n  `incomingBootloadMessageHandler`, `zllNetworkFoundHandler` and\n  `zllAddressAssignmentHandler`. Frame IDs are unchanged.\n- `ControllerApplication` unpacks the 11-value v20 `incomingMessageHandler`\n  and drops the channel.\n- Fragment reassembly reads the v20 payload at index 10.\n- `EzspConfigId` gains 0x43 and 0x50, `EzspValueId` 0x49 and 0x4A.",
+        "at": "2026-12-21T19:57:09Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOBLhC9c8AAAABYzzE9Q:7c7a0e0e507bd6e15400891ba0cae8380e0a02e36e9149d8c8d57c466ce308ad": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/pull/804",
+        "text": "Support EZSPv20\n### Summary\n\nSimplicity SDK 2026.12.0 (EmberZNet 9.2.0) speaks EZSP protocol version 20. Its one wire change adds a trailing `channel` byte to `sl_zigbee_rx_packet_info_t`, which every received APS frame carries. Without this PR, bellows falls back to the v19 handler for a v20 NCP and reads that byte as the message length, so every incoming message is misparsed. This should ship before any 2026.12.0-based coordinator firmware reaches users.\n\nFixes zigpy/bellows#803\n\nStacked on zigpy/bellows#790: this PR's base is that PR's branch, because the fragment reassembly fix there needs a v20 case too.\n\n### Changes\n\n- **`SlRxPacketInfoV20`** (`bellows/types/struct.py`): the seven fields of `SlRxPacketInfo` plus `channel: uint8_t` at the end. `SlRxPacketInfo` stays for v14 to v19.\n- **`bellows/ezsp/v20/`**: `EZSPv20(EZSPv19)`. It redefines the six callbacks that carry the packet info, with their frame IDs unchanged:\n  - `incomingMessageHandler` inlines the packet info fields, so it gets `channel` between `timestamp` and `message` (11 values).\n  - `macPassthroughMessageHandler`, `macFilterMatchMessageHandler` (keeping v18's `filterValueMatch: uint16_t`), `incomingBootloadMessageHandler`, `zllNetworkFoundHandler` and `zllAddressAssignmentHandler` use `SlRxPacketInfoV20`.\n- **`ControllerApplication.ezsp_callback_handler`**: a v20 branch unpacks the 11 values and drops the channel. zigpy's `ZigbeePacket` has no field for it, and the coordinator knows its network channel anyway.\n- **Fragment reassembly** (`bellows/ezsp/protocol.py`): on v20 the payload is at index 10, not ",
+        "at": "2026-12-21T20:08:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "I_kwDOBLhC9c8AAAABqwRg3w": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "I_kwDOBLhC9c8AAAABqwRg3w"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Bellows' current support stops at EZSP v19. EmberZNet 9.2.0 uses v20, which changes the receive packet layout.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABqwRg3w:099f45a1930ac6f352f3f8c50e0825ac03bcec8e669f08460819fccd80d72006"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR adds a v20 handler and builds on the open fragment reassembly fix. The author reports unit tests against the SDK layouts, with hardware testing pending.",
+        "evidenceIds": [
+          "2f8ea062bde00539f1fd9b87999db13db14fbc610c98c48526758624abb8ef63",
+          "efd54c1ba567a62a15964e69dddd6ed7b4c1ad88af49d61468c58aa547a82210",
+          "db69c3c6fc6569a1f5dc493e1c3d0de345e87564f3904071627bbceb019616ba"
+        ]
+      },
+      "why": {
+        "text": "Reading the new receive-channel field keeps Bellows aligned with the changed layout when decoding incoming messages.",
+        "evidenceIds": [
+          "dadc7809d56c56dfeef447aaafd1256e082bb4949ccac512d388b49cf659f3f4",
+          "item:PR_kwDOBLhC9c8AAAABYzzE9Q:7c7a0e0e507bd6e15400891ba0cae8380e0a02e36e9149d8c8d57c466ce308ad"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOBLhC9c8AAAABqwRg3w:099f45a1930ac6f352f3f8c50e0825ac03bcec8e669f08460819fccd80d72006": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803",
+        "text": "Support EZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0)\n### Summary\n\nSilicon Labs released Simplicity SDK 2026.12.0 on 2026-12-16, with EmberZNet 9.2.0. Its NCP firmware speaks **EZSP protocol version 20** (`EZSP_PROTOCOL_VERSION 0x14`). bellows stops at v19 today (zigpy/bellows#734).\n\nv20 changes the wire format of a structure that every received APS frame carries, so this is more than adding enum entries. **The current bellows would misparse every incoming message from a v20 NCP.** A bellows release with v20 support should ship before any 2026.12.0-based coordinator firmware reaches users (ZBT-2, SkyConnect, Yellow, or third-party sticks).\n\n### Status\n\nPR open: zigpy/bellows#804, stacked on the draft zigpy/bellows#790, which has to land first. A hardware test follows once a 2026.12.0 firmware build exists (see Testing below).\n\n### What changed in EZSP v20\n\nThe change list below comes from the SDK source: a diff of `zigbee/app/util/ezsp/` between the `v2026.6.2` and `v2026.12.0` tags of [SiliconLabsSoftware/sisdk-release](https://github.com/SiliconLabsSoftware/sisdk-release). It touches 7 files, +29/−1. `command-prototypes.h`, `command-functions.h` and `sl_status.h` are unchanged.\n\n1. **`EZSP_PROTOCOL_VERSION` goes from 0x13 to 0x14** ([ezsp-protocol.h](https://github.com/SiliconLabsSoftware/sisdk-release/blob/2b6329b56aa9f0d96654bcae7a3526bfb059b5f1/zigbee/app/util/ezsp/ezsp-protocol.h#L33)).\n2. **`sl_zigbee_rx_packet_info_t` gets a trailing `uint8_t channel`** (\"Radio channel the packet was received on\"), and it is serialised. `fetch_`/`append_sl_zigbee_rx_packet_in",
+        "at": "2026-12-21T20:49:41Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2f8ea062bde00539f1fd9b87999db13db14fbc610c98c48526758624abb8ef63": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/pull/804",
+        "text": "Support EZSPv20",
+        "at": "2026-12-21T20:05:43Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "efd54c1ba567a62a15964e69dddd6ed7b4c1ad88af49d61468c58aa547a82210": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803",
+        "text": "Support EZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0)",
+        "at": "2026-12-21T18:57:00Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "db69c3c6fc6569a1f5dc493e1c3d0de345e87564f3904071627bbceb019616ba": {
+        "itemId": "I_kwDOBLhC9c8AAAABqwRg3w",
+        "url": "https://github.com/zigpy/bellows/issues/803#issuecomment-7924965055",
+        "text": "Opened zigpy/bellows#804 (Support EZSPv20). It is stacked on zigpy/bellows#790 (base branch `zigpy-bot/audit/fix-ezsp-v14-fragment-reassembly`, linked as a GitHub stack), so zigpy/bellows#790 has to land first.\n\nWhat it does, following the plan above: `SlRxPacketInfoV20` with the trailing `channel` byte, an `EZSPv20` handler that redefines the six callbacks carrying the packet info (frame IDs unchanged), an 11-value `incomingMessageHandler` branch in `ControllerApplication` that drops the channel, payload index 10 for v20 fragment reassembly, the version registration, and the optional enum IDs (config 0x43 and 0x50, values 0x49 and 0x4A).\n\nStill open: a hardware test once a 2026.12.0 NCP firmware exists for a Home Assistant adapter (zigpy/backlog#93). Until then the change is verified only by unit tests built from the SDK frame layouts.\n\n<details><summary>Verified (5 checks)</summary>\n\n- All six v20 rx schemas match `fetch_sl_zigbee_rx_packet_info_t` and the field order of the 2026.12.0 SDK's `command-functions.h` byte for byte. A comparison of the v19 and v20 command tables shows exactly these six entries changed, with the same frame IDs and tx schemas.\n- A diff of the 2026.6.2 and 2026.12.0 `app/util/ezsp` sources shows no other wire change. `gpepIncomingMessageHandler` still never sends its packet info: the x86-64 host build of the GP library disassembles identically in both releases.\n- Real v19 and v20 frames, plain and as a two-fragment message, go through the protocol handler and `ezsp_callback_handler` and reach zigpy with the right sender, payload, LQI and RSSI. A v",
+        "at": "2026-12-21T20:06:36Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "dadc7809d56c56dfeef447aaafd1256e082bb4949ccac512d388b49cf659f3f4": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/commit/d658e1de5da1f81e78585aef5d35199fa91c0654",
+        "text": "Support EZSPv20\n\nSimplicity SDK 2026.12.0 (EmberZNet 9.2.0) speaks EZSP protocol version 20.\nIts only wire change is a trailing `channel` byte in\n`sl_zigbee_rx_packet_info_t`, which every received APS frame carries:\n\n- `SlRxPacketInfoV20` adds the receive channel to `SlRxPacketInfo`.\n- `EZSPv20` redefines the six callbacks that carry the packet info:\n  `incomingMessageHandler` (inlined fields, `channel` before `message`),\n  `macPassthroughMessageHandler`, `macFilterMatchMessageHandler`,\n  `incomingBootloadMessageHandler`, `zllNetworkFoundHandler` and\n  `zllAddressAssignmentHandler`. Frame IDs are unchanged.\n- `ControllerApplication` unpacks the 11-value v20 `incomingMessageHandler`\n  and drops the channel.\n- Fragment reassembly reads the v20 payload at index 10.\n- `EzspConfigId` gains 0x43 and 0x50, `EzspValueId` 0x49 and 0x4A.",
+        "at": "2026-12-21T19:57:09Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOBLhC9c8AAAABYzzE9Q:7c7a0e0e507bd6e15400891ba0cae8380e0a02e36e9149d8c8d57c466ce308ad": {
+        "itemId": "PR_kwDOBLhC9c8AAAABYzzE9Q",
+        "url": "https://github.com/zigpy/bellows/pull/804",
+        "text": "Support EZSPv20\n### Summary\n\nSimplicity SDK 2026.12.0 (EmberZNet 9.2.0) speaks EZSP protocol version 20. Its one wire change adds a trailing `channel` byte to `sl_zigbee_rx_packet_info_t`, which every received APS frame carries. Without this PR, bellows falls back to the v19 handler for a v20 NCP and reads that byte as the message length, so every incoming message is misparsed. This should ship before any 2026.12.0-based coordinator firmware reaches users.\n\nFixes zigpy/bellows#803\n\nStacked on zigpy/bellows#790: this PR's base is that PR's branch, because the fragment reassembly fix there needs a v20 case too.\n\n### Changes\n\n- **`SlRxPacketInfoV20`** (`bellows/types/struct.py`): the seven fields of `SlRxPacketInfo` plus `channel: uint8_t` at the end. `SlRxPacketInfo` stays for v14 to v19.\n- **`bellows/ezsp/v20/`**: `EZSPv20(EZSPv19)`. It redefines the six callbacks that carry the packet info, with their frame IDs unchanged:\n  - `incomingMessageHandler` inlines the packet info fields, so it gets `channel` between `timestamp` and `message` (11 values).\n  - `macPassthroughMessageHandler`, `macFilterMatchMessageHandler` (keeping v18's `filterValueMatch: uint16_t`), `incomingBootloadMessageHandler`, `zllNetworkFoundHandler` and `zllAddressAssignmentHandler` use `SlRxPacketInfoV20`.\n- **`ControllerApplication.ezsp_callback_handler`**: a v20 branch unpacks the 11 values and drops the channel. zigpy's `ZigbeePacket` has no field for it, and the coordinator knows its network channel anyway.\n- **Fragment reassembly** (`bellows/ezsp/protocol.py`): on v20 the payload is at index 10, not ",
+        "at": "2026-12-21T20:08:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
+  },
+  "I_kwDOBLhC9c8AAAABJCb72g": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOBLhC9c8AAAABJCb72g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Bellows issue tracked support for EZSP v19 in EmberZNet 9.1.",
+        "evidenceIds": [
+          "item:I_kwDOBLhC9c8AAAABJCb72g:dfb6b984ec6941f40b9d2b97a6d63699eed6d3c876eacc1ec7de4ba6ea580a49"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a comment confirmed that v19 support shipped in Bellows 1.0.0.",
+        "evidenceIds": [
+          "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11",
+          "f57ff640d30a6199de90511e4f7694e1cada5303289a3b9426b4223267bc747b"
+        ]
+      },
+      "why": {
+        "text": "The closure distinguishes already shipped v19 support from the new work on v20.",
+        "evidenceIds": [
+          "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOBLhC9c8AAAABJCb72g:dfb6b984ec6941f40b9d2b97a6d63699eed6d3c876eacc1ec7de4ba6ea580a49": {
+        "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
+        "url": "https://github.com/zigpy/bellows/issues/731",
+        "text": "Add formal support for EZSP v19 (EZSP Protocol Version 19 == 0x13) in bellows\nFormally add support for EZSP v19 (EZSP Protocol Version 0x13) from \"Zigbee SDK Version 9.1\" used by Zigbee EmberZNet 9.1.0 SDK.\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-zigbee-release-notes/\n\nSilicon Labs released \"_**Zigbee SDK Version 9.1\"**_\" (Revision 0) as part of Simplicity SDK Version 2026.6.0 package release on 23rd of June, 2026.\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-zigbee-release-notes/sisdk-zigbee-sdk-release-notes#zigbee-sdk-version-9-1-0-release-notes-jun-23-2026\n\nKey features overview:\n\n* https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-release-notes-overview/\n\nFor reference, support for this new version was recetly also added to zigbee-herdsman too a few weeks ago:\n\n* https://github.com/Koenkk/zigbee-herdsman/pull/1800\n\nFirmware pre-release (pre-alpha) can be found via:\n\n* https://github.com/NabuCasa/silabs-firmware-builder/pull/205\n\nand\n\n* https://github.com/Nerivec/silabs-firmware-builder/releases/tag/v2026.6.0-pre1\n\nMaybe no new commands that bellows use but suggest still adding these for completeness.\n\nPS: For reference also see related discussion about bumping ZBT-2 official pre-release/alpha firmware for Simplicity SDK 2026.6.0 here:\n\n* https://github.com/NabuCasa/silabs-firmware-builder/pull/205\n\nand\n\n* https://github.com/NabuCasa/silabs-firmware-builder/discussions/190",
+        "at": "2026-12-21T19:19:12Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "f84e715bd7fc3720b83be16c3724ad84605311bc5e728bc998aad0e61a149b11": {
+        "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
+        "url": "https://github.com/zigpy/bellows/issues/731#issuecomment-7923698762",
+        "text": "EZSP v19 support landed in zigpy/bellows#734 and shipped in bellows 1.0.0 (2026-07-29). It covers EmberZNet 9.1.x / Simplicity SDK 2026.6.x, including the new `clearBindingTableOnLeave` (0x006D) and the wider `getTokenInfo` size field. Later releases fixed the v14+ schemas it inherits (zigpy/bellows#748, zigpy/bellows#749, zigpy/bellows#750). Closing this as done.\n\nEZSP v20 (EmberZNet 9.2.0, Simplicity SDK 2026.12.0) is tracked in zigpy/bellows#803. It changes the received-packet info on the wire, so it needs more than a version bump. Two enum entries added in 2026.6.1 that bellows doesn't define yet (value ID 0x49 `STACK_REVISION`, config ID 0x50 `SLEEPY_TARGET_MAC_TIMEOUT_INCREASE`) are listed there too.\n",
+        "at": "2026-12-21T19:19:11Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "f57ff640d30a6199de90511e4f7694e1cada5303289a3b9426b4223267bc747b": {
+        "itemId": "I_kwDOBLhC9c8AAAABJCb72g",
+        "url": "https://github.com/zigpy/bellows/issues/731#event-40162051521",
+        "text": "{\"event\":\"closed\",\"commit_id\":null}",
+        "at": "2026-12-21T19:19:12Z",
+        "kind": "closed",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-22T00:45:46.082Z",
+    "throughSequence": 7138
   }
 }
