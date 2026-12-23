@@ -16495,68 +16495,49 @@
   "I_kwDOCWxUHM8AAAABafPSCw": {
     "summary": {
       "itemIds": [
-        "I_kwDOLeEdzc8AAAABafPVrg",
         "I_kwDOCWxUHM8AAAABafPSCw"
       ],
       "audience": "following",
       "context": {
-        "text": "The linked ZHA and quirk issues track follow-ups to the merged Aqara motion-interval change.",
+        "text": "The tracking issue covers follow-ups to the cached motion detection interval for Aqara ac02 and agl04 sensors.",
         "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABafPVrg:57e1e1bbb915b009aef8aea1c46c6dc7271614efe841be309e44a06965b028ea",
-          "item:I_kwDOCWxUHM8AAAABafPSCw:8d824916542ae3f1e4ba607f22174385b90dd51ad8742c79a92ce3bb170cc005"
+          "8ec98d9509cadfd2b87c1bfc98dc1b1094d77b37fb37f965376ed50ac605d295"
         ]
       },
       "changed": {
-        "text": "The author corrected both issues after tests showed that ZHA already reads the interval after pairing when the cache is empty.",
+        "text": "The issue now links PR #6057 for migrating the remaining six Opple definitions.",
         "evidenceIds": [
-          "72f00054f790a8aee2a5c95f246e45d77755f05f2a3d0be841ca3bded7ce67f8",
-          "e43eb9d90b7e9ae4794ca08345c0ac68217b87b179d333a7f6b3011a78febe9e"
+          "8ec98d9509cadfd2b87c1bfc98dc1b1094d77b37fb37f965376ed50ac605d295",
+          "item:I_kwDOCWxUHM8AAAABafPSCw:cd44a1181157401db771cecc4065ecc44c37011de6c250fc94c10092acc9fd73"
         ]
       },
       "why": {
-        "text": "Removing ZHA's old startup sync is still proposed. Hardware checks for occupancy reset and the fallback intervals remain open.",
+        "text": "Hardware checks for occupancy reset and confirmation of the default fallback intervals remain open.",
         "evidenceIds": [
-          "72f00054f790a8aee2a5c95f246e45d77755f05f2a3d0be841ca3bded7ce67f8",
-          "e43eb9d90b7e9ae4794ca08345c0ac68217b87b179d333a7f6b3011a78febe9e"
+          "item:I_kwDOCWxUHM8AAAABafPSCw:cd44a1181157401db771cecc4065ecc44c37011de6c250fc94c10092acc9fd73"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOLeEdzc8AAAABafPVrg:57e1e1bbb915b009aef8aea1c46c6dc7271614efe841be309e44a06965b028ea": {
-        "itemId": "I_kwDOLeEdzc8AAAABafPVrg",
-        "url": "https://github.com/zigpy/zha/issues/985",
-        "text": "Remove the Aqara motion detection_interval sync (AqaraMotionDetectionIntervalSync)\n### Problem\n\nzigpy/zha-device-handlers#5067 (merged) lets the Aqara motion quirks (lumi.motion.ac02 and lumi.motion.agl04) read `detection_interval` from the Opple cluster cache themselves via an overridable `reset_after` property, and removes the quirk-side `write_attributes` overrides that pushed the value into `ias_zone.reset_s`. ZHA still carries the old startup workaround: `AqaraMotionDetectionIntervalSync` in `zha/application/platforms/virtual.py` copies `detection_interval` into `ias_zone.reset_s` on startup, which the quirks no longer need.\n\n### Proposed fix\n\n- Remove `AqaraMotionDetectionIntervalSync`. The zha-quirks versions in use now contain zigpy/zha-device-handlers#5067: it is in zha-quirks 2.4.0 and later, ZHA's test dependencies require at least 2.5.0, and Home Assistant Core's `dev` branch pins 2.5.1. The draft zigpy/zha#782 already removes the class as part of its larger change.\n- Nothing needs to change for reading `detection_interval` after pairing: ZHA already does it. `read_on_startup=False` only means that a cached value is used when there is one; while nothing is cached, [the initialization after pairing](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/zigbee/cluster_config.py#L274-L278) reads the attribute from the device. The static `reset_s` (30 s for ac02, 60 s for agl04) is used only if that read fails, until a later read or write fills the cache.\n- Tests for the above (no `ias_zone.reset_s` write, `detection_interval` present in the",
-        "at": "2026-12-23T00:23:15Z",
-        "kind": "snapshot",
+      "8ec98d9509cadfd2b87c1bfc98dc1b1094d77b37fb37f965376ed50ac605d295": {
+        "itemId": "I_kwDOCWxUHM8AAAABafPSCw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5578",
+        "text": "### Problem\n\nzigpy/zha-device-handlers#5067 (merged) makes the Aqara motion quirks (lumi.motion.ac02 and lumi.motion.agl04) read `detection_interval` from the Opple cluster's attribute cache through the new overridable `reset_after` property, and removes the `write_attributes` overrides that pushed the value into `ias_zone.reset_s`. A few things were deliberately left for follow-up.\n\n### Open items\n\n- [ ] Test the merged behaviour with a real ac02 and agl04: change the motion timeout number entity in ZHA and confirm the occupancy reset follows it on the next motion event (also after a restart, when the value comes from the stored attribute cache). Use an interval of at most 254 seconds: the entity offers more, but values above 255 are never sent to the sensor (zigpy/zha#1170).\n- [ ] Make the static fallback `reset_s` (30 s for ac02, 60 s for agl04, currently assumed) match each sensor's real default `detection_interval`. This only matters while nothing is cached, which after pairing means that reading the interval from the sensor failed.\n- [x] Make sure `detection_interval` is actually read from the device after pairing. ZHA already does this: `read_on_startup=False` only means that a cached value is used when there is one. While nothing is cached, [the initialization after pairing](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/zigbee/cluster_config.py#L274-L278) reads the attribute from the sensor.\n- [ ] Migrate the remaining quirks that still use the old `attributes = {…}` dict definitions (including the two Aqara Opple clusters touched by",
+        "at": "2026-12-23T02:09:15Z",
+        "kind": "body_changed",
         "excerpted": true
       },
-      "item:I_kwDOCWxUHM8AAAABafPSCw:8d824916542ae3f1e4ba607f22174385b90dd51ad8742c79a92ce3bb170cc005": {
+      "item:I_kwDOCWxUHM8AAAABafPSCw:cd44a1181157401db771cecc4065ecc44c37011de6c250fc94c10092acc9fd73": {
         "itemId": "I_kwDOCWxUHM8AAAABafPSCw",
         "url": "https://github.com/zigpy/zha-device-handlers/issues/5578",
         "text": "Aqara motion sensors: follow-ups to #5067 (real-device test, default reset_s, attribute definitions)\n### Problem\n\nzigpy/zha-device-handlers#5067 (merged) makes the Aqara motion quirks (lumi.motion.ac02 and lumi.motion.agl04) read `detection_interval` from the Opple cluster's attribute cache through the new overridable `reset_after` property, and removes the `write_attributes` overrides that pushed the value into `ias_zone.reset_s`. A few things were deliberately left for follow-up.\n\n### Open items\n\n- [ ] Test the merged behaviour with a real ac02 and agl04: change the motion timeout number entity in ZHA and confirm the occupancy reset follows it on the next motion event (also after a restart, when the value comes from the stored attribute cache). Use an interval of at most 254 seconds: the entity offers more, but values above 255 are never sent to the sensor (zigpy/zha#1170).\n- [ ] Make the static fallback `reset_s` (30 s for ac02, 60 s for agl04, currently assumed) match each sensor's real default `detection_interval`. This only matters while nothing is cached, which after pairing means that reading the interval from the sensor failed.\n- [x] Make sure `detection_interval` is actually read from the device after pairing. ZHA already does this: `read_on_startup=False` only means that a cached value is used when there is one. While nothing is cached, [the initialization after pairing](https://github.com/zigpy/zha/blob/cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79/zha/zigbee/cluster_config.py#L274-L278) reads the attribute from the sensor.\n- [ ] Migrate the remaining quirks that sti",
-        "at": "2026-12-23T00:28:20Z",
+        "at": "2026-12-23T02:09:15Z",
         "kind": "snapshot",
-        "excerpted": true
-      },
-      "72f00054f790a8aee2a5c95f246e45d77755f05f2a3d0be841ca3bded7ce67f8": {
-        "itemId": "I_kwDOLeEdzc8AAAABafPVrg",
-        "url": "https://github.com/zigpy/zha/issues/985#issuecomment-7973273813",
-        "text": "Correction to this issue: ZHA already reads `detection_interval` from the sensor after pairing, so only the removal of `AqaraMotionDetectionIntervalSync` and the tests are left. I had read `read_on_startup=False` as \"not read until the number entity is used\". It only means that a cached value is preferred: with nothing cached, the initialization after pairing reads the attribute from the device. The third open item in zigpy/zha-device-handlers#5578 makes the same wrong claim.\n\nThe removal no longer has to wait for a zha-quirks release: zigpy/zha-device-handlers#5067 is in zha-quirks 2.4.0 and later, ZHA's test dependencies require at least 2.5.0, and Home Assistant Core's `dev` branch pins 2.5.1. The draft zigpy/zha#782 also removes the class, but it currently conflicts with `dev`. Open question: should the removal wait for zigpy/zha#782, or go in a small PR of its own?\n\n<details><summary>Verified (3 checks)</summary>\n\nChecked on `dev` at cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79 with zha-quirks 2.5.1, using the ac02 and agl04 device dumps with the Opple attributes removed from the cache. No real sensor was involved.\n\n- Pairing with an empty cache: ZHA sends a read that includes 0x0102 (`detection_interval`), the value ends up in the cache, and the quirk's `reset_after` returns it. This also holds with the sync class removed.\n- If that read fails, `reset_after` falls back to 30 s (ac02) or 60 s (agl04). ZHA reads the attribute again when the device becomes available after being unavailable, and `reset_after` then follows the device's value.\n- With the sync class removed, the",
-        "at": "2026-12-23T00:23:15Z",
-        "kind": "comment",
-        "excerpted": true
-      },
-      "e43eb9d90b7e9ae4794ca08345c0ac68217b87b179d333a7f6b3011a78febe9e": {
-        "itemId": "I_kwDOCWxUHM8AAAABafPSCw",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/5578#issuecomment-7973411799",
-        "text": "Correction to the third open item: ZHA already reads `detection_interval` from the sensor after pairing, so nothing is left to do there. I had read `read_on_startup=False` as \"not read until the number entity is used\". It only means that a cached value is preferred: with nothing cached, the initialization after pairing reads the attribute. The static `reset_s` is used only if that read fails.\n\nThe fourth item, moving the old `attributes = {…}` definitions to `AttributeDefs`, now has a clear fix. Only six files are left, all in `zhaquirks/xiaomi/aqara/`: `illumination.py`, `motion_ac01.py`, `motion_ac02.py`, `motion_agl04.py`, `opple_remote.py` and `smoke.py`. Each `OppleCluster` gets an `AttributeDefs` class with the same attributes, and `reset_after` in the two motion quirks looks the interval up by definition. The open zigpy/zha-device-handlers#5213 adds an attribute to the old definitions in `smoke.py`, so whichever is merged second needs a small adjustment.\n\nThe real-device test and the check of the default `reset_s` values are still open.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Pairing, on ZHA `dev` at cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79 with zha-quirks 2.5.1, using the ac02 and agl04 device dumps with an empty Opple attribute cache: ZHA reads 0x0102 (`detection_interval`), and `reset_after` then returns the value read. If the read fails, `reset_after` stays at 30 s (ac02) or 60 s (agl04). No real sensor was involved.\n- Trial conversion of the six files, on `dev` at e8729f67bce19422e890f5df0a19ecb65f721892: the resulting attribute definitions (id, name",
-        "at": "2026-12-23T00:28:20Z",
-        "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-23T00:45:22.029Z",
-    "throughSequence": 7603
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
   },
   "PR_kwDOCWxUHM7saoUQ": {
     "summary": {
@@ -17365,5 +17346,372 @@
     },
     "generatedAt": "2026-12-23T00:45:22.029Z",
     "throughSequence": 7603
+  },
+  "I_kwDOOz5jyc8AAAABrUpAGw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOz5jyc8AAAABrUpAGw",
+        "PR_kwDOOz5jyc8AAAABZRMHaA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says the Ziggurat adapter hands background polls, OTA blocks and urgent requests to the stack at normal priority when their priority is set in the request context.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR uses the request context when a packet has no explicit priority.",
+        "evidenceIds": [
+          "8e5e8cb3e1395650102c975a77fc08ec28ed82dc4c3ba790bc88887fdd90a731",
+          "8f8bbdce540324d5a90b61aef64116ef6836fec93942e30d85a23efead6ad7fb",
+          "05728dd2208377de048d42fe62e798b92e6049b1f168f85cf7ed4e8cb2ef5266",
+          "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0"
+        ]
+      },
+      "why": {
+        "text": "The change would let the stack distinguish queued background and urgent traffic from normal commands. The author reports passing tests. On-network timing remains unmeasured.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7",
+          "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7": {
+        "itemId": "I_kwDOOz5jyc8AAAABrUpAGw",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/issues/40",
+        "text": "Startup polls, OTA blocks and interviews reach the stack as normal priority\n### Problem\n\nSeverity: low (the audit's estimate)\n\nRequests that zigpy or ZHA mark as background or urgent for a whole context reach the Ziggurat stack as normal priority. ZHA's startup poll of mains-powered devices and OTA image blocks are meant to go out after user commands, and interviews and check-in responses before them. The stack orders its transmit queue by the priority it is given, so with all of these at normal it sends the frames in the order they were queued. The main case is the startup poll: a user's command is transmitted after the poll requests already waiting in the stack.\n\nThese priorities are set with `request_priority()`, a context variable, which leaves `ZigbeePacket.priority` at `None`. `send_packet()` reads only the packet's field and sends 0 for `None` ([application.py](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/application.py#L956)):\n\n```python\npriority = packet.priority if packet.priority is not None else 0\n```\n\nzigpy's own request queue does read the context variable ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/application.py#L1289-L1290)), but that queue can't reorder what it has already handed to the stack. With zigpy's default shares and this library's limits of 128 requests (WebSocket server) or 32 (serial port), up to 32 or 8 `LOW` requests can be in the stack at once, and only the stack can put a later command ahead of them. A packet with an ",
+        "at": "2026-12-23T01:09:59Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8e5e8cb3e1395650102c975a77fc08ec28ed82dc4c3ba790bc88887fdd90a731": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/pull/41",
+        "text": "Send the context's request priority to the stack",
+        "at": "2026-12-23T01:09:57Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8f8bbdce540324d5a90b61aef64116ef6836fec93942e30d85a23efead6ad7fb": {
+        "itemId": "I_kwDOOz5jyc8AAAABrUpAGw",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/issues/40",
+        "text": "Startup polls, OTA blocks and interviews reach the stack as normal priority",
+        "at": "2026-12-23T01:09:48Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "05728dd2208377de048d42fe62e798b92e6049b1f168f85cf7ed4e8cb2ef5266": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/commit/aa143c6b2c7d752f6a6f1c7afd7e47fbc313f4da",
+        "text": "Send the context's request priority to the stack\n\nzigpy and ZHA set the priority of startup polls, OTA blocks, interviews and\ncheck-in responses with `request_priority()`, a context variable, which\nleaves `ZigbeePacket.priority` unset. `send_packet()` sent those packets to\nthe stack with priority 0, so the stack transmitted them all as normal\npriority. Read the context variable, as zigpy's own queue does.",
+        "at": "2026-12-23T01:09:54Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/pull/41",
+        "text": "Send the context's request priority to the stack\n### Summary\n\nSeverity: low (the audit's estimate)\n\nzigpy and ZHA set the priority of startup polls, OTA image blocks, interviews and check-in responses with `request_priority()`, a context variable, which leaves `ZigbeePacket.priority` at `None`. `send_packet()` read only the packet's field and sent 0 for `None`, so the stack queued all of them as normal priority. Background frames already waiting in the stack were then sent before a later user command, and urgent ones waited their turn.\n\n`send_packet()` now takes the context's priority when the packet has none, as zigpy's own request queue does.\n\n### Changes\n\n- `application.py`: fall back to the context's priority instead of 0. An explicit `ZigbeePacket.priority` still wins, and without either the priority stays normal.\n- Tests: unicasts, groupcasts and broadcasts within `request_priority()`, and a `Device.request()` within it.\n\n### Testing\n\n- The four new tests fail at df7c13673d60e484adfc62c79e3cec85c50d767f (priority 0 instead of -1 or 2) and pass with the fix.\n- The full test suite passes (133 tests), as do ruff, codespell and mypy.\n- Not measured on a network: that the stack transmits by this priority was read from its source.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zigpy-ziggurat#40\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+        "at": "2026-12-23T01:11:39Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
+  },
+  "PR_kwDOOz5jyc8AAAABZRMHaA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOz5jyc8AAAABrUpAGw",
+        "PR_kwDOOz5jyc8AAAABZRMHaA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says the Ziggurat adapter hands background polls, OTA blocks and urgent requests to the stack at normal priority when their priority is set in the request context.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR uses the request context when a packet has no explicit priority.",
+        "evidenceIds": [
+          "8e5e8cb3e1395650102c975a77fc08ec28ed82dc4c3ba790bc88887fdd90a731",
+          "8f8bbdce540324d5a90b61aef64116ef6836fec93942e30d85a23efead6ad7fb",
+          "05728dd2208377de048d42fe62e798b92e6049b1f168f85cf7ed4e8cb2ef5266",
+          "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0"
+        ]
+      },
+      "why": {
+        "text": "The change would let the stack distinguish queued background and urgent traffic from normal commands. The author reports passing tests. On-network timing remains unmeasured.",
+        "evidenceIds": [
+          "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7",
+          "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOz5jyc8AAAABrUpAGw:523f9e19a6fd5b6cbd438e631ffb44b265dcbb7a1757ba4c6779929df8656db7": {
+        "itemId": "I_kwDOOz5jyc8AAAABrUpAGw",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/issues/40",
+        "text": "Startup polls, OTA blocks and interviews reach the stack as normal priority\n### Problem\n\nSeverity: low (the audit's estimate)\n\nRequests that zigpy or ZHA mark as background or urgent for a whole context reach the Ziggurat stack as normal priority. ZHA's startup poll of mains-powered devices and OTA image blocks are meant to go out after user commands, and interviews and check-in responses before them. The stack orders its transmit queue by the priority it is given, so with all of these at normal it sends the frames in the order they were queued. The main case is the startup poll: a user's command is transmitted after the poll requests already waiting in the stack.\n\nThese priorities are set with `request_priority()`, a context variable, which leaves `ZigbeePacket.priority` at `None`. `send_packet()` reads only the packet's field and sends 0 for `None` ([application.py](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/application.py#L956)):\n\n```python\npriority = packet.priority if packet.priority is not None else 0\n```\n\nzigpy's own request queue does read the context variable ([zigpy/application.py](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/application.py#L1289-L1290)), but that queue can't reorder what it has already handed to the stack. With zigpy's default shares and this library's limits of 128 requests (WebSocket server) or 32 (serial port), up to 32 or 8 `LOW` requests can be in the stack at once, and only the stack can put a later command ahead of them. A packet with an ",
+        "at": "2026-12-23T01:09:59Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8e5e8cb3e1395650102c975a77fc08ec28ed82dc4c3ba790bc88887fdd90a731": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/pull/41",
+        "text": "Send the context's request priority to the stack",
+        "at": "2026-12-23T01:09:57Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8f8bbdce540324d5a90b61aef64116ef6836fec93942e30d85a23efead6ad7fb": {
+        "itemId": "I_kwDOOz5jyc8AAAABrUpAGw",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/issues/40",
+        "text": "Startup polls, OTA blocks and interviews reach the stack as normal priority",
+        "at": "2026-12-23T01:09:48Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "05728dd2208377de048d42fe62e798b92e6049b1f168f85cf7ed4e8cb2ef5266": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/commit/aa143c6b2c7d752f6a6f1c7afd7e47fbc313f4da",
+        "text": "Send the context's request priority to the stack\n\nzigpy and ZHA set the priority of startup polls, OTA blocks, interviews and\ncheck-in responses with `request_priority()`, a context variable, which\nleaves `ZigbeePacket.priority` unset. `send_packet()` sent those packets to\nthe stack with priority 0, so the stack transmitted them all as normal\npriority. Read the context variable, as zigpy's own queue does.",
+        "at": "2026-12-23T01:09:54Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOOz5jyc8AAAABZRMHaA:ef90e5558966594b1ca3a1e2d8973767648c92c628ee256965429bc30f922df0": {
+        "itemId": "PR_kwDOOz5jyc8AAAABZRMHaA",
+        "url": "https://github.com/zigpy/zigpy-ziggurat/pull/41",
+        "text": "Send the context's request priority to the stack\n### Summary\n\nSeverity: low (the audit's estimate)\n\nzigpy and ZHA set the priority of startup polls, OTA image blocks, interviews and check-in responses with `request_priority()`, a context variable, which leaves `ZigbeePacket.priority` at `None`. `send_packet()` read only the packet's field and sent 0 for `None`, so the stack queued all of them as normal priority. Background frames already waiting in the stack were then sent before a later user command, and urgent ones waited their turn.\n\n`send_packet()` now takes the context's priority when the packet has none, as zigpy's own request queue does.\n\n### Changes\n\n- `application.py`: fall back to the context's priority instead of 0. An explicit `ZigbeePacket.priority` still wins, and without either the priority stays normal.\n- Tests: unicasts, groupcasts and broadcasts within `request_priority()`, and a `Device.request()` within it.\n\n### Testing\n\n- The four new tests fail at df7c13673d60e484adfc62c79e3cec85c50d767f (priority 0 instead of -1 or 2) and pass with the fix.\n- The full test suite passes (133 tests), as do ruff, codespell and mypy.\n- Not measured on a network: that the stack transmits by this priority was read from its source.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zigpy-ziggurat#40\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+        "at": "2026-12-23T01:11:39Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
+  },
+  "I_kwDOCWxUHM8AAAABrZGQ-A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABrZGQ-A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The reporter uses two Moes TS0601 chain blind motors with manufacturer ID _TZE200_icka1clh.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABrZGQ-A:fa826b39cef4e1760ed1d5494ff8c73e43c8b14945af60f7d1ce5eed2ed1908d"
+        ]
+      },
+      "changed": {
+        "text": "The new report says commands sometimes time out after the motors sit idle. Pressing a button on the affected motor temporarily restores operation.",
+        "evidenceIds": [
+          "917a7846d353bdf8f6be4f550104ed918d3e13f69c77c799f08581cfed9fdbf6",
+          "item:I_kwDOCWxUHM8AAAABrZGQ-A:fa826b39cef4e1760ed1d5494ff8c73e43c8b14945af60f7d1ce5eed2ed1908d"
+        ]
+      },
+      "why": {
+        "text": "A follow-up says the supplied log lacks a failed command to either motor, leaving the cause open.",
+        "evidenceIds": [
+          "7eff8271fef052f6b0c69033e07acd52a9a97a93be752574aa6d1cac6d3d157a"
+        ]
+      },
+      "request": {
+        "text": "The follow-up asks the reporter to capture a failed command in a ZHA debug log.",
+        "quote": "could you record a failed command?",
+        "evidenceId": "7eff8271fef052f6b0c69033e07acd52a9a97a93be752574aa6d1cac6d3d157a"
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABrZGQ-A:fa826b39cef4e1760ed1d5494ff8c73e43c8b14945af60f7d1ce5eed2ed1908d": {
+        "itemId": "I_kwDOCWxUHM8AAAABrZGQ-A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6059",
+        "text": "[BUG] Moes chain blind motor _TZE200_icka1clh: intermittent \"device did not respond\"\n### Bug description\n\nI have two identical Moes Zigbee chain blind motors (TS0601, _TZE200_icka1clh). They worked fine for about a year, but now often fail with \"Failed to send request: device did not respond\".\n\n- Pressing a button on the motor wakes it, after which it works again. Re-pairing also helps temporarily.\n- Signal is good and the motor is normally kept on external power.\n- About 60 Zigbee devices; these two motors are the main problem, although I have seen a few errors on other devices too.\n- I suspect it started after a recent Core update, but I have not confirmed this.\n\nHome Assistant Core: 2026.12.3\nHA OS: 18.4\nCoordinator: Sonoff USB dongle [model], extension cable: [yes/no]\nVM/Proxmox with USB passthrough: [yes/no]\nAdd-ons: [list]\n\n### Steps to reproduce\n\n1. Pair a Moes chain blind motor (TS0601, _TZE200_icka1clh) with ZHA.\n2. Leave it idle for a while.\n3. Send cover.set_cover_position, open, close or stop from Home Assistant.\n4. Intermittently the motor does not move and HA shows \"Failed to send request: device did not respond\".\n5. Press a button on the motor: it wakes up and commands work again for a while.\n\n### Expected behavior\n\nThe motor should respond to every command without having to press a button on it first. Both of my identical motors did this reliably for about a year.\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Diagnostics information\n\n<details><summary>Diagnostics</summary>\n\n```python\n{",
+        "at": "2026-12-23T05:47:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "917a7846d353bdf8f6be4f550104ed918d3e13f69c77c799f08581cfed9fdbf6": {
+        "itemId": "I_kwDOCWxUHM8AAAABrZGQ-A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6059",
+        "text": "[BUG] Moes chain blind motor _TZE200_icka1clh: intermittent \"device did not respond\"",
+        "at": "2026-12-23T05:33:15Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7eff8271fef052f6b0c69033e07acd52a9a97a93be752574aa6d1cac6d3d157a": {
+        "itemId": "I_kwDOCWxUHM8AAAABrZGQ-A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6059#issuecomment-7981221254",
+        "text": "internal battery for 15 minutes. Unplugging the external power alone probably doesn't have the same effect, because the motor can keep running on that battery.\n\nTo find out what happens in your case, could you record a failed command?\n\n1. Go to Settings → Devices & services → Zigbee Home Automation, open the ⋮ menu at the top right and select **Enable debug logging**.\n2. Send commands to one of the motors until one fails. The error can take about a minute and a half to appear, so wait for it.\n3. Press a button on that motor, then send the same command again.\n4. Select **Disable debug logging** in the same menu. This downloads the log. Please attach the whole file here (zipped if it's too large) and add the IEEE address of that motor and the time of the failed command.\n\nTwo questions as well:\n\n- Which Home Assistant version did you run when the motors still worked reliably?\n- If you're comfortable opening one of the motors and disconnecting its battery for 15 minutes, does that motor stay reliable afterwards while the other one still fails?\n\n<details><summary>What was checked</summary>\n\n- The signature matches the built-in quirk, which is applied (`TuyaMoesCover0601`).\n- The motor identifies itself as an end device that turns its radio off when idle. It only picks up commands when it wakes to check for them, so external power doesn't make it listen all the time.\n- ZHA already allows for that: it waits 28 seconds for a reply and tries three times before it shows \"device did not respond\".\n- In a local test with this quirk, open, close, stop and set position all succeed when th",
+        "at": "2026-12-23T05:47:04Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
+  },
+  "PR_kwDOCWxUHM8AAAABZS6phA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZS6phA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The proposal covers the Tuya TS0601 six-gang switch with manufacturer ID _TZE204_w1wwxoja.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZS6phA:1af9174593df5d5510bdf0712c28dbd0729afcec23016d2814a3cbb734f7a8bb"
+        ]
+      },
+      "changed": {
+        "text": "The PR adds the manufacturer ID to the existing six-gang quirk and adds a test entry.",
+        "evidenceIds": [
+          "04f5ffe2936ff9cfc7d8dc82b087760457f86879bf594df55c252ac57db87212",
+          "item:PR_kwDOCWxUHM8AAAABZS6phA:1af9174593df5d5510bdf0712c28dbd0729afcec23016d2814a3cbb734f7a8bb"
+        ]
+      },
+      "why": {
+        "text": "The author reports that all six controls appeared in ZHA and switched the corresponding outputs on real hardware.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZS6phA:1af9174593df5d5510bdf0712c28dbd0729afcec23016d2814a3cbb734f7a8bb"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABZS6phA:1af9174593df5d5510bdf0712c28dbd0729afcec23016d2814a3cbb734f7a8bb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZS6phA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6058",
+        "text": "Add Tuya TS0601 6-gang switch _TZE204_w1wwxoja\n## Proposed change\nAdds support for the Tuya TS0601 6-gang wall switch (_TZE204_w1wwxoja) to the existing 6-gang QuirkBuilder in zhaquirks/tuya/ts0601_switch.py and adds a corresponding test entry in \tests/test_tuya.py.\n\nRelates to #3311\n\n## Device signature (verified on real hardware)\n- **Manufacturer:** _TZE204_w1wwxoja\n- **Model:** TS0601\n- **Endpoint 1:** profile_id: 0x0104, device_type: 0x0051\n  - Input clusters: x0000, x0004, x0005, xEF00\n  - Output clusters: x000A, x0019\n- **Endpoint 242:** profile_id: 0xA1E0, device_type: 0x0061\n  - Output clusters: x0021\n\n## Verification\n- Verified on real hardware in Home Assistant ZHA: all 6 gangs (DP 1–6) are exposed and switch on/off properly.\nTuya\nbot: 2.0 migration done\nbot: new variant\nbot: ready\nenhancement",
+        "at": "2026-12-23T03:53:09Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "04f5ffe2936ff9cfc7d8dc82b087760457f86879bf594df55c252ac57db87212": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZS6phA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6058",
+        "text": "Add Tuya TS0601 6-gang switch _TZE204_w1wwxoja",
+        "at": "2026-12-23T03:12:01Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
+  },
+  "PR_kwDOCWxUHM8AAAABZRtHeA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZRtHeA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Six Aqara Opple quirk files still use dictionary-based attribute definitions.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZRtHeA:9157c80a1983a94e7b4a079903dca305d399bdd728673371f8c063a4790d270f"
+        ]
+      },
+      "changed": {
+        "text": "The PR moves those attributes to AttributeDefs and changes how two motion quirks look up detection_interval.",
+        "evidenceIds": [
+          "c5284eea8735f72acc86df2f2f452afd24abfed81c58746de2e8dfbd6f7061b1",
+          "6124fc7690bf8aceed3fcc0e60ddd37337c41a33b586af8fc7c994f27cbd452a"
+        ]
+      },
+      "why": {
+        "text": "The author reports that the compiled definitions matched and that both motion quirks still use the cached interval or the existing fallback.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZRtHeA:9157c80a1983a94e7b4a079903dca305d399bdd728673371f8c063a4790d270f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABZRtHeA:9157c80a1983a94e7b4a079903dca305d399bdd728673371f8c063a4790d270f": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZRtHeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6057",
+        "text": "Use `AttributeDefs` in the remaining Aqara Opple clusters\n### Summary\n\nMoves the last six quirk files that still define attributes with the old `attributes = {…}` dict to an `AttributeDefs` class. All six are `OppleCluster` classes of Aqara devices. The attributes themselves stay the same, so devices and entities behave as before.\n\nThis is the fourth item of zigpy/zha-device-handlers#5578 (attribute definitions). The two items still open there need a real sensor.\n\nRelated: zigpy/zha-device-handlers#5578\n\n### Changes\n\n- `illumination.py`, `motion_ac01.py`, `motion_ac02.py`, `motion_agl04.py`, `opple_remote.py` and `smoke.py` in `zhaquirks/xiaomi/aqara/`: `OppleCluster` gets an `AttributeDefs` class with the same IDs, names and types. The attributes keep `is_manufacturer_specific=True`, which is what the `True` in the old definitions meant.\n- `motion_ac02.py` and `motion_agl04.py`: `reset_after` looks up `detection_interval` by its definition instead of by its ID.\n\n### Overlap with open PRs\n\n- zigpy/zha-device-handlers#5213 and zigpy/zha-device-handlers#5228 add a `mode` attribute to the old dict in `smoke.py`. Whichever is merged second needs that attribute moved to the new class.\n- zigpy/zha-device-handlers#5171 (draft) also replaces the dict in `opple_remote.py`, as part of a larger rewrite of that file.\n\n### Testing\n\nThe full test suite and pre-commit pass. There is no new test, since only definitions change and `reset_after` is already tested for both motion sensors.\n\n<details><summary>Verified (3 checks)</summary>\n\n- For each of the six clusters, the old dict was put on",
+        "at": "2026-12-23T01:52:31Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "c5284eea8735f72acc86df2f2f452afd24abfed81c58746de2e8dfbd6f7061b1": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZRtHeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6057",
+        "text": "Use `AttributeDefs` in the remaining Aqara Opple clusters",
+        "at": "2026-12-23T01:47:03Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "6124fc7690bf8aceed3fcc0e60ddd37337c41a33b586af8fc7c994f27cbd452a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABZRtHeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/b75cd13b99adffc0a988b909683c63aba72ba3c2",
+        "text": "Use `AttributeDefs` in the remaining Aqara Opple clusters\n\nReplace the old `attributes` dicts of the six `OppleCluster` classes that still\nhad one, and look up `detection_interval` by its definition in `reset_after`.\n\nRelated: zigpy/zha-device-handlers#5578",
+        "at": "2026-12-23T01:41:10Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
+  },
+  "PR_kwDOCWxUHM8AAAABDGgbxA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABDGgbxA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR proposed moving Tuya TS0601 switches to v2 quirks and adding MakeGood power monitoring.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABDGgbxA:fbc66e31539e6da35d7410792f716a524f50786640e2d8be04a7714117f50d5e"
+        ]
+      },
+      "changed": {
+        "text": "The PR closed. A follow-up points to PR #5804 as the merged implementation.",
+        "evidenceIds": [
+          "b6bdef574d3975edacc68d4d65536e67fa9b6127b717808666e8e0c5af875476",
+          "b3c759a10bc8976dad24de4d8158fe0839ef1c5fa8ec7d8f1d5f0266188f50fe"
+        ]
+      },
+      "why": {
+        "text": "The closure identifies which PR landed the migration and where to trace the switch behavior.",
+        "evidenceIds": [
+          "b3c759a10bc8976dad24de4d8158fe0839ef1c5fa8ec7d8f1d5f0266188f50fe"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABDGgbxA:fbc66e31539e6da35d7410792f716a524f50786640e2d8be04a7714117f50d5e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABDGgbxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5320",
+        "text": "Move Tuya TS0601 switches to quirk v2\n## Proposed change\r\n<!--\r\n  Explain your proposed change below.\r\n-->\r\n- Moved all ts0601 switches to quirk v2\r\n- Added power monitoring to MakeGood switches (according to [makegood](https://www.szmakegood.com/1-6gang-switches-support-dimming-product/), they support power monitoring)\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n<img width=\"877\" height=\"954\" alt=\"Screenshot 2026-09-11 at 16 09 05\" src=\"https://github.com/user-attachments/assets/885b5e1d-713c-407a-9450-1da3c67f4f29\" />\r\n\r\n\r\n\r\n## Device diagnostics\r\n<!--\r\n  Diagnostics data is used by ZHA unit tests to make sure quirks create the expected\r\n  entities and we do not have regressions. For all new quirks, we require device\r\n  diagnostics.\r\n\r\n  You can find the diagnostics information by going to the device page, clicking the\r\n  three dots, and then by clicking on \"Download diagnostics\". Drag-and-drop the\r\n  downloaded file into this section.\r\n-->\r\n[zha-957896e46e61d31f3eeaef785c1b0b8b-_TZE200_gbagoilo TS0601-5991f09fe1a3089afec5e4f636e82ccc.json](https://github.com/user-attachments/files/32088956/zha-957896e46e61d31f3eeaef785c1b0b8b-_TZE200_gbagoilo.TS0601-5991f09fe1a3089afec5e4f636e82ccc.json)\r\n\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: Y",
+        "at": "2026-12-23T01:30:35Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "b6bdef574d3975edacc68d4d65536e67fa9b6127b717808666e8e0c5af875476": {
+        "itemId": "PR_kwDOCWxUHM8AAAABDGgbxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5320",
+        "text": "\"closed\"",
+        "at": "2026-12-23T01:30:35Z",
+        "kind": "closed",
+        "excerpted": false
+      },
+      "b3c759a10bc8976dad24de4d8158fe0839ef1c5fa8ec7d8f1d5f0266188f50fe": {
+        "itemId": "PR_kwDOCWxUHM8AAAABDGgbxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5320#issuecomment-7974977984",
+        "text": "Merged in #5804\r\n",
+        "at": "2026-12-23T01:29:38Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-23T06:41:11.961Z",
+    "throughSequence": 7670
   }
 }
