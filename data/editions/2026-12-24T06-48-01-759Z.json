@@ -1,0 +1,496 @@
+{
+  "id": "2026-12-24T06-48-01-759Z",
+  "generatedAt": "2026-12-24T06:48:01.747Z",
+  "bundleHash": "b19171156dd7c3c8e8bf9c6f399c7cebd5c6ba918b041a7ade8de956940a00a0",
+  "throughSequence": 8067,
+  "overview": "Three ZHA audit reports cover two light-state restoration bugs at startup and a SmartThings arrival tracker that goes unavailable after about six hours away. Two Ziggurat pull requests propose repairing routes after relay failures.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABr1qWNw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA can poll mains-powered lights while Home Assistant is still adding the light entities.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABr1qWNw:08efe947b394ed49d3595933bdca052299b96cb19f580261e9ac03b2f9ba43ef"
+        ]
+      },
+      "changed": {
+        "text": "A new audit report reproduced a startup race where restoring the saved on/off state overwrites a newer reading from the light.",
+        "evidenceIds": [
+          "a17fa691aee23b2b138f0b91afa5bcfe60e446bc154b86cd6cd77c8a18089213",
+          "item:I_kwDOLeEdzc8AAAABr1qWNw:08efe947b394ed49d3595933bdca052299b96cb19f580261e9ac03b2f9ba43ef"
+        ]
+      },
+      "why": {
+        "text": "An affected light can show its pre-restart state until another report or poll arrives.",
+        "evidenceIds": [
+          "a17fa691aee23b2b138f0b91afa5bcfe60e446bc154b86cd6cd77c8a18089213",
+          "item:I_kwDOLeEdzc8AAAABr1qWNw:08efe947b394ed49d3595933bdca052299b96cb19f580261e9ac03b2f9ba43ef"
+        ]
+      },
+      "request": {
+        "text": "The audit asks a maintainer to choose between delaying startup polling and preserving attributes updated before state restoration.",
+        "quote": "A maintainer needs to choose between",
+        "evidenceId": "item:I_kwDOLeEdzc8AAAABr1qWNw:08efe947b394ed49d3595933bdca052299b96cb19f580261e9ac03b2f9ba43ef"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABr1qNPA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Home Assistant can save a ZHA light as unavailable while ZHA still has its last on/off value in the attribute cache.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABr1qNPA:95b90d13af84bbe6e144257d77165c01a9a5ead328c332293e8802edb20c8557"
+        ]
+      },
+      "changed": {
+        "text": "A new audit report reproduced Home Assistant restoring an unavailable light as off even when the cache says it was on.",
+        "evidenceIds": [
+          "6304753ddce8c390a1857f862810ebe1ee611ebaa47e51b247361f7ddf5be38b",
+          "item:I_kwDOLeEdzc8AAAABr1qNPA:95b90d13af84bbe6e144257d77165c01a9a5ead328c332293e8802edb20c8557"
+        ]
+      },
+      "why": {
+        "text": "If brightness arrives first, the temporary off state could trigger automations. A failed on/off read can leave that state visible until a later report or poll.",
+        "evidenceIds": [
+          "6304753ddce8c390a1857f862810ebe1ee611ebaa47e51b247361f7ddf5be38b",
+          "item:I_kwDOLeEdzc8AAAABr1qNPA:95b90d13af84bbe6e144257d77165c01a9a5ead328c332293e8802edb20c8557"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABr1p5og"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The ZHA tracker for a SmartThings arrival sensor uses silence to decide when the sensor is away.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABr1p5og:d00d25268599ecfd4c9389064393e10fadf6c101fcec1a474aecca43665290f0"
+        ]
+      },
+      "changed": {
+        "text": "An audit test showed that the tracker switches from away to unavailable once ZHA's battery-device timeout expires, about six hours by default.",
+        "evidenceIds": [
+          "4a2cdd0502d1952ad14689f57ad0281101dedaa1550deee1164eb134429c7117",
+          "item:I_kwDOLeEdzc8AAAABr1p5og:d00d25268599ecfd4c9389064393e10fadf6c101fcec1a474aecca43665290f0"
+        ]
+      },
+      "why": {
+        "text": "An automation waiting for an away-to-home transition could miss an arrival after a long absence.",
+        "evidenceIds": [
+          "4a2cdd0502d1952ad14689f57ad0281101dedaa1550deee1164eb134429c7117",
+          "item:I_kwDOLeEdzc8AAAABr1p5og:d00d25268599ecfd4c9389064393e10fadf6c101fcec1a474aecca43665290f0"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABryWABw",
+        "PR_kwDOOG-yEs8AAAABZqBPSw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat audit report says a relay can acknowledge a frame and then drop it silently after losing its route to the destination.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABryWABw:2375fefb71e5d50b4b575252641059fdb2e8e920dd29e8c80429640c8adb3cba"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft PR proposes sending a Link Failure report to the source so it can drop the broken route and rediscover a path.",
+        "evidenceIds": [
+          "939dbf4aef0112e50640a761d88873ea8a2b34bb9c8fe011a2f2371f27ddcff1",
+          "9833ace132ee4aaa87ca26f19eebf84467b79a674581f238e900d93962d9d2f5",
+          "a3e0338fd2b0e36045cbb567715649fce448dd2b33792f1d8aa7279ca8c91243"
+        ]
+      },
+      "why": {
+        "text": "The audit reports recovery in simulation after the first frame is lost. The draft still asks whether a lost many-to-one route should be reported to each source or once to the concentrator.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABZqBPSw:cf1cd7b59a2ac2484f086e8f4adf0188276dadc17d1381bea9e0c97092f76e98",
+          "7d23347129543409539997c727c81cecc5438bb33a31e128ac844565756dc3ec"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABryWW6A",
+        "PR_kwDOOG-yEs8AAAABZqBiIw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A separate Ziggurat report describes a parent router that forwards a link failure to its end device child while keeping the broken route in its own table.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABryWW6A:cd377b99b7dda323a67ccf3fbee5dee0fd8f365d7057212a34e4d7dbe855e7c1"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes clearing the route as the parent forwards the report.",
+        "evidenceIds": [
+          "83b4094adaf3faf01b2737429491474a617740bd9c1705a600352eb861ebe3c6",
+          "eb8d7921bc97d5c7bd69dfb086c252516802cffa3964fac30c72aeaf772383d7",
+          "706a6014ea90e1fdf1663e771f2ff6775b6bef7936ed7aee35caf4addaf4e8d6"
+        ]
+      },
+      "why": {
+        "text": "The next eligible frame from the child can trigger route discovery at the parent. The PR reports recovery in the simulator.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABZqBiIw:5b626a147504479da5ac95f1f5ba6d58b117372f73b0a6807ad3c7be9f49b6e5"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABf2W-Cg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Zigpy short-address thread is investigating a later address-conflict storm using paired logs and radio captures.",
+        "evidenceIds": [
+          "a6e7246717ba059ddce50ac5bb19fb8a5b563d26a61b2df3e932b0a275f38ea7"
+        ]
+      },
+      "changed": {
+        "text": "The reporter traced 59 of 60 identifiable conflict reports to a sender other than the device that changed address. Their approximate reply matching found that 12 of 18 requesters with a delivered reply kept asking.",
+        "evidenceIds": [
+          "a6e7246717ba059ddce50ac5bb19fb8a5b563d26a61b2df3e932b0a275f38ea7"
+        ]
+      },
+      "why": {
+        "text": "One requester accounted for 24 of 91 failed reply attempts. Unknown-device log lines explain at most about a third of the requests missing from the zigpy log.",
+        "evidenceIds": [
+          "a6e7246717ba059ddce50ac5bb19fb8a5b563d26a61b2df3e932b0a275f38ea7"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOLeEdzc8AAAABr1qWNw:08efe947b394ed49d3595933bdca052299b96cb19f580261e9ac03b2f9ba43ef": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1qWNw",
+      "url": "https://github.com/zigpy/zha/issues/1184",
+      "text": "s, the first answers came in before the entities were added. Single runs with 10 to 60 such bulbs affected none. How often it happens on a real system was not measured.\n\n</details>\n\n### Proposed fix\n\nA maintainer needs to choose between:\n\n1. **Start polling after the entities are added.** The library gets a separate call for the startup poll, and Home Assistant calls it after the entities restored their state. This fixes the order of the startup poll for every platform, but not for a light that happens to report its state before its entity is added. It needs a change in both projects: Home Assistant only schedules adding the entities today and has no point where that is known to be done, and the call has to take over allowing polled requests (`allow_polling`), which the background task does after the startup poll.\n2. **Let the library ignore outdated values.** For each field on its own, `restore_external_state_attributes` skips Home Assistant's on/off state or brightness when that attribute was read or reported since the entity was created, and skips `off_with_transition` and `off_brightness` when the light was read or reported as on since then. This is a change in the library only. The draft zigpy/zha#1033 already contains the check for on/off and brightness, as part of a larger experiment, so it could also be taken from there.\n\nA color changed while Home Assistant was down is a separate problem that neither option fixes: the light entity does not take over the color from the startup poll or from reports, only from its own later poll (zigpy/zha#855).\n\nHA core\nbot: code aud",
+      "at": "2026-12-24T04:45:34Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a17fa691aee23b2b138f0b91afa5bcfe60e446bc154b86cd6cd77c8a18089213": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1qWNw",
+      "url": "https://github.com/zigpy/zha/issues/1184",
+      "text": "After a Home Assistant restart, some ZHA lights show their old state although ZHA just read the current one",
+      "at": "2026-12-24T04:45:34Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABr1qNPA:95b90d13af84bbe6e144257d77165c01a9a5ead328c332293e8802edb20c8557": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1qNPA",
+      "url": "https://github.com/zigpy/zha/issues/1183",
+      "text": "A ZHA light that was unavailable before a Home Assistant restart comes back as off\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA ZHA light that was unavailable when Home Assistant stopped (for example a bulb switched off at the wall) is restored as **off** after the restart, even when the last state ZHA has in its attribute cache is on. When the bulb is powered again:\n\n- if it reports its brightness before ZHA has read its on/off state, it shows as off and then changes to on, which can trigger automations;\n- if that first read fails, it stays off in Home Assistant until the bulb reports its state (ZHA configures reports at least every 15 minutes) or ZHA polls it again.\n\nHome Assistant stores the state of an unavailable light as `unavailable`, without its brightness, color and other state attributes. On the next start, [`Light.restore_external_state_attributes`](https://github.com/home-assistant/core/blob/405d451f6e152405178ed2769cf8e83a4a22bde7/homeassistant/components/zha/light.py#L198-L210) in [home-assistant/core](https://github.com/home-assistant/core) passes `state=(state.state == STATE_ON)` to the zha library. For `unavailable` that is `False`, a real \"off\" for the library, and it replaces the state the library had taken from its attribute cache.\n\nThe same mistake was fixed for the ZHA select entities in home-assistant/core#121646, and zigpy/zha#1139 reports it for locks, where the library can tell `unavailable` apart. For lights it can't: it only gets `False`.\n\n### Evidence\n\nA test that restores `unavailable` for a light whose cached on/off state is on fails a",
+      "at": "2026-12-24T04:45:26Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "6304753ddce8c390a1857f862810ebe1ee611ebaa47e51b247361f7ddf5be38b": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1qNPA",
+      "url": "https://github.com/zigpy/zha/issues/1183",
+      "text": "A ZHA light that was unavailable before a Home Assistant restart comes back as off",
+      "at": "2026-12-24T04:45:26Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABr1p5og:d00d25268599ecfd4c9389064393e10fadf6c101fcec1a474aecca43665290f0": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1p5og",
+      "url": "https://github.com/zigpy/zha/issues/1182",
+      "text": "ZHA device tracker of an arrival sensor becomes unavailable instead of staying away after six hours\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA ZHA device tracker (the SmartThings arrival sensor) goes from `not_home` to `unavailable` once its device has not been seen for about six hours, the default of the ZHA option \"Consider battery-powered devices unavailable after (seconds)\". For a presence sensor, not being seen is what away means, so after a working day away:\n\n- an automation triggered by the tracker changing from `not_home` to `home` usually does not run on arrival, because the tracker then changes from `unavailable` to `home`;\n- a person that only has this tracker becomes `unknown`, as the person integration ignores unavailable trackers.\n\n[`ZHADeviceScannerEntity`](https://github.com/home-assistant/core/blob/405d451f6e152405178ed2769cf8e83a4a22bde7/homeassistant/components/zha/device_tracker.py#L44) in [home-assistant/core](https://github.com/home-assistant/core) takes its availability from [`ZHAEntity.available`](https://github.com/home-assistant/core/blob/405d451f6e152405178ed2769cf8e83a4a22bde7/homeassistant/components/zha/entity.py#L131-L133), which follows the device's availability in the zha library. The tracker itself already reports `not_home` when the device was not seen for 60 seconds.\n\n### Evidence\n\nThe existing device tracker test, continued with the device not being seen for seven hours, reaches `not_home` and then fails at home-assistant/core@405d451f6e152405178ed2769cf8e83a4a22bde7 when ZHA marks the device unavailable:\n\n<details><summary>Tes",
+      "at": "2026-12-24T04:45:09Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "4a2cdd0502d1952ad14689f57ad0281101dedaa1550deee1164eb134429c7117": {
+      "itemId": "I_kwDOLeEdzc8AAAABr1p5og",
+      "url": "https://github.com/zigpy/zha/issues/1182",
+      "text": "ZHA device tracker of an arrival sensor becomes unavailable instead of staying away after six hours",
+      "at": "2026-12-24T04:45:09Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOOG-yEs8AAAABryWABw:2375fefb71e5d50b4b575252641059fdb2e8e920dd29e8c80429640c8adb3cba": {
+      "itemId": "I_kwDOOG-yEs8AAAABryWABw",
+      "url": "https://github.com/zigpy/ziggurat/issues/184",
+      "text": "A relay without a route drops frames silently, and the sender keeps using it\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a ziggurat node relays a frame and has no route to the destination, it drops the frame without telling the sender. The sender got a MAC ACK from the relay, so it keeps its own route through that relay, and every later message to that destination is lost the same way. Nothing reports the broken route to the sender, even when another path works.\n\nA relay gets into this state when its next hop goes away, for example:\n\n- **With traffic:** one frame fails at the next hop, and the relay drops all its routes through it ([nwk.rs](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1124)). At most the source of that one frame gets a report. The other senders through this relay are not told.\n- **Without traffic:** the next hop falls silent and ages out of the relay's neighbor table, and the relay drops its routes through it ([neighbor.rs](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/neighbor.rs#L146)). No sender is told.\n\nIt affects traffic that passes through a ziggurat router or coordinator, for example from a wall switch bound to a light, and messages to a coordinator through a ziggurat router. It ends when the relay gets a route again: another sender or the destination starts a route discovery that passes through it, or, for messages to the coordinator, the coordinator advertises its route (every 6",
+      "at": "2026-12-24T01:51:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "939dbf4aef0112e50640a761d88873ea8a2b34bb9c8fe011a2f2371f27ddcff1": {
+      "itemId": "I_kwDOOG-yEs8AAAABryWABw",
+      "url": "https://github.com/zigpy/ziggurat/issues/184",
+      "text": "A relay without a route drops frames silently, and the sender keeps using it",
+      "at": "2026-12-24T01:29:07Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "9833ace132ee4aaa87ca26f19eebf84467b79a674581f238e900d93962d9d2f5": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
+      "url": "https://github.com/zigpy/ziggurat/pull/185",
+      "text": "Report frames a relay drops for lack of a route",
+      "at": "2026-12-24T01:29:17Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "a3e0338fd2b0e36045cbb567715649fce448dd2b33792f1d8aa7279ca8c91243": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
+      "url": "https://github.com/zigpy/ziggurat/commit/ff15cc4a0448c6f7016a19abb930398a1f1c4a3f",
+      "text": "Report frames a relay drops for lack of a route\n\nA relay that lost its route to the destination acked the frame and dropped\nit silently. The sender kept its own route through the relay, so every later\nframe was lost too. Tell the sender with a link failure network status, like\nfor a frame the next hop did not take. It drops the route and its next frame\ndiscovers another one.",
+      "at": "2026-12-24T01:29:14Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABZqBPSw:cf1cd7b59a2ac2484f086e8f4adf0188276dadc17d1381bea9e0c97092f76e98": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
+      "url": "https://github.com/zigpy/ziggurat/pull/185",
+      "text": "Report frames a relay drops for lack of a route\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nA relay without a route to the destination drops the frame without telling the sender. The sender got a MAC ACK, so it keeps its route through the relay and loses every later message to that destination, even when another path works. The relay loses its route when its next hop ages out, or when another sender's frame fails there. At most that one sender gets a report.\n\nThe relay now reports the dropped frame to its source with a Link Failure network status, like it already does when the next hop doesn't take a frame. A router that gets the report drops its route, and its next frame discovers a new one. For a frame from an end device behind a ziggurat router, the parent must drop the route too. That is a separate fix, zigpy/ziggurat#187.\n\n### Changes\n\n- `relay_unicast_nwk_frame` reports a data frame that it drops right away for lack of a route. Commands, source-routed frames that don't name us, and frames for a group or a broadcast address (NWK multicasts, 0xFFFB) are still dropped silently. Without the last exception, every router that hears a NWK multicast would report it.\n- The code that builds the report moves out of `handle_relay_failure` into `report_route_failure`, which both use. It skips a source that is a broadcast address, which only a malformed frame has: sending a report there can panic in debug builds.\n- The comment in `relay()` now says how the sending router recovers.\n- A new simulator test, `crates/ziggurat-sim/tests/route_errors.rs`: the hop behind a relay ",
+      "at": "2026-12-24T01:44:31Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7d23347129543409539997c727c81cecc5438bb33a31e128ac844565756dc3ec": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
+      "url": "https://github.com/zigpy/ziggurat/pull/185#pullrequestreview-6489595213",
+      "text": "Looks good, no blockers. The PR stays a draft because of the open question below. This was a second look at the bot's own PR, and I pushed one follow-up commit, b08a7d0867a7839f3d9a88461d0be0812056033f:\n\n- **Broadcast source:** a malformed frame that names a broadcast address as its source drew a report to that address, which can panic in `send_unicast` in debug builds. `report_route_failure` now skips such a source. That also covers a relay whose next hop didn't take the frame.\n- **Missing test:** nothing in the PR checked that frames to a broadcast address stay unreported. The new test sends one to 0xFFFB. Without the check, that one broadcast draws 9 report frames.\n\nI updated the PR description to match.\n\n**Open question for a maintainer:** should a relay that lost its many-to-one route report to each source (0x02, as here), or send one 0x0c to the concentrator? One more consequence of 0x02: the source's rediscovered route is no longer marked many-to-one, so it sends no route records until the concentrator's next advertisement.\n\n**Not changed here:** when the next hop doesn't take a relayed network status command, `handle_relay_failure` reports that too, although Zigbee R23.2 §3.6.4.3 says such failures should not be reported. It did so before this PR.\n\n<details><summary>Verified (5 checks)</summary>\n\n- `cargo test --workspace` (246 tests) and the pre-commit clippy command pass at b08a7d0867a7839f3d9a88461d0be0812056033f.\n- The lost-route test fails with `nwk.rs` from 86662bd97e0c3bee7b78306281dbdbe928edd01b and passes with the fix.\n- The broadcast test fails when the br",
+      "at": "2026-12-24T01:44:30Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABryWW6A:cd377b99b7dda323a67ccf3fbee5dee0fd8f365d7057212a34e4d7dbe855e7c1": {
+      "itemId": "I_kwDOOG-yEs8AAAABryWW6A",
+      "url": "https://github.com/zigpy/ziggurat/issues/186",
+      "text": "A router keeps a broken route after relaying its child's link failure report\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nAn end device that sends to another device through its ziggurat parent, for example a remote bound to a light, can lose all its messages to that device after a link further along the path breaks.\n\nThe router where the frame fails reports it with a network status. The report goes to the frame's source, the end device, and passes through its parent. The end device has no routes to repair: the broken route is the parent's. The parent relays the report and keeps the route, so the next frame takes the broken path again, even when another path works. This applies to a ziggurat coordinator with end device children as well as to ziggurat routers.\n\n### Expected\n\nZigbee R23.2 §3.6.4.8.1: when a router relays a network status with status code 0x00, 0x01 or 0x02 to its end device child, it removes the routing table entry for the destination named in the report. It then relays the frame as usual.\n\n### Evidence\n\n[relay_unicast_nwk_frame](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1035-L1057) treats only route records specially and relays every other command unread. [handle_network_status](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/route.rs#L517-L551), which drops the route, runs only for reports addressed to the node itself.\n\n<details><summary>Simulator test at 86662bd97e0c3bee7b78306281dbdbe928edd01",
+      "at": "2026-12-24T01:44:58Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "83b4094adaf3faf01b2737429491474a617740bd9c1705a600352eb861ebe3c6": {
+      "itemId": "I_kwDOOG-yEs8AAAABryWW6A",
+      "url": "https://github.com/zigpy/ziggurat/issues/186",
+      "text": "A router keeps a broken route after relaying its child's link failure report",
+      "at": "2026-12-24T01:29:26Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "eb8d7921bc97d5c7bd69dfb086c252516802cffa3964fac30c72aeaf772383d7": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBiIw",
+      "url": "https://github.com/zigpy/ziggurat/pull/187",
+      "text": "Drop a broken route when relaying its report to a child",
+      "at": "2026-12-24T01:29:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "706a6014ea90e1fdf1663e771f2ff6775b6bef7936ed7aee35caf4addaf4e8d6": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBiIw",
+      "url": "https://github.com/zigpy/ziggurat/commit/dddd389f936d0bc3f9f370a8313119f4c7d02a65",
+      "text": "Drop a broken route when relaying its report to a child\n\nA link failure for a frame of our end device child is reported to the child,\nwhich has no routes. We relayed the report and kept our own route, so every\nlater frame of the child took the broken path. Drop the route when relaying\nthe report (spec 3.6.4.8.1). The child's next frame discovers another one.",
+      "at": "2026-12-24T01:29:33Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABZqBiIw:5b626a147504479da5ac95f1f5ba6d58b117372f73b0a6807ad3c7be9f49b6e5": {
+      "itemId": "PR_kwDOOG-yEs8AAAABZqBiIw",
+      "url": "https://github.com/zigpy/ziggurat/pull/187",
+      "text": "Drop a broken route when relaying its report to a child\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nWhen a frame from an end device to another device fails further along the path, the report goes to the end device, which has no routes. (Only for a route that a concentrator advertised does it go to the concentrator.) Its parent relays the report but keeps its own broken route, so later frames of the end device take the same path and are lost, even when another path works.\n\nThe parent now drops the route when it relays the report, as Zigbee R23.2 §3.6.4.8.1 describes. The child's next frame then discovers a new one, if it allows route discovery.\n\n### Changes\n\n- `relay_unicast_nwk_frame` removes the route to the reported address when it relays a network status with status 0x00, 0x01 or 0x02 to one of our end device children. The report is still relayed.\n- A new simulator test, `crates/ziggurat-sim/tests/child_route_errors.rs`, with a scripted end device: the link behind its parent's next hop breaks, and its frames must reach the target through the other router again.\n\nWhen the next hop loses its own route while the child is idle, it sends no report, so this fix alone doesn't help. That is a separate fix from the same audit run, \"Report frames a relay drops for lack of a route\".\n\nA stored source route to the address is kept, because frames relayed for a child never use one.\n\n### Testing\n\n- The new test fails at 86662bd97e0c3bee7b78306281dbdbe928edd01b, where every later frame of the child is lost, and passes with the fix.\n- `cargo test --workspace` and the pre-commit ",
+      "at": "2026-12-24T01:29:40Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a6e7246717ba059ddce50ac5bb19fb8a5b563d26a61b2df3e932b0a275f38ea7": {
+      "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
+      "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8021661735",
+      "text": "Thanks. I ran all three checks on the storm log and capture (12:57 to 13:09, nothing touched).\n\n**1. Who sends the conflict reports.** The capture has 4,195 copies of 78 distinct reports, for 56 addresses, from 22 senders. The coordinator sent 18 of the 78. Three routers sent 10, 6 and 6, so those four are half of all reports. For the 60 reports where I could match the address to a device in the log, 59 were sent by a different device than the one that then changed address. Only 1 was a device reporting its own address. 15 addresses were reported by more than one sender. So it doesn't look like devices hearing their own broadcast.\n\n**2. The gap between 190 requests and 96.** The storm log has 33 `Unknown device` lines and no relay-from-unknown lines, which covers at most a third of the 94 missing. The counters, first and last line of the storm window against the quiet window: `BROADCAST_TABLE_FULL` rose 1,636 in the storm (about 2.4 a second) and 0 in the quiet window. `ADDRESS_CONFLICT_SENT` rose 26 in the storm and 3 when quiet. `MAC_RX_BROADCAST` didn't change at all in the storm window (stuck at 1,321,480) but rose about 15,800 in the quiet one, which I can't explain.\n\n**3. The failed replies.** I was counting attempts. There are 108 distinct replies and 230 attempts (52 replies sent 3 times). Per reply, 51 were delivered on at least one attempt, 38 failed every attempt, and 19 have no result logged. I matched those by requester and time, so treat them as approximate. One requester accounts for 24 of the 91 failed attempts and failed every time. 6 requesters had no fail",
+      "at": "2026-12-24T05:16:06Z",
+      "kind": "comment",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "I_kwDOLeEdzc8AAAABr1qWNw": {
+      "id": "I_kwDOLeEdzc8AAAABr1qWNw",
+      "repo": "zigpy/zha",
+      "number": 1184,
+      "type": "issue",
+      "title": "After a Home Assistant restart, some ZHA lights show their old state although ZHA just read the current one",
+      "url": "https://github.com/zigpy/zha/issues/1184",
+      "status": "open",
+      "createdAt": "2026-12-24T04:45:34Z",
+      "updatedAt": "2026-12-24T04:45:34Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1033",
+        "https://github.com/zigpy/zha/issues/855"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABr1qNPA": {
+      "id": "I_kwDOLeEdzc8AAAABr1qNPA",
+      "repo": "zigpy/zha",
+      "number": 1183,
+      "type": "issue",
+      "title": "A ZHA light that was unavailable before a Home Assistant restart comes back as off",
+      "url": "https://github.com/zigpy/zha/issues/1183",
+      "status": "open",
+      "createdAt": "2026-12-24T04:45:26Z",
+      "updatedAt": "2026-12-24T04:45:26Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/121646",
+        "https://github.com/zigpy/zha/issues/1139"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABr1p5og": {
+      "id": "I_kwDOLeEdzc8AAAABr1p5og",
+      "repo": "zigpy/zha",
+      "number": 1182,
+      "type": "issue",
+      "title": "ZHA device tracker of an arrival sensor becomes unavailable instead of staying away after six hours",
+      "url": "https://github.com/zigpy/zha/issues/1182",
+      "status": "open",
+      "createdAt": "2026-12-24T04:45:09Z",
+      "updatedAt": "2026-12-24T04:45:09Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1050"
+      ]
+    },
+    "I_kwDOOG-yEs8AAAABryWABw": {
+      "id": "I_kwDOOG-yEs8AAAABryWABw",
+      "repo": "zigpy/ziggurat",
+      "number": 184,
+      "type": "issue",
+      "title": "A relay without a route drops frames silently, and the sender keeps using it",
+      "url": "https://github.com/zigpy/ziggurat/issues/184",
+      "status": "open",
+      "createdAt": "2026-12-24T01:29:07Z",
+      "updatedAt": "2026-12-24T01:51:55Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/pull/185",
+        "https://github.com/zigpy/ziggurat/issues/185",
+        "https://github.com/zigpy/ziggurat/issues/187",
+        "https://github.com/zigpy/ziggurat/issues/186"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABZqBPSw": {
+      "id": "PR_kwDOOG-yEs8AAAABZqBPSw",
+      "repo": "zigpy/ziggurat",
+      "number": 185,
+      "type": "pr",
+      "title": "Report frames a relay drops for lack of a route",
+      "url": "https://github.com/zigpy/ziggurat/pull/185",
+      "status": "open",
+      "createdAt": "2026-12-24T01:29:17Z",
+      "updatedAt": "2026-12-24T01:44:31Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/187",
+        "https://github.com/zigpy/ziggurat/issues/184"
+      ],
+      "head": "b08a7d0867a7839f3d9a88461d0be0812056033f",
+      "draft": true
+    },
+    "I_kwDOOG-yEs8AAAABryWW6A": {
+      "id": "I_kwDOOG-yEs8AAAABryWW6A",
+      "repo": "zigpy/ziggurat",
+      "number": 186,
+      "type": "issue",
+      "title": "A router keeps a broken route after relaying its child's link failure report",
+      "url": "https://github.com/zigpy/ziggurat/issues/186",
+      "status": "open",
+      "createdAt": "2026-12-24T01:29:26Z",
+      "updatedAt": "2026-12-24T01:44:58Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/184"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABZqBiIw": {
+      "id": "PR_kwDOOG-yEs8AAAABZqBiIw",
+      "repo": "zigpy/ziggurat",
+      "number": 187,
+      "type": "pr",
+      "title": "Drop a broken route when relaying its report to a child",
+      "url": "https://github.com/zigpy/ziggurat/pull/187",
+      "status": "open",
+      "createdAt": "2026-12-24T01:29:37Z",
+      "updatedAt": "2026-12-24T01:29:40Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/186"
+      ],
+      "head": "dddd389f936d0bc3f9f370a8313119f4c7d02a65",
+      "draft": false
+    },
+    "I_kwDOByrqxs8AAAABf2W-Cg": {
+      "id": "I_kwDOByrqxs8AAAABf2W-Cg",
+      "repo": "zigpy/zigpy",
+      "number": 1978,
+      "type": "issue",
+      "title": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair",
+      "url": "https://github.com/zigpy/zigpy/issues/1978",
+      "status": "open",
+      "createdAt": "2026-11-16T22:36:50Z",
+      "updatedAt": "2026-12-24T05:16:07Z",
+      "labels": [
+        "waiting for reply"
+      ],
+      "author": "Kreinoee",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/115202",
+        "https://github.com/home-assistant/core/issues/85881",
+        "https://github.com/home-assistant/core/issues/133627",
+        "https://github.com/zigpy/bellows/issues/465",
+        "https://github.com/zigpy/zigpy/issues/1943",
+        "https://github.com/zigpy/zha/issues/981",
+        "https://github.com/zigpy/zha/issues/1004"
+      ]
+    }
+  }
+}
