@@ -4748,57 +4748,42 @@
       "context": {
         "text": "The proposed quirk exposes protection settings for Tuya TS011F DIN-rail devices.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL-Le7g:d9b732fad5f0a197b9ec48c6ab6e85b4488e786cfb2938784b3efbcbca8f6127"
+          "item:PR_kwDOCWxUHM8AAAABL-Le7g:62377dbc8d2de7a7a1e61bfa308b7b52e039c89268cb41502006cf69a6e56378"
         ]
       },
       "changed": {
-        "text": "A reviewer asked for threshold limits confirmed on tested hardware. A Tongou owner asked whether the relay automatically closes again after a voltage trip and whether Zigbee can configure that behavior.",
+        "text": "The author reported seeing no apparent automatic power restoration on either of their two devices after a trip.",
         "evidenceIds": [
-          "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf",
-          "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a"
+          "39877e82a6dbecbebf385537917e475d9241a7fef22f97e90ea4fdb73f1c5ffc"
         ]
       },
       "why": {
-        "text": "The review distinguishes confirmed hardware limits from assumed compatibility, and the owner says the device manual leaves automatic recovery unclear.",
+        "text": "The author left open whether a Zigbee setting controls recovery and said they would return to the earlier review comments.",
         "evidenceIds": [
-          "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf",
-          "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a"
+          "39877e82a6dbecbebf385537917e475d9241a7fef22f97e90ea4fdb73f1c5ffc"
         ]
-      },
-      "request": {
-        "text": "The reviewer asks for exposed threshold ranges to be checked against tested hardware.",
-        "quote": "Please make sure the exposed ranges accurately reflect the hardware capabilities of the tested variants.",
-        "evidenceId": "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf"
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABL-Le7g:d9b732fad5f0a197b9ec48c6ab6e85b4488e786cfb2938784b3efbcbca8f6127": {
+      "item:PR_kwDOCWxUHM8AAAABL-Le7g:62377dbc8d2de7a7a1e61bfa308b7b52e039c89268cb41502006cf69a6e56378": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5645",
         "text": "Add Tuya TS011F DIN-rail smart circuit breaker protection settings quirk\n## Proposed change\r\nThis series of DIN-rail \"breakers\" (or rather: smart contactors), which are widely sold under many brand names, is currently poorly supported by ZHA: current thresholds can't be set, which makes them trip at some default threshold, and many of their functions aren't available. This quirk makes the breakers work very well.\r\n\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\n\r\nThe TS011F series of DIN-rail contactors/breakers are sold, white-label, under a variety of brands and product names.\r\n\r\nThis quirk was developed and tested with the following devices:\r\nhttps://www.aliexpress.us/item/3256805398658707.html (zigbee, 2P, _TZ3000_zrm3oxsh)\r\nhttps://www.amazon.com/dp/B0D6JTLRP9 (_TZ3000_cayepv1a)\r\n\r\nThe existing generic switch implemented for TS011F does not support setting the trip threshold, which causes the\r\ndevices to trip at whatever limit is preconfigured.\r\n\r\nThere are tickets and forum posts requesting support, and Z2M does implement some of it (which was used to inform\r\nthis PR). It is likely that this quirk will support other TS011F products beyond the 8 matching ones; these were obtained via product research. I have two actual devices (see above) and tested with those",
-        "at": "2026-12-22T11:32:14Z",
+        "at": "2026-12-23T22:55:43Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "6be86aa4f66c14ae624aa75de95b1de447d8b49b71bc6b4530ef4b3c5afb29cf": {
+      "39877e82a6dbecbebf385537917e475d9241a7fef22f97e90ea4fdb73f1c5ffc": {
         "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7945490828",
-        "text": "rstandable, and I don't see a good reason to risk regressions just to reduce the number of classes or methods.\n\nI would focus the remaining review on a few practical points:\n\n1. **Threshold limits:** Please make sure the exposed ranges accurately reflect the hardware capabilities of the tested variants. Since the quirk matches more manufacturers than the two physically tested devices, it would be useful to distinguish confirmed limits from assumed compatibility. Also consider validating the relationship between under-voltage and over-voltage thresholds, rather than validating each value independently.\n\n2. **Partial reports:** The per-record freshness handling is important. A missing record in a group response should not invalidate data that was successfully received for another record. The added tests in this area are encouraging; I'd keep this behavior explicitly covered.\n\n3. **Defensive decoding:** One small detail remains in `decode_records()`: `bool(enabled)` accepts every non-zero byte. If the protocol guarantees only `0` and `1`, rejecting other values would make that assumption explicit and prevent malformed records from being silently accepted.\n\nThe current test coverage is already much more comprehensive than in the earlier iterations. I would not ask for another broad refactoring or speculative protocol machinery. I'd just make sure the latest test suite passes and that the threshold handling is as well-grounded as possible.\n\nOverall, I appreciate the effort you've put into the iterative improvements. I believe the PR is getting close to a maintainable solution.",
-        "at": "2026-12-22T09:32:09Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-8012056622",
+        "text": "Neither of my two devices seems to restore power. Of course it is possible that this is exposed as an option, but we do not see it. It would also be easy to just implement that in software. That said, I'm told that such additional functionality does not belong quirks (but a user's automations).\r\n\r\nI don't know if I can ask the zigpy review bot to do this. I can try. I have certainly produced my own reviews via reference to the same bot's instructions.\r\n\r\nI will get back to you regarding the previous comments.",
+        "at": "2026-12-23T22:55:43Z",
         "kind": "comment",
-        "excerpted": true
-      },
-      "37bef50fbfe5539f1def1891b2952e0b109951cb39471a798bd90e8f2b7cc30a": {
-        "itemId": "PR_kwDOCWxUHM8AAAABL-Le7g",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5645#issuecomment-7945615876",
-        "text": "Hi!\r\n\r\nWith the festive season approaching, I'm currently dealing with a visit from my mother-in-law. To avoid going completely mad from the feverish preparations, I've finally decided to keep myself busy with some thorough testing of the Tongou breaker. Naturally, this has raised a few questions. 🙂\r\n\r\nMy device is a **Tongou TO-Q-SY2-163JZT (Zigbee), manufacturer `_TZ3000_cayepv1a`**.\r\n\r\nI've come across a discrepancy between the marketing description and the technical documentation. A product description for the SY2 family claims that power is automatically restored after high- or low-voltage protection has been triggered. However, the official operation manual only describes the alarm/trip behaviour and doesn't seem to document automatic recovery, its conditions, or any recovery delay.\r\n\r\nDo you know whether the **TO-Q-SY2-163JZT** actually restores the relay output automatically once the voltage returns to the configured range after an OVP/UVP trip? And, if it does, is this behaviour configurable through Zigbee? For example, can automatic reclosing be enabled or disabled, or can a recovery delay be set?\r\n\r\nI've inspected the available ZHA clusters and attributes, including the manufacturer-specific ones. So far, I haven't found any attribute or command that appears to control this. The `power_on_state` attribute seems to concern the relay state after power is restored following an actual power outage, which is a different situation.\r\n\r\nHave you encountered anything in the protocol, device firmware, or your testing that could clarify this?\r\n\r\nOne small suggestion: have ",
-        "at": "2026-12-22T11:32:14Z",
-        "kind": "comment",
-        "excerpted": true
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-22T12:45:47.369Z",
-    "throughSequence": 7287
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
   },
   "PR_kwDOCWxUHM8AAAABIkH4Pg": {
     "summary": {
@@ -11840,46 +11825,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "On the tested Aqara W500 firmware, writing preset value 8 had selected a different preset.",
+        "text": "The Aqara W500 quirk proposal adds thermostat settings including a temperature sensor source.",
         "evidenceIds": [
-          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+          "item:PR_kwDOCWxUHM7jjYeS:223741de8dab9f76a320e5ce2a47e8681abd2cd8c9ef598d8c039541a19db205"
         ]
       },
       "changed": {
-        "text": "The quirk now writes 255 to select manual mode. It still displays a reported value of 8 as manual.",
+        "text": "A tester reported that 0.2 °C hysteresis worked on their firmware and got external temperature and humidity working by registering a virtual sensor and sending regular samples.",
         "evidenceIds": [
-          "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09",
-          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+          "d4b4550c5c9adea75dd4920c7cf5f82a8df8d463e1eb819feceeabd2a91b9e6f"
         ]
       },
       "why": {
-        "text": "This applies the hardware test result without dropping the documented interpretation of reports that use 8.",
+        "text": "The tester suggested finer hysteresis steps and raised whether to expose the External option before sensor registration is supported.",
         "evidenceIds": [
-          "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09",
-          "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696"
+          "d4b4550c5c9adea75dd4920c7cf5f82a8df8d463e1eb819feceeabd2a91b9e6f"
         ]
       }
     },
     "evidence": {
-      "13bd5fc26128be6a61c7eeef8d63e7c3126f0e1b06db91229c63f7caa78c7696": {
+      "item:PR_kwDOCWxUHM7jjYeS:223741de8dab9f76a320e5ce2a47e8681abd2cd8c9ef598d8c039541a19db205": {
         "itemId": "PR_kwDOCWxUHM7jjYeS",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/f2d172a8d567afc5afb8276dd13e49d2b1e6fe1c",
-        "text": "Write 0xFF for the Aqara W500 manual preset\n\nWriting 8 selects a different preset on firmware 0x0a1a, which reports\nmanual as 0xFF. A reported 8 is still treated as manual.",
-        "at": "2026-12-20T11:12:19Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5064",
+        "text": "Add Aqara W500 floor heating thermostat (lumi.airrtc.aeu001)\n## Proposed change\r\nExtend available settings for Aqara W500 thermostat: Child lock, NTC sensor type, Preset, Temperature Sensor Source, Window detection\r\n\r\n\r\n## Device diagnostics\r\n\r\n[zha-01KH2F3WHYWQ2N2RRWKVR1FH24-Aqara lumi.airrtc.aeu001-bf4c2759bbc2e53c9373634f9b074f0f(1).json](https://github.com/user-attachments/files/28675075/zha-01KH2F3WHYWQ2N2RRWKVR1FH24-Aqara.lumi.airrtc.aeu001-bf4c2759bbc2e53c9373634f9b074f0f.1.json)\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\n\n\nRelated: #4412\n\nAqara\nbot: 2.0 migration done\nbot: nearly ready\nnew quirk",
+        "at": "2026-12-23T23:35:47Z",
+        "kind": "snapshot",
         "excerpted": false
       },
-      "4b26a7aedc3b457cd0b1081f4c2ca0e62e135db056592df0bd30b4bd7758da09": {
+      "d4b4550c5c9adea75dd4920c7cf5f82a8df8d463e1eb819feceeabd2a91b9e6f": {
         "itemId": "PR_kwDOCWxUHM7jjYeS",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5064#issuecomment-7885776697",
-        "text": "@ThomasLohner Thanks for testing! Manual is now written as 255. A reported 8 is still shown as manual, since that's what zigbee2mqtt documents for the W500.",
-        "at": "2026-12-20T11:25:11Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5064#issuecomment-8013162208",
+        "text": "Two notes from testing on firmware 0x00000a1e:\r\n\r\n**Hysteresis:** the device accepts and uses values below 0.5. With raw 2 (0.2 °C) and a target of 22, it switched on at 21.7 and off at 22.2. Maybe use step=0.1?\r\n\r\n**Sensor source \"External\":** this needs a virtual sensor registered through 0xFFF2, plus regular samples. I haven't tested selecting External without registering a sensor, but it might be safer to leave that option out for now.\r\n\r\nI have external temperature and humidity working, ported from Z2M's W600/W100 code. For humidity, the W500 needs the channel descriptor to end in 01 08 65. It also acknowledges the W100's 02 08 65, but then shows 0 %.\r\n\r\nThe code is in my updated gist: https://gist.github.com/ThomasLohner/39f14592e7ae123d07aef97f9b5fb184",
+        "at": "2026-12-23T23:35:47Z",
         "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-20T12:40:29.740Z",
-    "throughSequence": 6428
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
   },
   "PR_kwDOCWxUHM8AAAABEuWJeA": {
     "summary": {
@@ -14874,58 +14857,50 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The zigpy issue tracks devices whose short network addresses change without being adopted.",
+        "text": "The short-address issue began with a Shelly router whose new address never appeared in a device announcement.",
         "evidenceIds": [
-          "item:I_kwDOByrqxs8AAAABf2W-Cg:6d8b6d892ae09f2d7a0cdb21f54b211a2b3e5c03a572552eb71bff5919fd189b"
+          "96e6b99c606011f7fcae5a34d25883bbd60ec316cebd3ab35a1b27606e8298fa"
         ]
       },
       "changed": {
-        "text": "The reporter confirmed that nearly all captured address-request frames targeted the coordinator. A reply identified a full coordinator broadcast table as a possible explanation for unanswered requests.",
+        "text": "Paired logs and sniffer captures show zigpy adopting new addresses in the later conflict storm. The capture saw 190 address requests, of which 96 appeared in the zigpy log.",
         "evidenceIds": [
-          "13c3ebb89320851daff4b5f8df6be7f3b247ce3ea2f79bc339360bca090b52fd",
-          "961d7924027d1555dbc05b4f35a19afb7882c9487ae35cf7b9a71663c27ff4fd"
+          "d743ee6c960eb74927949a3e74c8e22930d6c3f16bb255d9a3014cce276dbd7f",
+          "96e6b99c606011f7fcae5a34d25883bbd60ec316cebd3ab35a1b27606e8298fa"
         ]
       },
       "why": {
-        "text": "Comparing host logs with the same sniffer interval could show whether requests reached zigpy and whether it adopted changed addresses.",
+        "text": "A reply says the storm differs from the original Shelly case and that a full broadcast table alone leaves the gap in address requests unexplained.",
         "evidenceIds": [
-          "961d7924027d1555dbc05b4f35a19afb7882c9487ae35cf7b9a71663c27ff4fd"
+          "96e6b99c606011f7fcae5a34d25883bbd60ec316cebd3ab35a1b27606e8298fa"
         ]
       },
       "request": {
-        "text": "The follow-up asks for a short ZHA debug log and simultaneous sniffer capture, including counts for address adoption and requests that reached zigpy.",
-        "quote": "Then please report these counts:",
-        "evidenceId": "961d7924027d1555dbc05b4f35a19afb7882c9487ae35cf7b9a71663c27ff4fd"
+        "text": "The follow-up asks whether failed coordinator replies cluster around particular devices and whether confirmed replies stop those devices from asking again.",
+        "quote": "Are they spread over all requesters or concentrated on a few addresses? And does a device whose reply was confirmed stop asking?",
+        "evidenceId": "96e6b99c606011f7fcae5a34d25883bbd60ec316cebd3ab35a1b27606e8298fa"
       }
     },
     "evidence": {
-      "item:I_kwDOByrqxs8AAAABf2W-Cg:6d8b6d892ae09f2d7a0cdb21f54b211a2b3e5c03a572552eb71bff5919fd189b": {
+      "96e6b99c606011f7fcae5a34d25883bbd60ec316cebd3ab35a1b27606e8298fa": {
         "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-        "url": "https://github.com/zigpy/zigpy/issues/1978",
-        "text": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair\n## Summary\n\nAfter the NCP reported an NWK (short address) conflict, a router device was silently re-addressed (0xB666 -> 0x5976). The coordinator knows the new mapping from the moment it assigns it — on every frame it emits `incomingSenderEui64Handler` with the device's EUI64 (the frames carry the `APS_OPTION_SOURCE_EUI64` flag and the raw ASH frame contains the EUI64 bytes) — but zigpy resolves incoming frames by source NWK only, drops every frame as `Unknown device`, and never updates its database. The stale NWK persisted across a full HA restart, so all downlink traffic to the device failed (`Failed to send request: device did not respond`) for 5 days until the device was manually re-paired. Because the device was a router with 19 children, the whole subtree became unreachable.\n\nThis state arises in the wild without any deliberate action — e.g. after power outages or coordinator migrations when devices return on different NWKs (see home-assistant/core#115202 and #85881 in \"Related issues\" below).\n\n## Environment\n\n- Home Assistant core 2026.10.4 (ZHA integration, config entry v5.2)\n- zha 2.3.1, **zigpy 2.3.0**, **bellows 1.1.0** (as pinned for HA 2026.10.4)\n- Coordinator: SONOFF Zigbee 3.0 USB Dongle Plus V2 (Silicon Labs EFR32, EZSP via bellows)\n- Affected device: Shelly 1PM plug (mains-powered router), IEEE `cc:ba:97:ff:fe:ec:28:e8`\n\n## Evidence (timestamps UTC)\n\n### 1. The conflict and the re-addr",
-        "at": "2026-12-22T23:55:23Z",
-        "kind": "snapshot",
+        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8009955999",
+        "text": "ULL` and, if listed, `ADDRESS_CONFLICT_SENT` in its first and last `ezsp_counters:` line? The second counter goes up when the stick itself sends a conflict report.\n3. **Where do the 91 failures go?** Are they spread over all requesters or concentrated on a few addresses? And does a device whose reply was confirmed stop asking? `DELIVERY_FAILED` means that the stick got no acknowledgement, so such a reply may still have arrived. zigpy also sends a reply up to three times, so the 142 may be attempts and not separate replies.\n\nThe `ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` failure is about the serial connection between Home Assistant and the stick. zigpy/bellows#735 is open for that error, and another user there had it with a Z-Stick 10 Pro too. If it happens again, that issue is the better place for it. The error line alone doesn't show which side stopped responding, so a debug log covering the minute before it would help most.\n\n<details><summary>Verified (5 checks)</summary>\n\n- Silicon Labs' prebuilt EmberZNet 7.4.4 library (one patch release newer than your 7.4.3, which I did not inspect): an incoming conflict report goes to the host callback first and only then to the broadcast table, so each received copy produces a line. `NWK conflict is reported` comes from a different callback, which runs once when the stick first marks an address as conflicting, whether it was told about the conflict or detected it itself.\n- Zigbee R23.2 §3.6.1.10.5: a router that finds two users of another device's address broadcasts the conflict report, and a device that finds a conflict with its ow",
+        "at": "2026-12-23T21:43:07Z",
+        "kind": "comment",
         "excerpted": true
       },
-      "13c3ebb89320851daff4b5f8df6be7f3b247ce3ea2f79bc339360bca090b52fd": {
+      "d743ee6c960eb74927949a3e74c8e22930d6c3f16bb255d9a3014cce276dbd7f": {
         "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-7969928790",
-        "text": "Thanks for the detailed reply, and sorry for the delay. Answering your question first:\n\n**Which IEEE the requests ask for.** Essentially all of them carry the coordinator's own IEEE. In the first 30-minute capture, 173,708 of 173,708 Network Address Request frames did. In the second, 167,674 of 167,851 did, and the other 177 had one byte different, which looks like corruption. These counts are frames, including relay copies, not distinct requests. So no correction is needed to my earlier numbers, and the answer rate I reported (about 16-21%) stands.\n\n**New today, in case it is useful.** I powered down 9 dimmer units for 30 minutes. Compared with a 5-minute baseline taken just before, address requests fell from about 1.6 to about 0.7 per second, but total distinct broadcasts stayed at about 5 per second (4.99 vs 4.89). One dimmer, which holds a single stable network address the whole time, sent 574 distinct requests over the 30 minutes (about one every 3 seconds). I heard no frame from the coordinator addressed to it in that time, so none of those appear to have been answered. The sniffer can miss frames, so please read that as \"none heard\".\n\n**Still to do.** I have not yet checked whether zigpy adopts devices after the IEEE_addr_rsp, because debug logging is off. If it would help, I can enable debug logging for 5-10 minutes with no switch presses and report whether `Discovered IEEE address` or `changed id` lines appear. Please tell me if there is a better way to check.\n\nI am not attaching diagnostics or captures. I can describe more of the setup if that would help.",
-        "at": "2026-12-22T22:21:46Z",
+        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8009579603",
+        "text": "Thanks. I got the debug log and sniffer running together twice, once in a quiet lull and once during a storm. EZSP 13, EmberZNet 7.4.3.0, bellows 1.3.0.\n\nQuiet, 10 minutes: 7 conflict reports, 8 `changed id`, 7 `Device_annce`, 1 `NWK_addr_req`. The sniffer saw the same 7 announcements and 1 request, so log and capture agree.\n\nStorm, 12 minutes: 55 conflict reports, 53 `changed id`, 42 `Device_annce`, 96 `NWK_addr_req`. The sniffer saw 190 address requests and 44 announcements, so zigpy sees about half of what's on the air.\n\nEvery one of those 96 requests asks for the coordinator's own IEEE. zigpy answers in about 2 ms, but 91 of the 142 replies came back `DELIVERY_FAILED` and only 51 got through. The requesters just retry every 3 seconds.\n\nThe stick also got 1,139 address-conflict network-status reports for only 52 distinct addresses, around 22 copies each.\n\nOn the false-conflict idea, I could only check the quiet window. 3 of 7 old addresses had sent something within 0.7 s of the change and 4 had been silent for a minute, so nothing conclusive there.\n\nSeparately, last night the stick hit `NcpFailure: ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` once and a zigpy watchdog failure about an hour later. The whole network was unavailable for roughly 40 s each time.",
+        "at": "2026-12-23T21:30:52Z",
         "kind": "comment",
         "excerpted": false
-      },
-      "961d7924027d1555dbc05b4f35a19afb7882c9487ae35cf7b9a71663c27ff4fd": {
-        "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-7972517793",
-        "text": " the ZHA integration page (Settings → Devices & services → Zigbee Home Automation), use the ⋮ menu at the top right → Enable debug logging. \"Disable debug logging\" in the same menu downloads the log. Then please report these counts:\n   - `changed id` lines: each one is a device whose new address zigpy adopted. Is any address still logged as `Unknown device` after the sniffer saw that device answer from it?\n   - `ZDO request ZDOCmd.NWK_addr_req` lines: one for each address request that got through the stick from a device zigpy knows at that address. Requests from an address zigpy doesn't know show up as `Unknown device` instead. If both together are far below the number of distinct requests in the sniffer capture for the same minutes, the missing requests never got through the stick to zigpy.\n2. **From a capture you already have: could the address conflicts be false?** A device that hears a broadcast with its own address as the sender, and has no record of it, has to treat that as an address conflict (R23.2 §3.6.1.10.2) and pick a new address. On a network this full of broadcasts, a device's own broadcast could come back after its 20-second record has expired. I can't tell from here whether that happens on yours. To check, take a device that changed address and filter on its old address (`zbee_nwk.src`). Do copies of one broadcast, with the same `zbee_nwk.seqno`, appear more than 20 seconds apart shortly before the change?\n\nOne note on the answer rate: a request that gets through can produce two responses, one from the stick and one from zigpy. If you counted responses, the ",
-        "at": "2026-12-22T23:55:23Z",
-        "kind": "comment",
-        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-23T00:45:22.029Z",
-    "throughSequence": 7603
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
   },
   "I_kwDOCWxUHM8AAAABrCPi5A": {
     "summary": {
@@ -19722,5 +19697,146 @@
     },
     "generatedAt": "2026-12-23T18:43:40.850Z",
     "throughSequence": 7998
+  },
+  "I_kwDOLeEdzc8AAAABru6tnQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABru6tnQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The ZHA audit examined what happens to the existing Zigbee database when a user tries to create a new network.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru6tnQ:924937126ae5d319815e904b17abb2987991afd3a90c455aa902883af748c3c3"
+        ]
+      },
+      "changed": {
+        "text": "A new report says ZHA deletes the database before connecting to the adapter. The audit reproduced the deletion after both a connection failure and a network formation failure.",
+        "evidenceIds": [
+          "ea571021c0f06280c757d3226cb9bffbc220b2f30ed697300920d67c29c4d262",
+          "item:I_kwDOLeEdzc8AAAABru6tnQ:924937126ae5d319815e904b17abb2987991afd3a90c455aa902883af748c3c3"
+        ]
+      },
+      "why": {
+        "text": "The database holds paired-device records and automatic backups. The audit proposes keeping it until the new network forms.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru6tnQ:924937126ae5d319815e904b17abb2987991afd3a90c455aa902883af748c3c3"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABru6tnQ:924937126ae5d319815e904b17abb2987991afd3a90c455aa902883af748c3c3": {
+        "itemId": "I_kwDOLeEdzc8AAAABru6tnQ",
+        "url": "https://github.com/zigpy/zha/issues/1179",
+        "text": "Creating a new ZHA network deletes all devices and network backups even when it fails\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen creating a new Zigbee network in the ZHA setup or options flow of [home-assistant/core](https://github.com/home-assistant/core) fails, for example because the adapter can't be opened, ZHA has already deleted its database. The flow only says that the network could not be formed, but every paired device and every automatic network backup is gone, although no new network exists.\n\n- If the network was to be formed on another adapter, or the connection failed, the old adapter still runs the old network. On its next start, ZHA no longer knows any of the devices: each has to be discovered and interviewed again, and some may need to be paired again.\n- If the adapter was already reset before the formation failed, ZHA would normally restore the newest automatic backup on its next start. Without the database it forms a new random network instead.\n\nFormation failures do occur in practice: home-assistant/core#157863 added the error message for them after several reports.\n\n### Evidence\n\n[`async_form_network`](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/zha/radio_manager.py#L352-L361) deletes `zigbee.db` first and connects to the adapter after that. The [flow step](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/zha/config_flow.py#L608-L616) turns any error into the `cannot_form_network` abort, and the options flow then ",
+        "at": "2026-12-23T22:23:12Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "ea571021c0f06280c757d3226cb9bffbc220b2f30ed697300920d67c29c4d262": {
+        "itemId": "I_kwDOLeEdzc8AAAABru6tnQ",
+        "url": "https://github.com/zigpy/zha/issues/1179",
+        "text": "Creating a new ZHA network deletes all devices and network backups even when it fails",
+        "at": "2026-12-23T22:23:12Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
+  },
+  "I_kwDOLeEdzc8AAAABru7Erg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABru7Erg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Removing multiprotocol support migrates ZHA back to the adapter on Home Assistant Yellow and Connect ZBT-1.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru7Erg:4e8a0115d28a72a0e4aafbedfc1999b43fe307dfdef285f94093eadce9145b9e"
+        ]
+      },
+      "changed": {
+        "text": "A new audit report says retrying after a failed firmware installation can report success while skipping the network restore and leaving ZHA unloaded.",
+        "evidenceIds": [
+          "c12cf8fa47c15251866db48e996cd103936af1f508e9004b6c63b71668f62e00",
+          "item:I_kwDOLeEdzc8AAAABru7Erg:4e8a0115d28a72a0e4aafbedfc1999b43fe307dfdef285f94093eadce9145b9e"
+        ]
+      },
+      "why": {
+        "text": "The audit proposes treating the changed port and unloaded ZHA entry as an unfinished migration when a stored backup is available.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru7Erg:4e8a0115d28a72a0e4aafbedfc1999b43fe307dfdef285f94093eadce9145b9e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABru7Erg:4e8a0115d28a72a0e4aafbedfc1999b43fe307dfdef285f94093eadce9145b9e": {
+        "itemId": "I_kwDOLeEdzc8AAAABru7Erg",
+        "url": "https://github.com/zigpy/zha/issues/1180",
+        "text": "Retrying a failed multiprotocol removal leaves ZHA unloaded and its network unrestored\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nRemoving multiprotocol support from a Home Assistant Yellow or Connect ZBT-1 / SkyConnect (the repair or the hardware options in [home-assistant/core](https://github.com/home-assistant/core)) moves ZHA from the multiprotocol app back to the adapter. If installing the Zigbee firmware fails, for example because the download fails, and the user runs the removal again, the second run reports success. But it doesn't restore the Zigbee network to the adapter and doesn't start ZHA: all Zigbee devices stay unavailable until ZHA is reloaded or Home Assistant is restarted, and even then the skipped restore isn't made up for if the adapter still holds network settings of its own.\n\n### Evidence\n\n[`async_initiate_migration`](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/zha/radio_manager.py#L416-L477) unloads ZHA and changes its config entry to the serial port before the firmware is installed. On the second run the entry no longer has the path of the multiprotocol app, so the method concludes that ZHA uses another radio and returns `False`. The hardware flow then [skips the last step](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/homeassistant_hardware/silabs_multiprotocol_addon.py#L465-L477), which restores the network and sets ZHA up.\n\nThe Copilot reviewer also pointed this out in a [comment on home-assistant/core#195657",
+        "at": "2026-12-23T22:23:29Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "c12cf8fa47c15251866db48e996cd103936af1f508e9004b6c63b71668f62e00": {
+        "itemId": "I_kwDOLeEdzc8AAAABru7Erg",
+        "url": "https://github.com/zigpy/zha/issues/1180",
+        "text": "Retrying a failed multiprotocol removal leaves ZHA unloaded and its network unrestored",
+        "at": "2026-12-23T22:23:29Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
+  },
+  "I_kwDOLeEdzc8AAAABru7buA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABru7buA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Home Assistant flow for removing multiprotocol support looks for a ZHA entry to migrate.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru7buA:e06ed61c47b3637cb5acb7e1ad85ee0cbd62ba54f39779b333c36132c59e97b4"
+        ]
+      },
+      "changed": {
+        "text": "A new audit report says an ignored discovery can block removal when it has no device path, or leave the active ZHA entry on the old path after the flow succeeds.",
+        "evidenceIds": [
+          "f0131ad042e36f6381f6825a8a1db9a9a19e4b108c04f7a002861a2ba2a212ec",
+          "item:I_kwDOLeEdzc8AAAABru7buA:e06ed61c47b3637cb5acb7e1ad85ee0cbd62ba54f39779b333c36132c59e97b4"
+        ]
+      },
+      "why": {
+        "text": "The proposed change excludes ignored discoveries from the lookup so the flow can find the active entry.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru7buA:e06ed61c47b3637cb5acb7e1ad85ee0cbd62ba54f39779b333c36132c59e97b4"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABru7buA:e06ed61c47b3637cb5acb7e1ad85ee0cbd62ba54f39779b333c36132c59e97b4": {
+        "itemId": "I_kwDOLeEdzc8AAAABru7buA",
+        "url": "https://github.com/zigpy/zha/issues/1181",
+        "text": "An ignored ZHA discovery can block removing multiprotocol support or leave ZHA behind\n### Problem\n\nSeverity: low (the audit's estimate)\n\nIf a ZHA discovery was ever ignored in Home Assistant, removing multiprotocol support from a Home Assistant Yellow or Connect ZBT-1 / SkyConnect can fail with \"The ZHA migration did not succeed.\" before anything is changed. The repair and the hardware options in [home-assistant/core](https://github.com/home-assistant/core) then can't be completed while that entry has no data, and nothing points the user at it. This also happens without ZHA being set up at all, for example when Zigbee2MQTT or only Thread uses the adapter.\n\nOnce the ignored adapter has been discovered again, its entry can have a device path. The removal then goes through, but if the ignored entry is older than the real ZHA entry, ZHA isn't migrated and keeps pointing at the removed multiprotocol app.\n\n### Evidence\n\nAn ignored discovery is stored as a ZHA config entry [without any data](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/config_entries.py#L3875-L3876). The hardware flow [takes the first ZHA entry](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/homeassistant_hardware/silabs_multiprotocol_addon.py#L317-L323), ignored ones included, and [`async_initiate_migration`](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/zha/radio_manager.py#L416) then fails to read its device path. A later discovery [",
+        "at": "2026-12-23T22:23:45Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f0131ad042e36f6381f6825a8a1db9a9a19e4b108c04f7a002861a2ba2a212ec": {
+        "itemId": "I_kwDOLeEdzc8AAAABru7buA",
+        "url": "https://github.com/zigpy/zha/issues/1181",
+        "text": "An ignored ZHA discovery can block removing multiprotocol support or leave ZHA behind",
+        "at": "2026-12-23T22:23:45Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T00:40:50.995Z",
+    "throughSequence": 8018
   }
 }
