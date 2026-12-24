@@ -6723,36 +6723,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "This thread tracks recurring Bellows acknowledgment timeouts that make ZHA devices temporarily unavailable.",
+        "text": "A Home Assistant Green user has been tracking intermittent ZHA outages with a Connect ZBT-2.",
         "evidenceIds": [
-          "0e357fc1a489d48176424a4f4abd673db2b6071002b2abe9414345cc6a85b0ca"
+          "item:I_kwDOBLhC9c8AAAABJ5xv5A:12c1652f9c943965eb626fc911c682893ec610e853b7704a5528247efd9a0ddc",
+          "5438e273466f261840de1c522aaca1d7f904f38d7d58544b13be62e9b9339b39"
         ]
       },
       "changed": {
-        "text": "A Home Assistant Green user reports 14–26 second dropouts with a Connect ZBT-2. They observed rising memory use after an automatic backup and spikes around the watchdog failures.",
+        "text": "The user reports that acknowledgment timeouts continued after a full reboot with no backup running. Memory spikes appeared several seconds after ZHA became unavailable.",
         "evidenceIds": [
-          "0e357fc1a489d48176424a4f4abd673db2b6071002b2abe9414345cc6a85b0ca"
+          "5438e273466f261840de1c522aaca1d7f904f38d7d58544b13be62e9b9339b39"
         ]
       },
       "why": {
-        "text": "The timing adds a host-side correlation. The report leaves the cause of the timeouts open.",
+        "text": "The follow-up separates the reported timeouts from the timing of the backups and memory spikes.",
         "evidenceIds": [
-          "0e357fc1a489d48176424a4f4abd673db2b6071002b2abe9414345cc6a85b0ca"
+          "5438e273466f261840de1c522aaca1d7f904f38d7d58544b13be62e9b9339b39"
         ]
       }
     },
     "evidence": {
-      "0e357fc1a489d48176424a4f4abd673db2b6071002b2abe9414345cc6a85b0ca": {
+      "item:I_kwDOBLhC9c8AAAABJ5xv5A:12c1652f9c943965eb626fc911c682893ec610e853b7704a5528247efd9a0ddc": {
         "itemId": "I_kwDOBLhC9c8AAAABJ5xv5A",
-        "url": "https://github.com/zigpy/bellows/issues/735#issuecomment-8031912975",
-        "text": "Reproducing this on **Home Assistant Green + Home Assistant Connect ZBT-2** on the latest Dec 2026 releases, with a clear memory and automatic-backup correlation.\n\n### Environment\n- **Hardware:** Home Assistant Green (aarch64, embedded)\n- **Installation method:** Home Assistant OS\n- **Home Assistant Core:** 2026.12.3\n- **Supervisor:** 2026.12.4\n- **Operating System:** Home Assistant OS 18.4 (Linux 6.18.58-haos)\n- **Frontend:** 20261125.7\n- **Python:** 3.14.10 (`/usr/local/lib/python3.14/site-packages/bellows/ash.py`)\n- **Coordinator:** Home Assistant Connect ZBT-2 (USB, EZSP)\n- **ZBT-2 Firmware:** 7.5.1.0 build 0 (20260224005837)\n\n### Symptom & Traceback\nAll ZHA devices repeatedly drop to `Unavailable` for 14 to 26 seconds and then automatically recover. Every dropout in the Core log matches:\n\n    WARNING (MainThread) [zigpy.application] Watchdog failure\n    ...\n    File \"/usr/local/lib/python3.14/site-packages/bellows/ash.py\", line 678, in _send_data_frame\n      raise NcpFailure(t.NcpResetCode.ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT)\n    bellows.ash.NcpFailure: NcpResetCode.ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT\n\nFollow-on `zigpy.zcl` `set_extended_timeout` / `getExtendedTimeout` errors appear 0.5 to 1.4s after the watchdog failure from active power-monitoring plugs. Zero OTA updates were running during this window.\n\n### RAM & Automatic Backup Correlation\n- `sensor.system_monitor_memory_usage` stayed flat at **66.6% to 67.5%** for 23 straight hours (Dec 22 11:00 PM CT through Dec 23 10:00 PM CT).\n- Daily automatic backup started at **11:30 PM ET** (~330 MB: Settings, Hi",
-        "at": "2026-12-24T11:50:31Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/bellows/issues/735",
+        "text": "Persistent ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT — reproduces on two different EZSP radios (ZBT-1 and ZBT-2\n# Bug Report: Persistent `ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` — reproduces on two different EZSP radios (ZBT-1 and ZBT-2)\n\n## Summary\n\n`bellows.ash.NcpFailure: NcpResetCode.ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` occurs\nrepeatedly during normal ZHA operation (triggered via `set_extended_timeout` inside\n`zigpy.zcl.reply` → `zigpy.device.request` → `bellows.zigbee.application.send_packet`).\nThe error causes intermittent Home Assistant Core freezes/unresponsiveness\n(Supervisor watchdog \"missed API response\", occasionally forcing a full Core\nrestart), and has now been reproduced identically after replacing the radio\nhardware entirely — from a Home Assistant Connect ZBT-1 to a Home Assistant\nConnect ZBT-2 — which rules out a defective individual USB stick.\n\n## Environment\n\n- **Home Assistant Core**: 2026.7.3 (also reproduced on 2026.7.2)\n- **Installation type**: Home Assistant OS 18.1, Home Assistant Green (aarch64, embedded)\n- **Supervisor**: 2026.07.3\n- **ZHA**: 2.0.0\n- **zigpy**: 2.0.0\n- **bellows**: 0.49.2\n- **zha-quirks**: 2.1.1\n- **Radio (original)**: Home Assistant Connect ZBT-1, EmberZNet firmware 7.5.1.0 build 0 (20260224005823), chip EFR32MG21A020F512IM32, ezspVersion 13, stack_version 13\n- **Radio (after migration)**: Home Assistant Connect ZBT-2 — **same error reproduces**\n- **Network size**: ~35 Zigbee devices (mix of Router/EndDevice, mostly Tuya/SONOFF)\n- **Connection**: USB, official Nabu Casa 40cm extension cable (Nabu Casa-recommended)\n\n## Step",
+        "at": "2026-12-24T17:10:07Z",
+        "kind": "snapshot",
         "excerpted": true
+      },
+      "5438e273466f261840de1c522aaca1d7f904f38d7d58544b13be62e9b9339b39": {
+        "itemId": "I_kwDOBLhC9c8AAAABJ5xv5A",
+        "url": "https://github.com/zigpy/bellows/issues/735#issuecomment-8040588764",
+        "text": "Follow-up after a full system reboot (`Settings > System > Hardware > Reboot system`) with no backup running:\n\n- ZHA still hit 9 `ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` watchdog resets in 28 minutes, starting less than 2 hours after the cold reboot.\n- ZHA diagnostics (`bellows 1.3.0`, `zigpy 2.5.2`, `zha 2.5.2`, `flow_control: software`) show `ASH_FRAMING_ERROR = 0`, `ASH_OVERRUN_ERROR = 0`, and `ASH_OVERFLOW_ERROR = 0` across all 8 resets since reboot.\n- All running add-ons combined use under 10% RAM, and the Core memory spikes (80-85.9%) appear 5-6 seconds after ZHA goes unavailable rather than before.",
+        "at": "2026-12-24T17:10:06Z",
+        "kind": "comment",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-24T12:45:28.074Z",
-    "throughSequence": 8124
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
   },
   "PR_kwDOBLhC9c8AAAABW8a75A": {
     "summary": {
@@ -20306,121 +20315,99 @@
       "itemIds": [
         "I_kwDODojvD88AAAABr8af-Q"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "The report concerns a SONOFF ZBDongle-P running Z-Stack 20250321 on a formed network.",
+        "text": "The report concerns a Sonoff ZBDongle-P that answers slowly after reset with a restored Zigbee network.",
         "evidenceIds": [
-          "item:I_kwDODojvD88AAAABr8af-Q:8642bf83e6c9460e84a8c115875028e2171e8e17de124a36e2c45771de4b1bdf"
+          "item:I_kwDODojvD88AAAABr8af-Q:b11a3ac37a7d06461ab93243202bb3607e4c6e2b1ba9172aaa0ffee4085eebe0"
         ]
       },
       "changed": {
-        "text": "The reporter says the adapter answered a serial probe after six to nine seconds following reset, while repeated ZHA setup attempts timed out.",
+        "text": "A reply reports that a simulated adapter with a comparable boot delay still answered the connection probe. It asks for a failed setup log and two controlled serial runs on the physical adapter.",
         "evidenceIds": [
-          "60e75a57e0adc8cb2fe16e2bf419028e3d76c821316ffd959b9d7ae6fcbf220f",
-          "item:I_kwDODojvD88AAAABr8af-Q:8642bf83e6c9460e84a8c115875028e2171e8e17de124a36e2c45771de4b1bdf"
+          "5c10a7de5aa7dc4f0be82616ead32b3e38813edab29b0b767d4ad65e66b889ed"
         ]
       },
       "why": {
-        "text": "The reporter got ZHA to connect again by disabling the bootloader-skip sequence. The cause of the slow startup remains open.",
+        "text": "The requested comparison could distinguish a longer boot delay from a difference in how the probe interacts with the adapter.",
         "evidenceIds": [
-          "item:I_kwDODojvD88AAAABr8af-Q:8642bf83e6c9460e84a8c115875028e2171e8e17de124a36e2c45771de4b1bdf"
+          "5c10a7de5aa7dc4f0be82616ead32b3e38813edab29b0b767d4ad65e66b889ed"
         ]
+      },
+      "request": {
+        "text": "Provide a debug log from one failed setup attempt and compare two timed serial runs with and without the probe’s extra bytes.",
+        "quote": "Could you post:\n\n1. The ZHA debug log of one failed attempt with `zigpy_znp: debug`",
+        "evidenceId": "5c10a7de5aa7dc4f0be82616ead32b3e38813edab29b0b767d4ad65e66b889ed"
       }
     },
     "evidence": {
-      "item:I_kwDODojvD88AAAABr8af-Q:8642bf83e6c9460e84a8c115875028e2171e8e17de124a36e2c45771de4b1bdf": {
+      "item:I_kwDODojvD88AAAABr8af-Q:b11a3ac37a7d06461ab93243202bb3607e4c6e2b1ba9172aaa0ffee4085eebe0": {
         "itemId": "I_kwDODojvD88AAAABr8af-Q",
         "url": "https://github.com/zigpy/zigpy-znp/issues/319",
         "text": "CC2652P (ZBDongle-P, Z-Stack 20250321) needs 6-9 s to boot after RTS reset with a formed network: connect probe never succeeds\n**Setup**\n- Sonoff ZBDongle-P (CC2652P + CP2102N), USB, /dev/ttyUSB0, 115200, no flow control\n- Firmware: Z-Stack 20250321 (installed with Sonoff web flasher,)\n- Home Assistant 2026.12.3 and 2026.12.2\n- zigpy-znp 1.1.2, zigpy 2.5.2, zha 2.5.2, serialx 1.15.1\n\n**What happened**\nStick was reflashed to 20250321 on 18 Dec and worked fine, but ZHA kept the port open since then (no restarts needed). \nThe first HA restart (24 Dec) left ZHA stuck in \"Failed setup, will retry\".\nZHA debug log contained:\n'TimeoutError' in `_skip_bootloader` (CONNECT_PROBE_TIMEOUT). Unplugging the stick didn't help, and neither did reflashing.\n\n**What I found**\n- After a reflash (empty NVRAM), the probe connects fine.\n- After `network_restore` of the ZHA backup (which ends with `znp.reset()`), the probe times out again.\n- Tested with raw serial outside zigpy, using the same RTS sequence ([False, True, False], 150 ms steps), then only SYS.Ping (`fe 00 21 01 20`) every 3 s, no further resets:\n  ```\n  ping 0s: no answer\n  ping 3s: no answer\n  ping 6s: no answer\n  ping 9s: fe02610159063d\n  ```\n- So with a formed network the chip needs somewhere between 6 and 9 s to answer after an RTS reset. The probe sends 256x 0xEF at ~0.6 s, waits 2.5 s, then gives up at 10 s, and every ZHA retry resets the chip again, so it never got around to resolving everything.\n\n**Workaround**\n```yaml\nzha:\n  zigpy_config:\n    znp_config:\n      skip_bootloader: false\n```\nZHA connects right away after an HA r",
-        "at": "2026-12-24T10:56:46Z",
+        "at": "2026-12-24T13:16:29Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "60e75a57e0adc8cb2fe16e2bf419028e3d76c821316ffd959b9d7ae6fcbf220f": {
+      "5c10a7de5aa7dc4f0be82616ead32b3e38813edab29b0b767d4ad65e66b889ed": {
         "itemId": "I_kwDODojvD88AAAABr8af-Q",
-        "url": "https://github.com/zigpy/zigpy-znp/issues/319",
-        "text": "CC2652P (ZBDongle-P, Z-Stack 20250321) needs 6-9 s to boot after RTS reset with a formed network: connect probe never succeeds",
-        "at": "2026-12-24T10:56:46Z",
-        "kind": "new",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zigpy-znp/issues/319#issuecomment-8034149629",
+        "text": "takes slightly longer than 9 s in the probe, or what the probe does differently from your test (the `0xEF` bytes, or a ping every second) matters. A longer timeout would only help in the first case.\n\nCould you post:\n\n1. The ZHA debug log of one failed attempt with `zigpy_znp: debug`, from `Toggling RTS/DTR pins` to the `TimeoutError`.\n2. Your raw script run twice on the formed network, pinging once per second for 30 s and printing every received byte with its time (without clearing the input buffer): once as before, and once with 256 × `0xEF` written 0.5 s after the last RTS step.\n\nOn not resetting at each retry: an existing option does that and keeps the repeated pings, which `skip_bootloader: false` doesn't (it sends a single ping and waits up to 15 s). It replaces the `skip_bootloader` line; I haven't tested it on this stick:\n\n```yaml\nzha:\n  zigpy_config:\n    znp_config:\n      connect_rts_pin_states: [false, false, false]\n```\n\n<details><summary>What was checked</summary>\n\n- Probe timing: run against a simulated radio with the real delays, which ignores pings until a set time after the reset is released. Without a reset indication, boot times of 3, 6, 7.5 and 8.9 s connect, and 9.2, 9.6 and 12 s time out. With a reset indication at the end of the boot, 9.2 and 9.6 s connect as well, and 12 s times out.\n- The probe code is the same in zigpy-znp 1.1.2 and on `dev`. The 10 s limit is a constant, not an option.\n- Reset indication: [`MT_Init`](https://github.com/TexasInstruments/simplelink-lowpower-f2-sdk/blob/5b31d0a4903351e544546e23ef3330eaa4291ceb/source/ti/zstack/mt/mt.c#L",
+        "at": "2026-12-24T13:16:24Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-24T12:45:28.074Z",
-    "throughSequence": 8124
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
   },
   "I_kwDOOG-yEs8AAAABr8PUfw": {
     "summary": {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABr8PUfw",
-        "PR_kwDOOG-yEs8AAAABZySPHg"
+        "I_kwDOOG-yEs8AAAABr8PUfw"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A new report describes two Ziggurat routers forwarding coordinator traffic to each other after one loses its link.",
+        "text": "The issue tracks Ziggurat routing loops after a link to the coordinator is lost.",
         "evidenceIds": [
-          "da53d0b224c5deb426300d16ae3f8d34e34e9fba4bd8bda85911dcb4c64c47b4"
+          "item:I_kwDOOG-yEs8AAAABr8PUfw:51f4c9d9151d2e9c737d3f8a56e17bb8446ae231a9780f6693719e54dec8416a"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes accepting a fresh route request even when the old route had a lower recorded cost.",
+        "text": "The report now cites a simulation in which deploying the draft routing change on half the routers increased the share of looping routes from 0.30% to 0.50%. The simulation found no measurable change in delivered messages.",
         "evidenceIds": [
-          "a0ce3f9f78825a78144cb8cbbe096717a22455e1a9f0af6acdec11d689a15230",
-          "da53d0b224c5deb426300d16ae3f8d34e34e9fba4bd8bda85911dcb4c64c47b4",
-          "e9672b4d518212d739a8bc4614f2e82123a33227ba42df99356a7ff401775327"
+          "16737e0216941b63f4ab2c510bebe898a1a98f010e01d1c764c68c2f40f28a88",
+          "item:I_kwDOOG-yEs8AAAABr8PUfw:51f4c9d9151d2e9c737d3f8a56e17bb8446ae231a9780f6693719e54dec8416a"
         ]
       },
       "why": {
-        "text": "The author reports that the change eliminated losses in a five-node simulation. A review found more loops when old and new rules were mixed in simulation and asked a maintainer which rule to follow.",
+        "text": "The result leaves mixed-router behavior open for review. The report says the routing rules used by other vendors are unknown.",
         "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABZySPHg:5fe115a5aeef6caa19fff08ed5166391dda0029634717f401af8f2de994c547a",
-          "35ad5bd701df7bb8a51e168642f0b5f2b107ae7c11f308328e7ce0dae9681d93"
+          "16737e0216941b63f4ab2c510bebe898a1a98f010e01d1c764c68c2f40f28a88",
+          "item:I_kwDOOG-yEs8AAAABr8PUfw:51f4c9d9151d2e9c737d3f8a56e17bb8446ae231a9780f6693719e54dec8416a"
         ]
       }
     },
     "evidence": {
-      "da53d0b224c5deb426300d16ae3f8d34e34e9fba4bd8bda85911dcb4c64c47b4": {
+      "item:I_kwDOOG-yEs8AAAABr8PUfw:51f4c9d9151d2e9c737d3f8a56e17bb8446ae231a9780f6693719e54dec8416a": {
         "itemId": "I_kwDOOG-yEs8AAAABr8PUfw",
         "url": "https://github.com/zigpy/ziggurat/issues/188",
-        "text": "Two routers can send the coordinator's messages in a circle after a link is lost",
-        "at": "2026-12-24T10:48:15Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "a0ce3f9f78825a78144cb8cbbe096717a22455e1a9f0af6acdec11d689a15230": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZySPHg",
-        "url": "https://github.com/zigpy/ziggurat/pull/189",
-        "text": "Let a new route request replace a route learned from an old one",
-        "at": "2026-12-24T10:48:25Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "e9672b4d518212d739a8bc4614f2e82123a33227ba42df99356a7ff401775327": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZySPHg",
-        "url": "https://github.com/zigpy/ziggurat/commit/0e78d767c772c7a2d4f1c5250f7b4c1e967bf4d2",
-        "text": "Let a new route request replace a route learned from an old one\n\nAn active route was only replaced by a strictly cheaper one, also when its\ncost came from an earlier route request. When the next hop lost its path\nand took the one we relay, both routers kept each other as next hop, and\nevery frame for that destination went in a circle between them.\n\nThe cost comparison now only decides between copies of one request. Late\ncopies of an older request, and replies to it, no longer change the route\nonce a newer request from the same originator has arrived.",
-        "at": "2026-12-24T10:48:22Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "item:PR_kwDOOG-yEs8AAAABZySPHg:5fe115a5aeef6caa19fff08ed5166391dda0029634717f401af8f2de994c547a": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZySPHg",
-        "url": "https://github.com/zigpy/ziggurat/pull/189",
-        "text": "Let a new route request replace a route learned from an old one\n### Summary\n\nSeverity: high (the audit's estimate)\n\nAn active route was only replaced by a strictly cheaper one, even when its cost came from an earlier route request and no longer held. When a router lost its link to the coordinator and took the path that a neighbor relayed, that neighbor kept its old, cheaper route through the router. The two then sent frames for the coordinator to each other in a circle. Every hop was acked, so usually nothing dropped the routes, and the coordinator's next advertisements didn't either.\n\nNow the first copy of a new route request replaces the route to its originator, whatever the old route cost. This narrows the rule from 94a480d7e17cf512708d704930b0a290a6619c88, which was added to avoid loops: between route requests, it now only compares copies of the same one.\n\n### Changes\n\n- `accept_route_request` sets the route from the first copy of each request. The \"strictly cheaper\" rule still decides between copies of the same request, so a costlier copy doesn't replace a better one.\n- Requests from one originator can overlap. Once a newer one has arrived, late copies of an older request and replies to it no longer change the route to the originator. Without this, they could bring an old route back and cause the same kind of loop.\n- Unit tests for these cases.\n- A new simulator test, `crates/ziggurat-sim/tests/route_loops.rs`: a router loses its link to the coordinator, and it and its neighbor must both take the detour.\n\n### Testing\n\n- The simulator test and `test_new_route_request_re",
-        "at": "2026-12-24T11:01:30Z",
+        "text": "Two routers can send the coordinator's messages in a circle after a link is lost\n### Problem\n\nSeverity: high (the audit's estimate)\n\nWhen a router loses its link to the coordinator, it and a neighboring ziggurat router can end up sending each other the messages meant for the coordinator, in a circle. Many messages to and from the two routers are then lost, although a working path exists. In a simulation of five nodes, two thirds were lost. With one message every 5 minutes, five of eight runs lost every message for a whole hour.\n\nIt takes a ziggurat router whose route to the coordinator goes through the router that loses its link, and which has another, longer path. The coordinator's periodic route advertisements don't reliably end the loop.\n\n### Evidence\n\nRouter `far` reaches the coordinator through `near` at cost 2. It also has a detour at cost 3. Then `near` loses its link to the coordinator, and drops its own route once the coordinator has been silent for about a minute:\n\n1. The coordinator advertises its route again. `far` gets the advertisement over the detour, at cost 3.\n2. `far` relays it, but keeps its own route through `near`: [consider_route](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-zigbee/src/nwk/routing.rs#L114-L130) only replaces an active route with a strictly cheaper one. The cost 2 is from an earlier advertisement and no longer true.\n3. `near` hears the copy that `far` relayed and routes through `far`. Now both point at each other.\n\nEvery later advertisement repeats this. The routers ack each other's fra",
+        "at": "2026-12-24T13:36:22Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "35ad5bd701df7bb8a51e168642f0b5f2b107ae7c11f308328e7ce0dae9681d93": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZySPHg",
-        "url": "https://github.com/zigpy/ziggurat/pull/189#pullrequestreview-6495183277",
-        "text": "Looks good: I found no defect in the change. One question for a maintainer remains, whether to follow §3.6.4.5.1.2 or §3.6.4.5.3, and there is one more fact to weigh for it.\n\n### Mixed networks can loop more often than before\n\nThe new rule is safe when all routers use it. A router that keeps the strictly cheaper rule (§3.6.4.5.3, and ziggurat before this PR) still relays a costlier copy of a request without taking that path itself. If a router with this PR misses the better copies and hears that one first, it now routes through the other router, which may still route through it. Before this PR it kept its working route.\n\nI simulated this with the 40 routers of `test_large_network` over 120 seeds, and checked every second whether each router's route to the coordinator runs in a circle:\n\n| Rule | Looping routes, steady phase | Looping routes, all phases | Messages delivered |\n|---|---|---|---|\n| all as on `dev` | 0.11% | 0.30% | 93.6% |\n| all as in this PR | 0.001% | below 0.001% | 94.3% |\n| every second router as on `dev` | 0.41% | 0.50% | 93.4% |\n\nSo the mixed network has more loops than `dev` (+0.30 ± 0.10 points in the steady phase), but its delivery rate does not measurably differ (-0.16 ± 0.25 points). I don't know which rule other vendors' firmware follows. If much of it keeps the cheaper route, the benefit shown in the PR description would not fully carry over to those networks.\n\n### Known limit, no change planned\n\nA device that restarts counts its request ids from 1 again. For up to 10 s, routers that remember a higher id take its new requests for old ones. A router ",
-        "at": "2026-12-24T11:01:30Z",
-        "kind": "review",
+      "16737e0216941b63f4ab2c510bebe898a1a98f010e01d1c764c68c2f40f28a88": {
+        "itemId": "I_kwDOOG-yEs8AAAABr8PUfw",
+        "url": "https://github.com/zigpy/ziggurat/issues/188",
+        "text": "### Problem\n\nSeverity: high (the audit's estimate)\n\nWhen a router loses its link to the coordinator, it and a neighboring ziggurat router can end up sending each other the messages meant for the coordinator, in a circle. Many messages to and from the two routers are then lost, although a working path exists. In a simulation of five nodes, two thirds were lost. With one message every 5 minutes, five of eight runs lost every message for a whole hour.\n\nIt takes a ziggurat router whose route to the coordinator goes through the router that loses its link, and which has another, longer path. The coordinator's periodic route advertisements don't reliably end the loop.\n\n### Evidence\n\nRouter `far` reaches the coordinator through `near` at cost 2. It also has a detour at cost 3. Then `near` loses its link to the coordinator, and drops its own route once the coordinator has been silent for about a minute:\n\n1. The coordinator advertises its route again. `far` gets the advertisement over the detour, at cost 3.\n2. `far` relays it, but keeps its own route through `near`: [consider_route](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-zigbee/src/nwk/routing.rs#L114-L130) only replaces an active route with a strictly cheaper one. The cost 2 is from an earlier advertisement and no longer true.\n3. `near` hears the copy that `far` relayed and routes through `far`. Now both point at each other.\n\nEvery later advertisement repeats this. The routers ack each other's frames, so usually no transmission fails and no route is dropped. A frame circles un",
+        "at": "2026-12-24T13:36:22Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-24T12:45:28.074Z",
-    "throughSequence": 8124
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
   },
   "PR_kwDOOG-yEs8AAAABZySPHg": {
     "summary": {
@@ -20495,5 +20482,2046 @@
     },
     "generatedAt": "2026-12-24T12:45:28.074Z",
     "throughSequence": 8124
+  },
+  "I_kwDOByrqxs8AAAABsBKA9Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABsBKA9Q",
+        "PR_kwDOByrqxs8AAAABZ2m7qA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report found that zigpy could misinterpret an integer sent for an octet-string attribute.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABsBKA9Q:92a335d394f6289691c152f667040639396c7783c7420b57edb2ff03eb61ad6b"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes rejecting the value. It builds on a separate PR that confines read errors to the affected attribute.",
+        "evidenceIds": [
+          "d3a77e7fa083ff33fa332353fcc1c32dcc919df96b5524029d5cfe51eee58470",
+          "47cfe0a0a3d29cf039c217586d1f09b5f0239e46d1e491807eaa4a2c6aa27694",
+          "26b0f7b0a7c14bf96519d69b4c938f0ad63a936370e682b003cbddc434702cb3"
+        ]
+      },
+      "why": {
+        "text": "Rejecting the invalid value lets the handler keep processing the rest of the report.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ2m7qA:977228aba303a618404f7b596be2760780e5875a32fc100eda55829edb291cb7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOByrqxs8AAAABsBKA9Q:92a335d394f6289691c152f667040639396c7783c7420b57edb2ff03eb61ad6b": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071",
+        "text": "An integer received for an octet string attribute becomes that many zero bytes\n### Problem\n\nWhen a device sends an integer for an attribute that is defined as an octet string, zigpy turns the number into that many zero bytes. A `uint24` value of 1,000,000 becomes a 1 MB value of zeros, and a larger one uses more memory or raises an error that isn't handled.\n\n`_convert_attribute_value` converts the received value with [`attr_def.type(type_value.value)`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/zcl/helpers.py#L94). For `LVBytes` and its subclasses that is Python's `bytes(n)`, which creates `n` zero bytes. The same conversion is used for attribute reports, for read responses and when loading the database.\n\n### Expected\n\nThe value doesn't fit the attribute's type, so it is handled like other values that don't fit. For example, a `single` reported for an octet string attribute is dropped with the warning \"Dropping reported value … it does not fit type …\", and the other attributes in the report are still processed.\n\n### Evidence\n\nAt 5796880721ae42847eba8c7942676d7dd37b4c85, an attribute report for Metering `site_id` (a `LimitedLVBytes(32)`), followed by a second attribute in the same report:\n\n| Reported value | Result for `site_id` | Second attribute |\n| --- | --- | --- |\n| `uint8` 5 | 5 zero bytes | processed |\n| `enum8` 3 | 3 zero bytes | processed |\n| `uint24` 1,000,000 | 1,000,000 zero bytes | processed |\n| `single` 1.5 | dropped with a warning | processed |\n| `uint64` 2^62 | `MemoryError` | lost |\n| `uint64` 2^64 - 2 | `OverflowError",
+        "at": "2026-12-24T15:11:39Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d3a77e7fa083ff33fa332353fcc1c32dcc919df96b5524029d5cfe51eee58470": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ2m7qA",
+        "url": "https://github.com/zigpy/zigpy/pull/2072",
+        "text": "Don't convert received integers to zero bytes for octet strings",
+        "at": "2026-12-24T15:11:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "47cfe0a0a3d29cf039c217586d1f09b5f0239e46d1e491807eaa4a2c6aa27694": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071",
+        "text": "An integer received for an octet string attribute becomes that many zero bytes",
+        "at": "2026-12-24T14:56:21Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "26b0f7b0a7c14bf96519d69b4c938f0ad63a936370e682b003cbddc434702cb3": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071#issuecomment-8037422657",
+        "text": "zigpy/zigpy#2072 fixes this: an integer received for an octet string attribute no longer converts, so a report drops it with the existing warning and the other attributes in the report are still processed.\n\nIt is stacked on zigpy/zigpy#2036, which answers the open question about reads. With that PR, only the attribute that does not fit fails, with status `INVALID_DATA_TYPE`, and the rest of the read is unaffected. zigpy/zigpy#2036 should be merged first.\n",
+        "at": "2026-12-24T15:11:39Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ2m7qA:977228aba303a618404f7b596be2760780e5875a32fc100eda55829edb291cb7": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ2m7qA",
+        "url": "https://github.com/zigpy/zigpy/pull/2072",
+        "text": "Don't convert received integers to zero bytes for octet strings\n### Summary\n\nAn integer received for an attribute defined as an octet string was converted with `bytes(n)`, which creates `n` zero bytes. A `uint8` value of 5 became five zero bytes, and a large enough integer raised an `OverflowError` or `MemoryError` out of the report handler, so the attributes after it in the report were lost.\n\nSuch a value now fails to convert, like other values that do not fit the type of the attribute.\n\nFixes zigpy/zigpy#2071\n\nStacked on zigpy/zigpy#2036, which makes a read fail only the attribute that does not convert. Without it, this change would make the whole read fail for a device that sends an integer for an octet string attribute.\n\n### Changes\n\n- `_convert_attribute_value` raises a `ValueError` when the value is an integer (enums, bitmaps and booleans included) and the attribute's type is a `bytes` subclass:\n  - Attribute reports drop the attribute with the existing warning.\n  - Reads return it as failed with `INVALID_DATA_TYPE` (zigpy/zigpy#2036).\n  - An integer already stored in the database with its data type for such an attribute is deleted when the database is loaded, like other stored values that cannot be converted. Zero bytes stored by a version before 2.5.0 have no data type and are kept.\n- The tests for values that do not fit, for reports and for reads, share one list of values, with four integers for an octet string attribute added. The test for stored values that cannot be loaded has a case for it too.\n\n### Testing\n\n- The new cases fail without the change to `_convert_",
+        "at": "2026-12-24T15:20:38Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ2m7qA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABsBKA9Q",
+        "PR_kwDOByrqxs8AAAABZ2m7qA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report found that zigpy could misinterpret an integer sent for an octet-string attribute.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABsBKA9Q:92a335d394f6289691c152f667040639396c7783c7420b57edb2ff03eb61ad6b"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes rejecting the value. It builds on a separate PR that confines read errors to the affected attribute.",
+        "evidenceIds": [
+          "d3a77e7fa083ff33fa332353fcc1c32dcc919df96b5524029d5cfe51eee58470",
+          "47cfe0a0a3d29cf039c217586d1f09b5f0239e46d1e491807eaa4a2c6aa27694",
+          "26b0f7b0a7c14bf96519d69b4c938f0ad63a936370e682b003cbddc434702cb3"
+        ]
+      },
+      "why": {
+        "text": "Rejecting the invalid value lets the handler keep processing the rest of the report.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ2m7qA:977228aba303a618404f7b596be2760780e5875a32fc100eda55829edb291cb7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOByrqxs8AAAABsBKA9Q:92a335d394f6289691c152f667040639396c7783c7420b57edb2ff03eb61ad6b": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071",
+        "text": "An integer received for an octet string attribute becomes that many zero bytes\n### Problem\n\nWhen a device sends an integer for an attribute that is defined as an octet string, zigpy turns the number into that many zero bytes. A `uint24` value of 1,000,000 becomes a 1 MB value of zeros, and a larger one uses more memory or raises an error that isn't handled.\n\n`_convert_attribute_value` converts the received value with [`attr_def.type(type_value.value)`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/zcl/helpers.py#L94). For `LVBytes` and its subclasses that is Python's `bytes(n)`, which creates `n` zero bytes. The same conversion is used for attribute reports, for read responses and when loading the database.\n\n### Expected\n\nThe value doesn't fit the attribute's type, so it is handled like other values that don't fit. For example, a `single` reported for an octet string attribute is dropped with the warning \"Dropping reported value … it does not fit type …\", and the other attributes in the report are still processed.\n\n### Evidence\n\nAt 5796880721ae42847eba8c7942676d7dd37b4c85, an attribute report for Metering `site_id` (a `LimitedLVBytes(32)`), followed by a second attribute in the same report:\n\n| Reported value | Result for `site_id` | Second attribute |\n| --- | --- | --- |\n| `uint8` 5 | 5 zero bytes | processed |\n| `enum8` 3 | 3 zero bytes | processed |\n| `uint24` 1,000,000 | 1,000,000 zero bytes | processed |\n| `single` 1.5 | dropped with a warning | processed |\n| `uint64` 2^62 | `MemoryError` | lost |\n| `uint64` 2^64 - 2 | `OverflowError",
+        "at": "2026-12-24T15:11:39Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d3a77e7fa083ff33fa332353fcc1c32dcc919df96b5524029d5cfe51eee58470": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ2m7qA",
+        "url": "https://github.com/zigpy/zigpy/pull/2072",
+        "text": "Don't convert received integers to zero bytes for octet strings",
+        "at": "2026-12-24T15:11:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "47cfe0a0a3d29cf039c217586d1f09b5f0239e46d1e491807eaa4a2c6aa27694": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071",
+        "text": "An integer received for an octet string attribute becomes that many zero bytes",
+        "at": "2026-12-24T14:56:21Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "26b0f7b0a7c14bf96519d69b4c938f0ad63a936370e682b003cbddc434702cb3": {
+        "itemId": "I_kwDOByrqxs8AAAABsBKA9Q",
+        "url": "https://github.com/zigpy/zigpy/issues/2071#issuecomment-8037422657",
+        "text": "zigpy/zigpy#2072 fixes this: an integer received for an octet string attribute no longer converts, so a report drops it with the existing warning and the other attributes in the report are still processed.\n\nIt is stacked on zigpy/zigpy#2036, which answers the open question about reads. With that PR, only the attribute that does not fit fails, with status `INVALID_DATA_TYPE`, and the rest of the read is unaffected. zigpy/zigpy#2036 should be merged first.\n",
+        "at": "2026-12-24T15:11:39Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ2m7qA:977228aba303a618404f7b596be2760780e5875a32fc100eda55829edb291cb7": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ2m7qA",
+        "url": "https://github.com/zigpy/zigpy/pull/2072",
+        "text": "Don't convert received integers to zero bytes for octet strings\n### Summary\n\nAn integer received for an attribute defined as an octet string was converted with `bytes(n)`, which creates `n` zero bytes. A `uint8` value of 5 became five zero bytes, and a large enough integer raised an `OverflowError` or `MemoryError` out of the report handler, so the attributes after it in the report were lost.\n\nSuch a value now fails to convert, like other values that do not fit the type of the attribute.\n\nFixes zigpy/zigpy#2071\n\nStacked on zigpy/zigpy#2036, which makes a read fail only the attribute that does not convert. Without it, this change would make the whole read fail for a device that sends an integer for an octet string attribute.\n\n### Changes\n\n- `_convert_attribute_value` raises a `ValueError` when the value is an integer (enums, bitmaps and booleans included) and the attribute's type is a `bytes` subclass:\n  - Attribute reports drop the attribute with the existing warning.\n  - Reads return it as failed with `INVALID_DATA_TYPE` (zigpy/zigpy#2036).\n  - An integer already stored in the database with its data type for such an attribute is deleted when the database is loaded, like other stored values that cannot be converted. Zero bytes stored by a version before 2.5.0 have no data type and are kept.\n- The tests for values that do not fit, for reports and for reads, share one list of values, with four integers for an octet string attribute added. The test for stored values that cannot be loaded has a case for it too.\n\n### Testing\n\n- The new cases fail without the change to `_convert_",
+        "at": "2026-12-24T15:20:38Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ0lS8g": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "PR_kwDOLeEdzc8AAAABZ1Vqdw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy and ZHA use event listeners throughout device and entity handling.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      },
+      "changed": {
+        "text": "Three linked PRs move zigpy’s coroutine check to listener registration and replace unsubscribe closures with smaller callable objects in zigpy and ZHA.",
+        "evidenceIds": [
+          "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1",
+          "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec",
+          "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579"
+        ]
+      },
+      "why": {
+        "text": "The changes target dispatch overhead and the memory cost of retaining a lot of listeners.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration\n### Summary\n\n`EventBase.emit()` calls `iscoroutinefunction` for every listener on every event, which is most of the time `emit()` takes. A callback does not change after it is registered, so checking it once is enough. ZHA entities each subscribe to their whole cluster, so some clusters have 20 or more listeners per attribute report.\n\nThis is the zigpy half of item 8 of zigpy/backlog#91. The zha half is left out because zigpy/zha#829 changes the same code.\n\n### Changes\n\n- `EventListener` checks its callback when it is created and stores the result in `is_coroutine`. The field is left out of the constructor, comparisons and the `repr`.\n\n### Testing\n\n- x86, Python 3.14: emitting an event to 21 listeners goes from 10.6 to 0.9 µs, to one listener from 0.76 to 0.26 µs.\n- Full test suite, which already covers coroutine and plain listeners.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:13:28Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and Home Assistant keeps at least one for every entity. A small object does the same in 48 bytes.\n\nThis was found while working on zigpy/backlog#91. The same change for zigpy is zigpy/zigpy#2066.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n\nThe draft zigpy/zha#829 changes other functions in the same file, `once()` and `emit()`. It already conflicts with `dev` there, and this PR adds no further conflict.\n\n### Testing\n\n- Memory use drops by 3.0 MiB and there are 21,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:19:45Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration",
+        "at": "2026-12-24T13:09:43Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:55:26Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:56:05Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and applications keep one for every listener they may have to remove. A small object does the same in 48 bytes.\n\nStacked on zigpy/zigpy#2058. This was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n- A new test covers the second call, which no test did before.\n\n### Testing\n\n- Memory use drops by 6.0 MiB and there are 44,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suites of zigpy, ZHA and zha-quirks.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:25:18Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1U8wg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "PR_kwDOLeEdzc8AAAABZ1Vqdw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy and ZHA use event listeners throughout device and entity handling.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      },
+      "changed": {
+        "text": "Three linked PRs move zigpy’s coroutine check to listener registration and replace unsubscribe closures with smaller callable objects in zigpy and ZHA.",
+        "evidenceIds": [
+          "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1",
+          "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec",
+          "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579"
+        ]
+      },
+      "why": {
+        "text": "The changes target dispatch overhead and the memory cost of retaining a lot of listeners.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration\n### Summary\n\n`EventBase.emit()` calls `iscoroutinefunction` for every listener on every event, which is most of the time `emit()` takes. A callback does not change after it is registered, so checking it once is enough. ZHA entities each subscribe to their whole cluster, so some clusters have 20 or more listeners per attribute report.\n\nThis is the zigpy half of item 8 of zigpy/backlog#91. The zha half is left out because zigpy/zha#829 changes the same code.\n\n### Changes\n\n- `EventListener` checks its callback when it is created and stores the result in `is_coroutine`. The field is left out of the constructor, comparisons and the `repr`.\n\n### Testing\n\n- x86, Python 3.14: emitting an event to 21 listeners goes from 10.6 to 0.9 µs, to one listener from 0.76 to 0.26 µs.\n- Full test suite, which already covers coroutine and plain listeners.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:13:28Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and Home Assistant keeps at least one for every entity. A small object does the same in 48 bytes.\n\nThis was found while working on zigpy/backlog#91. The same change for zigpy is zigpy/zigpy#2066.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n\nThe draft zigpy/zha#829 changes other functions in the same file, `once()` and `emit()`. It already conflicts with `dev` there, and this PR adds no further conflict.\n\n### Testing\n\n- Memory use drops by 3.0 MiB and there are 21,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:19:45Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration",
+        "at": "2026-12-24T13:09:43Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:55:26Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:56:05Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and applications keep one for every listener they may have to remove. A small object does the same in 48 bytes.\n\nStacked on zigpy/zigpy#2058. This was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n- A new test covers the second call, which no test did before.\n\n### Testing\n\n- Memory use drops by 6.0 MiB and there are 44,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suites of zigpy, ZHA and zha-quirks.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:25:18Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOLeEdzc8AAAABZ1Vqdw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "PR_kwDOLeEdzc8AAAABZ1Vqdw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy and ZHA use event listeners throughout device and entity handling.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      },
+      "changed": {
+        "text": "Three linked PRs move zigpy’s coroutine check to listener registration and replace unsubscribe closures with smaller callable objects in zigpy and ZHA.",
+        "evidenceIds": [
+          "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1",
+          "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec",
+          "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579"
+        ]
+      },
+      "why": {
+        "text": "The changes target dispatch overhead and the memory cost of retaining a lot of listeners.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157",
+          "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c",
+          "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lS8g:c0e8d5e415e58329b307ed2f54deb29193c6a5c8c5154e7d23ec7523ac8b8157": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration\n### Summary\n\n`EventBase.emit()` calls `iscoroutinefunction` for every listener on every event, which is most of the time `emit()` takes. A callback does not change after it is registered, so checking it once is enough. ZHA entities each subscribe to their whole cluster, so some clusters have 20 or more listeners per attribute report.\n\nThis is the zigpy half of item 8 of zigpy/backlog#91. The zha half is left out because zigpy/zha#829 changes the same code.\n\n### Changes\n\n- `EventListener` checks its callback when it is created and stores the result in `is_coroutine`. The field is left out of the constructor, comparisons and the `repr`.\n\n### Testing\n\n- x86, Python 3.14: emitting an event to 21 listeners goes from 10.6 to 0.9 µs, to one listener from 0.76 to 0.26 µs.\n- Full test suite, which already covers coroutine and plain listeners.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:13:28Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABZ1Vqdw:29a0b1ea225d0fd67d79fa138df5e5473899eefcce4652b32b4215233532688a": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and Home Assistant keeps at least one for every entity. A small object does the same in 48 bytes.\n\nThis was found while working on zigpy/backlog#91. The same change for zigpy is zigpy/zigpy#2066.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n\nThe draft zigpy/zha#829 changes other functions in the same file, `once()` and `emit()`. It already conflicts with `dev` there, and this PR adds no further conflict.\n\n### Testing\n\n- Memory use drops by 3.0 MiB and there are 21,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:19:45Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "372a0b8f2abaf08fc35dbe246c0363695762a29e0eb3aee0af56b3ab9116aff1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lS8g",
+        "url": "https://github.com/zigpy/zigpy/pull/2058",
+        "text": "Check event listeners for coroutine functions once, at registration",
+        "at": "2026-12-24T13:09:43Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2cf113011792abad96d978ff6837bc3828773acf26e354676594d6cea14d16ec": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:55:26Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f58c54990a9393ed444d378127cb2bb0bb5bc5630e99ec11d66d891b78fdb579": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1Vqdw",
+        "url": "https://github.com/zigpy/zha/pull/1191",
+        "text": "Return a small object instead of a closure to unsubscribe from events",
+        "at": "2026-12-24T13:56:05Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1U8wg:682499ba75fb3fdca7625a13a27b3d6b9bb2d4e195fd06b51de77486c644881c": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U8wg",
+        "url": "https://github.com/zigpy/zigpy/pull/2066",
+        "text": "Return a small object instead of a closure to unsubscribe from events\n### Summary\n\n`on_event()` and `on_all_events()` return a closure that removes the listener. Each takes about 510 bytes, and applications keep one for every listener they may have to remove. A small object does the same in 48 bytes.\n\nStacked on zigpy/zigpy#2058. This was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `on_event()` and `on_all_events()` return an `Unsubscribe` object. It is called without arguments, as before, and calling it twice is still fine.\n- A new test covers the second call, which no test did before.\n\n### Testing\n\n- Memory use drops by 6.0 MiB and there are 44,500 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suites of zigpy, ZHA and zha-quirks.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:25:18Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1UzQQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ1UzQQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The zigpy database registers eight event listeners for each cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1UzQQ:b8c8f075a2f15e899abf9c4f9b53d4b8e498c8d77890fa14fdb1ef9a9eeabf34"
+        ]
+      },
+      "changed": {
+        "text": "A PR proposes one listener per cluster with dispatch by event type.",
+        "evidenceIds": [
+          "6213d7661441c189fe4f032e3eb17ec51c4b1532ebbd0b678f5009e438b25a07",
+          "9fd5ab768582ecb4e55df415f3f302100cf85f8442d91ab88cc6340f159bd6eb"
+        ]
+      },
+      "why": {
+        "text": "The author reports a 9.3 MiB saving in their benchmark and notes that the database would receive events after listeners registered for individual event types.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1UzQQ:b8c8f075a2f15e899abf9c4f9b53d4b8e498c8d77890fa14fdb1ef9a9eeabf34"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ1UzQQ:b8c8f075a2f15e899abf9c4f9b53d4b8e498c8d77890fa14fdb1ef9a9eeabf34": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UzQQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2064",
+        "text": "Register one database listener per cluster instead of eight\n### Summary\n\nThe database registers eight event listeners on every cluster. Each takes a dictionary entry, a list, a listener object and a bound method, which adds up over the thousands of clusters of a large network.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- The database registers one listener for all events of a cluster and looks up the handler by event type.\n\n**Order of listeners:** listeners for all events run after the ones for a single event type. The database now gets an event after listeners such as ZHA's entities, not before. That only makes a difference if such a listener directly writes the same attribute of the same cluster again: the database would then keep the older value. Nothing in ZHA or zha-quirks does that. Listeners for a single event type that a quirk registers when its cluster is created already ran before the database. One for all events that a quirk registers there ran after it and now runs before it, but no quirk in zha-quirks has one.\n\n### Testing\n\n- Memory use drops by 9.3 MiB and there are 138,000 fewer objects for the garbage collector to track, with 4,450 clusters. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suites of zigpy, ZHA and zha-quirks.\n\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:11:45Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "6213d7661441c189fe4f032e3eb17ec51c4b1532ebbd0b678f5009e438b25a07": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UzQQ",
+        "url": "https://github.com/zigpy/zigpy/pull/2064",
+        "text": "Register one database listener per cluster instead of eight",
+        "at": "2026-12-24T13:55:19Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9fd5ab768582ecb4e55df415f3f302100cf85f8442d91ab88cc6340f159bd6eb": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UzQQ",
+        "url": "https://github.com/zigpy/zigpy/commit/100be7aad147dca1fc7673d7eaa8521d84c7303e",
+        "text": "Register one database listener per cluster instead of eight",
+        "at": "2026-12-24T13:12:55Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1Up-Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ1Up-Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Repeated Zigbee route records can send unchanged relay lists to the database thread.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1Up-Q:6688ae5e07540e7d70dd997fa76b124b6ea76991cff0d2c56a4dc3408a4a7048"
+        ]
+      },
+      "changed": {
+        "text": "A PR skips relay updates when the list is unchanged and saves current relays with the device record.",
+        "evidenceIds": [
+          "0cf98ba4ed7cfc82b2db29fcefd1c1ef4b38237988f0e3b564c8206997146bab",
+          "f4bcebb1b27cd74d2a3d1e9ba315dc43aec0415eb5eeed656e4111cc6bd47442",
+          "cc143372965f785b2b92814af94bddab73b667b37ada0b37aa44518d48afa5b4"
+        ]
+      },
+      "why": {
+        "text": "This avoids repeated database round trips. The author notes that an unchanged route would also stop retrying a failed write.",
+        "evidenceIds": [
+          "a9666cc0e6a8b5d53d76f189f337ce531d44df35d82d260ce6ffce54e86ad63c",
+          "item:PR_kwDOByrqxs8AAAABZ1Up-Q:6688ae5e07540e7d70dd997fa76b124b6ea76991cff0d2c56a4dc3408a4a7048"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ1Up-Q:6688ae5e07540e7d70dd997fa76b124b6ea76991cff0d2c56a4dc3408a4a7048": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Up-Q",
+        "url": "https://github.com/zigpy/zigpy/pull/2062",
+        "text": "Only save the relays of a device when they change\n### Summary\n\nEvery route record received from a device was sent to the database thread to be saved, although most repeat the route that is already known. The SQL skipped the unchanged row, but only after the round trip. This affects ZNP and Ziggurat, and EZSP with source routing enabled.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- Setting `ZigbeeDevice.relays` to the value it already has does nothing. No `device_relays_updated` event is sent for it either; only the database listens to that event.\n- Saving a device saves its relays too. Relays received before the device is in the database can't be saved, which the next route record used to make up for.\n- A re-interview no longer saves the relays separately, since saving the new device already does.\n\n### Testing\n\n- New test: unchanged relays are not saved again, and relays received before the device was saved are not lost.\n- The re-interview round trip test now also checks that the relays are still in the database afterwards.\n- x86, Python 3.14: a repeated route record goes from 36 to 8 µs of event loop time.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:11:23Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "0cf98ba4ed7cfc82b2db29fcefd1c1ef4b38237988f0e3b564c8206997146bab": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Up-Q",
+        "url": "https://github.com/zigpy/zigpy/pull/2062",
+        "text": "Only save the relays of a device when they change",
+        "at": "2026-12-24T13:55:11Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f4bcebb1b27cd74d2a3d1e9ba315dc43aec0415eb5eeed656e4111cc6bd47442": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Up-Q",
+        "url": "https://github.com/zigpy/zigpy/commit/25aac8833fe8dccd5d38f390ac0289852deb4673",
+        "text": "Only save the relays of a device when they change",
+        "at": "2026-12-24T13:36:16Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "cc143372965f785b2b92814af94bddab73b667b37ada0b37aa44518d48afa5b4": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Up-Q",
+        "url": "https://github.com/zigpy/zigpy/commit/6a680691470520df5fbfa4d7afd6f6b55a1faed2",
+        "text": "Don't save the relays twice after a re-interview\n\nSaving the device saves its relays too now, so the explicit save after a\nre-interview only repeated it.",
+        "at": "2026-12-24T14:04:23Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "a9666cc0e6a8b5d53d76f189f337ce531d44df35d82d260ce6ffce54e86ad63c": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Up-Q",
+        "url": "https://github.com/zigpy/zigpy/pull/2062#issuecomment-8035613669",
+        "text": "I took a second look at this PR and pushed one small cleanup in 6a680691470520df5fbfa4d7afd6f6b55a1faed2: a re-interview saved the relays twice, because saving the new device now includes them. The separate save in `_device_reinterviewed` is gone, and the re-interview round trip test checks that the relays are still in the database afterwards. I found nothing else to change, and I updated the PR description to match.\n\nOne side effect to know about: if the database write for a changed route fails, a repeated route record no longer retries it. The stored route then stays out of date until the route changes or the device is saved again. zigpy only reads the stored route at startup, and the next route record replaces it in memory, so I left it that way.\n\n<details><summary>Verified (3 checks)</summary>\n\n- The tests fail when either half of the change is reverted (the check for unchanged relays, or saving the relays with the device).\n- With a real database, a changed route, an empty route and a re-interview all leave the right relays in memory and in the database.\n- Nothing in zha, zha-quirks or the radio libraries listens to `device_relays_updated` or changes the relay list in place.\n\n</details>\n",
+        "at": "2026-12-24T14:08:42Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1UlbA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ1UlbA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A topology scan looks up devices referenced by neighbor and route tables.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1UlbA:3d0e71b8f78883e5db99c5a6d13fe73efcfe1873efa0035725fcd9baed07d2d5"
+        ]
+      },
+      "changed": {
+        "text": "A PR builds a set of known network addresses once per scan. A new test checks that Green Power aliases do not hide unknown devices.",
+        "evidenceIds": [
+          "49a0575d508d6d8c11a2918eec9b7bbd47aca779d8e7af672fa6624dafab5b18",
+          "e1e7902dbc8529386044a981d62dc9c098283e0791a9806299d41cb632e9c69e",
+          "61901fddabcdf1d80e575f355cbd2ea9c7a62f3a7e9f72bf4cbfb88efbdcca32"
+        ]
+      },
+      "why": {
+        "text": "In the author’s synthetic 200-device network, one lookup phase went from 21.5 ms to 0.25 ms.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1UlbA:3d0e71b8f78883e5db99c5a6d13fe73efcfe1873efa0035725fcd9baed07d2d5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ1UlbA:3d0e71b8f78883e5db99c5a6d13fe73efcfe1873efa0035725fcd9baed07d2d5": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UlbA",
+        "url": "https://github.com/zigpy/zigpy/pull/2061",
+        "text": "Find unknown devices of a topology scan without a linear search per entry\n### Summary\n\nAfter a topology scan, `_find_unknown_devices` looks up the device of every neighbor, route destination and next hop. Each lookup by NWK address checks all devices, and nothing in the loop yields, so a large network blocks the event loop every time the scan runs (every 4 hours by default).\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- The NWK addresses of all known devices are collected in a set once, and the table entries are checked against it. Like `get_device()`, it leaves out Green Power devices.\n\n### Testing\n\n- x86, Python 3.14, 200 devices with 119 routers, 15 neighbors and 10 active routes each (made-up tables): 21.5 to 0.25 ms. With 40 active routes per router, 77 to 1.2 ms.\n- Full test suite, which covers known and unknown addresses in both tables. A new test checks that an unknown device is still looked up when a Green Power device has the same NWK alias.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:04:40Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "49a0575d508d6d8c11a2918eec9b7bbd47aca779d8e7af672fa6624dafab5b18": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UlbA",
+        "url": "https://github.com/zigpy/zigpy/pull/2061",
+        "text": "Find unknown devices of a topology scan without a linear search per entry",
+        "at": "2026-12-24T13:55:07Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "e1e7902dbc8529386044a981d62dc9c098283e0791a9806299d41cb632e9c69e": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UlbA",
+        "url": "https://github.com/zigpy/zigpy/commit/3631334fc42ba97e911573ac462db02eb7de986a",
+        "text": "Find unknown devices of a topology scan without a linear search per entry",
+        "at": "2026-12-24T13:10:38Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "61901fddabcdf1d80e575f355cbd2ea9c7a62f3a7e9f72bf4cbfb88efbdcca32": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1UlbA",
+        "url": "https://github.com/zigpy/zigpy/commit/6ad51f47e51d1125ed78aeeeded7f70a0cce563c",
+        "text": "Test that Green Power aliases do not hide unknown devices\n\nThe topology scan has its own Green Power filter now, which no test covered.",
+        "at": "2026-12-24T14:01:58Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ0lbKw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "PR_kwDOByrqxs8AAAABZ1VBxA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy builds attribute and command definitions when it creates cluster classes.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba"
+        ]
+      },
+      "changed": {
+        "text": "One PR processes only the legacy dictionaries defined by each subclass. A PR stacked on it replaces nested per-ID attribute dictionaries with tuples.",
+        "evidenceIds": [
+          "3ed9ddcf2699ea3da2793de9cf9db6f704dde316b36da52f32f9af9763883ee3",
+          "2ff12cba033182dc738997ab34be81e1efcc65e67af4ef77855e7f53edc59dd3",
+          "af77d8ae51fe652b08af6e51b2e9b5e293d7e6cc37a7b83ab2e16fc5c3526444",
+          "a6bfc3706e7d4a7be37c5e592e06f10a08ef50445d202ef551434ffa58ef25e1"
+        ]
+      },
+      "why": {
+        "text": "The changes target repeated work during class creation and the memory needed for the attribute index.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba",
+          "item:PR_kwDOByrqxs8AAAABZ1VBxA:dfe87be40a9dafa6da071bc5b939117eb7cd3a532f3cce8cf27b06356aada248"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/pull/2060",
+        "text": "Process only a cluster's own legacy definitions when subclassing\n### Summary\n\n`Cluster.__init_subclass__` converts the old-style `attributes`, `server_commands` and `client_commands` dictionaries. It did so for inherited dictionaries as well, which the parent class had already converted, and wrote the copies back into the parent's dictionaries. So creating a subclass copied every definition of its parent and replaced the parent's own entries: `OnOff.attributes[0x0000]` stopped being `OnOff.AttributeDefs.on_off` as soon as a quirk subclassed `OnOff`. zha-quirks creates several hundred cluster subclasses.\n\nThis is item 3 of zigpy/backlog#91.\n\n### Changes\n\n- `__init_subclass__` converts, and checks for duplicates, only the dictionaries a class defines itself. Old-style dictionaries from a plain mixin class were ignored before, and still are, but they are no longer converted or checked.\n- It lists each `*Defs` class once instead of two or three times.\n- Generated command schemas annotate their fields with `None` instead of the string `\"None\"`, which `get_type_hints` had to evaluate for each field.\n\n### Testing\n\n- New test: subclassing keeps the parent's definitions. It fails on `dev`.\n- An existing test now also covers an old-style `attributes` dictionary that holds definition objects, for example ones copied from the parent. Before, only the inherited dictionaries exercised that path.\n- After `zhaquirks.setup()`, the attributes, commands, schemas and lookup tables of all 801 cluster classes are the same as on `dev`, in the same order. 4,102 definition objects stay in memory in",
+        "at": "2026-12-24T13:29:35Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3ed9ddcf2699ea3da2793de9cf9db6f704dde316b36da52f32f9af9763883ee3": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/pull/2060",
+        "text": "Process only a cluster's own legacy definitions when subclassing",
+        "at": "2026-12-24T13:09:51Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2ff12cba033182dc738997ab34be81e1efcc65e67af4ef77855e7f53edc59dd3": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/pull/2067",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries",
+        "at": "2026-12-24T13:55:30Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "af77d8ae51fe652b08af6e51b2e9b5e293d7e6cc37a7b83ab2e16fc5c3526444": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/commit/513e5b2eff82e48795307853ffe9682313f43837",
+        "text": "Process only a cluster's own legacy definitions when subclassing",
+        "at": "2026-12-24T12:38:58Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "a6bfc3706e7d4a7be37c5e592e06f10a08ef50445d202ef551434ffa58ef25e1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/commit/2378073498fc0f5390a77efe20593e938e3fe693",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries",
+        "at": "2026-12-24T13:13:30Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1VBxA:dfe87be40a9dafa6da071bc5b939117eb7cd3a532f3cce8cf27b06356aada248": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/pull/2067",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries\n### Summary\n\nEach cluster class has an index of its attributes by ID. Every entry was a dictionary of three dictionaries, two of them almost always empty, and with zha-quirks loaded there are about 17,000 entries. A tuple of the definitions is enough.\n\nStacked on zigpy/zigpy#2060. This was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `Cluster._attributes_by_id` maps an attribute ID to a tuple of its definitions. `find_attributes()` filters them by manufacturer code. It returns the same definitions in the same order, and raises the same types of errors.\n\nConflicts with zigpy/zigpy#2034, which changes `find_attributes()` too. Whichever is merged second needs a small update.\n\n### Testing\n\n- Memory use after importing zigpy and running `zhaquirks.setup()` drops by 8.5 MiB (x86, Python 3.14). This applies to every installation, whatever the number of devices.\n- Looking up an attribute by ID goes from 0.49 to 0.28 µs, with a manufacturer code from 0.48 to 0.41 µs.\n- 96,000 lookups in 4,000 random cluster classes, with several definitions per ID and all kinds of manufacturer codes, give the same result as before.\n- Full test suites of zigpy, ZHA and zha-quirks.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:02:33Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1VBxA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "PR_kwDOByrqxs8AAAABZ1VBxA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy builds attribute and command definitions when it creates cluster classes.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba"
+        ]
+      },
+      "changed": {
+        "text": "One PR processes only the legacy dictionaries defined by each subclass. A PR stacked on it replaces nested per-ID attribute dictionaries with tuples.",
+        "evidenceIds": [
+          "3ed9ddcf2699ea3da2793de9cf9db6f704dde316b36da52f32f9af9763883ee3",
+          "2ff12cba033182dc738997ab34be81e1efcc65e67af4ef77855e7f53edc59dd3",
+          "af77d8ae51fe652b08af6e51b2e9b5e293d7e6cc37a7b83ab2e16fc5c3526444",
+          "a6bfc3706e7d4a7be37c5e592e06f10a08ef50445d202ef551434ffa58ef25e1"
+        ]
+      },
+      "why": {
+        "text": "The changes target repeated work during class creation and the memory needed for the attribute index.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba",
+          "item:PR_kwDOByrqxs8AAAABZ1VBxA:dfe87be40a9dafa6da071bc5b939117eb7cd3a532f3cce8cf27b06356aada248"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lbKw:dca3ea4e2c58a539f16469bac10659b9a42bf5b0ca44d0f2cc0f3bc76a1babba": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/pull/2060",
+        "text": "Process only a cluster's own legacy definitions when subclassing\n### Summary\n\n`Cluster.__init_subclass__` converts the old-style `attributes`, `server_commands` and `client_commands` dictionaries. It did so for inherited dictionaries as well, which the parent class had already converted, and wrote the copies back into the parent's dictionaries. So creating a subclass copied every definition of its parent and replaced the parent's own entries: `OnOff.attributes[0x0000]` stopped being `OnOff.AttributeDefs.on_off` as soon as a quirk subclassed `OnOff`. zha-quirks creates several hundred cluster subclasses.\n\nThis is item 3 of zigpy/backlog#91.\n\n### Changes\n\n- `__init_subclass__` converts, and checks for duplicates, only the dictionaries a class defines itself. Old-style dictionaries from a plain mixin class were ignored before, and still are, but they are no longer converted or checked.\n- It lists each `*Defs` class once instead of two or three times.\n- Generated command schemas annotate their fields with `None` instead of the string `\"None\"`, which `get_type_hints` had to evaluate for each field.\n\n### Testing\n\n- New test: subclassing keeps the parent's definitions. It fails on `dev`.\n- An existing test now also covers an old-style `attributes` dictionary that holds definition objects, for example ones copied from the parent. Before, only the inherited dictionaries exercised that path.\n- After `zhaquirks.setup()`, the attributes, commands, schemas and lookup tables of all 801 cluster classes are the same as on `dev`, in the same order. 4,102 definition objects stay in memory in",
+        "at": "2026-12-24T13:29:35Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3ed9ddcf2699ea3da2793de9cf9db6f704dde316b36da52f32f9af9763883ee3": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/pull/2060",
+        "text": "Process only a cluster's own legacy definitions when subclassing",
+        "at": "2026-12-24T13:09:51Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2ff12cba033182dc738997ab34be81e1efcc65e67af4ef77855e7f53edc59dd3": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/pull/2067",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries",
+        "at": "2026-12-24T13:55:30Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "af77d8ae51fe652b08af6e51b2e9b5e293d7e6cc37a7b83ab2e16fc5c3526444": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lbKw",
+        "url": "https://github.com/zigpy/zigpy/commit/513e5b2eff82e48795307853ffe9682313f43837",
+        "text": "Process only a cluster's own legacy definitions when subclassing",
+        "at": "2026-12-24T12:38:58Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "a6bfc3706e7d4a7be37c5e592e06f10a08ef50445d202ef551434ffa58ef25e1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/commit/2378073498fc0f5390a77efe20593e938e3fe693",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries",
+        "at": "2026-12-24T13:13:30Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1VBxA:dfe87be40a9dafa6da071bc5b939117eb7cd3a532f3cce8cf27b06356aada248": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1VBxA",
+        "url": "https://github.com/zigpy/zigpy/pull/2067",
+        "text": "Index cluster attributes by ID in tuples instead of nested dictionaries\n### Summary\n\nEach cluster class has an index of its attributes by ID. Every entry was a dictionary of three dictionaries, two of them almost always empty, and with zha-quirks loaded there are about 17,000 entries. A tuple of the definitions is enough.\n\nStacked on zigpy/zigpy#2060. This was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `Cluster._attributes_by_id` maps an attribute ID to a tuple of its definitions. `find_attributes()` filters them by manufacturer code. It returns the same definitions in the same order, and raises the same types of errors.\n\nConflicts with zigpy/zigpy#2034, which changes `find_attributes()` too. Whichever is merged second needs a small update.\n\n### Testing\n\n- Memory use after importing zigpy and running `zhaquirks.setup()` drops by 8.5 MiB (x86, Python 3.14). This applies to every installation, whatever the number of devices.\n- Looking up an attribute by ID goes from 0.49 to 0.28 µs, with a manufacturer code from 0.48 to 0.41 µs.\n- 96,000 lookups in 4,000 random cluster classes, with several definitions per ID and all kinds of manufacturer codes, give the same result as before.\n- Full test suites of zigpy, ZHA and zha-quirks.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:02:33Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1Uu_g": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ1Uu_g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A quirk can replace a device object while zigpy loads it from the database.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1Uu_g:5d1e510c5c57df5bd1fa82ccc19b2de777d978592071e14d36cee155f2e251f1"
+        ]
+      },
+      "changed": {
+        "text": "A PR unregisters listeners from the replaced object during database loading.",
+        "evidenceIds": [
+          "bfe755a8dbbac6f2f50a57f09da05e515d8c703fddec7567d05a9d4809882330",
+          "1066efd68e5cb750df77583893bd2b4dad22da7a8c59fa3baec8f66c1b12617a"
+        ]
+      },
+      "why": {
+        "text": "That lets the original device, its endpoints and its clusters be freed. The author reports an 8.2 MiB saving in a 400-device test.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ1Uu_g:5d1e510c5c57df5bd1fa82ccc19b2de777d978592071e14d36cee155f2e251f1"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ1Uu_g:5d1e510c5c57df5bd1fa82ccc19b2de777d978592071e14d36cee155f2e251f1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Uu_g",
+        "url": "https://github.com/zigpy/zigpy/pull/2063",
+        "text": "Release the devices replaced by quirks when loading the database\n### Summary\n\nWhen a device is loaded from the database and a quirk replaces it with its own device object, the original object was never released. Each device registers a Poll Control listener with the application when it is created, and the listener kept the original device alive for as long as zigpy ran, with all of its endpoints, clusters and event listeners.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `PersistingListener.load()` calls `on_remove()` on a device that was replaced, which unregisters its listeners.\n\nA device replaced after it joins or is re-interviewed has the same problem. The drafts zigpy/zigpy#1816 and zigpy/zigpy#1795 are about that part.\n\n### Testing\n\n- New test: the replaced device is released after loading. It fails on `dev`.\n- With 184 of 400 devices replaced by a quirk, memory use drops by 8.2 MiB and there are 101,000 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\nbugfix\nperformance",
+        "at": "2026-12-24T13:59:32Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "bfe755a8dbbac6f2f50a57f09da05e515d8c703fddec7567d05a9d4809882330": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Uu_g",
+        "url": "https://github.com/zigpy/zigpy/pull/2063",
+        "text": "Release the devices replaced by quirks when loading the database",
+        "at": "2026-12-24T13:55:15Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "1066efd68e5cb750df77583893bd2b4dad22da7a8c59fa3baec8f66c1b12617a": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1Uu_g",
+        "url": "https://github.com/zigpy/zigpy/commit/bf917721ef8feb1bb7f49aa7fd16933c616a360e",
+        "text": "Release the devices replaced by quirks when loading the database",
+        "at": "2026-12-24T13:32:46Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ0lO5A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "PR_kwDOByrqxs8AAAABZ1U35A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy stores and looks up IEEE addresses throughout its device and topology tables.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d",
+          "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7"
+        ]
+      },
+      "changed": {
+        "text": "Two stacked PRs speed up address formatting and share the byte objects used when parsing addresses.",
+        "evidenceIds": [
+          "ca2e618faa484e65a79a753f1d0bd65a8becb539ebf502e639be427e2a3cfab6",
+          "ec4198cdce48ce482bd3e862edede028a1b79be7c91e14c7cf4099e48efd8490",
+          "60993f717d93af371c313a26ac49fad01c7dee4fe0d5d1b5d02bf799235a5ed1",
+          "0516c930857675ffeb50d13e12e8a092a89c497daabc6cdb58d36fb2762e2296"
+        ]
+      },
+      "why": {
+        "text": "The author reports faster hashing in one benchmark and smaller parsed neighbor entries in another.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d",
+          "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/pull/2057",
+        "text": "Speed up the EUI64 string conversion and hash\n### Summary\n\n`EUI64.__hash__` hashes the string form of the address, and building that string formats eight bytes one by one. Every dictionary lookup by IEEE address pays for it. `bytes.hex(\":\")` builds the same string in C.\n\nThis is part of item 9 of zigpy/backlog#91.\n\n### Changes\n\n- `EUI64.__repr__` uses `bytes.hex()`. The string, and so the hash, stays the same. An `EUI64` built with a value outside 0-255, which could never be serialized, now also raises a `ValueError` in `repr()` and `hash()`.\n\n### Testing\n\n- x86, Python 3.14: hashing an `EUI64` goes from 1.39 to 0.30 µs, converting it to a string from 1.32 to 0.21 µs.\n- 20,000 random addresses give the same string and hash as before.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:18:59Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/pull/2065",
+        "text": "Share the octets of EUI64 addresses\n### Summary\n\nEvery `EUI64` holds eight `uint8_t` objects of its own. Topology tables have two addresses per neighbor, so a large network keeps tens of thousands of these objects.\n\nStacked on zigpy/zigpy#2057. This is part of item 9 of zigpy/backlog#91.\n\n### Changes\n\n- Parsing an `EUI64` from bytes or from a string uses 256 shared `uint8_t` objects. The values and types stay the same.\n- The error for too little data now says that 8 bytes are needed.\n\n### Testing\n\n- A neighbor table entry goes from 1,846 to 822 bytes, and from 24 to 8 objects for the garbage collector to track (3,000 parsed entries, Python 3.14).\n- x86, Python 3.14: parsing an address from bytes goes from 4.5 to 0.4 µs, from a string from 2.9 to 0.7 µs. Most rows loaded from the database have an address that is parsed from a string.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:59:20Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "ca2e618faa484e65a79a753f1d0bd65a8becb539ebf502e639be427e2a3cfab6": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/pull/2057",
+        "text": "Speed up the EUI64 string conversion and hash",
+        "at": "2026-12-24T13:09:39Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "ec4198cdce48ce482bd3e862edede028a1b79be7c91e14c7cf4099e48efd8490": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/pull/2065",
+        "text": "Share the octets of EUI64 addresses",
+        "at": "2026-12-24T13:55:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "60993f717d93af371c313a26ac49fad01c7dee4fe0d5d1b5d02bf799235a5ed1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/commit/3e7d28f54d24594dcf0f8043473706afd62a7ae1",
+        "text": "Speed up the EUI64 string conversion and hash",
+        "at": "2026-12-24T12:37:31Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "0516c930857675ffeb50d13e12e8a092a89c497daabc6cdb58d36fb2762e2296": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/commit/01c7c4c4dbefc4f4b05d8d42b8a4d8f571005681",
+        "text": "Share the octets of EUI64 addresses",
+        "at": "2026-12-24T13:13:51Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ1U35A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "PR_kwDOByrqxs8AAAABZ1U35A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy stores and looks up IEEE addresses throughout its device and topology tables.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d",
+          "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7"
+        ]
+      },
+      "changed": {
+        "text": "Two stacked PRs speed up address formatting and share the byte objects used when parsing addresses.",
+        "evidenceIds": [
+          "ca2e618faa484e65a79a753f1d0bd65a8becb539ebf502e639be427e2a3cfab6",
+          "ec4198cdce48ce482bd3e862edede028a1b79be7c91e14c7cf4099e48efd8490",
+          "60993f717d93af371c313a26ac49fad01c7dee4fe0d5d1b5d02bf799235a5ed1",
+          "0516c930857675ffeb50d13e12e8a092a89c497daabc6cdb58d36fb2762e2296"
+        ]
+      },
+      "why": {
+        "text": "The author reports faster hashing in one benchmark and smaller parsed neighbor entries in another.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d",
+          "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lO5A:107e295cb7ba6ce58bdc876a97d1a07adda1e0efa7c10a340452eef571a8d92d": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/pull/2057",
+        "text": "Speed up the EUI64 string conversion and hash\n### Summary\n\n`EUI64.__hash__` hashes the string form of the address, and building that string formats eight bytes one by one. Every dictionary lookup by IEEE address pays for it. `bytes.hex(\":\")` builds the same string in C.\n\nThis is part of item 9 of zigpy/backlog#91.\n\n### Changes\n\n- `EUI64.__repr__` uses `bytes.hex()`. The string, and so the hash, stays the same. An `EUI64` built with a value outside 0-255, which could never be serialized, now also raises a `ValueError` in `repr()` and `hash()`.\n\n### Testing\n\n- x86, Python 3.14: hashing an `EUI64` goes from 1.39 to 0.30 µs, converting it to a string from 1.32 to 0.21 µs.\n- 20,000 random addresses give the same string and hash as before.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:18:59Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "item:PR_kwDOByrqxs8AAAABZ1U35A:5990237a10aaddc2a9d10ebfbeee5de34a5614f4da3c82ed0729365db28037e7": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/pull/2065",
+        "text": "Share the octets of EUI64 addresses\n### Summary\n\nEvery `EUI64` holds eight `uint8_t` objects of its own. Topology tables have two addresses per neighbor, so a large network keeps tens of thousands of these objects.\n\nStacked on zigpy/zigpy#2057. This is part of item 9 of zigpy/backlog#91.\n\n### Changes\n\n- Parsing an `EUI64` from bytes or from a string uses 256 shared `uint8_t` objects. The values and types stay the same.\n- The error for too little data now says that 8 bytes are needed.\n\n### Testing\n\n- A neighbor table entry goes from 1,846 to 822 bytes, and from 24 to 8 objects for the garbage collector to track (3,000 parsed entries, Python 3.14).\n- x86, Python 3.14: parsing an address from bytes goes from 4.5 to 0.4 µs, from a string from 2.9 to 0.7 µs. Most rows loaded from the database have an address that is parsed from a string.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:59:20Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "ca2e618faa484e65a79a753f1d0bd65a8becb539ebf502e639be427e2a3cfab6": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/pull/2057",
+        "text": "Speed up the EUI64 string conversion and hash",
+        "at": "2026-12-24T13:09:39Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "ec4198cdce48ce482bd3e862edede028a1b79be7c91e14c7cf4099e48efd8490": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/pull/2065",
+        "text": "Share the octets of EUI64 addresses",
+        "at": "2026-12-24T13:55:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "60993f717d93af371c313a26ac49fad01c7dee4fe0d5d1b5d02bf799235a5ed1": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lO5A",
+        "url": "https://github.com/zigpy/zigpy/commit/3e7d28f54d24594dcf0f8043473706afd62a7ae1",
+        "text": "Speed up the EUI64 string conversion and hash",
+        "at": "2026-12-24T12:37:31Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "0516c930857675ffeb50d13e12e8a092a89c497daabc6cdb58d36fb2762e2296": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ1U35A",
+        "url": "https://github.com/zigpy/zigpy/commit/01c7c4c4dbefc4f4b05d8d42b8a4d8f571005681",
+        "text": "Share the octets of EUI64 addresses",
+        "at": "2026-12-24T13:13:51Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOByrqxs8AAAABZ0lXMw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ0lXMw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy converts reported attribute values and handles lookups for unsupported attributes.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lXMw:2d18b6cc3cb4835c8307990df35f1d62e4ca29a937d2fb02999e88bc59727ee6"
+        ]
+      },
+      "changed": {
+        "text": "A PR adds a fast path for the type check and formats unsupported-attribute errors only when their text is needed.",
+        "evidenceIds": [
+          "8b41582585b7d40865fc7dcaf23ad7ac457552bb2ba41f32942527b400924aa4",
+          "93a230b282ee70d9db6603147c68b8d253341179270b9f32278d3738ac1e3409"
+        ]
+      },
+      "why": {
+        "text": "The author reports shorter conversion and lookup times in Python 3.14 microbenchmarks.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ0lXMw:2d18b6cc3cb4835c8307990df35f1d62e4ca29a937d2fb02999e88bc59727ee6"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABZ0lXMw:2d18b6cc3cb4835c8307990df35f1d62e4ca29a937d2fb02999e88bc59727ee6": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lXMw",
+        "url": "https://github.com/zigpy/zigpy/pull/2059",
+        "text": "Speed up converting received attribute values and unsupported attribute lookups\n### Summary\n\nTwo small costs when handling attributes:\n\n- Each received attribute value is checked against the eight `dataN` types, whose metaclass makes `isinstance` slow.\n- `UnsupportedAttribute` formats its message, including the `repr` of the attribute definition, when it is raised. `Cluster.get()` catches it for every unsupported attribute it looks up, so the message is almost never read.\n\nThis is item 11 of zigpy/backlog#91.\n\n### Changes\n\n- `_convert_attribute_value` checks for `list` first. All `dataN` types are lists and very few other values are.\n- `UnsupportedAttribute` formats its message in `__str__`. The text is the same. The exception's `args` now hold the attribute definition instead of the message.\n\n### Testing\n\n- x86, Python 3.14: converting an `int16s` value goes from 1.78 to 0.38 µs, `Cluster.get()` of an unsupported attribute from 2.7 to 1.0 µs.\n- The existing test of an unsupported attribute now checks the message too.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:13:32Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8b41582585b7d40865fc7dcaf23ad7ac457552bb2ba41f32942527b400924aa4": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lXMw",
+        "url": "https://github.com/zigpy/zigpy/pull/2059",
+        "text": "Speed up converting received attribute values and unsupported attribute lookups",
+        "at": "2026-12-24T13:09:47Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "93a230b282ee70d9db6603147c68b8d253341179270b9f32278d3738ac1e3409": {
+        "itemId": "PR_kwDOByrqxs8AAAABZ0lXMw",
+        "url": "https://github.com/zigpy/zigpy/commit/f5cdb53c6b1a8fae3c4b05a21e8cb3f372ab6843",
+        "text": "Speed up converting received attribute values and unsupported attribute lookups",
+        "at": "2026-12-24T12:38:58Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "I_kwDOLeEdzc8AAAABsCsnHw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABsCsnHw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The report concerns a USB-connected Home Assistant Connect ZBT-2 using ZHA’s Ziggurat radio type.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABsCsnHw:e7258def29e25b6e0b03a1095734f678f1e8433c9e449154e8a2fbd7b47c59d1"
+        ]
+      },
+      "changed": {
+        "text": "A new audit says Home Assistant’s hardware integration fails to detect that ZHA is using the adapter.",
+        "evidenceIds": [
+          "bf208f9ba60e2c9968fd509d8668382f44576884120ad28fa0b35ad840063409",
+          "item:I_kwDOLeEdzc8AAAABsCsnHw:e7258def29e25b6e0b03a1095734f678f1e8433c9e449154e8a2fbd7b47c59d1"
+        ]
+      },
+      "why": {
+        "text": "The report says ZHA can keep the serial port open during a firmware change, causing installation to fail.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABsCsnHw:e7258def29e25b6e0b03a1095734f678f1e8433c9e449154e8a2fbd7b47c59d1"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABsCsnHw:e7258def29e25b6e0b03a1095734f678f1e8433c9e449154e8a2fbd7b47c59d1": {
+        "itemId": "I_kwDOLeEdzc8AAAABsCsnHw",
+        "url": "https://github.com/zigpy/zha/issues/1192",
+        "text": "Changing an adapter's firmware fails while ZHA runs on it with the Ziggurat radio type\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ZHA runs with the Ziggurat radio type on a Home Assistant Connect ZBT-2 connected by USB, Home Assistant doesn't know that ZHA is using the adapter. The hardware integrations in [home-assistant/core](https://github.com/home-assistant/core) then get these things wrong:\n\n- Installing a firmware from the adapter's options or its update entity doesn't stop ZHA first. ZHA still holds the serial port, so the installation fails. The user has to disable ZHA by hand to change the firmware.\n- Changing the adapter to Thread doesn't stop with the message that ZHA is still using it. It goes on to the installation, which fails as above.\n- The adapter's update entity never learns about the Ziggurat firmware. It keeps the firmware it knew before, for example EmberZNet, and can offer an update for it.\n- When the adapter is discovered while ZHA is running on it, the user is asked which firmware to install, instead of the adapter being added as it is.\n\nWith the EZSP radio type, ZHA is reported as the user of the adapter and all of this works.\n\n### Evidence\n\nZHA's [`get_firmware_info`](https://github.com/home-assistant/core/blob/80608e0d79bbcfe03938ff7860f1c58f0ec28f9c/homeassistant/components/zha/homeassistant_hardware.py#L21-L23) returns nothing unless the radio type is `ezsp`. The firmware installation [stops only the reported users](https://github.com/home-assistant/core/blob/80608e0d79bbcfe03938ff7860f1c58f0ec28f9c/homeassistant/components/homeassi",
+        "at": "2026-12-24T16:13:20Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "bf208f9ba60e2c9968fd509d8668382f44576884120ad28fa0b35ad840063409": {
+        "itemId": "I_kwDOLeEdzc8AAAABsCsnHw",
+        "url": "https://github.com/zigpy/zha/issues/1192",
+        "text": "Changing an adapter's firmware fails while ZHA runs on it with the Ziggurat radio type",
+        "at": "2026-12-24T16:13:20Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOLeEdzc8AAAABZ1VLHg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABZ1VLHg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA entity states store previous unique IDs and extra attribute names, which are usually empty.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ1VLHg:941d2fc9cf7ee7f26431863339a23972ad0b1d41e9ac3b5173e263d2880f93aa"
+        ]
+      },
+      "changed": {
+        "text": "A PR shares one immutable empty set across entity states. A review follow-up kept the same construction path for empty and populated sets.",
+        "evidenceIds": [
+          "e85c95256f538685c81ea42ba9de6cb2cb81c6d212f696cd72fedd5675f02aa7",
+          "d3004ba780192964d6293378a805b2bbea4cb01d61e0974239d4cdbec2d4cc56",
+          "0d87177d3b021f40b83da748b41bbd27f0634ff77350055127972d70cf180097"
+        ]
+      },
+      "why": {
+        "text": "The author reports 2.2 MiB less memory in a 400-device benchmark.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ1VLHg:941d2fc9cf7ee7f26431863339a23972ad0b1d41e9ac3b5173e263d2880f93aa"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABZ1VLHg:941d2fc9cf7ee7f26431863339a23972ad0b1d41e9ac3b5173e263d2880f93aa": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VLHg",
+        "url": "https://github.com/zigpy/zha/pull/1190",
+        "text": "Share the empty sets of entity states\n### Summary\n\nEvery entity state has two sets, the previous unique IDs and the names of its extra state attributes, and for most entities both are empty. `frozenset()` creates a new object of 216 bytes on every call on Python 3.14, so each state carried two of them.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- Entity states share one empty `frozenset`.\n\n### Testing\n\n- Memory use drops by 2.2 MiB and there are 9,400 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T14:23:34Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "e85c95256f538685c81ea42ba9de6cb2cb81c6d212f696cd72fedd5675f02aa7": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VLHg",
+        "url": "https://github.com/zigpy/zha/pull/1190",
+        "text": "Share the empty sets of entity states",
+        "at": "2026-12-24T13:55:38Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "d3004ba780192964d6293378a805b2bbea4cb01d61e0974239d4cdbec2d4cc56": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VLHg",
+        "url": "https://github.com/zigpy/zha/pull/1190#pullrequestreview-6497414136",
+        "text": "Looks ready from my side, after one small fix I pushed in 999ba8b4ba91f1314ea2b9148388672b682d50e8.\n\nThe `codecov/project` check was red because of this PR: with the early return in `migrate_unique_ids`, the line that builds a non-empty set no longer ran in any test, since no entity sets previous unique IDs at the moment. Both places now use `frozenset(...) or EMPTY_FROZENSET`, so every entity runs the same line. Behavior and the memory saving stay the same.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite (1,901 tests), mypy and pre-commit pass with the fix, and CI is green at the new head, `codecov/project` included.\n- On fixture devices, every empty set in the entity states is the shared object, and non-empty sets keep their contents. An added previous unique ID still shows up in the state.\n- The memory claim holds: before the follow-up fix, 250 random fixture devices with 3,073 entities had 5,786 empty sets, all one object. Scaled to the 4,946 entities of a 400-device database, that is about 9,300 objects, close to the 9,400 in the description.\n- `frozenset()` returns a new 216-byte object on each call on Python 3.12 and 3.13 too, so the saving isn't limited to 3.14.\n- Nothing in ZHA or Home Assistant's ZHA integration depends on the identity of these sets. States are compared by value.\n\n</details>\nReview state: COMMENTED",
+        "at": "2026-12-24T14:23:33Z",
+        "kind": "review",
+        "excerpted": false
+      },
+      "0d87177d3b021f40b83da748b41bbd27f0634ff77350055127972d70cf180097": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VLHg",
+        "url": "https://github.com/zigpy/zha/commit/999ba8b4ba91f1314ea2b9148388672b682d50e8",
+        "text": "Use the shared empty set without a separate code path\n\nThe early return left the line that builds a non-empty set of previous\nunique IDs without test coverage, as no entity sets any at the moment.",
+        "at": "2026-12-24T14:19:05Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOLeEdzc8AAAABZ1VGKw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABZ1VGKw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Device discovery creates entities that may be dropped because they already exist or are unsupported.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ1VGKw:db6fde94b811f884c98fb482b8684100394f9ae17d3a784525e5efaa7563f87e"
+        ]
+      },
+      "changed": {
+        "text": "A PR returns the newly discovered entities to initialization and configuration without retaining the list on the device.",
+        "evidenceIds": [
+          "908bd74a060fa030214c1bcc4701d5fc479a1b318f98cbd86fa44472893900aa",
+          "b99c4bb16413caff586dd0f453fa3e7f70a5d74c0ffd8acd95c7375d1651ea71"
+        ]
+      },
+      "why": {
+        "text": "The author reports about 6 MiB less memory after startup in a 400-device benchmark.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ1VGKw:db6fde94b811f884c98fb482b8684100394f9ae17d3a784525e5efaa7563f87e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABZ1VGKw:db6fde94b811f884c98fb482b8684100394f9ae17d3a784525e5efaa7563f87e": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VGKw",
+        "url": "https://github.com/zigpy/zha/pull/1189",
+        "text": "Don't keep the entities of the last discovery on the device\n### Summary\n\nDiscovery creates all entities of a device anew each time it runs, also the ones that are then dropped because they already exist or are not supported. The device kept a list of all of them until the next discovery, so after startup there were 12,500 entity objects in memory for 4,900 entities in use.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `_discover_new_entities()` returns the discovered entities, and `async_initialize()` and `async_configure()` use them directly to aggregate the cluster configuration. The device no longer keeps the list.\n\nConflicts with zigpy/zha#898, which moves the same lines of `async_initialize()` under a lock. A test in the draft zigpy/zha#878 checks the removed attribute.\n\n### Testing\n\n- Memory use drops by about 6 MiB and there are 67,000 fewer objects for the garbage collector to track. The numbers are for this change alone, with a database of 400 different devices from ZHA's diagnostics, loaded into the ZHA library in a fresh process (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:59:33Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "908bd74a060fa030214c1bcc4701d5fc479a1b318f98cbd86fa44472893900aa": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VGKw",
+        "url": "https://github.com/zigpy/zha/pull/1189",
+        "text": "Don't keep the entities of the last discovery on the device",
+        "at": "2026-12-24T13:55:34Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b99c4bb16413caff586dd0f453fa3e7f70a5d74c0ffd8acd95c7375d1651ea71": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ1VGKw",
+        "url": "https://github.com/zigpy/zha/commit/a1ca44ae2224e9793e9066ce75dd8ede8243dc2a",
+        "text": "Don't keep the entities of the last discovery on the device",
+        "at": "2026-12-24T13:13:57Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "I_kwDOLeEdzc8AAAABr-wqZQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABr-wqZQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report examines USB adapter discovery and Home Assistant Yellow’s built-in radio during first-run onboarding.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABr-wqZQ:c052f1633dd56331dc2b07fc575cc50619cb565119abe865571bb36478b9742e"
+        ]
+      },
+      "changed": {
+        "text": "The report says ZHA can form a new network on an adapter that already holds one before the user finishes onboarding.",
+        "evidenceIds": [
+          "da6f11a514629c8b5bab6c83e51e060f5441639423029364930181758eb65d7c",
+          "item:I_kwDOLeEdzc8AAAABr-wqZQ:c052f1633dd56331dc2b07fc575cc50619cb565119abe865571bb36478b9742e"
+        ]
+      },
+      "why": {
+        "text": "That can overwrite existing network settings. The linked backup-restore incident is consistent with the report’s explanation, which the reporter says was inferred from timing and adapter state.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABr-wqZQ:c052f1633dd56331dc2b07fc575cc50619cb565119abe865571bb36478b9742e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABr-wqZQ:c052f1633dd56331dc2b07fc575cc50619cb565119abe865571bb36478b9742e": {
+        "itemId": "I_kwDOLeEdzc8AAAABr-wqZQ",
+        "url": "https://github.com/zigpy/zha/issues/1187",
+        "text": "ZHA replaces the network of a plugged-in Zigbee adapter during onboarding without asking\n### Problem\n\nIf a Zigbee adapter that already runs a network is plugged into a Home Assistant system that has not been onboarded yet, ZHA forms a new network on it, without any user interaction. The old network settings are gone. On EmberZNet adapters, the reset also clears a custom IEEE address (EUI64) stored in NVM3, so the coordinator comes up with its factory address.\n\nThe typical case is a backup that is restored onto new hardware: the adapter is plugged in, Home Assistant starts once before the restore, and ZHA forms a new network on the adapter in that window, even if it is used by Zigbee2MQTT. It affects USB adapters that ZHA discovers and the built-in radio of the Home Assistant Yellow. Network adapters discovered through Zeroconf are not affected, home-assistant/core#153914 excluded them because they may already be in use.\n\nReported in home-assistant/core#187236: a Zigbee2MQTT coordinator had a new network and its factory IEEE address after a backup was restored onto new hardware. There is no log of ZHA doing it, so for that system it is inferred from the timing and the state of the adapter.\n\nThis is a regression from home-assistant/core#152389 (Home Assistant 2025.10.0). Before that, ZHA only formed a network on its own during onboarding if the adapter had none.\n\n### Expected\n\nDuring onboarding, ZHA still forms a network on its own if the adapter has none. For an adapter that already holds a network, ZHA waits for the user to choose whether to keep or erase it.\n\n### Evidence\n",
+        "at": "2026-12-24T13:27:23Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "da6f11a514629c8b5bab6c83e51e060f5441639423029364930181758eb65d7c": {
+        "itemId": "I_kwDOLeEdzc8AAAABr-wqZQ",
+        "url": "https://github.com/zigpy/zha/issues/1187",
+        "text": "ZHA replaces the network of a plugged-in Zigbee adapter during onboarding without asking",
+        "at": "2026-12-24T12:57:51Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOLeEdzc8AAAABZ0lKww": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABZ0lKww"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "At startup, ZHA initializes devices from the zigpy cache, then repeats that work during integration setup.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ0lKww:f1fdfea8254ed65bc3cea8cb48b735588b03317e6d53862d9736cdd5747db13e"
+        ]
+      },
+      "changed": {
+        "text": "A PR limits the second pass to the coordinator so it can still pick up late-arriving radio counters.",
+        "evidenceIds": [
+          "8ef93b009ceb942623905da886eae9b7d9fc666eb0d188d3a6b98c61acfcb580",
+          "517756a4e0b036dbc8ed5c8762042de1117d460faaa1ebb97c67354e4a19294a"
+        ]
+      },
+      "why": {
+        "text": "The author reports about 1 ms less startup work per device. Some entities may appear later if their first value arrives between passes.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ0lKww:f1fdfea8254ed65bc3cea8cb48b735588b03317e6d53862d9736cdd5747db13e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABZ0lKww:f1fdfea8254ed65bc3cea8cb48b735588b03317e6d53862d9736cdd5747db13e": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ0lKww",
+        "url": "https://github.com/zigpy/zha/pull/1188",
+        "text": "Avoid initializing every device from the zigpy cache twice at startup\n### Summary\n\nEvery device was initialized from the zigpy cache twice at startup: `Gateway.load_devices()` runs `async_initialize(from_cache=True)` for each device, and `async_initialize_devices_and_entities()`, which Home Assistant calls later in its setup, ran it for all of them again. The second pass discovered the same entities again and dropped them. Without it, startup takes about 1 ms less per device.\n\nThis is item 1 of zigpy/backlog#91.\n\n### Changes\n\n- `async_initialize_devices_and_entities()` only initializes the coordinator again, not all devices. The coordinator has a sensor for each radio counter, and some counters only exist after the first message of their kind, which can arrive while the devices are loading.\n- Some entities (configuration switches, selects and numbers, and a few sensors such as three-phase and received energy) are only created once their attribute has a value. If a device reports its first value ever between the two passes, the entity now appears with the startup poll or, for devices that poll skips (battery devices, or all devices if polling at startup is disabled), after the next restart.\n- The method still polls mains powered devices in the background and then allows polling. Its name stays, as Home Assistant calls it.\n\nOverlaps zigpy/zha#898, which changes the polling part of the same method.\n\n### Testing\n\n- New test: devices are initialized from cache once, and only the coordinator again, which gets a sensor for a counter added in between. It fails on `dev`.\n- All 1,150",
+        "at": "2026-12-24T13:19:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8ef93b009ceb942623905da886eae9b7d9fc666eb0d188d3a6b98c61acfcb580": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ0lKww",
+        "url": "https://github.com/zigpy/zha/pull/1188",
+        "text": "Avoid initializing every device from the zigpy cache twice at startup",
+        "at": "2026-12-24T13:09:35Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "517756a4e0b036dbc8ed5c8762042de1117d460faaa1ebb97c67354e4a19294a": {
+        "itemId": "PR_kwDOLeEdzc8AAAABZ0lKww",
+        "url": "https://github.com/zigpy/zha/commit/037e6b7bcced02768c448059d6c78febd0c9ec74",
+        "text": "Avoid initializing every device from the zigpy cache twice at startup",
+        "at": "2026-12-24T13:01:18Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "I_kwDOCWxUHM8AAAABHlu4fw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABHlu4fw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The thread tracks group binding for IKEA controllers using the Basic cluster.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABHlu4fw:c35b115917577bdd693a84cc445d3eb78af992c1fc1534f5599aa25cc6a4ff68"
+        ]
+      },
+      "changed": {
+        "text": "A commenter asked whether the method also works on the IKEA TRÅDFRI E1743 on firmware 0x24040006.",
+        "evidenceIds": [
+          "1a5b00cf105cb2729819b5929f0d7b7afafb5a2b82324f95378eb4b2d90842fb"
+        ]
+      },
+      "why": {
+        "text": "The thread has a specific model and firmware to compare with earlier Styrbar reports.",
+        "evidenceIds": [
+          "1a5b00cf105cb2729819b5929f0d7b7afafb5a2b82324f95378eb4b2d90842fb",
+          "item:I_kwDOCWxUHM8AAAABHlu4fw:c35b115917577bdd693a84cc445d3eb78af992c1fc1534f5599aa25cc6a4ff68"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABHlu4fw:c35b115917577bdd693a84cc445d3eb78af992c1fc1534f5599aa25cc6a4ff68": {
+        "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5144",
+        "text": "Future Group binding of basic cluster to IKEA first and second gen controllers.\nZ2M have well documented functionality and Styrbar is having one new hardware E2313 with firmware v2.4.17 (not Silabs module so complete different and running different firmware) and they can binding the device to groups with it.\nI was positing more in there issue and the the Arthur was getting one E2001/E2002 (original Silabs module) with factory and updated v2.4.16 firmware and can getting it bond to groups. The factory was old enough before IKEA was taking away the normal way doing group binding.\n\nThe trick is binding basic cluster to the group (preferred IKEA magic ones) and then deleting all device bindings also to the coordinator.\nI think its IKEA version of _find and bind_ then they using there hubs but not standard and not documented.\n\nI like doing group binding but its not possible with ZHA to bind basic cluster to groups.\n\nSo the request is adding that functionality to Zigpy / ZHA so we can getting back our long lost functionality.\nOn the same time i suggesting doing it for all IKEA controllers (at lest for testing) that they looks being on around the same Zigbee stack so likely is working on them to.\n\nThanks in advance !!\nenhancement",
+        "at": "2026-12-24T15:36:23Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "1a5b00cf105cb2729819b5929f0d7b7afafb5a2b82324f95378eb4b2d90842fb": {
+        "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8038076957",
+        "text": "Anyone got this working on the IKEA TRADFRI on/off switch, Firmware: 0x24040006. AKA the E1743?\n`Quirk: zhaquirks.ikea.twobtnremote:IkeaTradfriRemote2Btn`\nDevice page and photo: https://www.zigbee2mqtt.io/devices/E1743.html",
+        "at": "2026-12-24T15:36:23Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOBLhC9c8AAAABZ0Zmlg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABZ0Zmlg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Bellows uses ASH to frame EZSP commands and callbacks on the serial connection.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABZ0Zmlg:54c58454931c692f6ae12989749c7a43a82b41f359d27059e1f168a190dabcc1"
+        ]
+      },
+      "changed": {
+        "text": "A merged PR replaces per-byte Python loops for ASH framing with regular expressions and bulk byte operations.",
+        "evidenceIds": [
+          "8df3caa8e4a6cea220fffcf02996f9c5f9581ebb033bc762459d354091147ebf",
+          "10dfdd3c20a3bfbf32fde4f0a53a3a20e545f7c64a7f0c9e0fb98465b2debbef",
+          "f88836d8b1ec4d48174cdd1aebecb07ab489cea8385ce5bf60afdd3af3bd738f"
+        ]
+      },
+      "why": {
+        "text": "A reviewer reported roughly twice the speed in a 50-byte-payload benchmark and matching receive behavior across randomized streams.",
+        "evidenceIds": [
+          "4892e1dfa61deed1791d77446206786338a3f8e72580ca9b9e81317f81920966"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABZ0Zmlg:54c58454931c692f6ae12989749c7a43a82b41f359d27059e1f168a190dabcc1": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ0Zmlg",
+        "url": "https://github.com/zigpy/bellows/pull/821",
+        "text": "Frame ASH data with byte operations instead of Python loops\n### Summary\n\nASH framing handled every byte in a Python loop: finding the end of a frame, stuffing, unstuffing and randomizing. Regular expressions and integer operations do the same work in C. The framing runs for every frame of every EZSP command and callback.\n\nThis is item 16 of zigpy/backlog#91.\n\n### Changes\n\n- The search for the next reserved byte, `_stuff_bytes` and `_unstuff_bytes` use regular expressions.\n- `_randomize` XORs the whole payload at once, as an integer.\n- `_stuff_bytes` and `_unstuff_bytes` now return `bytes`, as annotated, instead of a `bytearray`.\n\n### Testing\n\nCompared with `dev`, x86, Python 3.14, frames with a 50 byte payload:\n\n| | Before | After |\n|---|---|---|\n| Receive a frame in one chunk | 8.0 µs | 3.8 µs |\n| Receive a frame in 8 byte chunks | 17.4 µs | 6.7 µs |\n| Build a frame to send | 4.3 µs | 2.1 µs |\n\nFrames made up mostly of reserved bytes get slower to stuff and unstuff, but payloads are randomized, so only about 2% of their bytes are reserved.\n\n- 200,000 random inputs with many reserved bytes give the same output or the same error in all three functions. 20,000 random streams of valid and corrupted frames, split into random chunks, give the same frames, rejections and remaining buffer.\n- New assertions for an escaped newline and an escape byte at the end of a frame.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T15:10:16Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8df3caa8e4a6cea220fffcf02996f9c5f9581ebb033bc762459d354091147ebf": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ0Zmlg",
+        "url": "https://github.com/zigpy/bellows/pull/821",
+        "text": "Frame ASH data with byte operations instead of Python loops",
+        "at": "2026-12-24T12:58:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "10dfdd3c20a3bfbf32fde4f0a53a3a20e545f7c64a7f0c9e0fb98465b2debbef": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ0Zmlg",
+        "url": "https://github.com/zigpy/bellows/pull/821#event-40592178250",
+        "text": "{\"event\":\"merged\",\"commit_id\":\"a68de8eaa86f4aa1aa95dd62d5b80f83d4a4c98b\"}",
+        "at": "2026-12-24T15:10:16Z",
+        "kind": "merged",
+        "excerpted": false
+      },
+      "f88836d8b1ec4d48174cdd1aebecb07ab489cea8385ce5bf60afdd3af3bd738f": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ0Zmlg",
+        "url": "https://github.com/zigpy/bellows/commit/d0fe4e871a2bd241b434802d0beaeb0f1def8375",
+        "text": "Frame ASH data with byte operations instead of Python loops",
+        "at": "2026-12-24T12:47:44Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "4892e1dfa61deed1791d77446206786338a3f8e72580ca9b9e81317f81920966": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ0Zmlg",
+        "url": "https://github.com/zigpy/bellows/pull/821#pullrequestreview-6497882322",
+        "text": "Looks ready: the new framing code behaves exactly like the old code on everything I ran, and it is about twice as fast. No findings. (This is a bot-authored PR, so this is a comment instead of an approval.)\n\n<details><summary>Verified (7 checks)</summary>\n\n- **Helpers:** `_stuff_bytes`, `_unstuff_bytes` and `_randomize` compared with the versions from the PR's base, 5293dcb158676dc456ce6d716de263c2d440ba93. All inputs of 0 to 2 bytes and about 2.4 million random ones, weighted towards reserved bytes, gave the same output or the same error, as `bytes` and as `bytearray`. The random lengths went past the 256 byte limit of `_randomize`.\n- **Whole receive path:** about 64,000 random streams of valid, corrupted and unterminated frames, split into random chunks, went through `data_received` in both versions. Parsed frames, written ACKs and NAKs, delivered payloads, raised errors, the remaining buffer and the reject and discard states were the same after every chunk.\n- **Buffer handling:** popping an XON or XOFF byte from `self._buffer` while the `re.Match` for it is still alive is safe, since the match doesn't keep the `bytearray` locked. The random streams included these bytes.\n- **Return type:** the only callers of the two stuffing helpers outside the tests are `_write_frame` and `data_received`, and both work with `bytes`.\n- **New assertions:** the newline one fails without `re.DOTALL`, and the trailing escape one fails if the escaped byte isn't optional in the pattern.\n- **Timing** (x86, Python 3.14, 50 byte payloads): receiving a frame in one chunk went from 8.0 to 3.4 µs, i",
+        "at": "2026-12-24T15:04:34Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOBLhC9c8AAAABZ17a4Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABZ17a4Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "When a connection drops with a frame waiting for acknowledgment, Bellows used a shared exception whose traceback could retain the closed connection and its devices.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABZ17a4Q:5fd68f3a5c9f0c8fad4e818034f9eb68a5491c55f7db9c88ce235adfed881125"
+        ]
+      },
+      "changed": {
+        "text": "A merged PR creates a new exception for each cancellation and adds a test that the disconnected protocol object is freed.",
+        "evidenceIds": [
+          "16c7fa1399f1ff29640ace96126be2d567c387339f96ed4fd8e3dce0c4203b10",
+          "e87239e818384e33b980f9550ee38885c0314a41fd39ba2cfd9a910b56a6adca",
+          "item:PR_kwDOBLhC9c8AAAABZ17a4Q:5fd68f3a5c9f0c8fad4e818034f9eb68a5491c55f7db9c88ce235adfed881125"
+        ]
+      },
+      "why": {
+        "text": "The change removes a source of retained memory when a coordinator disconnects or ZHA reloads while a frame is in flight.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABZ17a4Q:5fd68f3a5c9f0c8fad4e818034f9eb68a5491c55f7db9c88ce235adfed881125"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABZ17a4Q:5fd68f3a5c9f0c8fad4e818034f9eb68a5491c55f7db9c88ce235adfed881125": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ17a4Q",
+        "url": "https://github.com/zigpy/bellows/pull/822",
+        "text": "Don't share one exception between closed connections\n### Summary\n\nWhen a connection is lost or closed while a frame is waiting for its ACK, the waiting sender gets an exception. That exception was created once, as a default argument, and shared by all connections. Raising an exception stores a traceback on it, and the traceback refers to everything that was waiting for the frame. So the shared exception kept the closed connection, the application and all of its devices in memory for as long as the process ran, and each further connection lost with a frame in flight added another network.\n\nThis happens when a network coordinator drops its connection or a USB stick is unplugged during a command, or when ZHA is reloaded during one. The code has been there since bellows 0.40.6.\n\nThis was found while working on zigpy/backlog#91.\n\n### Changes\n\n- `_cancel_pending_data_frames()` creates a new exception each time.\n\n### Testing\n\n- New test: a protocol whose connection is lost with a frame in flight is released. It fails on `dev`.\n- After losing five connections in a row with a frame in flight, a ZHA library process with 60 devices uses 108 instead of 131 MiB, with 400 devices 153 instead of 296 MiB (x86, Python 3.14).\n- Full test suite.\n\nbot-watch: fix\nbugfix\nperformance",
+        "at": "2026-12-24T14:59:11Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "16c7fa1399f1ff29640ace96126be2d567c387339f96ed4fd8e3dce0c4203b10": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ17a4Q",
+        "url": "https://github.com/zigpy/bellows/pull/822",
+        "text": "Don't share one exception between closed connections",
+        "at": "2026-12-24T14:31:19Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "e87239e818384e33b980f9550ee38885c0314a41fd39ba2cfd9a910b56a6adca": {
+        "itemId": "PR_kwDOBLhC9c8AAAABZ17a4Q",
+        "url": "https://github.com/zigpy/bellows/pull/822#event-40590988016",
+        "text": "{\"event\":\"merged\",\"commit_id\":\"5df395278fdad603ff3acbdde294bee8766d7ea6\"}",
+        "at": "2026-12-24T14:59:11Z",
+        "kind": "merged",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDODojvD88AAAABZ0ZuSg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDODojvD88AAAABZ0ZuSg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy-znp formats raw serial data for TRACE logging and resolves parameters on each command.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABZ0ZuSg:dd360d4df0cc36d5a9117a6f9940d621025f917a12699fe7d8076f655027e797"
+        ]
+      },
+      "changed": {
+        "text": "A PR defers byte formatting until a log is emitted and moves parameter lookup to Python’s fallback attribute path.",
+        "evidenceIds": [
+          "9cfca4f7e2d5cad9589f5a841c567e6a2564b07130416c571b15010bb399dfe8",
+          "882a244939c78e3883220a34d48fb05ed4e1343aa0289991d7fa9aabb003ce70"
+        ]
+      },
+      "why": {
+        "text": "The author reports lower overhead for disabled TRACE logging and for parameter access in microbenchmarks.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABZ0ZuSg:dd360d4df0cc36d5a9117a6f9940d621025f917a12699fe7d8076f655027e797",
+          "295c152d5d8ef62b9389f11793dedfdc0ee9ad878f9171607cc76f5ff99733bc"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDODojvD88AAAABZ0ZuSg:dd360d4df0cc36d5a9117a6f9940d621025f917a12699fe7d8076f655027e797": {
+        "itemId": "PR_kwDODojvD88AAAABZ0ZuSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/320",
+        "text": "Avoid formatting unused TRACE logs and speed up command parameter access\n### Summary\n\nTwo costs that every message sent or received pays:\n\n- The TRACE logs of the raw serial data build a string of the data byte by byte, also when TRACE logging is off.\n- `CommandBase.__getattribute__` runs for every attribute access, and reading a command's parameter first raises and catches an `AttributeError`.\n\nThis is part of item 15 of zigpy/backlog#91.\n\n### Changes\n\n- The TRACE logs pass a `Bytes` object, which is only formatted when the message is logged. The text is the same.\n- `CommandBase` looks up parameters in `__getattr__`, which Python only calls when the normal lookup fails.\n\n### Testing\n\n- x86, Python 3.14: a disabled TRACE log of 40 bytes goes from 6.8 to 0.2 µs, reading a parameter from 0.44 to 0.13 µs.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:10:46Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "9cfca4f7e2d5cad9589f5a841c567e6a2564b07130416c571b15010bb399dfe8": {
+        "itemId": "PR_kwDODojvD88AAAABZ0ZuSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/320",
+        "text": "Avoid formatting unused TRACE logs and speed up command parameter access",
+        "at": "2026-12-24T12:58:35Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "882a244939c78e3883220a34d48fb05ed4e1343aa0289991d7fa9aabb003ce70": {
+        "itemId": "PR_kwDODojvD88AAAABZ0ZuSg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/854d68a8ccb0e4e4abb9f9286e610eb2f15d033b",
+        "text": "Avoid formatting unused TRACE logs and speed up command parameter access",
+        "at": "2026-12-24T12:48:19Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "295c152d5d8ef62b9389f11793dedfdc0ee9ad878f9171607cc76f5ff99733bc": {
+        "itemId": "PR_kwDODojvD88AAAABZ0ZuSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/320#discussion_r5046541269",
+        "text": "True that `Bytes(data)` still makes a copy with TRACE off, but I'm leaving it unguarded, because the saving is too small for an extra branch at both calls. On x86 with Python 3.14, the disabled log call takes about 0.22 µs, and 0.09 µs with an `isEnabledFor` guard. The time is the same for 5, 40 and 255 bytes, so copying the data isn't what costs here.\n\nFor comparison, receiving and parsing a 32-byte `AF.IncomingMsg` frame takes about 28 µs, so the guard would save about 0.5% of that. The expensive part was formatting the string (6.5 µs for 40 bytes), and that no longer happens when TRACE is off.\n",
+        "at": "2026-12-24T13:10:46Z",
+        "kind": "inline_review",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOBLhC9c8AAAABFaZjZQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABFaZjZQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft migrates Bellows’ Python linting and formatting tools to Ruff.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABFaZjZQ:53d7906cff206bde7b5298ef1c57f428921125cc903de6fadfef87af37ec725d"
+        ]
+      },
+      "changed": {
+        "text": "The branch was updated to pick up the two merged ASH changes. The contributor reports that pre-commit and all 817 tests passed on the updated branch.",
+        "evidenceIds": [
+          "f8f97cd7d3aa374b2207c5ed65262455a684b6bdc37ea5946a2cdf6f11493cc0",
+          "973ebafac67d24ee58456ef1457ae6247e07e697fbec953d0b8f28a1c51ffb2b"
+        ]
+      },
+      "why": {
+        "text": "The changes clear the ASH merge conflicts while the migration remains a draft.",
+        "evidenceIds": [
+          "973ebafac67d24ee58456ef1457ae6247e07e697fbec953d0b8f28a1c51ffb2b"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABFaZjZQ:53d7906cff206bde7b5298ef1c57f428921125cc903de6fadfef87af37ec725d": {
+        "itemId": "PR_kwDOBLhC9c8AAAABFaZjZQ",
+        "url": "https://github.com/zigpy/bellows/pull/761",
+        "text": "Replace black, isort, flake8, autoflake and pyupgrade with ruff\n### Why\n\nzigpy/bellows#759 bumped only the two hooks that crashed on Python 3.14. The rest of the stack is old (black 23.3.0, isort 5.12.0, autoflake v2.0.2, ruff v0.0.261), and flake8 cannot move at all: `pyproject-flake8==7.0.0` pins `flake8==7.0.0` exactly, and there is no newer release of it. This replaces the stack with ruff, as zigpy, zha, zha-device-handlers and zigpy-znp already do.\n\n### Changes\n\n- Hooks: `ruff-check` + `ruff-format` (ruff-pre-commit v0.16.9, now under `astral-sh/`) replace `black`, `isort`, `flake8`, `autoflake`, `pyupgrade` and the old ruff hook. `codespell` goes from v2.2.4 to v2.4.3, and `mirrors-mypy` stays at v2.3.1.\n- `ruff.toml` moves into `[tool.ruff]` in `pyproject.toml`, replacing `[tool.isort]` and `[tool.flake8]`. The existing rule selection and ignores are kept, with the full `B` and `SIM` families replacing the individual `B0xx` / `SIM1xx` codes and `I` replacing isort. `tests/` was excluded from ruff and only checked by flake8. It is now checked by ruff, with the same `F811, F401, F403` per-file ignores flake8 had. flake8's `E266` exemption for `bellows/types/named.py` is not carried over because ruff only has `E266` as a preview rule, which is not enabled.\n- `requirements_test.txt`: drop `isort`, `black`, `flake8` and `Flake8-pyproject`, and bump `ruff==0.0.261` to `ruff==0.16.9` to match the hook.\n- Remove the unused flake8 problem matcher. The shared CI workflow only loads `python.json`.\n\nSecond commit, the resulting fixes. Mostly autofixes: import sorting, pyupgrade ",
+        "at": "2026-12-24T15:18:16Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f8f97cd7d3aa374b2207c5ed65262455a684b6bdc37ea5946a2cdf6f11493cc0": {
+        "itemId": "PR_kwDOBLhC9c8AAAABFaZjZQ",
+        "url": "https://github.com/zigpy/bellows/pull/761#issuecomment-8037274167",
+        "text": "Merged `dev` (up to 5df3952) in 512874f, which resolves the merge conflict. There is nothing left open from my side. The PR is still a draft, so marking it ready is a maintainer's call.\n\n- **Conflict in `bellows/ash.py`:** zigpy/bellows#822 made the same change to `_cancel_pending_data_frames` as this PR (a new exception for each call). I kept the version from `dev`, so this PR no longer changes that function.\n- **New ruff finding in `tests/test_application.py`:** the `send_gpdf` helper from zigpy/bellows#775 created its default `SrcID` in the function signature (B008). The default is now a module-level constant.\n\nOn the merged tree, `pre-commit run --all-files` passes and so do all 817 tests. I updated the PR description to match: the `_cancel_pending_data_frames` item is gone, the helper fix is added, and the test count is current.\n",
+        "at": "2026-12-24T15:06:14Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "973ebafac67d24ee58456ef1457ae6247e07e697fbec953d0b8f28a1c51ffb2b": {
+        "itemId": "PR_kwDOBLhC9c8AAAABFaZjZQ",
+        "url": "https://github.com/zigpy/bellows/pull/761#issuecomment-8037554989",
+        "text": "Merged `dev` again (up to a68de8e) in d908ad1, because zigpy/bellows#821 conflicted with this PR in `bellows/ash.py`. It replaced the `zip()` in `DataFrame._randomize`, to which this PR had only added `strict=False`, so I took the version from `dev`. I also ran ruff format on the test lines it added to `tests/test_ash.py`.\n\nOn the merged tree, `pre-commit run --all-files` passes and so do all 817 tests. Nothing is left open from my side. The PR is still a draft, so marking it ready is a maintainer's call.\n",
+        "at": "2026-12-24T15:16:28Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOCZha388AAAABZ0ZqdQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCZha388AAAABZ0ZqdQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "zigpy-deconz escapes and unescapes bytes in serial frames.",
+        "evidenceIds": [
+          "item:PR_kwDOCZha388AAAABZ0ZqdQ:c328f4173885640c3d5fe32023a4a4c63c74011df3692b3dffc751d1f31736e0"
+        ]
+      },
+      "changed": {
+        "text": "A PR moves escaping to a bulk byte operation, skips unescaping frames without escape bytes, and defers frame formatting until debug logging is enabled.",
+        "evidenceIds": [
+          "fc82f75dffc340713a110396325b6a27c7e9f991ad20f137352d8499b9341bf9",
+          "acbb9b3f9ebf91db5db89ed4a436be6a36f4f47212cb09cdeb89b4ef8da16674",
+          "850e2a1782e636db704f6a7329cfc03456ad69bd79674a5fd7281b56ff7d6fda"
+        ]
+      },
+      "why": {
+        "text": "A reviewer reported faster escaping and faster handling of frames without escape bytes in a 60-byte benchmark.",
+        "evidenceIds": [
+          "b42b1c88d4394954b5548d14fb0e47569078ca3ea2b54923e50d227ec9cb7105"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCZha388AAAABZ0ZqdQ:c328f4173885640c3d5fe32023a4a4c63c74011df3692b3dffc751d1f31736e0": {
+        "itemId": "PR_kwDOCZha388AAAABZ0ZqdQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/pull/290",
+        "text": "Speed up escaping and unescaping frames\n### Summary\n\nEscaping and unescaping loop over every byte of a frame in Python, although most bytes need no change. The debug log of each received frame also formats it with debug logging off.\n\nThis is part of item 18 of zigpy/backlog#91.\n\n### Changes\n\n- `_escape` uses `bytes.replace()`.\n- `_unescape` returns a frame without an escape byte unchanged. The loop still handles the others.\n- The received frame is only formatted for the log when debug logging is on.\n- A test checks that received frames are logged at debug level only.\n\n### Testing\n\n- x86, Python 3.14, 60 byte frame: escaping goes from 2.7 to 0.2 µs, unescaping a frame without an escape byte from 3.5 to 0.2 µs. Unescaping a frame with one takes as long as before.\n- 300,000 random inputs with many special bytes give the same output.\n- Full test suite.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-24T13:05:58Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "fc82f75dffc340713a110396325b6a27c7e9f991ad20f137352d8499b9341bf9": {
+        "itemId": "PR_kwDOCZha388AAAABZ0ZqdQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/pull/290",
+        "text": "Speed up escaping and unescaping frames",
+        "at": "2026-12-24T12:58:32Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "acbb9b3f9ebf91db5db89ed4a436be6a36f4f47212cb09cdeb89b4ef8da16674": {
+        "itemId": "PR_kwDOCZha388AAAABZ0ZqdQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/commit/ea0451c3e325529560fb6ee4f029e4818e91a32f",
+        "text": "Speed up escaping and unescaping frames",
+        "at": "2026-12-24T12:47:56Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "850e2a1782e636db704f6a7329cfc03456ad69bd79674a5fd7281b56ff7d6fda": {
+        "itemId": "PR_kwDOCZha388AAAABZ0ZqdQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/commit/899077f61f50c7efc4aa9cd96e2aeb9b7f89f511",
+        "text": "Test the debug log of received frames",
+        "at": "2026-12-24T13:04:14Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "b42b1c88d4394954b5548d14fb0e47569078ca3ea2b54923e50d227ec9cb7105": {
+        "itemId": "PR_kwDOCZha388AAAABZ0ZqdQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/pull/290#pullrequestreview-6496549875",
+        "text": "This looks ready. I found one gap and pushed the fix: nothing tested the debug log of received frames, which is why both Codecov checks failed. 899077f61f50c7efc4aa9cd96e2aeb9b7f89f511 adds a test that frames are logged at debug level and not at info level. The PR description now lists it.\n\nThis PR doesn't change how a frame ending in a lone escape byte is handled: it still raises a `TypeError` in `data_received`, as on `dev`. The [zigpy-bot/uart-trailing-escape](https://github.com/zigpy/zigpy-deconz/compare/dev...zigpy-bot/uart-trailing-escape) branch fixes that, but has no PR yet.\n\n<details><summary>Verified (5 checks)</summary>\n\n- Escaping and unescaping: same output and return types as `dev` for 300,000 random inputs with many special bytes, including ones that end in an escape byte. Unescaping an escaped input always gives the original back.\n- Whole receive path: 20,000 random streams, split into chunks at random points, give the same frames, errors and leftover buffer as `dev`.\n- Timing on x86 with Python 3.14 and 60 byte frames, `dev` against this PR: escaping 2.66 and 0.15 µs, unescaping without an escape byte 3.5 and 0.22 µs, unescaping with one 3.52 and 3.78 µs. This matches the description.\n- All tests pass with the new test, and `uart.py` is fully covered.\n- ruff and codespell pass on the changed files.\n\n</details>\n\nReview state: COMMENTED",
+        "at": "2026-12-24T13:04:49Z",
+        "kind": "review",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "I_kwDOOG-yEs8AAAABsE1SPw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsE1SPw",
+        "PR_kwDOOG-yEs8AAAABZ5ZYfA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says a stale neighbor entry can keep a known device from pairing after its capabilities change.",
+        "evidenceIds": [
+          "f35339fa5d53769508fdad2e8f8752d2b5ce8854c486d4ecd81fa6a651e31780",
+          "item:I_kwDOOG-yEs8AAAABsE1SPw:7a6504d4304bc36c3ab4ae4a1f49bf1bc0466be5a71036ab2f0cbf16f53c5340"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR updates stored capabilities from authenticated device announcements and adds coverage for routers that return as end devices.",
+        "evidenceIds": [
+          "65953de69843fa6cda30c6f856d76a0de4305cc18d13e1b884235106ebd0d415",
+          "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949",
+          "095d28782f174a31756e6fd16548ae0dc8b9a79e2bcc02ceebca888f19a3e2ac",
+          "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67"
+        ]
+      },
+      "why": {
+        "text": "The proposal covers re-pairing after a firmware change. The contributor identifies first-message ordering on real devices as an open test.",
+        "evidenceIds": [
+          "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949",
+          "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67"
+        ]
+      }
+    },
+    "evidence": {
+      "f35339fa5d53769508fdad2e8f8752d2b5ce8854c486d4ecd81fa6a651e31780": {
+        "itemId": "I_kwDOOG-yEs8AAAABsE1SPw",
+        "url": "https://github.com/zigpy/ziggurat/issues/193",
+        "text": "A device with an outdated neighbor entry can't be paired again",
+        "at": "2026-12-24T18:06:26Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOOG-yEs8AAAABsE1SPw:7a6504d4304bc36c3ab4ae4a1f49bf1bc0466be5a71036ab2f0cbf16f53c5340": {
+        "itemId": "I_kwDOOG-yEs8AAAABsE1SPw",
+        "url": "https://github.com/zigpy/ziggurat/issues/193",
+        "text": "A device with an outdated neighbor entry can't be paired again\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nA device can't be paired again directly with a ziggurat coordinator while the coordinator still has it in its neighbor table with other capabilities: another device type (router or end device), or another \"receiver on when idle\" setting. Every attempt is refused, and only an info log line says why (`Denying association request from …: Mismatch`). Pairing through a router that doesn't have an outdated entry works.\n\nThis happens in two cases:\n\n- **The device really changed**, for example a router that was flashed with end device firmware, and did not announce that it left.\n- **The coordinator has the wrong capabilities.** After a restart, zigpy-ziggurat loads a child without a node descriptor as a sleepy end device. That is a child whose interview never finished, or one already removed from Home Assistant. If the child keeps its receiver on, pairing it again is refused. zigpy/zigpy-ziggurat#24 would keep the right capabilities in many of these cases.\n\nThe refusal lasts as long as the old entry:\n\n- A router's entry usually stays until the router announces that it leaves, or the stack restarts.\n- An end device's entry times out, by default after 256 minutes, or 24 hours for a child loaded without a timeout. Every refused attempt starts that time again, because the device polls for the answer.\n\n### Evidence\n\n[`UnauthenticatedChildren::attach`](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-zigbee/src/nwk/unauthentic",
+        "at": "2026-12-24T18:06:49Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "65953de69843fa6cda30c6f856d76a0de4305cc18d13e1b884235106ebd0d415": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194",
+        "text": "Let a known device join again with other capabilities",
+        "at": "2026-12-24T18:06:36Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194#issuecomment-8042642147",
+        "text": "I looked over this PR again and pushed one fix, 8c6da5700a84ec051ceeb395328970d641f67c60: a router that comes back to us as an end device now loses the routes that use it as next hop. Before, only its Device_annce dropped them. They stayed active after a secured rejoin, because the entry was already up to date when the announcement came, and after a new join of a router that had left, because it no longer had an entry. Four new simulator tests cover this.\n\nThe red \"Lint and test\" check is not from this PR: Rust 1.101 has a new clippy lint that rejects four lines in the tests of `ziggurat-runtime`. zigpy/ziggurat#192 (open) changes them.\n\nStill open, for a maintainer: a test with real devices, above all which frame they send first after joining (see \"Open items\" in the description).\n\nI updated the description to match.\n",
+        "at": "2026-12-24T18:30:35Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "095d28782f174a31756e6fd16548ae0dc8b9a79e2bcc02ceebca888f19a3e2ac": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/commit/8c6da5700a84ec051ceeb395328970d641f67c60",
+        "text": "Drop routes through any router that comes back as an end device\n\nOnly a Device_annce dropped them. A secured rejoin updates the neighbor entry\nitself, so the announcement that follows changes nothing, and a device whose\nentry is gone joins as a new one. Every way to store a child now drops them,\nalso those through the address the device had before.",
+        "at": "2026-12-24T18:27:15Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194",
+        "text": "Let a known device join again with other capabilities\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nA device that still had a neighbor table entry could only associate with the device type and \"receiver on when idle\" setting of that entry. A router reflashed as an end device, or a child loaded with the wrong capabilities after a restart, was refused with `PanAccessDenied` until the entry went away.\n\nNow the association is accepted, and the entry follows the capabilities in the device's Device_annce, which is secured with the network key. A forged association request still can't change them.\n\n### Changes\n\n- An association may differ from the neighbor entry, except for the coordinator and our parent. The check for rejoins is unchanged: one without network security that doesn't match is still refused, as Zigbee R23.2 §3.6.1.6.1.3 asks.\n- A Device_annce heard directly from a neighbor now updates its device type and receiver setting. A neighbor that announces a router is stored with its receiver on. A device that stays an end device keeps the timeout it negotiated.\n- When a router comes back to us as an end device, by announcement, rejoin or a new join, the routes that use it as next hop are dropped. One case is left to the first failed send: its neighbor entry is gone and it rejoins at another address.\n- Unsecured frames to a device that is joining, such as the network key, follow the capabilities it joined with: sent directly, or held for its poll.\n- New simulator test, `crates/ziggurat-sim/tests/changed_capabilities.rs`, with a scripted device, and two unit tests.\n\n##",
+        "at": "2026-12-24T18:30:35Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOOG-yEs8AAAABZ5ZYfA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsE1SPw",
+        "PR_kwDOOG-yEs8AAAABZ5ZYfA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says a stale neighbor entry can keep a known device from pairing after its capabilities change.",
+        "evidenceIds": [
+          "f35339fa5d53769508fdad2e8f8752d2b5ce8854c486d4ecd81fa6a651e31780",
+          "item:I_kwDOOG-yEs8AAAABsE1SPw:7a6504d4304bc36c3ab4ae4a1f49bf1bc0466be5a71036ab2f0cbf16f53c5340"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR updates stored capabilities from authenticated device announcements and adds coverage for routers that return as end devices.",
+        "evidenceIds": [
+          "65953de69843fa6cda30c6f856d76a0de4305cc18d13e1b884235106ebd0d415",
+          "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949",
+          "095d28782f174a31756e6fd16548ae0dc8b9a79e2bcc02ceebca888f19a3e2ac",
+          "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67"
+        ]
+      },
+      "why": {
+        "text": "The proposal covers re-pairing after a firmware change. The contributor identifies first-message ordering on real devices as an open test.",
+        "evidenceIds": [
+          "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949",
+          "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67"
+        ]
+      }
+    },
+    "evidence": {
+      "f35339fa5d53769508fdad2e8f8752d2b5ce8854c486d4ecd81fa6a651e31780": {
+        "itemId": "I_kwDOOG-yEs8AAAABsE1SPw",
+        "url": "https://github.com/zigpy/ziggurat/issues/193",
+        "text": "A device with an outdated neighbor entry can't be paired again",
+        "at": "2026-12-24T18:06:26Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOOG-yEs8AAAABsE1SPw:7a6504d4304bc36c3ab4ae4a1f49bf1bc0466be5a71036ab2f0cbf16f53c5340": {
+        "itemId": "I_kwDOOG-yEs8AAAABsE1SPw",
+        "url": "https://github.com/zigpy/ziggurat/issues/193",
+        "text": "A device with an outdated neighbor entry can't be paired again\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nA device can't be paired again directly with a ziggurat coordinator while the coordinator still has it in its neighbor table with other capabilities: another device type (router or end device), or another \"receiver on when idle\" setting. Every attempt is refused, and only an info log line says why (`Denying association request from …: Mismatch`). Pairing through a router that doesn't have an outdated entry works.\n\nThis happens in two cases:\n\n- **The device really changed**, for example a router that was flashed with end device firmware, and did not announce that it left.\n- **The coordinator has the wrong capabilities.** After a restart, zigpy-ziggurat loads a child without a node descriptor as a sleepy end device. That is a child whose interview never finished, or one already removed from Home Assistant. If the child keeps its receiver on, pairing it again is refused. zigpy/zigpy-ziggurat#24 would keep the right capabilities in many of these cases.\n\nThe refusal lasts as long as the old entry:\n\n- A router's entry usually stays until the router announces that it leaves, or the stack restarts.\n- An end device's entry times out, by default after 256 minutes, or 24 hours for a child loaded without a timeout. Every refused attempt starts that time again, because the device polls for the answer.\n\n### Evidence\n\n[`UnauthenticatedChildren::attach`](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-zigbee/src/nwk/unauthentic",
+        "at": "2026-12-24T18:06:49Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "65953de69843fa6cda30c6f856d76a0de4305cc18d13e1b884235106ebd0d415": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194",
+        "text": "Let a known device join again with other capabilities",
+        "at": "2026-12-24T18:06:36Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9d8e11e9c623fa46e4ae5e9c112e6d17fff0d6529299ed2d8b1d024f8f8fb949": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194#issuecomment-8042642147",
+        "text": "I looked over this PR again and pushed one fix, 8c6da5700a84ec051ceeb395328970d641f67c60: a router that comes back to us as an end device now loses the routes that use it as next hop. Before, only its Device_annce dropped them. They stayed active after a secured rejoin, because the entry was already up to date when the announcement came, and after a new join of a router that had left, because it no longer had an entry. Four new simulator tests cover this.\n\nThe red \"Lint and test\" check is not from this PR: Rust 1.101 has a new clippy lint that rejects four lines in the tests of `ziggurat-runtime`. zigpy/ziggurat#192 (open) changes them.\n\nStill open, for a maintainer: a test with real devices, above all which frame they send first after joining (see \"Open items\" in the description).\n\nI updated the description to match.\n",
+        "at": "2026-12-24T18:30:35Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "095d28782f174a31756e6fd16548ae0dc8b9a79e2bcc02ceebca888f19a3e2ac": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/commit/8c6da5700a84ec051ceeb395328970d641f67c60",
+        "text": "Drop routes through any router that comes back as an end device\n\nOnly a Device_annce dropped them. A secured rejoin updates the neighbor entry\nitself, so the announcement that follows changes nothing, and a device whose\nentry is gone joins as a new one. Every way to store a child now drops them,\nalso those through the address the device had before.",
+        "at": "2026-12-24T18:27:15Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZ5ZYfA:9096687a0f19c863ebe567b8786754c22d2523b22791e8dede554d5d4fd53e67": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ5ZYfA",
+        "url": "https://github.com/zigpy/ziggurat/pull/194",
+        "text": "Let a known device join again with other capabilities\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nA device that still had a neighbor table entry could only associate with the device type and \"receiver on when idle\" setting of that entry. A router reflashed as an end device, or a child loaded with the wrong capabilities after a restart, was refused with `PanAccessDenied` until the entry went away.\n\nNow the association is accepted, and the entry follows the capabilities in the device's Device_annce, which is secured with the network key. A forged association request still can't change them.\n\n### Changes\n\n- An association may differ from the neighbor entry, except for the coordinator and our parent. The check for rejoins is unchanged: one without network security that doesn't match is still refused, as Zigbee R23.2 §3.6.1.6.1.3 asks.\n- A Device_annce heard directly from a neighbor now updates its device type and receiver setting. A neighbor that announces a router is stored with its receiver on. A device that stays an end device keeps the timeout it negotiated.\n- When a router comes back to us as an end device, by announcement, rejoin or a new join, the routes that use it as next hop are dropped. One case is left to the first failed send: its neighbor entry is gone and it rejoins at another address.\n- Unsecured frames to a device that is joining, such as the network key, follow the capabilities it joined with: sent directly, or held for its poll.\n- New simulator test, `crates/ziggurat-sim/tests/changed_capabilities.rs`, with a scripted device, and two unit tests.\n\n##",
+        "at": "2026-12-24T18:30:35Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "I_kwDOOG-yEs8AAAABsAQTIw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsAQTIw",
+        "PR_kwDOOG-yEs8AAAABZ1ne1A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says some factory-reset devices cannot pair again with a Ziggurat coordinator that previously knew them.",
+        "evidenceIds": [
+          "fc9eb5306197a48fb7ccab6f7ebe67e2ac14bef7c4b3565557fd9cfe92ce2841",
+          "item:I_kwDOOG-yEs8AAAABsAQTIw:07d98998011a32a1f0d03050719344886e2c4bfc6793f265ac5bf62f2b3e4d88"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes a change to fresh pairing after a device resets its frame counter.",
+        "evidenceIds": [
+          "d7d2a38d9f763f76d2570bc12391377076882470730f95bb061350332e439872",
+          "item:PR_kwDOOG-yEs8AAAABZ1ne1A:bb2166946c1c0853d9f1eb84998cb2a7ed2ccb281a16f136fd89e9a6f9273212"
+        ]
+      },
+      "why": {
+        "text": "The author says a maintainer still needs to assess the replay-protection trade-off.",
+        "evidenceIds": [
+          "04714a1ebd1479312ca404ad5e98120ec70db44d194b2d329ddf6d507482c3b1"
+        ]
+      }
+    },
+    "evidence": {
+      "fc9eb5306197a48fb7ccab6f7ebe67e2ac14bef7c4b3565557fd9cfe92ce2841": {
+        "itemId": "I_kwDOOG-yEs8AAAABsAQTIw",
+        "url": "https://github.com/zigpy/ziggurat/issues/190",
+        "text": "A device that lost its frame counter in a factory reset can't join again",
+        "at": "2026-12-24T14:12:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOOG-yEs8AAAABsAQTIw:07d98998011a32a1f0d03050719344886e2c4bfc6793f265ac5bf62f2b3e4d88": {
+        "itemId": "I_kwDOOG-yEs8AAAABsAQTIw",
+        "url": "https://github.com/zigpy/ziggurat/issues/190",
+        "text": "A device that lost its frame counter in a factory reset can't join again\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nA device that lost its frame counter, for example in a full factory reset, can't be paired again directly with a ziggurat coordinator that heard it before.",
+        "at": "2026-12-24T14:57:16Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d7d2a38d9f763f76d2570bc12391377076882470730f95bb061350332e439872": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191",
+        "text": "Let a device that joins fresh restart its NWK frame counter",
+        "at": "2026-12-24T14:12:29Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZ1ne1A:bb2166946c1c0853d9f1eb84998cb2a7ed2ccb281a16f136fd89e9a6f9273212": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191",
+        "text": "Let a device that joins fresh restart its NWK frame counter\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nZiggurat remembers the last NWK frame counter of every device it hears, and neither removing the device nor a new join cleared it.",
+        "at": "2026-12-24T14:37:01Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "04714a1ebd1479312ca404ad5e98120ec70db44d194b2d329ddf6d507482c3b1": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191#issuecomment-8036451619",
+        "text": "Whether the weaker replay protection is acceptable is still a question for a maintainer; the PR description lists the risks.",
+        "at": "2026-12-24T14:37:01Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOOG-yEs8AAAABZ1ne1A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsAQTIw",
+        "PR_kwDOOG-yEs8AAAABZ1ne1A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says some factory-reset devices cannot pair again with a Ziggurat coordinator that previously knew them.",
+        "evidenceIds": [
+          "fc9eb5306197a48fb7ccab6f7ebe67e2ac14bef7c4b3565557fd9cfe92ce2841",
+          "item:I_kwDOOG-yEs8AAAABsAQTIw:07d98998011a32a1f0d03050719344886e2c4bfc6793f265ac5bf62f2b3e4d88"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes a change to fresh pairing after a device resets its frame counter.",
+        "evidenceIds": [
+          "d7d2a38d9f763f76d2570bc12391377076882470730f95bb061350332e439872",
+          "item:PR_kwDOOG-yEs8AAAABZ1ne1A:bb2166946c1c0853d9f1eb84998cb2a7ed2ccb281a16f136fd89e9a6f9273212"
+        ]
+      },
+      "why": {
+        "text": "The author says a maintainer still needs to assess the replay-protection trade-off.",
+        "evidenceIds": [
+          "04714a1ebd1479312ca404ad5e98120ec70db44d194b2d329ddf6d507482c3b1"
+        ]
+      }
+    },
+    "evidence": {
+      "fc9eb5306197a48fb7ccab6f7ebe67e2ac14bef7c4b3565557fd9cfe92ce2841": {
+        "itemId": "I_kwDOOG-yEs8AAAABsAQTIw",
+        "url": "https://github.com/zigpy/ziggurat/issues/190",
+        "text": "A device that lost its frame counter in a factory reset can't join again",
+        "at": "2026-12-24T14:12:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:I_kwDOOG-yEs8AAAABsAQTIw:07d98998011a32a1f0d03050719344886e2c4bfc6793f265ac5bf62f2b3e4d88": {
+        "itemId": "I_kwDOOG-yEs8AAAABsAQTIw",
+        "url": "https://github.com/zigpy/ziggurat/issues/190",
+        "text": "A device that lost its frame counter in a factory reset can't join again\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nA device that lost its frame counter, for example in a full factory reset, can't be paired again directly with a ziggurat coordinator that heard it before.",
+        "at": "2026-12-24T14:57:16Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d7d2a38d9f763f76d2570bc12391377076882470730f95bb061350332e439872": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191",
+        "text": "Let a device that joins fresh restart its NWK frame counter",
+        "at": "2026-12-24T14:12:29Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABZ1ne1A:bb2166946c1c0853d9f1eb84998cb2a7ed2ccb281a16f136fd89e9a6f9273212": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191",
+        "text": "Let a device that joins fresh restart its NWK frame counter\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nZiggurat remembers the last NWK frame counter of every device it hears, and neither removing the device nor a new join cleared it.",
+        "at": "2026-12-24T14:37:01Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "04714a1ebd1479312ca404ad5e98120ec70db44d194b2d329ddf6d507482c3b1": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ1ne1A",
+        "url": "https://github.com/zigpy/ziggurat/pull/191#issuecomment-8036451619",
+        "text": "Whether the weaker replay protection is acceptable is still a question for a maintainer; the PR description lists the risks.",
+        "at": "2026-12-24T14:37:01Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
+  },
+  "PR_kwDOOG-yEs8AAAABZ2WWNQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABZ2WWNQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Rust 1.101 introduced a Clippy lint that stops Ziggurat’s lint-and-test job on existing lock tests.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABZ2WWNQ:97cc543e5b803e88fde322498938370ea79cc1e9d4db76669220c52c288b8a16"
+        ]
+      },
+      "changed": {
+        "text": "A PR changes how four test futures are pinned. The author reports that lint, formatting and workspace tests pass.",
+        "evidenceIds": [
+          "02aa5b9731cd58da9023d883e03123e56ddb5bc7ef1ed470e130054bb89c21a2",
+          "d4684957cd9808a783f2d4b3c2975c0c6955767aad09c25ed0498c8dea050fa7",
+          "item:PR_kwDOOG-yEs8AAAABZ2WWNQ:97cc543e5b803e88fde322498938370ea79cc1e9d4db76669220c52c288b8a16"
+        ]
+      },
+      "why": {
+        "text": "The PR targets a CI blocker that appears before the workspace tests run.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABZ2WWNQ:97cc543e5b803e88fde322498938370ea79cc1e9d4db76669220c52c288b8a16"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOOG-yEs8AAAABZ2WWNQ:97cc543e5b803e88fde322498938370ea79cc1e9d4db76669220c52c288b8a16": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ2WWNQ",
+        "url": "https://github.com/zigpy/ziggurat/pull/192",
+        "text": "Fix the clippy errors in the lock tests with Rust 1.101\n### Summary\n\nCI uses the latest stable Rust, which is now 1.101. Its clippy has a new lint, `unnecessary_box_pin`, that rejects four lines in the tests of `ziggurat-runtime`. The \"Lint and test\" job therefore fails, first seen in zigpy/ziggurat#191, and stops before running the tests. `dev` has the same lines, so other PRs will fail too on their next run.\n\n### Changes\n\n- Four futures in `crates/ziggurat-runtime/src/sync/tests.rs` are now pinned with `pin!` instead of `Box::pin`.\n- `handed` and `queued` in `test_waiter_that_gives_up_passes_the_lock_on` keep `Box::pin`. The test drops them early to simulate waiters that give up, and dropping the result of `pin!` wouldn't drop the future. Clippy doesn't flag those two.\n\n### Testing\n\nWith Rust 1.101, the clippy command and the format check from the pre-commit config pass, and so does `cargo test --workspace`.\n\nbot-watch: fix\ncode quality",
+        "at": "2026-12-24T14:56:22Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "02aa5b9731cd58da9023d883e03123e56ddb5bc7ef1ed470e130054bb89c21a2": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ2WWNQ",
+        "url": "https://github.com/zigpy/ziggurat/pull/192",
+        "text": "Fix the clippy errors in the lock tests with Rust 1.101",
+        "at": "2026-12-24T14:56:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "d4684957cd9808a783f2d4b3c2975c0c6955767aad09c25ed0498c8dea050fa7": {
+        "itemId": "PR_kwDOOG-yEs8AAAABZ2WWNQ",
+        "url": "https://github.com/zigpy/ziggurat/commit/d37e268eb3bced64838cceaabe6c7b44e5bdcc1b",
+        "text": "Pin futures locally in the lock tests\n\nClippy in Rust 1.101 rejects `Box::pin` where `pin!` is enough.",
+        "at": "2026-12-24T14:55:59Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-24T18:42:10.615Z",
+    "throughSequence": 8492
   }
 }
