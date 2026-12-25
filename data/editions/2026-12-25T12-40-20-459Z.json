@@ -1,0 +1,1033 @@
+{
+  "id": "2026-12-25T12-40-20-459Z",
+  "generatedAt": "2026-12-25T12:40:20.443Z",
+  "bundleHash": "5a657c84c147e2539d86dc9fdd1388f7647f5c61aed4a3136510d8c1c52ef141",
+  "throughSequence": 9522,
+  "overview": "Five ZHA quirk proposals add NOUS E14 vibration and siren controls and writable siren zones for four Third Reality sensors. A linked Ziggurat report and draft fix address Zigbee scans that can miss nearby networks on some radios.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaEweUQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The NOUS E14 is a Tuya vibration sensor with a built-in siren.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaEweUQ:0ba4bba172f054d67ad9b4bf38e3f47e36bc1389bb230b8c2c7ebbba498cb2ad"
+        ]
+      },
+      "changed": {
+        "text": "A new quirk proposes exposing vibration, battery level, sensitivity and two siren controls.",
+        "evidenceIds": [
+          "633923d47e251ee96aeab17e7d13f1ed8a3d5a96f1e686b7db110a860599ce32"
+        ]
+      },
+      "why": {
+        "text": "The controls would let users stop the current alarm or mute the siren from ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaEweUQ:0ba4bba172f054d67ad9b4bf38e3f47e36bc1389bb230b8c2c7ebbba498cb2ad"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaFC6_A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Third Reality 3RDS17BZ door sensor has a manufacturer-specific cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes a writable siren zone ID from 0 to 255.",
+        "evidenceIds": [
+          "f40e3c43fd062b135da035f38cabd1071fb41424f4aed463bed8dba173a5e461"
+        ]
+      },
+      "why": {
+        "text": "The setting would let users assign the door sensor to a siren zone from ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaFJ7ng"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Third Reality 3RWS18BZ water leak sensor has a manufacturer-specific cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFJ7ng:7146b203ce26da6bda4c78a9517763608b169480fe80477bdec9f20f864f28da"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes exposing its siren zone ID as a writable number.",
+        "evidenceIds": [
+          "d6190751334ef95f0fad4a804ebe535abc19478aaf9d70bb451aba4c98b10c89"
+        ]
+      },
+      "why": {
+        "text": "Users could configure the leak sensor’s siren zone directly in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFJ7ng:7146b203ce26da6bda4c78a9517763608b169480fe80477bdec9f20f864f28da"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaFRJeA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Third Reality 3RVS01031Z vibration sensor exposes acceleration on three axes.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFRJeA:ebdfd59b4b5282030310af8768174e99f31847782a48c1e8e589022e56a5144d"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes a writable siren zone ID, acceleration in milli-g and clearer acceleration and cool-down labels.",
+        "evidenceIds": [
+          "2e0e2e945569f72c335ce0819920b829e996df73d3eba375be6528aab6c1ceda"
+        ]
+      },
+      "why": {
+        "text": "The patch would change the displayed acceleration scale and add siren zone configuration in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFRJeA:ebdfd59b4b5282030310af8768174e99f31847782a48c1e8e589022e56a5144d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaFWJ7Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Third Reality 3RMS16BZ motion sensor has a manufacturer-specific cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFWJ7Q:735d6886704123a62302d3fa420a06643196f97d7626a1b9e1d8b322f7a6bd71"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes exposing its siren zone ID as a writable number.",
+        "evidenceIds": [
+          "d28065a61c9a23cfab3fdb76aaf18da21aa5f4c66c1e5d072e5b12eae4a66657"
+        ]
+      },
+      "why": {
+        "text": "Users could assign the motion sensor to a siren zone from ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaFWJ7Q:735d6886704123a62302d3fa420a06643196f97d7626a1b9e1d8b322f7a6bd71"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABpbjrSA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Closing the ZHA options flow could trigger a setup call that rejected entries already in the setup-error state.",
+        "evidenceIds": [
+          "a36e7677f4e380270bda257f23583a2fa488afb46c2986a3ce45c9d60a0d2093"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a contributor reported that Home Assistant Core merged a fix on its development branch.",
+        "evidenceIds": [
+          "a36e7677f4e380270bda257f23583a2fa488afb46c2986a3ce45c9d60a0d2093",
+          "4f96f605b17cc767fcae9305c250e551ecb830100f6f8fe27b50352bb20f31aa"
+        ]
+      },
+      "why": {
+        "text": "The fix lets ZHA attempt setup again when the options flow closes after a setup error. The contributor says it is absent from Core 2026.12.3.",
+        "evidenceIds": [
+          "a36e7677f4e380270bda257f23583a2fa488afb46c2986a3ce45c9d60a0d2093"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqFdr6g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "After a failed ZHA setup, a successful retry could leave entities attached to the stopped gateway.",
+        "evidenceIds": [
+          "10b5d57b6c9bca901eebd80ed37b5a6a9af35e4c8e37c307861093d127283b9e"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a contributor reported a Core development-branch fix that discards entity data from failed setup attempts.",
+        "evidenceIds": [
+          "10b5d57b6c9bca901eebd80ed37b5a6a9af35e4c8e37c307861093d127283b9e",
+          "a99c9473fe7500b6461ed4b1c8cff603859e0dbe951030b99aa921d74fe1db53"
+        ]
+      },
+      "why": {
+        "text": "A retry can build entity data for the running gateway. A similar symptom after a plain reload is tracked separately.",
+        "evidenceIds": [
+          "10b5d57b6c9bca901eebd80ed37b5a6a9af35e4c8e37c307861093d127283b9e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqmwWJg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "ZHA’s wrong-firmware repair treated the Home Assistant Connect ZBT-2 as a generic adapter.",
+        "evidenceIds": [
+          "048caa0f3493ba99c8550c29be9c9d07d07a47683893fb7d7ae0ebf1f4d4e4d3"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a contributor reported a Home Assistant Core development-branch fix that recognizes the ZBT-2.",
+        "evidenceIds": [
+          "048caa0f3493ba99c8550c29be9c9d07d07a47683893fb7d7ae0ebf1f4d4e4d3",
+          "cddbfaa87dc61cbd0123896bc7a9bfea4688dce459c66ded18c8d7816ba89be0"
+        ]
+      },
+      "why": {
+        "text": "The repair can show Nabu Casa’s firmware recovery instructions for this adapter. The contributor says the fix is absent from Core 2026.12.3.",
+        "evidenceIds": [
+          "048caa0f3493ba99c8550c29be9c9d07d07a47683893fb7d7ae0ebf1f4d4e4d3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqmwqLg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Starting a second setup flow could dismiss the network-settings repair while ZHA still could not start.",
+        "evidenceIds": [
+          "8450029d3b3df63da825ce009586bb292dd51ca8a2481906e2fa253db765bf34"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a contributor reported a Core development-branch fix and a regression test for detecting a radio and then canceling setup.",
+        "evidenceIds": [
+          "8450029d3b3df63da825ce009586bb292dd51ca8a2481906e2fa253db765bf34",
+          "f602b1286936c97965fcbeac4920203fc9918e66da7da0e753151636310c4821"
+        ]
+      },
+      "why": {
+        "text": "Radio detection leaves the network settings repair in place until ZHA starts successfully, preserving the recovery flow.",
+        "evidenceIds": [
+          "8450029d3b3df63da825ce009586bb292dd51ca8a2481906e2fa253db765bf34"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqLhmwA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The issue tracks thermostat safety timeouts when identical temperature reports leave the freshness timestamp unchanged.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqLhmwA:ff6f2f6b7857e1456808d797a92027918dd58fae1a3daebf47d9710c5c9a4427"
+        ]
+      },
+      "changed": {
+        "text": "A hardware capture from a SONOFF SNZB-02D shows ZHA receiving repeated values without updating the entity. The owner also reports roughly hourly unchanged readings after the sensor accepted a 15-minute maximum.",
+        "evidenceIds": [
+          "8de1c59dcfe7f0792743373f0be0e15150eff791992aeae9c42f8d9ec10f45de",
+          "92b043cb5e72b1873680b118407928a8b4f32da21045e126b468d43ec43da17d"
+        ]
+      },
+      "why": {
+        "text": "The capture separates the device’s reporting interval from ZHA’s suppression of repeated readings.",
+        "evidenceIds": [
+          "8de1c59dcfe7f0792743373f0be0e15150eff791992aeae9c42f8d9ec10f45de",
+          "92b043cb5e72b1873680b118407928a8b4f32da21045e126b468d43ec43da17d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABWem_Ow"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The PR adds ZHA entities for the two-channel Tuya PJ-1203A energy meter.",
+        "evidenceIds": [
+          "e3c1a97568167cde650a664b9fa5a5f9c2a4e94e3f88a6579f2f8d396a8aa06f"
+        ]
+      },
+      "changed": {
+        "text": "The author reported working readings and flow direction on hardware and flagged an overlapping PR that covers additional manufacturer names.",
+        "evidenceIds": [
+          "e3c1a97568167cde650a664b9fa5a5f9c2a4e94e3f88a6579f2f8d396a8aa06f"
+        ]
+      },
+      "why": {
+        "text": "The overlap gives maintainers another place to consolidate support for variants of the meter.",
+        "evidenceIds": [
+          "e3c1a97568167cde650a664b9fa5a5f9c2a4e94e3f88a6579f2f8d396a8aa06f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABp0csfA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Excellux ZG-105NTH issue tracks tenfold temperature jumps and related quirk changes.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABp0csfA:ae8b045a54b206dbdb3892fa29dfb0b62649ad3fcbdd25657ea5091789d855da"
+        ]
+      },
+      "changed": {
+        "text": "Contributors identified seven calibration and temperature-threshold settings that need signed values. The two humidity thresholds can keep unsigned values.",
+        "evidenceIds": [
+          "0a447d8f6907e2b4eb47452f2b55a55417e4ca97498e410488c789a7d8d63839",
+          "8d202fdb344bef445288e63a9423668161fedc793d2e653793d62d03da9e7b98"
+        ]
+      },
+      "why": {
+        "text": "Signed fields would allow negative settings to reach the sensor. The contributor reported simulation and asked for a hardware check.",
+        "evidenceIds": [
+          "0a447d8f6907e2b4eb47452f2b55a55417e4ca97498e410488c789a7d8d63839",
+          "8d202fdb344bef445288e63a9423668161fedc793d2e653793d62d03da9e7b98"
+        ]
+      },
+      "request": {
+        "text": "Try a −1 °C temperature calibration on an NTCHT01 or NTCHT03 and report the model and the result.",
+        "quote": "could you set \"Temperature calibration\" to -1 °C and check that Temperature drops by about 1 °C after the sensor's next report? You can set it back afterwards. If you have already tried negative values, please share the result. Please also say whether you tested on the NTCHT01 or the NTCHT03.",
+        "evidenceId": "8d202fdb344bef445288e63a9423668161fedc793d2e653793d62d03da9e7b98"
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM62I5UH"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The HOBEIAN ZG-303Z quirk aims to expose soil moisture and air humidity separately.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM62I5UH:80baaa93e8faa0d7d673c6565a2ccb675777cc1661e31ac028154f3a4411784b"
+        ]
+      },
+      "changed": {
+        "text": "A contributor shared a custom quirk tested on a physical sensor, with independent sampling intervals and an updated dry-soil alarm mapping.",
+        "evidenceIds": [
+          "1e368fba9d5a395fdd6a8e5c1b0369e0733708276114cb37ccb8f1ac58c54cb3"
+        ]
+      },
+      "why": {
+        "text": "The contributor reports that the revised alarm mapping corrected inverted behavior on their unit. Longer-term tests of settings retention and battery use are ongoing.",
+        "evidenceIds": [
+          "1e368fba9d5a395fdd6a8e5c1b0369e0733708276114cb37ccb8f1ac58c54cb3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABZ5_UIA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Bellows PR moves ASH serial handling into a separate process to reduce acknowledgment timeouts when Home Assistant stalls.",
+        "evidenceIds": [
+          "3d1512c75894efedc9bc249cbc48bfd82a59406fc9c62ae72e03a12279b35ff1"
+        ]
+      },
+      "changed": {
+        "text": "The reviewer withdrew the earlier request for logs from the author’s Green. The PR author is now looking for a day or two of hardware testing on a non-critical setup.",
+        "evidenceIds": [
+          "3c43e40d131ad0e6f7ec23bde83d9f57b85f083262db3094e0c320effcaa09a9",
+          "6b36295c2dda34ced003eea735599561bbb86daae231008136133b3c6d8288c3"
+        ]
+      },
+      "why": {
+        "text": "A system that already sees acknowledgment timeouts could show whether the patch helps. A reviewer offered to prepare a test build on request.",
+        "evidenceIds": [
+          "3c43e40d131ad0e6f7ec23bde83d9f57b85f083262db3094e0c320effcaa09a9",
+          "6b36295c2dda34ced003eea735599561bbb86daae231008136133b3c6d8288c3"
+        ]
+      },
+      "request": {
+        "text": "If you can help test the Bellows proposal on a non-critical setup, comment with your Home Assistant version and coordinator.",
+        "quote": "If you'd like to try it, please comment with your Home Assistant version and coordinator.",
+        "evidenceId": "6b36295c2dda34ced003eea735599561bbb86daae231008136133b3c6d8288c3"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsS4Qrg",
+        "PR_kwDOOG-yEs8AAAABaE88Zw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit reports that Zigbee scans can miss nearby networks on OpenThread radio co-processors whose firmware filters beacons by network ID.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsS4Qrg:9d8d4dee685a66fb3eeb4b043920bd9d5183ee28b5a23f4ab0d37530a81e730d",
+          "item:PR_kwDOOG-yEs8AAAABaE88Zw:d64049f9bc7fab181624f2f9bf718b5781978c89b680061fd1c16143ea34a4cd"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft PR tells the radio to disable that filter during a scan and attempts to restore the normal mode and channel even when the scan fails.",
+        "evidenceIds": [
+          "a90b864493daec61a2aa72ba4e0845375608cdb3507dd7a6f0f78ec6935b644c",
+          "fb8b241f44118415b08b7af4c3159547a4f58efee5a520ebd194d511764cc025",
+          "39a787e8eaa12d875467393fa9d010d3ae7146fa917e9a416a6ea36d9233ada3"
+        ]
+      },
+      "why": {
+        "text": "The author reports that the change finds a second network in simulation. The effect on physical radios is still unverified.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABaE88Zw:d64049f9bc7fab181624f2f9bf718b5781978c89b680061fd1c16143ea34a4cd",
+          "f7427780c51c5779e532d38f929de12acb54829981acce4f3fada21eb1f3e6fb"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM8AAAABaEweUQ:0ba4bba172f054d67ad9b4bf38e3f47e36bc1389bb230b8c2c7ebbba498cb2ad": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaEweUQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6076",
+      "text": "Add NOUS E14 vibration sensor (_TZE284_7trh4ihp)\n## Proposed change\n\nAdd a v2 quirk for the **NOUS E14** Zigbee vibration sensor with siren (`_TZE284_7trh4ihp` / `TS0601`) in `zhaquirks/tuya/tuya_vibration.py`.\n\nExposes:\n- Vibration alarm via IAS Zone `Vibration_Movement_Sensor` (DP 1, `.tuya_vibration()`)\n- Battery percentage remaining (DP 3, 3-tier enum `0/1/2` mapped to `TuyaPowerConfigurationCluster2AAA`, same mapping as the NOUS E12)\n- Sensitivity (DP 101, select: low / medium / high)\n- Button to stop the siren for the current alarm (DP 102)\n- Switch to mute the siren (DP 103)\n\nAll translation keys already exist in Home Assistant.\n\n## Additional information\n\n- Zigbee2MQTT reference: https://www.zigbee2mqtt.io/devices/TS0601_vibration_alarm_sensor.html\n- Tested on a `_TZE284_7trh4ihp` device with Home Assistant 2026.12.3 (`zha` 2.5.2 / `zha-quirks` 2.5.1), with this quirk loaded as a custom quirk:\n  - DP 1: vibration turns on and the device clears it by itself after about 11 seconds.\n  - DP 3: reports `2`, shown as 100%. The lower two tiers were not seen on the device; they follow the Zigbee2MQTT converter.\n  - DP 101: the device confirms writes of medium and high.\n  - DP 102: stops the running siren. The vibration state still clears by itself afterwards.\n  - DP 103: the siren sounds when unmuted and stays silent when muted.\n- `_TZE2841000000_7trh4ihp` is taken from the Zigbee2MQTT converter and was not tested on hardware.\n- No tests added, as the quirk only contains definitions (see `AGENTS.md`).",
+      "at": "2026-12-25T10:27:40Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "633923d47e251ee96aeab17e7d13f1ed8a3d5a96f1e686b7db110a860599ce32": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaEweUQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6076",
+      "text": "Add NOUS E14 vibration sensor (_TZE284_7trh4ihp)",
+      "at": "2026-12-25T08:48:49Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFC6_A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6077",
+      "text": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)\n## Proposed change\n\nAdd a siren zone ID setting to the Third Reality 3RDS17BZ door sensor.\n\n- Add the `siren_zone_id` attribute (0x0004) to the existing manufacturer-specific door sensor cluster 0xFF01.\n- Expose it as a writable \"Siren zone ID\" number entity (0-255) so the siren zone can be configured from ZHA.\n\n## Device diagnostics\n\n[zha-door.json](https://github.com/user-attachments/files/36838201/zha-door.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration needed\nbot: nearly ready\nenhancement",
+      "at": "2026-12-25T10:22:48Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "f40e3c43fd062b135da035f38cabd1071fb41424f4aed463bed8dba173a5e461": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFC6_A",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6077",
+      "text": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)",
+      "at": "2026-12-25T09:12:47Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABaFJ7ng:7146b203ce26da6bda4c78a9517763608b169480fe80477bdec9f20f864f28da": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFJ7ng",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6078",
+      "text": "Add siren zone ID setting to Third Reality water leak sensor (3RWS18BZ)\n## Proposed change\n\nAdd a siren zone ID setting to the Third Reality 3RWS18BZ water leak sensor.\n\n- Add the `siren_zone_id` attribute (0x0004) to the existing manufacturer-specific water leak sensor cluster 0xFF01.\n- Expose it as a writable \"Siren zone ID\" number entity (0-255) so the siren zone can be configured from ZHA.\n\n## Device diagnostics\n\n[zha-water.json](https://github.com/user-attachments/files/36838457/zha-water.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nenhancement",
+      "at": "2026-12-25T10:07:02Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "d6190751334ef95f0fad4a804ebe535abc19478aaf9d70bb451aba4c98b10c89": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFJ7ng",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6078",
+      "text": "Add siren zone ID setting to Third Reality water leak sensor (3RWS18BZ)",
+      "at": "2026-12-25T09:21:52Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABaFRJeA:ebdfd59b4b5282030310af8768174e99f31847782a48c1e8e589022e56a5144d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFRJeA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6079",
+      "text": "Add siren zone ID and update vibration entities for Third Reality 3RVS01031Z\n## Proposed change\n\nUpdate the Third Reality 3RVS01031Z vibration sensor entities and add a siren zone ID setting.\n\n- **Add siren zone ID:** add the `siren_zone_id` attribute (0x0008) to manufacturer-specific cluster 0xFFF1 and expose it as a writable \"Siren zone ID\" number entity (0-255).\n- **Change acceleration units/scaling:** report the X, Y and Z acceleration sensors as raw `mg` values instead of `g` values divided by 1000 (removes `divisor=1000`).\n- **Rename acceleration entities:** change the translation keys from `acceleration_x/y/z` to `x/y/z_acceleration` and fallback names from \"Acceleration X/Y/Z\" to \"X/Y/Z acceleration\".\n- **Rename cool-down time entity:** change \"Detection interval\" (`detection_interval`) to \"Cool down time\" (`cool_down_time`) for the existing `cool_down_time` attribute (0x0004).\n\n## Device diagnostics\n\n[zha-vibrate.json](https://github.com/3reality-support/zha-device-handlers/releases/download/diag-3rvs01031z-20261225/zha-vibrate.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: needs changes\nenhancement",
+      "at": "2026-12-25T10:01:40Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "2e0e2e945569f72c335ce0819920b829e996df73d3eba375be6528aab6c1ceda": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFRJeA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6079",
+      "text": "Add siren zone ID and update vibration entities for Third Reality 3RVS01031Z",
+      "at": "2026-12-25T09:31:06Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABaFWJ7Q:735d6886704123a62302d3fa420a06643196f97d7626a1b9e1d8b322f7a6bd71": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFWJ7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6080",
+      "text": "Add siren zone ID setting to Third Reality motion sensor (3RMS16BZ)\n## Proposed change\n\nAdd a siren zone ID setting to the Third Reality 3RMS16BZ motion sensor.\n\n- Add the `siren_zone_id` attribute (0x0004) to the existing manufacturer-specific motion sensor cluster 0xFF01.\n- Expose it as a writable \"Siren zone ID\" number entity (0-255) so the siren zone can be configured from ZHA.\n\n## Device diagnostics\n\n[zha-motion.json](https://github.com/user-attachments/files/36838844/zha-motion.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nenhancement",
+      "at": "2026-12-25T09:56:39Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "d28065a61c9a23cfab3fdb76aaf18da21aa5f4c66c1e5d072e5b12eae4a66657": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaFWJ7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6080",
+      "text": "Add siren zone ID setting to Third Reality motion sensor (3RMS16BZ)",
+      "at": "2026-12-25T09:37:45Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "a36e7677f4e380270bda257f23583a2fa488afb46c2986a3ce45c9d60a0d2093": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "url": "https://github.com/zigpy/zha/issues/1153#issuecomment-8063899404",
+      "text": "home-assistant/core#199077 is merged into HA Core `dev`, so closing the ZHA options flow after a setup error now sets ZHA up again instead of raising `OperationNotAllowed`. `dev` was at 2027.1.0.dev0 at the merge; 2026.12.3 doesn't have the fix. Everything this issue lists is done; it can be closed.\n",
+      "at": "2026-12-25T10:48:12Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "4f96f605b17cc767fcae9305c250e551ecb830100f6f8fe27b50352bb20f31aa": {
+      "itemId": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "url": "https://github.com/zigpy/zha/issues/1153#event-40692908216",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-25T12:07:06Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "10b5d57b6c9bca901eebd80ed37b5a6a9af35e4c8e37c307861093d127283b9e": {
+      "itemId": "I_kwDOLeEdzc8AAAABqFdr6g",
+      "url": "https://github.com/zigpy/zha/issues/1155#issuecomment-8063901402",
+      "text": "The fix is merged: home-assistant/core#199075 is in HA Core `dev` and will first ship with Home Assistant 2027.1. A failed ZHA setup now drops the entity data it created, so the next successful setup adds only the entities of the running gateway. Everything this issue describes is done, so it can be closed.\n\nThe similar symptom after a plain reload, without a failed setup, is a different problem and is tracked in zigpy/backlog#77.\n",
+      "at": "2026-12-25T10:48:18Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "a99c9473fe7500b6461ed4b1c8cff603859e0dbe951030b99aa921d74fe1db53": {
+      "itemId": "I_kwDOLeEdzc8AAAABqFdr6g",
+      "url": "https://github.com/zigpy/zha/issues/1155#event-40692905565",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-25T12:07:04Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "048caa0f3493ba99c8550c29be9c9d07d07a47683893fb7d7ae0ebf1f4d4e4d3": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "url": "https://github.com/zigpy/zha/issues/1160#issuecomment-8063932442",
+      "text": "The fix is merged: home-assistant/core#199311 makes the ZHA repair recognize the Home Assistant Connect ZBT-2, so its users now get the Nabu Casa instructions instead of the generic text. HA Core dev is at 2027.1, and the fix is not in 2026.12.3 or earlier. Everything listed here is done, so this issue can be closed.\n",
+      "at": "2026-12-25T10:49:50Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "cddbfaa87dc61cbd0123896bc7a9bfea4688dce459c66ded18c8d7816ba89be0": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "url": "https://github.com/zigpy/zha/issues/1160#event-40690557786",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-25T11:34:12Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "8450029d3b3df63da825ce009586bb292dd51ca8a2481906e2fa253db765bf34": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "url": "https://github.com/zigpy/zha/issues/1161#issuecomment-8063958054",
+      "text": "The fix is merged: home-assistant/core#199312 went into HA Core's `dev` on 2026-12-25, while `dev` was at 2027.1.0.dev0. Detecting an adapter's radio type now deletes only the wrong firmware repair, so the \"Zigbee network settings have changed\" repair stays until ZHA sets up successfully. Everything listed here is done; it can be closed.\n\n<details><summary>Verified (2 checks)</summary>\n\n- `detect_radio_type` on HA Core's current `dev` no longer calls `async_delete_blocking_issues`; it deletes only `ISSUE_WRONG_SILABS_FIRMWARE_INSTALLED`.\n- The merged PR includes the regression test this issue describes (`test_inconsistent_settings_issue_kept_after_radio_probe`): a failed setup, a config flow that detects a radio and is then cancelled, and the network settings repair still there afterwards.\n\n</details>\n",
+      "at": "2026-12-25T10:51:02Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "f602b1286936c97965fcbeac4920203fc9918e66da7da0e753151636310c4821": {
+      "itemId": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "url": "https://github.com/zigpy/zha/issues/1161#event-40692876286",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-25T12:06:41Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABqLhmwA:ff6f2f6b7857e1456808d797a92027918dd58fae1a3daebf47d9710c5c9a4427": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "text": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts\n### Environment\n\n- Home Assistant Core: 2026.12.2\n- Hardware: Raspberry Pi 4, aarch64\n- Integration: ZHA\n- Device: SONOFF SNZB-02DR2\n- Device firmware: 0x00001005\n- zigpy: 2.5.2\n- zigpy-rf: 1.3.0\n- ZHA Toolkit: 2.1.1\n- Versatile Thermostat: 12.1.1\n\n### Problem\n\nRepeated Zigbee temperature reports containing an unchanged temperature value appear not to update the Home Assistant sensor's `last_reported` or `last_updated` timestamps.\n\nThis causes false safety timeouts in thermostat integrations that monitor temperature sensor freshness.\n\n### Verified reporting configuration\n\n- Cluster: Temperature Measurement (0x0402)\n- Attribute: measured_value (0x0000)\n- Minimum reporting interval: 30 seconds\n- Maximum reporting interval: 900 seconds\n- Reportable change: 50 (0.5 °C)\n\n### Observations\n\nZigbee debug logs confirm that identical temperature reports are received approximately every 15 minutes.\n\nHowever, the Home Assistant sensor timestamps remain unchanged, sometimes for more than three hours.\n\nA direct, successful attribute read using ZHA Toolkit with `use_cache: false` also leaves these timestamps unchanged when the temperature value remains identical.\n\nThe device has good signal quality, and no communication failure has been identified.\n\n### Impact\n\nVersatile Thermostat enters safety mode because it considers the temperature measurement outdated, even though the Zigbee device continues to report its temperature.\n\n### Possible cause\n\nThe ZHA library's `maybe_emit_state_cha",
+      "at": "2026-12-25T09:44:59Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "8de1c59dcfe7f0792743373f0be0e15150eff791992aeae9c42f8d9ec10f45de": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8062386735",
+      "text": "Thank you for the analysis and the suggestion to capture debug logs. I can now confirm this on a real SNZB-02D (firmware 0x00002300) with Home Assistant 2026.12.3, rather than only in a replay.\n\nOn December 25 (CET), Zigbee temperature reports were received at 04:24:27.373, 05:24:11.312, 06:23:55.260 and 07:23:39.268. Each contained 2070 (20.7°C), emitted an attribute_report event and received a successful DefaultResponse. Only the first report emitted state_changed and reached the HA entity. At 07:30:50, HA's last_reported still read 04:24:27.374. The anonymized log also shows the same behavior for humidity.\n\nThere is a second, separate finding: Configure_Reporting with min=30 s, max=900 s and change=50 returned SUCCESS on December 22, yet unchanged temperature reports were approximately 3584 seconds apart. The official SONOFF SNZB-02D product FAQ specifies at least one report per hour when the value remains unchanged. Our observed interval is consistent with that specification. The open question is why a 900-second maximum reporting interval is accepted with SUCCESS but not observed. Source: https://sonoff.tech/products/sonoff-snzb-02d-zigbee-lcd-smart-temperature-humidity-sensor\n\nI am asking SONOFF to investigate that discrepancy; it does not invalidate the evidence that received identical reports are filtered by ZHA.\n\nCould ZHA emit an update on each received measurement, including identical values, so HA can refresh last_reported without changing last_updated? Alternatively, could a per-measurement report timestamp be exposed independently of device-level last_seen? Th",
+      "at": "2026-12-25T09:33:21Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "92b043cb5e72b1873680b118407928a8b4f32da21045e126b468d43ec43da17d": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8062625959",
+      "text": "Your log confirms it on a real SNZB-02D: ZHA received every report and dropped the unchanged ones. Of the 9 temperature reports in the extract, 3 carried a new value and each produced a `state_changed` event; the other 6 repeated the previous value and produced none. Humidity shows the same split, 3 of 9.\n\n**Reporting interval:** I told you to expect about four reports per hour, and that was wrong for this sensor. Your log shows ZHA requesting a 900 second maximum and the sensor answering SUCCESS, then sending unchanged values every 3584 seconds. The Zigbee specification says a device must send a report once the configured maximum interval has passed, and must answer INVALID_VALUE if it doesn't support the requested interval. So asking SONOFF is the right step. One more detail for them: the sensor also reported temperature changes of 0.2 °C (2110 → 2090 → 2070), although the accepted configuration asked for a minimum change of 0.5 °C. It looks like the firmware follows its own reporting rules for temperature. The reporter's SNZB-02DR2 did send a report every 15 minutes.\n\n**Refreshing `last_reported`:** an event for each unchanged report would do what you describe. Home Assistant would then update `last_reported` and leave `last_updated` alone, without a change on its side. ZHA doesn't do this today, and no open pull request adds it. The same goes for a separate timestamp per measurement.\n\n**For your heating automation:** either option could only move the timestamp when a report arrives, which for your sensor is about once an hour while the temperature is stable. A staleness",
+      "at": "2026-12-25T09:44:59Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "e3c1a97568167cde650a664b9fa5a5f9c2a4e94e3f88a6579f2f8d396a8aa06f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWem_Ow",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5996#issuecomment-8062675087",
+      "text": "Hi! I noticed that #4498 already covers this device (and the other\r\nmanufacturer name variants), so this PR overlaps with it.\r\n\r\nFor reference, I've been running the quirk from this PR as a custom quirk on\r\na real `_TZE204_81yrt3lo` with ZHA on Home Assistant OS (Core 2026.12.2,\r\nCC2652 coordinator), and it works: voltage, frequency, per-channel power,\r\ncurrent, power factor, energy and produced energy, total A+B power, and the\r\nflow direction of each clamp. I can attach diagnostics if that helps.\r\n\r\nI'm happy to close this PR in favour of #4498 if you prefer, or to help\r\nreview/test that one. Just let me know what works best.",
+      "at": "2026-12-25T09:47:21Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABp0csfA:ae8b045a54b206dbdb3892fa29dfb0b62649ad3fcbdd25657ea5091789d855da": {
+      "itemId": "I_kwDOCWxUHM8AAAABp0csfA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6020",
+      "text": "[BUG] Excellux ZG-105NTH (NTCHT01/NTCHT03): temperature alternates between the real value and 1/10 of it\n### Bug description\n\nTwo independent Excellux sensors paired to ZHA intermittently report a temperature exactly 10× lower than the real one. The readings alternate rather than drift:\n\n- `NTCHT01` (entity `sensor.kotelnaia_boiler_temperatura`): `28.3 °C ↔ 2.83 °C`, `37.7 ↔ 3.77`, `27.2 ↔ 2.72`;\n- `NTCHT03` (entity `sensor.ntcht03_excellux_temperatura`): `-1.3 °C ↔ -0.13 °C`, `-0.7 ↔ -0.07`, `22.2 ↔ 2.22`.\n\nNumbers from Recorder history since the devices were added:\n\n- NTCHT01: 1148 of 1463 consecutive state changes have a ratio between 8 and 12 (approximately 10×);\n- NTCHT03: 1333 of 1554.\n\nBoth sensors show this from pairing onward. Humidity (`0x0405`) and battery do not have these jumps. The radio link is good (LQI 156/RSSI −61 dBm and LQI 236/RSSI −41 dBm), batteries are at 100 %.\n\n### Device info\n\n```\nmanufacturer: NTCHT01 / NTCHT03\nmodel: Excellux\nmanufacturer_code: 4417 (0x1141)\nendpoint 1: profile_id 0x0104, device_type 0x0302\ninput_clusters: 0x0000, 0x0001, 0x0003, 0x0402, 0x0405\noutput_clusters: 0x0003, 0xEF00\n```\n\n`quirk_applied: false`, `quirk_class: zigpy.device.ZigbeeDevice` for both devices.\n\n### Environment\n\n- Home Assistant Core 2026.12.2, ZHA 2.5.2, zigpy 2.5.2, zhaquirks 2.5.1\n- Coordinator: Sonoff Zigbee 3.0 USB Dongle Plus V2 (ZBDongle-E), EZSP firmware 8.0.2.0\n- The temperature entities are direct ZHA sensors: no templates, helpers or filters; `suggested_display_precision: 1`, `unit_of_measurement: °C`.\n\n### Steps to reproduce\n\n1. Pair an Excellux NTC",
+      "at": "2026-12-25T11:51:32Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "0a447d8f6907e2b4eb47452f2b55a55417e4ca97498e410488c789a7d8d63839": {
+      "itemId": "I_kwDOCWxUHM8AAAABp0csfA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6020#issuecomment-8063483581",
+      "text": "In addition to the change to `.applies_to()` mentioned earlier, the type of some of the added attributes (calibration and tempereture treshhold) needs to be changed. Currently, it is `t.uint16_t`, but it should be `t.int16s`, since these attributes are expected to hold negative numbers.",
+      "at": "2026-12-25T10:27:12Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "8d202fdb344bef445288e63a9423668161fedc793d2e653793d62d03da9e7b98": {
+      "itemId": "I_kwDOCWxUHM8AAAABp0csfA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6020#issuecomment-8065190816",
+      "text": "and 121) only go from 0 to 100, so they can stay `t.uint16_t`.\n\nThat can only be simulated here, so two things would help:\n\n- With those seven types changed in your copy and Home Assistant restarted, could you set \"Temperature calibration\" to -1 °C and check that Temperature drops by about 1 °C after the sensor's next report? You can set it back afterwards. If you have already tried negative values, please share the result. Please also say whether you tested on the NTCHT01 or the NTCHT03.\n- Could you add the type change to zigpy/zha-device-handlers#5723? The comments there only mention the swapped manufacturer and model so far, and its author hasn't commented in this issue.\n\n<details><summary>Verified (3 checks)</summary>\n\n- The head of zigpy/zha-device-handlers#5723 is still 1a26067d48c3caa0251d14aa962c5b1986fab832, with the seven values declared `t.uint16_t`.\n- That file with only the NTCHT02 and NTCHT03 lines corrected, loaded as a custom quirk on simulated NTCHT01, NTCHT02 and NTCHT03 devices: a negative value for any of the seven raises an error such as `ValueError: -10 is not an unsigned 16 bit integer`, and nothing is sent. Positive values are sent.\n- With the seven also changed to `t.int16s`, both negative and positive values are sent, for example -1 °C probe calibration as -10 (`0xFFFFFFF6`). The results are the same with zha 2.5.2 and zha-quirks 2.5.1 (what Home Assistant 2026.12.3 ships) and with the current `dev` branch (e8729f67bce19422e890f5df0a19ecb65f721892).\n\n</details>\n",
+      "at": "2026-12-25T11:51:32Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM62I5UH:80baaa93e8faa0d7d673c6565a2ccb675777cc1661e31ac028154f3a4411784b": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "text": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z\n## Proposed change\nThis allows soil moisture and humidity to both been seen. Previously, only temperature, soil moisture, and battery were shown. Even worse, soil moisture was incorrectly displayed as humidity due to it being reported under cluster 0x405.\n\n## Additional information\n<img width=\"246\" height=\"649\" alt=\"image\" src=\"https://github.com/user-attachments/assets/79c7b4c3-f919-41df-9c77-67e06f8188f0\" />\n\nThis PR replaces #4510 and #4160\n\n### Notes on the implementation\n\n- **Humidity entity cleanup**: the quirk calls `.removes(RelativeHumidity.cluster_id)`, which leaves the pre-quirk humidity entity `unavailable` in Home Assistant. It must be deleted by hand after updating; otherwise the replacement entity lands as `..._humidity_2` instead of replacing it.\n- **Humidity on endpoint 2**: the device reports soil moisture via its real `0x0405` (Relative Humidity) cluster. The added local humidity cluster is placed on endpoint 2 (`adds_endpoint(2)` / `endpoint_id=2` for DP 109), because a local humidity cluster on endpoint 1 would also receive those `0x0405` reports and corrupt the soil moisture reading.\n- **Known limitation — writes to the sleeping device**: this is a pre-existing limitation of all Tuya MCU quirks (Zigpy sends `set_data` fire-and-forget and reports success), not something this PR introduces. On this battery-powered device, writes can be lost while the device is asleep: e.g. the alarm stays stuck at `Dry`, and a set value reverts to 20 % after a ZHA reload. See [nschimme/zha-device-h",
+      "at": "2026-12-25T11:24:27Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "1e368fba9d5a395fdd6a8e5c1b0369e0733708276114cb37ccb8f1ac58c54cb3": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536#issuecomment-8064617779",
+      "text": "HOBEIAN ZG-303Z – Custom ZHA quirk v1.6\n\nI would like to contribute my experience with the HOBEIAN ZG-303Z soil moisture sensor and share a custom quirk that I have developed and tested with the assistance of ChatGPT. this is my first try EVER.  So I'm not an phyton programer \n\nTest environment:\n\nDevice: HOBEIAN ZG-303Z\nFirmware: 0126082025\nHome Assistant Core: 2026.12.3\nHome Assistant OS: 18.4\nIntegration: ZHA\n\nThe custom quirk currently provides the following functionality:\n\nSoil moisture\nAir humidity\nTemperature\nBattery level\nDry soil alarm\nSoil moisture calibration\nAir humidity calibration\nTemperature calibration\nAdjustable soil moisture warning threshold\nIndependent sampling intervals for soil moisture and for temperature/air humidity\n\n\nOne usability improvement is that the sampling intervals are presented as sliders ranging from 1 to 60 minutes, rather than numerical inputs in seconds. The conversion to seconds is handled internally by the quirk.\n\nDuring physical testing, I also observed that the dry soil alarm logic was inverted. The mapping has been adjusted to correct this behavior on my device.\n\nThe latest international version (1.6) has been installed on my physical sensor, and the English interface is working. Longer-term testing of sampling intervals, configuration retention and battery consumption is still ongoing.\n\nThe attached ZIP file contains:\n\nThe Python quirk\nInstallation instructions\nTechnical documentation and datapoint mapping\nA screenshot of the working Home Assistant interface\nReferences to existing community development work\n\nI hope this contributi",
+      "at": "2026-12-25T11:24:27Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "3d1512c75894efedc9bc249cbc48bfd82a59406fc9c62ae72e03a12279b35ff1": {
+      "itemId": "PR_kwDOBLhC9c8AAAABZ5_UIA",
+      "url": "https://github.com/zigpy/bellows/pull/823",
+      "text": "This builds directly on @puddly's draft PR #770 (preserving all three original commits) to help unblock it as an interim fix for the Python 3.14 GC stall / `ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` dropouts in #735 while a standalone ZHA app is still down the road.\r\n\r\n### In plain English\r\n- **Stops Zigbee dropouts when Home Assistant gets busy:** Right now, Home Assistant and the constant back-and-forth check-ins with a Zigbee stick like the Connect ZBT-2 share the same process. If Home Assistant pauses for a few seconds during heavy work or memory cleanup, it misses replying to the stick in time, causing the stick to time out and drop the whole Zigbee network. This PR moves those stick check-ins into their own tiny background helper process so the stick keeps getting answered on time.\r\n- **Keeps ESPHome-managed setups working:** Leaves `esphome-hass://` connections on the normal path so they don't break, while USB, TCP, and regular ESPHome sticks get the background helper.\r\n- **Prevents hangs and crashes on startup, shutdown, or dropped connections:** Makes sure the helper cleans up properly if it crashes while starting, if a connection cuts out mid-read, or if a request gets canceled right as a reply comes back, and avoids crashes on Windows.\r\n- **Keeps logs and error messages working normally:** Forwards live log-level changes and real network errors back from the background helper so troubleshooting still works as expected.\r\n\r\n### What changed on top of #770\r\n- Rebased #770 cleanly onto `dev`, preserving #766 (`ESPHOME_SCHEMES`, `is_esphome_url`, `ACKLESS_MODE`, and `",
+      "at": "2026-12-25T08:47:33Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "3c43e40d131ad0e6f7ec23bde83d9f57b85f083262db3094e0c320effcaa09a9": {
+      "itemId": "PR_kwDOBLhC9c8AAAABZ5_UIA",
+      "url": "https://github.com/zigpy/bellows/pull/823#issuecomment-8061347375",
+      "text": "I think I'm done with this. Hopefully it's helpful.\r\n\r\nIf someone with a non-critical setup can test this for a day or two, that would be a massive help. I can't risk a few safety-critical systems on my live Green and I don't have the money to buy a separate test system, but based on everything I can test here, I think it will work. ",
+      "at": "2026-12-25T08:44:11Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "6b36295c2dda34ced003eea735599561bbb86daae231008136133b3c6d8288c3": {
+      "itemId": "PR_kwDOBLhC9c8AAAABZ5_UIA",
+      "url": "https://github.com/zigpy/bellows/pull/823#issuecomment-8061418576",
+      "text": "eps your Zigbee network and settings. Deleting the folder brings back the normal ZHA integration, and the next Home Assistant update also puts back the released bellows. There isn't a test build yet. If you'd like to try it, please comment with your Home Assistant version and coordinator.\n\n**For the maintainers:** if you want this tested, mention me here with the Home Assistant version and I'll make the build and write the install steps. The dependencies of this branch fit Home Assistant 2026.12.3. Whether a separate process is wanted as an interim step is still your call, and CI for this commit still needs its workflow run approved.\n\nThe most useful result would come from a system that already logs `ERROR_EXCEEDED_MAXIMUM_ACK_TIMEOUT_COUNT` regularly: does it stop within a day or two on this branch?\n",
+      "at": "2026-12-25T08:47:33Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOOG-yEs8AAAABsS4Qrg:9d8d4dee685a66fb3eeb4b043920bd9d5183ee28b5a23f4ab0d37530a81e730d": {
+      "itemId": "I_kwDOOG-yEs8AAAABsS4Qrg",
+      "url": "https://github.com/zigpy/ziggurat/issues/204",
+      "text": "A network scan over an RCP can miss all other Zigbee networks\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA network scan through `ziggurat-server` and an OpenThread RCP can miss other Zigbee networks, even ones right next to the radio. The scan still ends without an error, so it looks as if there were no other networks.\n\nRadios normally drop beacons from networks with a PAN ID other than their own. A scan has to turn that filter off first. Ziggurat does this with `set_promiscuous(true)`, but on an RCP that call does nothing and still reports success. In the standalone firmware it works.\n\nThe host side of this is `zigpy radio … network-scan`. Forming a network, normal operation and packet captures are not affected.\n\nWhether networks are missed depends on the RCP's firmware. I haven't tried it on real hardware:\n\n- IEEE 802.15.4 §6.7.2 has a radio drop such beacons, unless it is in promiscuous mode, is doing a scan of its own, or has the broadcast PAN ID. An RCP doesn't know that ziggurat is scanning.\n- OpenThread sets the radio's PAN ID to the broadcast value during its own scans, for the same reason ([`Mac::PerformActiveScan`](https://github.com/openthread/openthread/blob/00c4c863ae0f4e3d6e81733b19f8590b2f1c6537/src/core/mac/mac.cpp#L249-L262)).\n- Nordic's driver ([`dst_addr_check`](https://github.com/nrfconnect/sdk-nrfxlib/blob/17f4b2d128bb01358a0727e0126b580cf7e56d53/nrf_802154/driver/src/mac_features/nrf_802154_filter.c#L390-L427)) lets these beacons through anyway, so nRF52840 radios should not be affected.\n\n### Evidence\n\n- [`run_network_scan`](https://github.com/",
+      "at": "2026-12-25T09:04:57Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABaE88Zw:d64049f9bc7fab181624f2f9bf718b5781978c89b680061fd1c16143ea34a4cd": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaE88Zw",
+      "url": "https://github.com/zigpy/ziggurat/pull/205",
+      "text": "Turn on promiscuous mode on the RCP for a network scan\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA network scan needs the radio to pass on beacons from networks with other PAN IDs, so it calls `set_promiscuous(true)` first. On an OpenThread RCP this call did nothing and still reported success. Radios that filter beacons by PAN ID, as IEEE 802.15.4 §6.7.2 describes, then drop the beacons of all other networks, and the scan misses them.\n\n`set_promiscuous` now sets promiscuous mode on the RCP, as the standalone firmware already does.\n\n### Changes\n\n- `SpinelExclusive` implements `set_promiscuous` with `SPINEL_PROP_MAC_PROMISCUOUS_MODE`. If the RCP rejects it, the scan now fails instead of returning an incomplete result.\n- `run_network_scan` now always tries to turn promiscuous mode off and to switch back to the home channel, whatever part of the scan failed. On an RCP, setting the mode can now fail, even after the RCP has applied it, if its responses (to the write and its one retry) get lost. The scan reports the first error.\n- `ExclusiveRadio::set_promiscuous` no longer has a default that does nothing. All three backends implement it now, and a new one has to.\n- A new test in `ziggurat-phy-spinel` checks that the RCP is told to turn promiscuous mode on and off. It adds `tokio`, `embedded-io-adapters` and the `tokio` feature of `ziggurat-runtime` as dev-dependencies of that crate. No new package enters the lock file.\n\n### Testing\n\n- The new test fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and passes with the fix.\n- A separate check in the simulator, not part of t",
+      "at": "2026-12-25T09:21:49Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a90b864493daec61a2aa72ba4e0845375608cdb3507dd7a6f0f78ec6935b644c": {
+      "itemId": "I_kwDOOG-yEs8AAAABsS4Qrg",
+      "url": "https://github.com/zigpy/ziggurat/issues/204",
+      "text": "A network scan over an RCP can miss all other Zigbee networks",
+      "at": "2026-12-25T09:04:45Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "fb8b241f44118415b08b7af4c3159547a4f58efee5a520ebd194d511764cc025": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaE88Zw",
+      "url": "https://github.com/zigpy/ziggurat/pull/205",
+      "text": "Turn on promiscuous mode on the RCP for a network scan",
+      "at": "2026-12-25T09:04:55Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "39a787e8eaa12d875467393fa9d010d3ae7146fa917e9a416a6ea36d9233ada3": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaE88Zw",
+      "url": "https://github.com/zigpy/ziggurat/commit/28eda1b944016e8668d2bae6857902340de71423",
+      "text": "Turn promiscuous mode off again after a failed scan start\n\nThe RCP can apply a setting whose responses get lost. If that happened while turning\npromiscuous mode on, the scan returned at once and left the mode on until the next scan,\nreset or reconfiguration. In promiscuous mode, an EFR32 doesn't announce pending frames in its\nACKs, so sleepy children may no longer fetch theirs.\n\nUndo the mode and the channel whatever part of the scan failed, and report the first error.",
+      "at": "2026-12-25T09:21:13Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "f7427780c51c5779e532d38f929de12acb54829981acce4f3fada21eb1f3e6fb": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaE88Zw",
+      "url": "https://github.com/zigpy/ziggurat/pull/205#pullrequestreview-6506273081",
+      "text": "This looks ready to me apart from the test on a real RCP, which is why it is still a draft. I found one problem and fixed it in 28eda1b944016e8668d2bae6857902340de71423.\n\n**Fixed:** if turning promiscuous mode on failed, the scan returned at once, without turning it off. The RCP can have applied the setting even so, when its responses to the write and its one retry are lost. It would then have stayed in promiscuous mode until the next scan, reset or reconfiguration. That is rare, but on an EFR32 RCP it matters: in promiscuous mode, the radio never raises the event in which OpenThread's platform code sets the frame-pending bit of its ACKs, so sleepy children may no longer fetch their messages. The scan now always tries to turn the mode off and to return to the home channel. I updated the PR description to match.\n\n**Still open:** a scan with a real RCP. A ZBT-2 with stock OpenThread RCP firmware next to a second Zigbee network would show whether networks were missed before, and are found now.\n\n<details><summary>Verified (6 checks)</summary>\n\n- The fix: in the simulator, with a radio that turns the mode on but reports a timeout, the scan left promiscuous mode on before 28eda1b944016e8668d2bae6857902340de71423. Now it turns it off and still reports the timeout.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass. The new test also passes with only the `embassy` feature of `ziggurat-phy-spinel`.\n- OpenThread's RCP handles `SPINEL_PROP_MAC_PROMISCUOUS_MODE` through `otLinkRawSetPromiscuous`, and treats the values this PR sen",
+      "at": "2026-12-25T09:21:49Z",
+      "kind": "review",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM8AAAABaEweUQ": {
+      "id": "PR_kwDOCWxUHM8AAAABaEweUQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6076,
+      "type": "pr",
+      "title": "Add NOUS E14 vibration sensor (_TZE284_7trh4ihp)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6076",
+      "status": "open",
+      "createdAt": "2026-12-25T08:48:49Z",
+      "updatedAt": "2026-12-25T10:27:40Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "semih44",
+      "bot": false,
+      "links": [],
+      "head": "943a575c81fd3361583dd9094accaab65fdf61ee",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABaFC6_A": {
+      "id": "PR_kwDOCWxUHM8AAAABaFC6_A",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6077,
+      "type": "pr",
+      "title": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6077",
+      "status": "open",
+      "createdAt": "2026-12-25T09:12:47Z",
+      "updatedAt": "2026-12-25T10:22:48Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: nearly ready",
+        "enhancement"
+      ],
+      "author": "3reality-support",
+      "bot": false,
+      "links": [],
+      "head": "96d5068460b6f8c59d0c57f9033e4eba215e5444",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABaFJ7ng": {
+      "id": "PR_kwDOCWxUHM8AAAABaFJ7ng",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6078,
+      "type": "pr",
+      "title": "Add siren zone ID setting to Third Reality water leak sensor (3RWS18BZ)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6078",
+      "status": "open",
+      "createdAt": "2026-12-25T09:21:52Z",
+      "updatedAt": "2026-12-25T10:07:02Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "enhancement"
+      ],
+      "author": "3reality-support",
+      "bot": false,
+      "links": [],
+      "head": "2c6526c103d40446805b1d3d623bb8aa286d6150",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABaFRJeA": {
+      "id": "PR_kwDOCWxUHM8AAAABaFRJeA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6079,
+      "type": "pr",
+      "title": "Add siren zone ID and update vibration entities for Third Reality 3RVS01031Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6079",
+      "status": "open",
+      "createdAt": "2026-12-25T09:31:06Z",
+      "updatedAt": "2026-12-25T10:01:40Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "enhancement"
+      ],
+      "author": "3reality-support",
+      "bot": false,
+      "links": [],
+      "head": "6055da58913dcbb770e3917c271ad5a9218051bf",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABaFWJ7Q": {
+      "id": "PR_kwDOCWxUHM8AAAABaFWJ7Q",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6080,
+      "type": "pr",
+      "title": "Add siren zone ID setting to Third Reality motion sensor (3RMS16BZ)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6080",
+      "status": "open",
+      "createdAt": "2026-12-25T09:37:45Z",
+      "updatedAt": "2026-12-25T09:56:39Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "enhancement"
+      ],
+      "author": "3reality-support",
+      "bot": false,
+      "links": [],
+      "head": "4a8dc9731145f19bdeee693f84918eabc87fb001",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABpbjrSA": {
+      "id": "I_kwDOLeEdzc8AAAABpbjrSA",
+      "repo": "zigpy/zha",
+      "number": 1153,
+      "type": "issue",
+      "title": "Closing the ZHA options flow after a setup error logs OperationNotAllowed and does not set ZHA up again",
+      "url": "https://github.com/zigpy/zha/issues/1153",
+      "status": "closed",
+      "createdAt": "2026-12-17T10:26:13Z",
+      "updatedAt": "2026-12-25T12:07:06Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/77044",
+        "https://github.com/home-assistant/core/issues/199077"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqFdr6g": {
+      "id": "I_kwDOLeEdzc8AAAABqFdr6g",
+      "repo": "zigpy/zha",
+      "number": 1155,
+      "type": "issue",
+      "title": "After a failed ZHA setup, the next successful setup binds the entities to the stopped gateway",
+      "url": "https://github.com/zigpy/zha/issues/1155",
+      "status": "closed",
+      "createdAt": "2026-12-19T09:13:28Z",
+      "updatedAt": "2026-12-25T12:07:03Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/170920",
+        "https://github.com/zigpy/backlog/issues/77",
+        "https://github.com/home-assistant/core/issues/199075"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqmwWJg": {
+      "id": "I_kwDOLeEdzc8AAAABqmwWJg",
+      "repo": "zigpy/zha",
+      "number": 1160,
+      "type": "issue",
+      "title": "The ZHA wrong firmware repair gives a Home Assistant Connect ZBT-2 the generic third-party adapter text",
+      "url": "https://github.com/zigpy/zha/issues/1160",
+      "status": "closed",
+      "createdAt": "2026-12-21T10:50:10Z",
+      "updatedAt": "2026-12-25T11:34:12Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/199311"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqmwqLg": {
+      "id": "I_kwDOLeEdzc8AAAABqmwqLg",
+      "repo": "zigpy/zha",
+      "number": 1161,
+      "type": "issue",
+      "title": "Starting to add ZHA again deletes the network settings repair while ZHA still fails to set up",
+      "url": "https://github.com/zigpy/zha/issues/1161",
+      "status": "closed",
+      "createdAt": "2026-12-21T10:50:26Z",
+      "updatedAt": "2026-12-25T12:06:40Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/99482",
+        "https://github.com/home-assistant/core/issues/199312"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqLhmwA": {
+      "id": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "repo": "zigpy/zha",
+      "number": 1156,
+      "type": "issue",
+      "title": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "status": "open",
+      "createdAt": "2026-12-19T18:16:26Z",
+      "updatedAt": "2026-12-25T09:44:59Z",
+      "labels": [
+        "entities",
+        "regression"
+      ],
+      "author": "slavol100",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABWem_Ow": {
+      "id": "PR_kwDOCWxUHM8AAAABWem_Ow",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5996,
+      "type": "pr",
+      "title": "Add Tuya PJ-1203A energy meter quirk (_TZE204_81yrt3lo)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5996",
+      "status": "open",
+      "createdAt": "2026-12-13T10:12:09Z",
+      "updatedAt": "2026-12-25T09:47:21Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "berb71",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/2549"
+      ],
+      "head": "5cdd72a0763962e54a6a3622c5f0c8cf22a2ee09",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABp0csfA": {
+      "id": "I_kwDOCWxUHM8AAAABp0csfA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6020,
+      "type": "issue",
+      "title": "[BUG] Excellux ZG-105NTH (NTCHT01/NTCHT03): temperature alternates between the real value and 1/10 of it",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6020",
+      "status": "open",
+      "createdAt": "2026-12-18T12:01:29Z",
+      "updatedAt": "2026-12-25T11:51:32Z",
+      "labels": [
+        "Tuya",
+        "bot: PR open",
+        "bot: needs maintainer",
+        "custom quirk available",
+        "waiting for reply"
+      ],
+      "author": "Alfair",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5361"
+      ]
+    },
+    "PR_kwDOCWxUHM62I5UH": {
+      "id": "PR_kwDOCWxUHM62I5UH",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4536,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "status": "open",
+      "createdAt": "2025-11-29T18:02:55Z",
+      "updatedAt": "2026-12-25T11:24:27Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk",
+        "priority: medium",
+        "smash"
+      ],
+      "author": "nschimme",
+      "bot": false,
+      "links": [
+        "https://github.com/nschimme/zha-device-handlers/issues/13",
+        "https://github.com/zigpy/zha-device-handlers/issues/4144"
+      ],
+      "head": "f52d63b6557a6c9219211e70dbb2fbe2232de7bc",
+      "draft": false
+    },
+    "PR_kwDOBLhC9c8AAAABZ5_UIA": {
+      "id": "PR_kwDOBLhC9c8AAAABZ5_UIA",
+      "repo": "zigpy/bellows",
+      "number": 823,
+      "type": "pr",
+      "title": "Move ASH handling to a separate process",
+      "url": "https://github.com/zigpy/bellows/pull/823",
+      "status": "open",
+      "createdAt": "2026-12-24T18:46:37Z",
+      "updatedAt": "2026-12-25T08:47:33Z",
+      "labels": [
+        "bot-watch: review",
+        "bugfix"
+      ],
+      "author": "crua9",
+      "bot": false,
+      "links": [],
+      "head": "68b5ea8ed68f337b4f8d97ecdf0977b3c0bfb0f4",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABsS4Qrg": {
+      "id": "I_kwDOOG-yEs8AAAABsS4Qrg",
+      "repo": "zigpy/ziggurat",
+      "number": 204,
+      "type": "issue",
+      "title": "A network scan over an RCP can miss all other Zigbee networks",
+      "url": "https://github.com/zigpy/ziggurat/issues/204",
+      "status": "open",
+      "createdAt": "2026-12-25T09:04:45Z",
+      "updatedAt": "2026-12-25T09:04:57Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOOG-yEs8AAAABaE88Zw": {
+      "id": "PR_kwDOOG-yEs8AAAABaE88Zw",
+      "repo": "zigpy/ziggurat",
+      "number": 205,
+      "type": "pr",
+      "title": "Turn on promiscuous mode on the RCP for a network scan",
+      "url": "https://github.com/zigpy/ziggurat/pull/205",
+      "status": "open",
+      "createdAt": "2026-12-25T09:04:55Z",
+      "updatedAt": "2026-12-25T09:21:49Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/204"
+      ],
+      "head": "28eda1b944016e8668d2bae6857902340de71423",
+      "draft": true
+    }
+  }
+}
