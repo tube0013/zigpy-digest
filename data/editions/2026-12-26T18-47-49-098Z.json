@@ -1,0 +1,534 @@
+{
+  "id": "2026-12-26T18-47-49-098Z",
+  "generatedAt": "2026-12-26T18:47:49.082Z",
+  "bundleHash": "d71983dcdeba7cf8562e7770cb9636abe7e44514052f2626540d84226a2b26fa",
+  "throughSequence": 9849,
+  "overview": "A Zigpy PR adds regression tests for device storage, network backups and OTA behavior. A Ziggurat report and linked PR address missed messages when a sleepy device shares a network address with another device.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABaaccOQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Zigpy PR adds regression tests for device storage, network backups, topology scans, OTA updates and Green Power commands.",
+        "evidenceIds": [
+          "9aecb5a71428ad869d75e0c79e4eefbad91a795afc50865571db896b015669e4"
+        ]
+      },
+      "changed": {
+        "text": "The tests check that a write leaves other devices’ rows alone, backup replacement preserves unrelated backups, and OTA images appear in the expected order.",
+        "evidenceIds": [
+          "922d7c80231292e50e7283c3b6295f59ca8d07f20cec0f68bdadb1863ecb5c37",
+          "9aecb5a71428ad869d75e0c79e4eefbad91a795afc50865571db896b015669e4",
+          "item:PR_kwDOByrqxs8AAAABaaccOQ:ce50f8bda7e112ffbc897835d8dbdce3c005daa2747414a2d41578900b278a57"
+        ]
+      },
+      "why": {
+        "text": "The tests cover failures that can affect devices and backups after a restart. A reviewer reports that the backup code still rejects PAN ID 0x0000 as incomplete and asks whether to open a separate fix.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABaaccOQ:ce50f8bda7e112ffbc897835d8dbdce3c005daa2747414a2d41578900b278a57",
+          "bd66317fb8c14902eec98bffaf587893859f478bcf24966b5738ea658e89195d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsrriMA",
+        "PR_kwDOOG-yEs8AAAABaZOpkQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says a sleepy child can stop receiving queued messages when another device announces the same network address.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsrriMA:51289497772932023f3871caf0daf9fa7109c05c3952a38faf9067e741330df9"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes using the same device lookup for queued frames and polls so both resolve to the child or the device currently rejoining.",
+        "evidenceIds": [
+          "b190b22d427d06f436e62c48dda7dade2280337d9c76842b89429115771a01a6",
+          "42fdb448e7c139cbd68279a0bab0462cbfe91da403ea1ff4b5b730a5eea6b784",
+          "1fee71134a92019a4427ab72ab851db1e786ba39fe5755e00912ca971e12aca9",
+          "fb3624e129f07cc1522084e167773b2db8e3d3b81e14261b8a661f85734bdf1c",
+          "ad329446f97bed701edfdf86b3c82c614583dc4ea980af944ab9de3a43680083"
+        ]
+      },
+      "why": {
+        "text": "The author reports seven passing simulator tests. A collision between two sleepy children still has an unresolved delivery case, and radio testing is pending.",
+        "evidenceIds": [
+          "b5ec4eb6e3aa11f808d56fa131cae5774ed36e0ab97c406f98c2b27fbaa02a12",
+          "item:PR_kwDOOG-yEs8AAAABaZOpkQ:638bb6992b21e67caed35c6d5b2d1b1e3e991e88c426240e8185d9db25ed4fa3"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABsF_5Ow",
+        "PR_kwDOByrqxs8AAAABZ6rWuw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SMLIGHT ZREL-MG24 report traces a failed device interview to an OTA version reply with the wrong direction flag.",
+        "evidenceIds": [
+          "a6a1836063e1c03c58fa7b064c6b3876d02dd0d805c52fd19a706fbc8b9252dc"
+        ]
+      },
+      "changed": {
+        "text": "The reporter says a test build let the unit finish its interview and stay available after a Home Assistant restart. The PR is ready for review.",
+        "evidenceIds": [
+          "e8a4e9fcb6a5203298d1f4ca3d88a2123325cba5f3372b87ce9726ff07cf1b91",
+          "4937dbbe20dbb27d5c4670ce6f2dcc7a7be50f6e81c3677f38095f59bd3b41a0",
+          "08af71f20cb5099726ef8ad6a77919700604731846807529709c2999094dd1bb"
+        ]
+      },
+      "why": {
+        "text": "The hardware result confirms that the proposed reply matching lets this ZREL unit finish pairing.",
+        "evidenceIds": [
+          "e8a4e9fcb6a5203298d1f4ca3d88a2123325cba5f3372b87ce9726ff07cf1b91",
+          "4937dbbe20dbb27d5c4670ce6f2dcc7a7be50f6e81c3677f38095f59bd3b41a0"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABZ-xq9Q"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The ZHA PR gives the newest light command control of the fade when commands overlap.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABZ-xq9Q:6a65bfa2a607fcb09837afe39437225093d6ff279ef29e8428fa4bc13cbfce29"
+        ]
+      },
+      "changed": {
+        "text": "The author confirmed that ZHA’s simulated clock advances through the test timers. The reviewer accepted the explanation and withdrew the timing concern.",
+        "evidenceIds": [
+          "fffc0179b31f450c091c3c021b1e442333db5ec6aa1e945b45eacb7b1c4005f9",
+          "2385ac41292c3719f88fa27e41307e0673c69c5846b67002ef9b15c699e795bd"
+        ]
+      },
+      "why": {
+        "text": "The tests can cover overlapping replies and failures without waiting out the configured fades in real time.",
+        "evidenceIds": [
+          "fffc0179b31f450c091c3c021b1e442333db5ec6aa1e945b45eacb7b1c4005f9",
+          "ca5bce4370e860843672739924ef40b56526fd100950f3afcb86c1c10cc58159"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL_bMNw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Danfoss Icon2 quirk also matches the 0x8020 and 0x8021 thermostat IDs that ZHA can see in place of the controller model.",
+        "evidenceIds": [
+          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+        ]
+      },
+      "changed": {
+        "text": "The author asks for a hardware test on a controller identified as 0x8020. They propose handling the original Icon and writable floor limits in a follow-up PR.",
+        "evidenceIds": [
+          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+        ]
+      },
+      "why": {
+        "text": "A hardware test would check the widened match on an installed controller.",
+        "evidenceIds": [
+          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM62I5UH"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The HOBEIAN ZG-303Z can be asleep when ZHA sends a settings change.",
+        "evidenceIds": [
+          "c441cd9105c9992a20ea473f9ac41534097ce862d79c59c3db7a48489bf274b1"
+        ]
+      },
+      "changed": {
+        "text": "A contributor reports testing an experimental custom quirk that queues settings until the sensor wakes and keeps the queue across normal Home Assistant restarts.",
+        "evidenceIds": [
+          "c441cd9105c9992a20ea473f9ac41534097ce862d79c59c3db7a48489bf274b1"
+        ]
+      },
+      "why": {
+        "text": "The contributor is still evaluating long-term stability and battery use on this sensor.",
+        "evidenceIds": [
+          "c441cd9105c9992a20ea473f9ac41534097ce862d79c59c3db7a48489bf274b1"
+        ]
+      },
+      "request": {
+        "text": "The contributor invites independent testing and feedback on the experimental HOBEIAN ZG-303Z quirk.",
+        "quote": "Feedback, independent testing and suggestions are very welcome.",
+        "evidenceId": "c441cd9105c9992a20ea473f9ac41534097ce862d79c59c3db7a48489bf274b1"
+      }
+    }
+  ],
+  "evidence": {
+    "9aecb5a71428ad869d75e0c79e4eefbad91a795afc50865571db896b015669e4": {
+      "itemId": "PR_kwDOByrqxs8AAAABaaccOQ",
+      "url": "https://github.com/zigpy/zigpy/commit/2c6db9e8e535324ceae5fc38c22d22c7012d5b42",
+      "text": "Test the storage of devices, network backups and OTA updates\n\nCheck that changes don't affect the rows of other devices, when a network\nbackup is replaced, which devices a topology scan reaches, the OTA\nbroadcast and the order of OTA images, and the commands to Green Power\nproxies.",
+      "at": "2026-12-26T17:54:12Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "922d7c80231292e50e7283c3b6295f59ca8d07f20cec0f68bdadb1863ecb5c37": {
+      "itemId": "PR_kwDOByrqxs8AAAABaaccOQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2090",
+      "text": "Test the storage of devices, network backups and OTA updates",
+      "at": "2026-12-26T17:54:15Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABaaccOQ:ce50f8bda7e112ffbc897835d8dbdce3c005daa2747414a2d41578900b278a57": {
+      "itemId": "PR_kwDOByrqxs8AAAABaaccOQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2090",
+      "text": "Test the storage of devices, network backups and OTA updates\n### Summary\n\nMany mistakes in the code that stores devices, network backups and OTA information would go unnoticed: all tests stay green. To find them, about 5,200 single changes were made to the database, backup, topology, OTA and Green Power code, one at a time. Some more were tried by hand.\n\nMany of the changes that no test noticed don't matter, or other open PRs cover them. This PR adds tests that catch about 140 of the others, for example:\n\n| Mistake | Effect |\n|---|---|\n| Replacing a network backup deletes all of them | older backups with other settings are lost after a restart |\n| Two backups count as the same, although the network key or the channel is different | the new one replaces the older one |\n| The periodic backup does nothing, or doesn't ask the radio for its current settings | the last backup is outdated when it is needed |\n| The new network address of a device is saved for all devices | after a restart, messages go to the wrong device until the others are found again |\n| Removing one group removes all groups, or removing one Green Power device removes all devices | they are gone after a restart |\n| Green Power devices loaded from the database aren't connected to it | their frame counters are no longer saved, which weakens the protection against replayed commands |\n| The rows of a removed device block its removal | the device is back after a restart |\n| A topology scan stops at a device that it has to skip | the routers after it are never scanned |\n| The OTA broadcast has the wrong endpoint or cl",
+      "at": "2026-12-26T18:11:39Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bd66317fb8c14902eec98bffaf587893859f478bcf24966b5738ea658e89195d": {
+      "itemId": "PR_kwDOByrqxs8AAAABaaccOQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2090#pullrequestreview-6516242533",
+      "text": "The tests do what the PR says, and I found no problem that should block it. A second look led to a few small changes, pushed in 788416552f9bbc788b8635101062e473ea426eb1:\n\n- `test_incomplete_backup_is_not_added` no longer requires that a backup with the PAN ID 0x0000 is dropped. Zigbee R23.2, section 3.6.1.1 allows every PAN ID below 0xffff, so the test required something wrong.\n- In `test_ota_manager_forced_update`, the device now reports a newer version than the offered one. Before, it reported the same one, and then it should ignore the response (ZCL R8, section 11.13.5.4).\n- `test_inconsistent_database_is_logged` also checks that the message is logged as an error.\n- The docstring of `test_device_saved_again` claimed too much: clusters that a device no longer has stay in the database.\n\nI updated the PR description to match.\n\n**For the maintainers, not part of this PR:** `NetworkBackup.is_complete()` still treats the PAN ID 0x0000 as missing. For a network that uses it, `add_backup()` ignores every backup, with only a debug message. This is rare, but the fix would be one line in `zigpy/backups.py`. Should I open a PR for it?\n\n<details><summary>Verified (5 checks)</summary>\n\n- **Full test suite** at the new head: 1,968 passed. Before the push it was 1,969, the difference is the removed case.\n- **Own mutations:** I put 93 single changes into the database, backup, topology, OTA and Green Power code, chosen independently of the list in the description, and ran the test file or files of that area. The new or changed tests catch 86 of them, and 72 of those are caught by no older",
+      "at": "2026-12-26T18:08:51Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABsrriMA:51289497772932023f3871caf0daf9fa7109c05c3952a38faf9067e741330df9": {
+      "itemId": "I_kwDOOG-yEs8AAAABsrriMA",
+      "url": "https://github.com/zigpy/ziggurat/issues/218",
+      "text": "A sleepy child gets no more messages when another device announces its address\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA sleepy device joined directly to ziggurat gets no more messages once another device announces the same network address. Commands and settings sent to it expire, while its own reports still arrive. This goes on after the other device has moved to a new address, and ends when the child rejoins, announces itself, or, once the other device has moved, sends another frame with its IEEE address in the NWK header.\n\nTwo devices rarely have the same address, as addresses are random 16-bit numbers. Zigbee has a procedure for it: the parent gives its child a new address. ziggurat does this when it notices the conflict, but after such an announcement a sleepy child doesn't receive the message with the new address, for the same reason.\n\nIf the other device is a router in ziggurat's neighbor table, the child's polls count for that router, and the child times out although it polls.\n\n### Evidence\n\n- A message for a sleepy child is held under the child's IEEE address, which comes from the neighbor table: https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/sends.rs#L214-L219\n- When a device polls, its IEEE address comes from the address map instead: https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack.rs#L436-L449\n- A Device_annce gives the announced address to its sender in the address map and removes the child's entry. The child",
+      "at": "2026-12-26T16:13:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b190b22d427d06f436e62c48dda7dade2280337d9c76842b89429115771a01a6": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/219",
+      "text": "Match polls to our own child when another device has its address",
+      "at": "2026-12-26T16:13:39Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "42fdb448e7c139cbd68279a0bab0462cbfe91da403ea1ff4b5b730a5eea6b784": {
+      "itemId": "I_kwDOOG-yEs8AAAABsrriMA",
+      "url": "https://github.com/zigpy/ziggurat/issues/218",
+      "text": "A sleepy child gets no more messages when another device announces its address",
+      "at": "2026-12-26T16:13:29Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "1fee71134a92019a4427ab72ab851db1e786ba39fe5755e00912ca971e12aca9": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/commit/f15355fe129e9ebd2a16171154e3029b0078c006",
+      "text": "Find a polling child in the neighbor table\n\nA poll was matched to a device through the address map, apart from devices still joining. When another device\nannounces a child's network address, the map gives the address to that device. The frames\nheld for the child then never matched its polls, and neither did the rejoin response that\ngives it a new address. The poll could also count as a keepalive of another neighbor, so\nthe child timed out although it polled.\n\nLook the address up among our children before a device from the map that is not one.",
+      "at": "2026-12-26T16:13:35Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "fb3624e129f07cc1522084e167773b2db8e3d3b81e14261b8a661f85734bdf1c": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/commit/85c2d4bb56a2867b2d51d3f1765df1273e4ca031",
+      "text": "Hold frames for the child whose polls we match\n\nA router that joined through us stays our child in the neighbor table. When it announced\nthe address of an end device child, the end device's polls still counted for the router,\nalthough such a router never polls. Skip it when looking for the polling child.\n\nOf two sleepy children with one address, a poll was matched to the one in the address map,\nbut the frames were held for the first one in the neighbor table. Use one lookup for both.",
+      "at": "2026-12-26T16:21:48Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ad329446f97bed701edfdf86b3c82c614583dc4ea980af944ab9de3a43680083": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/commit/77d9508c29f310d0bcff1f5ba1b3767866b045ea",
+      "text": "Hold frames for a device attaching with a child's address\n\nA device that took the address of our child can rejoin through us with it. Its polls were\nmatched to it, but its rejoin response and network key were held for the child, so it\nnever got them. Look for the attaching device first when holding a frame, too.",
+      "at": "2026-12-26T16:32:09Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "b5ec4eb6e3aa11f808d56fa131cae5774ed36e0ab97c406f98c2b27fbaa02a12": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/219#pullrequestreview-6515785880",
+      "text": "This PR looks ready with the fixes I just pushed. The first version left three cases where polls and messages still didn't match up. As it is my own PR, this is a comment, not an approval.\n\n- **A router that joined through us (85c2d4bb56a2867b2d51d3f1765df1273e4ca031):** such a router stays our child in the neighbor table. When it announced the address of a sleepy child, the child's polls still counted for the router, so the child got no messages and timed out although it polled. A router whose receiver is always on never polls, so it is now skipped.\n- **Two sleepy children with one address (same commit):** a poll was matched to the child from the address map, but messages were held for the first one in the neighbor table. If those weren't the same child, the messages never arrived.\n- **A device that rejoins through us with our child's address (77d9508c29f310d0bcff1f5ba1b3767866b045ea):** its polls were matched to it, but its rejoin response and the network key were held for our child, so it couldn't rejoin.\n\nOne more case is still open, and I added it to the open items in the PR description: when one of our sleepy children announces the address of another one, the other child doesn't get its new address, or anything else already queued for it. That was so before this PR, too, and I don't think it should hold up this PR.\n\nNothing was tested on a radio.\n\nI updated the PR description to match: the summary, changes, testing and open items.\n\n<details><summary>Verified (3 checks)</summary>\n\n- All seven tests in `child_address_conflict.rs` fail on the code of b7a6a29ad9302656bb87",
+      "at": "2026-12-26T16:41:14Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABaZOpkQ:638bb6992b21e67caed35c6d5b2d1b1e3e991e88c426240e8185d9db25ed4fa3": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/219",
+      "text": "Match polls to our own child when another device has its address\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen another device announced the network address of a sleepy child, the child got no more messages. A message for the child is held under the IEEE address from the neighbor table, but its polls were matched through the address map, which gives the address to whoever announced it last. The message that gives a child in an address conflict a new address (Zigbee R23.2 §3.6.1.10.5) got lost the same way. If the other device was a router in the neighbor table, the child's polls counted for that router, and the child timed out although it polled.\n\nA poll now goes to our own child before another device from the address map. It also goes to an end device child before a router that joined through us, although that router is our child, too: a router whose receiver is always on never polls. Of two children that poll with one address, the one in the address map comes first.\n\nA message is now held for the device that a poll is matched to when the message is queued. Before, it could be held for another child with the address, or for our child while another device was rejoining through us with its address.\n\n### Changes\n\n- `Nib::polling_child` finds the child that polls with an address: an end device, or a router whose receiver is off when idle. The child from the address map comes first, then a sleepy child, then any other end device child.\n- `Nib::poll_source_eui64` (which device polls) and `poll_address` (which device a message is held for) both look for a device attachin",
+      "at": "2026-12-26T16:41:15Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a6a1836063e1c03c58fa7b064c6b3876d02dd0d805c52fd19a706fbc8b9252dc": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "text": "### Summary\n\nFixes zigpy/zigpy#2074. Related: zigpy/zigpy#1640.\n\nSome devices answer an attribute read on their OTA client cluster with the direction bit of the request (`0x18`, server to client) instead of client to server (`0x10`). The cluster lookup tolerates this since zigpy/zigpy#1639, but the reply was still looked up among the pending requests with the wrong direction, so it never completed its request. The interview has read `current_file_version` from the OTA client cluster since zigpy 0.90.0 (zigpy/zigpy#1631), and this read timing out fails the interview, so these devices can't join.\n\nReported for the SMLIGHT `ZREL-MG24` in zigpy/zigpy#2074 and the SONOFF NSPanel Pro in router mode (`NSPanelP-Router`) in zigpy/zigpy#1640, both with the received frame.\n\n### Changes\n\n- `Device.packet_received`: a general response (e.g. Read Attributes Response, Default Response) that matches no pending request as received is matched with the direction that fits the cluster it was routed to.\n- Cluster commands are not changed, because their direction is part of what identifies the command. Neither are requests and attribute reports sent by the device, which are never replies.\n- Nothing changes for an endpoint that has both the server and the client side of the cluster: its frames are routed by their direction, as before.\n\n### Testing\n\n- Added an interview test that uses the reply captured in zigpy/zigpy#2074, and a parametrized test for which frames complete a pending read. The wrong-direction cases fail without the change.\n- The full test suite and pre-commit pass, and so do the te",
+      "at": "2026-12-26T18:43:26Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "e8a4e9fcb6a5203298d1f4ca3d88a2123325cba5f3372b87ce9726ff07cf1b91": {
+      "itemId": "I_kwDOByrqxs8AAAABsF_5Ow",
+      "url": "https://github.com/zigpy/zigpy/issues/2074#issuecomment-8097478274",
+      "text": "- HA 2026.12.3 with the test build from your comment, zigpy at 181ed897 installed at startup. My runtime patch was moved out of the custom quirks folder beforehand.\n- Removed the unit from ZHA, then rejoined it through the Master. The interview completed in under a second: the \"incorrect direction\" line is still logged, `current_file_version` is read and the device is initialized right after.\n- After a restart of Home Assistant the unit is still listed and available.",
+      "at": "2026-12-26T16:12:52Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "4937dbbe20dbb27d5c4670ce6f2dcc7a7be50f6e81c3677f38095f59bd3b41a0": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075#issuecomment-8100511181",
+      "text": "Confirmed on a real device: the reporter of zigpy/zigpy#2074 paired a SMLIGHT `ZREL-MG24` with a test build of this PR's current head, 181ed89792fac436aac8e0ac824dad689042fdac. The interview completed, and the device was still there after a restart ([comment](https://github.com/zigpy/zigpy/issues/2074#issuecomment-8097478274)). Marking this as ready for review.\n",
+      "at": "2026-12-26T18:43:26Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "08af71f20cb5099726ef8ad6a77919700604731846807529709c2999094dd1bb": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "text": "false",
+      "at": "2026-12-26T18:43:26Z",
+      "kind": "ready",
+      "excerpted": false
+    },
+    "item:PR_kwDOLeEdzc8AAAABZ-xq9Q:6a65bfa2a607fcb09837afe39437225093d6ff279ef29e8428fa4bc13cbfce29": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZ-xq9Q",
+      "url": "https://github.com/zigpy/zha/pull/1203",
+      "text": "Keep the last transition when light commands overlap\n### Summary\n\nWhen two commands for the same light overlap, the older one could end the transition of the newer one early:\n\n- Both start a timer for the end of the transition, and the timer of the first one kept running. With transitions of 1 and 8 seconds, ZHA thought the light was done after 1.5 seconds.\n- If the older command was cancelled, could not be delivered or was refused while the newer one was still waiting for its answer, ZHA could stop treating the light as transitioning right away.\n\nThe brightness in Home Assistant then followed the light's reports while it was still fading.\n\n### Changes\n\n- Only the newest command starts the timer or ends the transition. An older one that is answered, fails or is cancelled later leaves both alone.\n- If the newest command fails without starting a timer (for example when it is cancelled, can't be delivered, or the light refuses the brightness when turning on), the transition ends right away, also when an older command is still fading the light. That is already the case when the older command was answered before the newer one was sent.\n- The four places that ended the transition after a failed command are gone: the `finally` block of `async_turn_on` already does the same.\n\n### Testing\n\n- New tests with two overlapping commands: answered in either order, the second one answered after the first transition is over, the first one failing or being cancelled, the second one failing. All but the one with the shorter transition second fail on `dev`.\n- Full test suite.\n\nbot-watch: fix\nbu",
+      "at": "2026-12-26T16:10:26Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "fffc0179b31f450c091c3c021b1e442333db5ec6aa1e945b45eacb7b1c4005f9": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZ-xq9Q",
+      "url": "https://github.com/zigpy/zha/pull/1203#issuecomment-8097329814",
+      "text": "Thanks for looking at this. The sleeps in these tests don't take real time, so I'd keep the values as they are. The whole suite (except `test_async_.py`) runs on a simulated clock: [`tests/conftest.py`](https://github.com/zigpy/zha/blob/d32fd47feb820b7043203cb8681ef9e10789ac51/tests/conftest.py#L383-L387) adds the `looptime` marker to every test, and the event loop then jumps straight to the next timer once nothing is left to run.\n\n- **Runtime:** the first new test takes about 0.1 s and the other six about 0.01 s each, not counting fixture setup.\n- **Stability:** a slow runner doesn't change the order of these timers, because the simulated clock doesn't advance while code is running. I also ran the seven tests 15 times with the CPU kept fully busy, and they passed every time.\n\nWhole seconds also match how transitions are usually set in Home Assistant, and they leave clear gaps around the fixed 0.5 s ZHA adds to each transition.\n",
+      "at": "2026-12-26T16:05:28Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "2385ac41292c3719f88fa27e41307e0673c69c5846b67002ef9b15c699e795bd": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZ-xq9Q",
+      "url": "https://github.com/zigpy/zha/pull/1203#issuecomment-8097429279",
+      "text": "Thanks for the detailed explanation — I missed the looptime simulated clock in conftest.py. With timers jumping straight to the next event, the whole-second values make sense and there's no real-time cost. Appreciate the correction!",
+      "at": "2026-12-26T16:10:26Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "ca5bce4370e860843672739924ef40b56526fd100950f3afcb86c1c10cc58159": {
+      "itemId": "PR_kwDOLeEdzc8AAAABZ-xq9Q",
+      "url": "https://github.com/zigpy/zha/pull/1203#pullrequestreview-6515592347",
+      "text": "Thanks for this — the command-counter approach reads correctly to me, and it's good to see the tests cover the awkward interleavings rather than just the happy path: the first command failing with a `FAILURE` status, raising `DeliveryError`, or being cancelled while the second is still unanswered, plus the case where the last command fails and transitioning should stop.\n\nMy one concern is test runtime and stability. The parametrized cases use real transitions of up to 8 seconds and then sleep through them (`asyncio.sleep(transitions[1] - 0.5)` followed by another `sleep(2)`), so each case takes roughly 10 seconds of wall-clock time, and the assertions depend on real timers firing on schedule. On a busy CI runner that kind of timing margin is exactly where flakiness creeps in, and several ~10s cases also add noticeably to the suite.\n\nWould it be possible to scale the transition times and reply delays down in the tests — e.g. sub-second transitions with proportionally smaller delays — while keeping the same relative ordering of events? The interleavings being tested don't seem to need multi-second transitions, and shorter sleeps would make the tests both faster and less sensitive to scheduler delays.\nReview state: COMMENTED",
+      "at": "2026-12-26T16:00:25Z",
+      "kind": "review",
+      "excerpted": false
+    },
+    "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8094641249",
+      "text": "Thanks all, this is really helpful.\n\n@ps-nl: thanks for checking endpoint 232 on both controllers, and for closing #4976. The quirk now also matches `0x8020` and `0x8021`, the 24 V room thermostat models that ZHA can pick up instead of the controller's own model (6d34ee2). A test on your `0x8020` controller would be great. If you still have the quirk from #4976 loaded as a custom quirk, remove it first so the two don't overlap.\n\n@anagram-NOj: thanks for the Reconfigure check on 13 zones and the model table. I'd prefer the original Icon (`0x0200`) in a separate PR on top of this one once it's merged, reusing these clusters with its own `friendly_name`, so this one doesn't grow. The writable floor limits fit well in that follow-up too. I'll leave the Icon2-only room models (`0x8040`–`0x8042`) out until someone sees a controller show up with one of them.\n\n",
+      "at": "2026-12-26T15:21:54Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "c441cd9105c9992a20ea473f9ac41534097ce862d79c59c3db7a48489bf274b1": {
+      "itemId": "PR_kwDOCWxUHM62I5UH",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536#issuecomment-8095216507",
+      "text": "One of our main objectives was to address the sleeping-device limitation described above.\n\nRather than sending configuration changes immediately to a sleeping sensor, our implementation stores the requested settings in a persistent queue and attempts to transmit them when the device becomes active.\n\n[…]\n\n### Testing\n\nThe current version includes 31 automated test cases covering queue management, retries, persistence, invalid stored data and concurrent configuration changes.\n\nI have also tested v1.92 on a physical HOBEIAN ZG-303Z connected to my Home Assistant installation, including configuration changes, sensor reporting and Home Assistant restarts. So far, it has behaved as expected.\n\nLong-term stability, battery consumption and some unusual concurrency scenarios remain under evaluation. An abrupt power loss before ZHA commits its attribute cache may also result in lost pending changes.\n\nThis is still an experimental, device-specific implementation rather than a general solution for all sleeping Tuya MCU devices.\n\nI am sharing the implementation in the hope that some of these ideas may be useful to the wider ZHA community.\n\nFeedback, independent testing and suggestions are very welcome.",
+      "at": "2026-12-26T14:21:59Z",
+      "kind": "comment",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOByrqxs8AAAABaaccOQ": {
+      "id": "PR_kwDOByrqxs8AAAABaaccOQ",
+      "repo": "zigpy/zigpy",
+      "number": 2090,
+      "type": "pr",
+      "title": "Test the storage of devices, network backups and OTA updates",
+      "url": "https://github.com/zigpy/zigpy/pull/2090",
+      "status": "open",
+      "createdAt": "2026-12-26T17:54:15Z",
+      "updatedAt": "2026-12-26T18:11:39Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code improvement",
+        "bot: unrequested PR",
+        "code quality"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/1999",
+        "https://github.com/zigpy/zigpy/issues/2045",
+        "https://github.com/zigpy/zigpy/issues/2085"
+      ],
+      "head": "788416552f9bbc788b8635101062e473ea426eb1",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABsrriMA": {
+      "id": "I_kwDOOG-yEs8AAAABsrriMA",
+      "repo": "zigpy/ziggurat",
+      "number": 218,
+      "type": "issue",
+      "title": "A sleepy child gets no more messages when another device announces its address",
+      "url": "https://github.com/zigpy/ziggurat/issues/218",
+      "status": "open",
+      "createdAt": "2026-12-26T16:13:29Z",
+      "updatedAt": "2026-12-26T16:13:41Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/125"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABaZOpkQ": {
+      "id": "PR_kwDOOG-yEs8AAAABaZOpkQ",
+      "repo": "zigpy/ziggurat",
+      "number": 219,
+      "type": "pr",
+      "title": "Match polls to our own child when another device has its address",
+      "url": "https://github.com/zigpy/ziggurat/pull/219",
+      "status": "open",
+      "createdAt": "2026-12-26T16:13:39Z",
+      "updatedAt": "2026-12-26T16:41:15Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/125",
+        "https://github.com/zigpy/ziggurat/issues/218"
+      ],
+      "head": "129ba72678c21ef916eba905a221b892deed2051",
+      "draft": false
+    },
+    "I_kwDOByrqxs8AAAABsF_5Ow": {
+      "id": "I_kwDOByrqxs8AAAABsF_5Ow",
+      "repo": "zigpy/zigpy",
+      "number": 2074,
+      "type": "issue",
+      "title": "SMLIGHT ZREL (ZREL-MG24): OTA read reply with the wrong ZCL direction is never matched, interview fails and device is lost",
+      "url": "https://github.com/zigpy/zigpy/issues/2074",
+      "status": "open",
+      "createdAt": "2026-12-24T19:12:19Z",
+      "updatedAt": "2026-12-26T18:43:28Z",
+      "labels": [],
+      "author": "alepee",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOByrqxs8AAAABZ6rWuw": {
+      "id": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "repo": "zigpy/zigpy",
+      "number": 2075,
+      "type": "pr",
+      "title": "Match replies with the wrong ZCL direction to their requests",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "status": "open",
+      "createdAt": "2026-12-24T19:33:38Z",
+      "updatedAt": "2026-12-26T18:43:26Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2074",
+        "https://github.com/zigpy/zigpy/issues/1640",
+        "https://github.com/zigpy/zigpy/issues/1639",
+        "https://github.com/zigpy/zigpy/issues/1631"
+      ],
+      "head": "181ed89792fac436aac8e0ac824dad689042fdac",
+      "draft": false
+    },
+    "PR_kwDOLeEdzc8AAAABZ-xq9Q": {
+      "id": "PR_kwDOLeEdzc8AAAABZ-xq9Q",
+      "repo": "zigpy/zha",
+      "number": 1203,
+      "type": "pr",
+      "title": "Keep the last transition when light commands overlap",
+      "url": "https://github.com/zigpy/zha/pull/1203",
+      "status": "open",
+      "createdAt": "2026-12-25T00:47:52Z",
+      "updatedAt": "2026-12-26T16:10:26Z",
+      "labels": [
+        "bot-watch: fix",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [],
+      "head": "d32fd47feb820b7043203cb8681ef9e10789ac51",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABL_bMNw": {
+      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5646,
+      "type": "pr",
+      "title": "Add Danfoss Icon2 main controller quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
+      "status": "open",
+      "createdAt": "2026-10-31T17:01:07Z",
+      "updatedAt": "2026-12-26T15:21:54Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "jeppenejsum",
+      "bot": false,
+      "links": [],
+      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM62I5UH": {
+      "id": "PR_kwDOCWxUHM62I5UH",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4536,
+      "type": "pr",
+      "title": "Add HOBEIAN ZG-303Z + Tuya soil sensor `_TZE200_npj9bug3` + AOYAN AY-303Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4536",
+      "status": "open",
+      "createdAt": "2025-11-29T18:02:55Z",
+      "updatedAt": "2026-12-26T14:21:59Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk",
+        "priority: medium",
+        "smash"
+      ],
+      "author": "nschimme",
+      "bot": false,
+      "links": [
+        "https://github.com/nschimme/zha-device-handlers/issues/13",
+        "https://github.com/zigpy/zha-device-handlers/issues/4144"
+      ],
+      "head": "f52d63b6557a6c9219211e70dbb2fbe2232de7bc",
+      "draft": false
+    }
+  }
+}
