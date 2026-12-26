@@ -1,358 +1,229 @@
 {
-  "id": "2026-12-26T06-49-08-628Z",
-  "generatedAt": "2026-12-26T06:49:08.615Z",
-  "bundleHash": "41f2af388f88a5bd1e3f20ab90c286cc7ee5d0fa57ab8186ad0e004e3137af3c",
-  "throughSequence": 9753,
-  "overview": "Zigpy proposes suppressing automatic replies to group and broadcast commands and expanding tests for ZDO replies and request handling. A Ziggurat report and draft fix address routers that return after removal.",
+  "id": "2026-12-26T12-50-07-009Z",
+  "generatedAt": "2026-12-26T12:50:06.996Z",
+  "bundleHash": "cc204696a6dd4c74a80ac62cd60a49948857707ee508add4f1db01f8f8cb928a",
+  "throughSequence": 9791,
+  "overview": "A Ziggurat report shows how a quick restart can cause neighbors to discard new broadcasts as duplicates. The linked PR proposes randomizing the starting network sequence number.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABaQJicQ"
+        "I_kwDOOG-yEs8AAAABsoIV6w",
+        "PR_kwDOOG-yEs8AAAABaWVfbA"
       ],
       "audience": "discover",
       "context": {
-        "text": "Zigpy can send a ZCL Default Response to a group command when the coordinator belongs to that group. The author points to an MLI Tint remote trace that shows one of these replies.",
+        "text": "A Ziggurat audit reports that a quick restart can reuse a network sequence number while neighbors still remember it. That can make a fresh device announcement or group command look like a duplicate.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
+          "item:I_kwDOOG-yEs8AAAABsoIV6w:b7817d2c88269735a6c3319cfd18a2f3912dcb6289d4a4dacce762fe84c86e24"
         ]
       },
       "changed": {
-        "text": "A draft PR proposes suppressing Default Responses for group and broadcast traffic while keeping replies to unicast commands and requests with their own response.",
+        "text": "The linked PR proposes choosing a random starting network sequence number and adds a simulator test for a router announcing itself after a restart.",
         "evidenceIds": [
-          "862995a609d74c221d8953331690952ca52facbc8e106c3ca8b804ba37b0a78e",
-          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
+          "0235d39a4cf42b37204dc3d662d3cfe91e6c13686b61b19f4ba1b397f7cf0663",
+          "bbba0bb0dcce915c5a756844e68f8c38fd18d42699405e4d2fce0ad7083fe005",
+          "item:PR_kwDOOG-yEs8AAAABaWVfbA:72b89438a14ec362c1197d918f49bcfa383773f0614845d2bf55390cb2f40420"
         ]
       },
       "why": {
-        "text": "Fewer replies could free up send slots when battery-powered remotes go back to sleep. The author reports simulator testing and says hardware testing is still outstanding.",
+        "text": "The PR reports fewer dropped announcements and commands in simulation. A random starting value can still coincide with a recently used number.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
+          "item:PR_kwDOOG-yEs8AAAABaWVfbA:72b89438a14ec362c1197d918f49bcfa383773f0614845d2bf55390cb2f40420"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABaQJroQ"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A mutation-testing pass found gaps in Zigpy’s coverage of device replies, request options and manufacturer-specific attributes.",
-        "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa"
-        ]
-      },
-      "changed": {
-        "text": "A new test-only PR checks ZDO reply bytes, propagation of ZCL and ZDO request options, and selection of the correct manufacturer-specific attribute when IDs overlap.",
-        "evidenceIds": [
-          "999011942368496285b6ddc12f008f61f051ab3a54cab802190977c543daa78b",
-          "c46074dbce14fe5110e27badd2a173c568ac3d9eb7734f6bf4ae1a3d3affa274"
-        ]
-      },
-      "why": {
-        "text": "The tests could catch regressions such as replies with the wrong sequence number or commands that time out because a no-reply option was ignored.",
-        "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABsjydag",
-        "PR_kwDOOG-yEs8AAAABaSzzdg"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A Ziggurat simulator report describes a removed router returning after restart because its client retained the old network state.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsjydag:6f623b381bf399de0838a86828edc932360aced64839d8cb02582fe2c9bcb752",
-          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
-        ]
-      },
-      "changed": {
-        "text": "The linked draft would send a NetworkLeft notification to connected clients after the router leaves. The author asks whether a new notification is the right signal.",
-        "evidenceIds": [
-          "b2fb1df8cef267d41aafba3c71f293be43528ef204b10ff71e2808f18d8a9499",
-          "4308701378c0b00312f1e03df272b4c626b6786b0f19561810b168ef91b04b9a",
-          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
-        ]
-      },
-      "why": {
-        "text": "A connected client could discard the stale state. A client that missed the notification while disconnected could still restore it.",
-        "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABL_bMNw"
+        "PR_kwDOCWxUHM7lfYps"
       ],
       "audience": "following",
       "context": {
-        "text": "ZHA can identify a Danfoss Icon2 controller by a room thermostat’s model when that endpoint answers first.",
+        "text": "This PR proposes a ZHA quirk for the Tongou TO-Q-SA1 single-phase power meter.",
         "evidenceIds": [
-          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+          "item:PR_kwDOCWxUHM7lfYps:f724644ea343749cbf8e8af88b02da4149f78941864c744a2a7140ff78d6375b"
         ]
       },
       "changed": {
-        "text": "The updated quirk matches the 0x8020 and 0x8021 room thermostat IDs. The reviewer approved the revision and reported that diagnostics replay produced the same entities for both IDs.",
+        "text": "New commits preserve frequency precision on ZCL reads and add tests for uncached frequency and power factor reads on both device fingerprints.",
         "evidenceIds": [
-          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+          "3e8fb208a5976e3ac313dccdd10d7d37b6107d320cd14baa61bbb33f77659e78",
+          "36bb13eddac9b08ee44ed9d2f06209e18b6e54f9191425491a262468a6ad7b9f"
         ]
       },
       "why": {
-        "text": "The broader match could give those controllers their zone entities. The reviewer says hardware behavior for controllers identified by either ID remains unverified.",
+        "text": "The update also addresses duplicate frequency and power factor entities for the meter.",
         "evidenceIds": [
-          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+          "32ab258e4b2a9a4d506851572b2d7ca486ceef849622c290305171fb36d7097d"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABOxNs4w"
+        "PR_kwDODojvD88AAAABL0pc0A"
       ],
       "audience": "following",
       "context": {
-        "text": "The Tuya ZY-ZRF01 proposal adds a ZHA quirk for the eight-slot RF copier.",
+        "text": "The zigpy-znp PR proposes rediscovering the route and retrying a known device once after an APS_NO_ACK on unicast.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABOxNs4w:680be4fe96812192cfa9ddf2db40029745631f2673e9e271723e2b52ee73115f"
+          "e258d7653ec6e41a1c53a86ba0bb814821087f9d15a416347181737e3265885a"
         ]
       },
       "changed": {
-        "text": "A reviewer checked the proposal against the current development branch and reported that tests passed. Replaying the supplied diagnostics still produced eight code selectors, eight transmit buttons and the other expected entities.",
+        "text": "After updating the branch from dev, the author reports that all 400 tests passed with zigpy 2.5.2. Hardware testing is still pending.",
         "evidenceIds": [
-          "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9"
+          "e258d7653ec6e41a1c53a86ba0bb814821087f9d15a416347181737e3265885a"
         ]
       },
       "why": {
-        "text": "The reviewer found no merge conflicts and confirmed their approval. The PR is awaiting maintainer review.",
+        "text": "The retry is intended to recover from a stale route. The PR notes that it can also repeat a command if the device received the first send and only its acknowledgment was lost.",
         "evidenceIds": [
-          "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9"
+          "e258d7653ec6e41a1c53a86ba0bb814821087f9d15a416347181737e3265885a"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOOG-yEs8AAAABaPd-fQ"
+        "PR_kwDOCWxUHM8AAAABaKiHXQ"
       ],
       "audience": "following",
       "context": {
-        "text": "The Ziggurat proposal preserves a joined device’s active link key when its install code is registered again.",
+        "text": "The Tuya presence-sensor PR proposes correcting a tenfold illuminance scaling error across ten manufacturer IDs.",
         "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:77970ceb99cdf8e40ad4ddbdf7a00609db42bf965e57e2aee28a9ae8616da4db"
+          "item:PR_kwDOCWxUHM8AAAABaKiHXQ:60d18735878e178336038cf1ffad548730a642b3037398c59920719735eccd23"
         ]
       },
       "changed": {
-        "text": "The PR now tests that a second install code replaces an earlier pending code. Its review also clarified which active keys the proposal preserves.",
+        "text": "The PR now records the reporter’s successful custom-quirk test on the _TZE204_clrdrnya variant. The other nine IDs still await hardware verification.",
         "evidenceIds": [
-          "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85"
+          "10111a992fedff4ad39fcfb68146ab02d60eb34eb147020c164d448f515ec0dd"
         ]
       },
       "why": {
-        "text": "The additional test checks that a fresh join can use the most recently registered code.",
+        "text": "If the patch lands, automations using thresholds based on the old readings may need to be adjusted.",
         "evidenceIds": [
-          "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85"
+          "10111a992fedff4ad39fcfb68146ab02d60eb34eb147020c164d448f515ec0dd"
         ]
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f": {
-      "itemId": "PR_kwDOByrqxs8AAAABaQJicQ",
-      "url": "https://github.com/zigpy/zigpy/pull/2088",
-      "text": "Don't send Default Responses to group and broadcast messages\n### Summary\n\nA remote that is bound to a group sends its commands to the whole group. If the coordinator is a member of that group too, zigpy answers commands such as on and off with a Default Response, unless the remote turned it off in the message. The same happens for broadcasts. ZCL R8 2.5.12.2 only allows a Default Response to a unicast command.\n\nThis saves one message to the remote for each of these commands. If the remote is asleep again and doesn't fetch the message in time, sending it fails, and it takes one of the few places for messages in flight until then. A [debug log](https://github.com/zigpy/zha-device-handlers/issues/4298#issuecomment-3476421139) in zigpy/zha-device-handlers#4298 shows such an answer to a MLI Tint remote.\n\nTen group commands from a simulated device lead to 10 messages today, or 30 if the device is a router and they can't be delivered. With this change there are none. It wasn't tested with real devices.\n\n### Changes\n\n- `packet_received()` passes group and broadcast messages to the cluster with the \"disable default response\" flag set in the header. The clusters that send Default Responses already check this flag, also in quirks.\n- Unicast messages are answered as before, and so are requests with an answer of their own, such as Read Attributes. Request listeners still get the header as it was received.\n- The OTA manager is such a listener. If a device sent a failed Upgrade End request to a group or as a broadcast during an update, it would still get a Default Response. OTA clients se",
-      "at": "2026-12-26T01:39:24Z",
+    "item:I_kwDOOG-yEs8AAAABsoIV6w:b7817d2c88269735a6c3319cfd18a2f3912dcb6289d4a4dacce762fe84c86e24": {
+      "itemId": "I_kwDOOG-yEs8AAAABsoIV6w",
+      "url": "https://github.com/zigpy/ziggurat/issues/216",
+      "text": "Broadcasts can be dropped as duplicates after a quick restart, as NWK sequence numbers start at 1 again\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA coordinator or router that is started twice within a few seconds can lose its first broadcasts. Its neighbors take them for repeats of earlier ones and drop them. A router's Device_annce then goes unheard. A group command or a permit join request can get lost too.\n\nZigbee routers remember a broadcast by its source address and NWK sequence number (link statuses and route requests aside), and drop another one that matches. ziggurat remembers it for 9 s by default. It also numbers its frames from 1 in every new stack. zigpy-ziggurat replaces the running stack on every `start_network`, so a reload of the integration is enough to begin again at 1.\n\nA neighbor drops a broadcast when it still remembers one with the same number from the earlier run. A router's Device_annce is always the second frame after a start, so it gets the same number every time. For most other broadcasts it takes a coincidence.\n\n### Evidence\n\n- `State::new` sets the number to 0, and nothing else seeds it: https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack.rs#L639\n- Zigbee R23.2 §3.6.2.1: \"The NWK layer on every device SHALL maintain a sequence number that is initialized with a random value.\" Table 3-66 gives the same default for `nwkSequenceNumber`.\n- The APS counter, which `State::new` takes as an argument, is random already, \"since a restart must not reuse the counters a peer still ho",
+      "at": "2026-12-26T12:06:41Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "862995a609d74c221d8953331690952ca52facbc8e106c3ca8b804ba37b0a78e": {
-      "itemId": "PR_kwDOByrqxs8AAAABaQJicQ",
-      "url": "https://github.com/zigpy/zigpy/pull/2088",
-      "text": "Don't send Default Responses to group and broadcast messages",
-      "at": "2026-12-26T01:30:42Z",
+    "0235d39a4cf42b37204dc3d662d3cfe91e6c13686b61b19f4ba1b397f7cf0663": {
+      "itemId": "I_kwDOOG-yEs8AAAABsoIV6w",
+      "url": "https://github.com/zigpy/ziggurat/issues/216",
+      "text": "Broadcasts can be dropped as duplicates after a quick restart, as NWK sequence numbers start at 1 again",
+      "at": "2026-12-26T12:06:30Z",
       "kind": "new",
       "excerpted": false
     },
-    "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa": {
-      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
-      "url": "https://github.com/zigpy/zigpy/pull/2089",
-      "text": "Test ZDO replies, request options and attributes with the same ID\n### Summary\n\nMany mistakes in the ZCL and ZDO code would go unnoticed: all tests stay green. To find them, about 2,700 single changes were made to `zigpy/zcl`, `zigpy/zdo` and `zigpy/types`, one at a time, and up to 250 tests that run the changed line were run each time. Some more were tried by hand.\n\nMost of the changes that no test noticed don't matter, or other open PRs cover them. This PR adds tests that catch 59 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| A reply to a ZDO request has a new sequence number, an error status or the wrong address | devices that look for the coordinator don't find it |\n| A ZDO request waits for the wrong sequence number | every ZDO request that expects a reply times out, although the device answers |\n| `is_mains_powered` is true for every device | ZHA treats battery devices like mains-powered ones |\n| A failed read loses its status | reading an attribute that the device doesn't support raises an error, instead of returning the values of the others |\n| `expect_reply=False` is ignored for commands | commands without a reply end in a timeout |\n| `priority`, `ask_for_ack`, `use_ieee` or `retry_delay` are ignored for ZCL and ZDO requests | the defaults are used instead |\n| The manufacturer code is ignored for attributes with the same ID | reading or writing them by ID fails |\n| The manufacturer code is lost when an attribute is read again on its own | the device returns another attribute or none |\n\n### Changes\n\nOnly tests change.\n\n- ZDO requ",
-      "at": "2026-12-26T01:44:53Z",
+    "bbba0bb0dcce915c5a756844e68f8c38fd18d42699405e4d2fce0ad7083fe005": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaWVfbA",
+      "url": "https://github.com/zigpy/ziggurat/pull/217",
+      "text": "Start the NWK sequence number at a random value",
+      "at": "2026-12-26T12:06:40Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABaWVfbA:72b89438a14ec362c1197d918f49bcfa383773f0614845d2bf55390cb2f40420": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaWVfbA",
+      "url": "https://github.com/zigpy/ziggurat/pull/217",
+      "text": "Start the NWK sequence number at a random value\n### Summary\n\nSeverity: low (the audit's estimate)\n\nEvery new stack numbered its NWK frames from 1. Neighbors remember a broadcast by its source address and sequence number (ziggurat for 9 s by default), so after two starts within a few seconds they could drop a broadcast as a repeat of an earlier one. A router's Device_annce is always the second frame after a start, so it got the same number every time. A group command could get a remembered number by coincidence.\n\nThe number now starts at a random value, as Zigbee R23.2 §3.6.2.1 requires. The APS counter already does, for the same reason.\n\n### Changes\n\n- `State::new` takes the initial NWK sequence number, and `ZigbeeStack::new` draws it at random.\n- A new simulator test file, `crates/ziggurat-sim/tests/restart.rs`: a router is stopped and started again at once, and the coordinator must get its second Device_annce.\n\n### Testing\n\n- The new test fails on the code of b7a6a29ad9302656bb87799337292cdaabf49e76 and passes with the fix.\n- The same scenario with 300 seeds: the second Device_annce was lost 300 times before and 2 times with the fix. A broadcast On/Off command that a coordinator sends at the same point after both starts was lost 300 times before and once with the fix. The rest is chance, as a random number can still match a remembered one. These runs aren't part of the PR.\n- `cargo test --workspace`, `cargo fmt` and the pre-commit clippy command pass.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/ziggurat#216\n\nbot-watch: fix\nbot: code au",
+      "at": "2026-12-26T12:06:43Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "999011942368496285b6ddc12f008f61f051ab3a54cab802190977c543daa78b": {
-      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
-      "url": "https://github.com/zigpy/zigpy/pull/2089",
-      "text": "Test ZDO replies, request options and attributes with the same ID",
-      "at": "2026-12-26T01:30:56Z",
-      "kind": "new",
-      "excerpted": false
+    "item:PR_kwDOCWxUHM7lfYps:f724644ea343749cbf8e8af88b02da4149f78941864c744a2a7140ff78d6375b": {
+      "itemId": "PR_kwDOCWxUHM7lfYps",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5085",
+      "text": "Add Tongou TO-Q-SA1 single-phase power meter\n## Proposed change\r\n\r\n- Add full support of Tongou TO-Q-SA1 Power Meter: TOSA1-01WXJAT1A, _TZE284_pglpvdar, TS0601 - with sensors, alerts, controls. Everything this device has.\r\n- Also renamed Tuya3PhaseElectricalMeasurement to TuyaElectricalMeasurement to keep it more universal",
+      "at": "2026-12-26T09:52:59Z",
+      "kind": "snapshot",
+      "excerpted": true
     },
-    "c46074dbce14fe5110e27badd2a173c568ac3d9eb7734f6bf4ae1a3d3affa274": {
-      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
-      "url": "https://github.com/zigpy/zigpy/commit/39b21c1b99b0deeefbb130377b442ae2c9ee5319",
-      "text": "Test ZDO replies, request options and attributes with the same ID\n\nCheck the replies to ZDO requests of devices byte by byte, that the\noptions of ZCL and ZDO requests are passed on, that the manufacturer code\nselects the right attribute, and the flags of the node descriptor.",
-      "at": "2026-12-26T01:30:53Z",
+    "3e8fb208a5976e3ac313dccdd10d7d37b6107d320cd14baa61bbb33f77659e78": {
+      "itemId": "PR_kwDOCWxUHM7lfYps",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/cc502543b54b56988d57d3d6c49674b186b3c095",
+      "text": "Cover Tongou DP32 and DP50 across uncached reads on both fingerprints\n\nAdd test for frequency and power factor reporting in Tuya device.",
+      "at": "2026-12-26T09:23:44Z",
       "kind": "commit",
       "excerpted": false
     },
-    "item:I_kwDOOG-yEs8AAAABsjydag:6f623b381bf399de0838a86828edc932360aced64839d8cb02582fe2c9bcb752": {
-      "itemId": "I_kwDOOG-yEs8AAAABsjydag",
-      "url": "https://github.com/zigpy/ziggurat/issues/214",
-      "text": "A ziggurat router removed from the network comes back, as its client isn't told that it left\n### Problem\n\nSeverity: low (the audit's estimate). Only a ziggurat node that isn't the coordinator is affected, in practice a router; zigpy-ziggurat runs ziggurat as the coordinator.\n\nWhen the coordinator removes a ziggurat router from the network, the router leaves and erases the network. Both the server and the OpenThread firmware use `VirtualNvram`, where the client keeps the network's state and writes it in again before each start. The client is not told that the network is gone, so at its next start it restores the network, and the removed router is back on it.",
-      "at": "2026-12-26T06:46:34Z",
+    "36bb13eddac9b08ee44ed9d2f06209e18b6e54f9191425491a262468a6ad7b9f": {
+      "itemId": "PR_kwDOCWxUHM7lfYps",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/ef69757a7a8a2fdfff8f73572dd1832f18d7110d",
+      "text": "Preserve Tongou TO-Q-SA1 frequency precision across ZCL reads",
+      "at": "2026-12-26T09:25:17Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "32ab258e4b2a9a4d506851572b2d7ca486ceef849622c290305171fb36d7097d": {
+      "itemId": "PR_kwDOCWxUHM7lfYps",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/4e50b839ff2470513131d405fddcbc6f7d548fed",
+      "text": "Merge pull request #1 from flying-turtle-63/tongou-to-q-sa1-data-query\n\nTongou TO-Q-SA1: data query spell, two-wire variant, no duplicate frequency/power factor entities",
+      "at": "2026-12-26T09:26:26Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "e258d7653ec6e41a1c53a86ba0bb814821087f9d15a416347181737e3265885a": {
+      "itemId": "PR_kwDODojvD88AAAABL0pc0A",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/289",
+      "text": "### Summary\n\nFixes zigpy/zigpy-znp#288. A stale next hop in the coordinator's routing table can keep MAC-ACKing frames without forwarding them, and Z-Stack then reports `APS_NO_ACK` rather than `NWK_NO_ROUTE`. Since zigpy/zigpy-znp#260, `send_packet` only rediscovers a route on `NWK_NO_ROUTE` (zigpy/zigpy-znp#273) and after `MAC_TRANSACTION_EXPIRED`, so the route is never repaired and downlink to the device stays dead until a restart.\n\n### Changes\n\n- `send_packet` now treats `APS_NO_ACK` like `NWK_NO_ROUTE` for a unicast to a known device: it calls `_discover_route` and retries once. A second failure is raised as a `DeliveryError` as before.\n- Broadcasts and multicasts (no device) are unaffected, and the existing `MAC_TRANSACTION_EXPIRED` association recovery is untouched.\n- The route rediscovery test is parametrized over both statuses.\n\n### Open items\n\n- A device that is genuinely unreachable (for example an asleep end device) now costs one extra route discovery and one extra send per `send_packet` call, on top of zigpy's own request retries.\n- `APS_NO_ACK` can also mean the frame arrived and only the APS ack was lost, so the retry can repeat a non-idempotent command. This matches the behaviour before zigpy/zigpy-znp#260, when `APS_NO_ACK` was a routing error.\n\n### Testing\n\nThe full suite passes (400 tests) with `dev` merged in and zigpy 2.5.2. Not tested on hardware.\n",
+      "at": "2026-12-26T12:03:05Z",
+      "kind": "body_changed",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABaKiHXQ:60d18735878e178336038cf1ffad548730a642b3037398c59920719735eccd23": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaKiHXQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
+      "text": "Fix illuminance scaling on Tuya MTG075-ZB-RL presence sensors\n### Summary\n\nFixes zigpy/zha-device-handlers#6082\n\nThe Tuya MTG075-ZB-RL presence sensor family (MTG035 / MTG075 / MTG235 / MTG275-ZB-RL) reports illuminance (DP 104) in 0.1 lx, but the quirk converted it as if it were in lx, so the illuminance sensor showed values 10x too high. The reporter compared the same `_TZE204_clrdrnya` sensor at the same moment: about 25 lx on a phone lux meter and in Zigbee2MQTT, 250 to 280 lx in ZHA.\n\n### Changes\n\n- Divide DP 104 by 10 before converting it to the ZCL illuminance value. Readings below 1 lx become 0 (\"too low to be measured\"), because the ZCL attribute starts at 1 lx.\n- Add a test for the conversion.\n\nThe quirk block covers ten manufacturer IDs, and the fix applies to all of them:\n\n- `_TZE200_clrdrnya`, `_TZE204_clrdrnya`, `_TZE204_dtzziy1e`, `_TZE204_iaeejhvf`, `_TZE204_mtoaryre`: the vendor's own Zigbee2MQTT converter divides DP 104 by 10 ([mtg035_250205ext.js](https://github.com/wzwenzhi/Wenzhi-ZigBee2mqtt/blob/44b6ec386e90de0ac6b755294b14d082e41a0b40/mtg035_250205ext.js)).\n- `_TZE200_sbyx0lm6`, `_TZE204_sbyx0lm6`, `_TZE200_mp902om5`, `_TZE204_pfayrzcw`: listed in an older converter from the same vendor, which does the same ([ts0601_radar_X75-X25-230705.js](https://github.com/wzwenzhi/Wenzhi-ZigBee2mqtt/blob/44b6ec386e90de0ac6b755294b14d082e41a0b40/ts0601_radar_X75-X25-230705.js)).\n- `_TZE284_4qznlkbu`: not in the vendor's files.\n\nZigbee2MQTT handles all ten IDs in one definition that divides DP 104 by 10.\n\nThe illuminance threshold (DP 110) of the same block already ",
+      "at": "2026-12-26T12:01:01Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaSzzdg",
-      "url": "https://github.com/zigpy/ziggurat/pull/215",
-      "text": "Tell the client when a remote device removes us from the network\n### Summary\n\nSeverity: low (the audit's estimate). Only a ziggurat node that isn't the coordinator is affected, in practice a router.\n\nA router that a remote device tells to leave for good stops its network and erases it. With `VirtualNvram`, which the server and the OpenThread firmware use, the client keeps the network's state, and it was not told. At its next start it restored the network, and the removed router was back on it. A connected client now gets a `NetworkLeft` notification.\n\n### Changes\n\n- `Ziggurat::run` publishes `ZigbeeNotification::NetworkLeft` after a remote leave, once the network is stopped and erased.\n- The client protocol gets the notification `NetworkLeft` (0x22), without a payload. `PROTOCOL_VERSION` stays the same. zigpy-ziggurat ignores notifications it doesn't know.\n\n### Open items\n\n- Is a new notification the right signal here, and are the name and the number fine?\n- A client that isn't connected when the router leaves is still not told, and restores the network at its next start. When it connects, the hello only says that no network runs, as after a restart of the server.",
-      "at": "2026-12-26T06:10:40Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "b2fb1df8cef267d41aafba3c71f293be43528ef204b10ff71e2808f18d8a9499": {
-      "itemId": "I_kwDOOG-yEs8AAAABsjydag",
-      "url": "https://github.com/zigpy/ziggurat/issues/214",
-      "text": "A ziggurat router removed from the network comes back, as its client isn't told that it left",
-      "at": "2026-12-26T06:10:27Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "4308701378c0b00312f1e03df272b4c626b6786b0f19561810b168ef91b04b9a": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaSzzdg",
-      "url": "https://github.com/zigpy/ziggurat/pull/215",
-      "text": "Tell the client when a remote device removes us from the network",
-      "at": "2026-12-26T06:10:37Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#pullrequestreview-6512892433",
-      "text": "Ready to merge from my side. The choice between this PR and zigpy/zha-device-handlers#4976 was the only reason I left the approval to a maintainer before, and that PR is closed now.\n\nWhat changed since the last review: the quirk also matches `0x8020` and `0x8021`, the models of the 24V room thermostats (without and with a floor sensor), which ZHA can keep for a controller instead of the one on endpoint 232. The test you added for the matching was reverted again, which is right for this repo: quirk matching doesn't get tests here.\n\n### Worth knowing\n\n- Nobody has reported testing this quirk on a controller that ZHA shows as `0x8020` or `0x8021`. ps-nl has a `0x8020` one and offered to test, which would be useful, but I wouldn't hold up the merge for it. One thing to look at in that test is the Battery sensor of a room with a 24V thermostat: these most likely have no battery, and the attached diagnostics only have rooms that report one, so I can't tell what it shows there.\n- `0x8021` hasn't been seen on a controller in this thread. Matching it is still reasonable: it is the same thermostat with a floor sensor, so ZHA can pick it up the same way.\n- An original Icon (`0x0200`) that ZHA shows as one of these two models also gets this quirk and is named \"Icon2 main controller\". I think that is acceptable: these models don't tell the two generations apart, and in the earlier replay of the `0x0200` diagnostics (cached values, not a hardware test) every zone got its entities and an HVAC action from `output_status`.\n- Copilot's open thread asks for `0x8040`, `0x8041` and `0x0042` as ",
-      "at": "2026-12-26T06:37:10Z",
-      "kind": "review",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABOxNs4w:680be4fe96812192cfa9ddf2db40029745631f2673e9e271723e2b52ee73115f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707",
-      "text": "Add Tuya RF Copier ZY-ZRF01 model\n## Proposed change\nAdd quirk for new kind of devices: Smart RF Copier\nDevice allows recording of RF message from remote and replaying it later.\nThis one device supports 8 slots - hence HA will show 8 slots to learn and 8 buttons to transmit.\n\n\n## Additional information\nCloses #5251\n\n\n## Device diagnostics\n[diagnostics_before_quirk.json](https://github.com/user-attachments/files/34771828/diagnostics_before_quirk.json)\n[diagnostics_with_quirk.json](https://github.com/user-attachments/files/34771829/diagnostics_with_quirk.json)\n\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nTuya\nbot-watch: review\nbot: 2.0 migration done\nbot: ready\nnew quirk",
-      "at": "2026-12-26T00:41:19Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9": {
-      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#issuecomment-8080390859",
-      "text": "Nothing else is needed from you. My approval of da883ec5775af19d5f66b77e1e353a280f5fd47a still stands, and the PR is waiting for a maintainer to do the final review and merge it, which I can't do myself.\n\nSince `dev` has moved on since that review, I checked the PR again merged with the current `dev`: there are no conflicts, so you don't need to update the branch. All tests pass, and with your diagnostics the device still gets its 8 code selects, 8 transmit buttons, two switches and the illuminance sensor.\n",
-      "at": "2026-12-26T00:41:19Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOOG-yEs8AAAABaPd-fQ:77970ceb99cdf8e40ad4ddbdf7a00609db42bf965e57e2aee28a9ae8616da4db": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
-      "url": "https://github.com/zigpy/ziggurat/pull/213",
-      "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: if it was a router, no device could join through it any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed. Both also replace a held key with another one.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.",
-      "at": "2026-12-26T00:40:19Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
-      "url": "https://github.com/zigpy/ziggurat/pull/213#pullrequestreview-6511300175",
-      "text": "Looks ready: no blockers. A second look at this PR led to small corrections, pushed in 7f98a5a22a529db8d24cdc876483c48a2b3b2073. No behaviour changed.\n\n- **Test:** no test failed when a second install code didn't replace one still waiting for the join. Both new tests now cover that.\n- **Comments:** some said that any unique key stays in use until the join. Only a verified key, or one a TCLK seed derives, does.",
-      "at": "2026-12-26T00:40:19Z",
-      "kind": "review",
+    "10111a992fedff4ad39fcfb68146ab02d60eb34eb147020c164d448f515ec0dd": {
+      "itemId": "PR_kwDOCWxUHM8AAAABaKiHXQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
+      "text": "The illuminance threshold (DP 110) of the same block already uses 0.1 lx.\n\nIlluminance values of these sensors drop to about a tenth with this change (ZHA shows whole lux), so automations that use the old values as thresholds need to be adjusted.\n\n### Testing\n\n- The new test sends DP 104 reports through the quirk. Four of its five cases fail without the fix.\n- The full test suite and `pre-commit` on the changed files pass.\n- The changed file also loads as a custom quirk with the versions in Home Assistant 2026.12.3 (zha 2.5.2, zha-quirks 2.5.1), where a raw value of 250 gives 25 lx.\n- Tested on a device: the reporter of zigpy/zha-device-handlers#6082 loaded the changed file as a custom quirk and confirmed that the illuminance (`_TZE204_clrdrnya`) now matches their phone's reading. The other nine IDs are not tested on a device.",
+      "at": "2026-12-26T12:01:01Z",
+      "kind": "body_changed",
       "excerpted": true
     }
   },
   "items": {
-    "PR_kwDOByrqxs8AAAABaQJicQ": {
-      "id": "PR_kwDOByrqxs8AAAABaQJicQ",
-      "repo": "zigpy/zigpy",
-      "number": 2088,
-      "type": "pr",
-      "title": "Don't send Default Responses to group and broadcast messages",
-      "url": "https://github.com/zigpy/zigpy/pull/2088",
-      "status": "open",
-      "createdAt": "2026-12-26T01:30:42Z",
-      "updatedAt": "2026-12-26T01:39:24Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code improvement",
-        "bot: unrequested PR",
-        "code quality",
-        "performance"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/4298",
-        "https://github.com/zigpy/zigpy/issues/1999",
-        "https://github.com/zigpy/zigpy/issues/2000"
-      ],
-      "head": "8543cfde7e64c53d98f722815c5b661a96f4b722",
-      "draft": true
-    },
-    "PR_kwDOByrqxs8AAAABaQJroQ": {
-      "id": "PR_kwDOByrqxs8AAAABaQJroQ",
-      "repo": "zigpy/zigpy",
-      "number": 2089,
-      "type": "pr",
-      "title": "Test ZDO replies, request options and attributes with the same ID",
-      "url": "https://github.com/zigpy/zigpy/pull/2089",
-      "status": "open",
-      "createdAt": "2026-12-26T01:30:56Z",
-      "updatedAt": "2026-12-26T01:44:53Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code improvement",
-        "bot: unrequested PR",
-        "code quality"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zigpy/issues/2081",
-        "https://github.com/zigpy/zigpy/issues/1999",
-        "https://github.com/zigpy/zigpy/issues/2000"
-      ],
-      "head": "55c694b98c7358922d127a8076f19b8ee2221583",
-      "draft": false
-    },
-    "I_kwDOOG-yEs8AAAABsjydag": {
-      "id": "I_kwDOOG-yEs8AAAABsjydag",
+    "I_kwDOOG-yEs8AAAABsoIV6w": {
+      "id": "I_kwDOOG-yEs8AAAABsoIV6w",
       "repo": "zigpy/ziggurat",
-      "number": 214,
+      "number": 216,
       "type": "issue",
-      "title": "A ziggurat router removed from the network comes back, as its client isn't told that it left",
-      "url": "https://github.com/zigpy/ziggurat/issues/214",
+      "title": "Broadcasts can be dropped as duplicates after a quick restart, as NWK sequence numbers start at 1 again",
+      "url": "https://github.com/zigpy/ziggurat/issues/216",
       "status": "open",
-      "createdAt": "2026-12-26T06:10:27Z",
-      "updatedAt": "2026-12-26T06:46:34Z",
+      "createdAt": "2026-12-26T12:06:30Z",
+      "updatedAt": "2026-12-26T12:06:41Z",
       "labels": [
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/issues/215"
-      ]
+      "links": []
     },
-    "PR_kwDOOG-yEs8AAAABaSzzdg": {
-      "id": "PR_kwDOOG-yEs8AAAABaSzzdg",
+    "PR_kwDOOG-yEs8AAAABaWVfbA": {
+      "id": "PR_kwDOOG-yEs8AAAABaWVfbA",
       "repo": "zigpy/ziggurat",
-      "number": 215,
+      "number": 217,
       "type": "pr",
-      "title": "Tell the client when a remote device removes us from the network",
-      "url": "https://github.com/zigpy/ziggurat/pull/215",
+      "title": "Start the NWK sequence number at a random value",
+      "url": "https://github.com/zigpy/ziggurat/pull/217",
       "status": "open",
-      "createdAt": "2026-12-26T06:10:37Z",
-      "updatedAt": "2026-12-26T06:10:40Z",
+      "createdAt": "2026-12-26T12:06:40Z",
+      "updatedAt": "2026-12-26T12:06:43Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -362,78 +233,86 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/214"
+        "https://github.com/zigpy/ziggurat/issues/216"
       ],
-      "head": "b21cfbe1b40e0d23950fc6ad417955c7e8cff06f",
-      "draft": true
-    },
-    "PR_kwDOCWxUHM8AAAABL_bMNw": {
-      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5646,
-      "type": "pr",
-      "title": "Add Danfoss Icon2 main controller quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-      "status": "open",
-      "createdAt": "2026-10-31T17:01:07Z",
-      "updatedAt": "2026-12-26T06:37:10Z",
-      "labels": [
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "new quirk"
-      ],
-      "author": "jeppenejsum",
-      "bot": false,
-      "links": [],
-      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
+      "head": "67fb0a22b0bd70fa9b53115299b1e41f1bee14b2",
       "draft": false
     },
-    "PR_kwDOCWxUHM8AAAABOxNs4w": {
-      "id": "PR_kwDOCWxUHM8AAAABOxNs4w",
+    "PR_kwDOCWxUHM7lfYps": {
+      "id": "PR_kwDOCWxUHM7lfYps",
       "repo": "zigpy/zha-device-handlers",
-      "number": 5707,
+      "number": 5085,
       "type": "pr",
-      "title": "Add Tuya RF Copier ZY-ZRF01 model",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707",
+      "title": "Add Tongou TO-Q-SA1 single-phase power meter",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5085",
       "status": "open",
-      "createdAt": "2026-11-12T22:13:37Z",
-      "updatedAt": "2026-12-26T00:41:19Z",
+      "createdAt": "2026-06-11T20:28:32Z",
+      "updatedAt": "2026-12-26T09:52:59Z",
       "labels": [
         "Tuya",
-        "bot-watch: review",
         "bot: 2.0 migration done",
-        "bot: ready",
+        "bot: needs changes",
+        "bot: needs maintainer",
         "new quirk"
       ],
-      "author": "yrtimiD",
+      "author": "e27182",
       "bot": false,
-      "links": [],
-      "head": "da883ec5775af19d5f66b77e1e353a280f5fd47a",
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4659",
+        "https://github.com/zigpy/zha-device-handlers/issues/5212"
+      ],
+      "head": "4e50b839ff2470513131d405fddcbc6f7d548fed",
       "draft": false
     },
-    "PR_kwDOOG-yEs8AAAABaPd-fQ": {
-      "id": "PR_kwDOOG-yEs8AAAABaPd-fQ",
-      "repo": "zigpy/ziggurat",
-      "number": 213,
+    "PR_kwDODojvD88AAAABL0pc0A": {
+      "id": "PR_kwDODojvD88AAAABL0pc0A",
+      "repo": "zigpy/zigpy-znp",
+      "number": 289,
       "type": "pr",
-      "title": "Keep a device's link key until it joins with its install code",
-      "url": "https://github.com/zigpy/ziggurat/pull/213",
+      "title": "Rediscover the route and retry once on `APS_NO_ACK` in `send_packet`",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/289",
       "status": "open",
-      "createdAt": "2026-12-26T00:27:15Z",
-      "updatedAt": "2026-12-26T00:40:19Z",
+      "createdAt": "2026-10-30T17:23:30Z",
+      "updatedAt": "2026-12-26T12:03:05Z",
       "labels": [
         "bot-watch: fix",
-        "bot: code audit",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/288",
+        "https://github.com/zigpy/zigpy-znp/issues/260",
+        "https://github.com/zigpy/zigpy-znp/issues/273"
+      ],
+      "head": "0128c9ddce2023d2229401ba4ef282e260702f29",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABaKiHXQ": {
+      "id": "PR_kwDOCWxUHM8AAAABaKiHXQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6083,
+      "type": "pr",
+      "title": "Fix illuminance scaling on Tuya MTG075-ZB-RL presence sensors",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
+      "status": "open",
+      "createdAt": "2026-12-25T16:49:36Z",
+      "updatedAt": "2026-12-26T12:01:01Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
         "bot: unrequested PR",
         "bugfix"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/212"
+        "https://github.com/zigpy/zha-device-handlers/issues/6082"
       ],
-      "head": "7f98a5a22a529db8d24cdc876483c48a2b3b2073",
+      "head": "6a182424482422390548abc62b1adc589e5ab86c",
       "draft": false
     }
   }
