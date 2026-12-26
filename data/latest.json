@@ -1,346 +1,313 @@
 {
-  "id": "2026-12-26T00-40-46-460Z",
-  "generatedAt": "2026-12-26T00:40:46.442Z",
-  "bundleHash": "b4e4f500ffa8b3a9b847dc57ee5daeae67f7e527888c2b639e1284fd9328d94b",
-  "throughSequence": 9682,
-  "overview": "Zigpy proposes stronger tests for forming, starting and stopping networks. ZHA proposes accepting numeric values that lack a named enum member. Three linked Ziggurat reports and PRs address install-code registration, router recovery after a coordinator outage and scan timing on slow radio links.",
+  "id": "2026-12-26T06-49-08-628Z",
+  "generatedAt": "2026-12-26T06:49:08.615Z",
+  "bundleHash": "41f2af388f88a5bd1e3f20ab90c286cc7ee5d0fa57ab8186ad0e004e3137af3c",
+  "throughSequence": 9753,
+  "overview": "Zigpy proposes suppressing automatic replies to group and broadcast commands and expanding tests for ZDO replies and request handling. A Ziggurat report and draft fix address routers that return after removal.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABaPGQPg"
+        "PR_kwDOByrqxs8AAAABaQJicQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "Zigpy’s test proposal follows a mutation-testing pass that the author says found gaps in coverage for network lifecycle and request behavior.",
+        "text": "Zigpy can send a ZCL Default Response to a group command when the coordinator belongs to that group. The author points to an MLI Tint remote trace that shows one of these replies.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587"
+          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
         ]
       },
       "changed": {
-        "text": "The new tests check network-formation settings, request and leave behavior, and cancellation of periodic tasks before the radio disconnects.",
+        "text": "A draft PR proposes suppressing Default Responses for group and broadcast traffic while keeping replies to unicast commands and requests with their own response.",
         "evidenceIds": [
-          "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133",
-          "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd",
-          "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0"
+          "862995a609d74c221d8953331690952ca52facbc8e106c3ca8b804ba37b0a78e",
+          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
         ]
       },
       "why": {
-        "text": "They would catch regressions such as leaving a serial port open on shutdown or skipping registration of a configured endpoint.",
+        "text": "Fewer replies could free up send slots when battery-powered remotes go back to sleep. The author reports simulator testing and says hardware testing is still outstanding.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587",
-          "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707"
+          "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOLeEdzc8AAAABaPf_Og"
+        "PR_kwDOByrqxs8AAAABaQJroQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "Some ZCL enums accept numeric values that have no named member, including the metering unit code for liters.",
+        "text": "A mutation-testing pass found gaps in Zigpy’s coverage of device replies, request options and manufacturer-specific attributes.",
         "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa"
         ]
       },
       "changed": {
-        "text": "A ZHA PR parses decimal and hexadecimal strings before looking up member names and returns the raw integer for an undefined numeric value.",
+        "text": "A new test-only PR checks ZDO reply bytes, propagation of ZCL and ZDO request options, and selection of the correct manufacturer-specific attribute when IDs overlap.",
         "evidenceIds": [
-          "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a",
-          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          "999011942368496285b6ddc12f008f61f051ab3a54cab802190977c543daa78b",
+          "c46074dbce14fe5110e27badd2a173c568ac3d9eb7734f6bf4ae1a3d3affa274"
         ]
       },
       "why": {
-        "text": "This would let callers write numeric values that previously raised a KeyError while retaining validation for invalid names.",
+        "text": "The tests could catch regressions such as replies with the wrong sequence number or commands that time out because a no-reply option was ignored.",
         "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABsfswpw",
+        "I_kwDOOG-yEs8AAAABsjydag",
+        "PR_kwDOOG-yEs8AAAABaSzzdg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat simulator report describes a removed router returning after restart because its client retained the old network state.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsjydag:6f623b381bf399de0838a86828edc932360aced64839d8cb02582fe2c9bcb752",
+          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft would send a NetworkLeft notification to connected clients after the router leaves. The author asks whether a new notification is the right signal.",
+        "evidenceIds": [
+          "b2fb1df8cef267d41aafba3c71f293be43528ef204b10ff71e2808f18d8a9499",
+          "4308701378c0b00312f1e03df272b4c626b6786b0f19561810b168ef91b04b9a",
+          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
+        ]
+      },
+      "why": {
+        "text": "A connected client could discard the stale state. A client that missed the notification while disconnected could still restore it.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL_bMNw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "ZHA can identify a Danfoss Icon2 controller by a room thermostat’s model when that endpoint answers first.",
+        "evidenceIds": [
+          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+        ]
+      },
+      "changed": {
+        "text": "The updated quirk matches the 0x8020 and 0x8021 room thermostat IDs. The reviewer approved the revision and reported that diagnostics replay produced the same entities for both IDs.",
+        "evidenceIds": [
+          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+        ]
+      },
+      "why": {
+        "text": "The broader match could give those controllers their zone entities. The reviewer says hardware behavior for controllers identified by either ID remains unverified.",
+        "evidenceIds": [
+          "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABOxNs4w"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya ZY-ZRF01 proposal adds a ZHA quirk for the eight-slot RF copier.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABOxNs4w:680be4fe96812192cfa9ddf2db40029745631f2673e9e271723e2b52ee73115f"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer checked the proposal against the current development branch and reported that tests passed. Replaying the supplied diagnostics still produced eight code selectors, eight transmit buttons and the other expected entities.",
+        "evidenceIds": [
+          "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9"
+        ]
+      },
+      "why": {
+        "text": "The reviewer found no merge conflicts and confirmed their approval. The PR is awaiting maintainer review.",
+        "evidenceIds": [
+          "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9"
+        ]
+      }
+    },
+    {
+      "itemIds": [
         "PR_kwDOOG-yEs8AAAABaPd-fQ"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
+        "text": "The Ziggurat proposal preserves a joined device’s active link key when its install code is registered again.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
+          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:77970ceb99cdf8e40ad4ddbdf7a00609db42bf965e57e2aee28a9ae8616da4db"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
+        "text": "The PR now tests that a second install code replaces an earlier pending code. Its review also clarified which active keys the proposal preserves.",
         "evidenceIds": [
-          "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
-          "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
-          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+          "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85"
         ]
       },
       "why": {
-        "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
+        "text": "The additional test checks that a fresh join can use the most recently registered code.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
-          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABsePVlw",
-        "PR_kwDOOG-yEs8AAAABaOSBww"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
-        ]
-      },
-      "changed": {
-        "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
-        "evidenceIds": [
-          "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
-          "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
-          "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
-          "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
-        ]
-      },
-      "why": {
-        "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
-          "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
-          "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABsdFftg",
-        "PR_kwDOOG-yEs8AAAABaNVuyw"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
-        "evidenceIds": [
-          "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
-          "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
-          "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
-          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
-        ]
-      },
-      "why": {
-        "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
-        "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+          "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85"
         ]
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587": {
-      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
-      "url": "https://github.com/zigpy/zigpy/pull/2087",
-      "text": "Test forming, starting and stopping a network\n### Summary\n\nMany mistakes in starting, stopping and forming a network, and in sending requests, would go unnoticed: all tests stay green. To find them, about 3,200 single changes were made to the core modules (`application.py`, `device.py`, `endpoint.py`, `group.py` and smaller ones), one at a time, and the tests that run the changed line were run each time.\n\nMost of the changes that no test noticed don't matter, such as removed log messages. This PR adds tests for ones that would hurt users. They catch 56 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| `shutdown()` doesn't disconnect the radio, or doesn't stop the watchdog, the backups or the topology scans before that | the port stays open, or they go on with a closed radio and the watchdog can report a lost connection |\n| `device_initialized` isn't sent to listeners | ZHA doesn't set up a new device |\n| `initialize()` doesn't start the topology scans, or ignores their settings | there are no scans, or scans although they are turned off |\n| `form_network()` leaves out the security level | the radio is told to use level 0 instead of 5 |\n| `form_network()` ignores the configured channels, the update ID or the key sequence number | a network with other settings than configured |\n| `rejoin` is dropped from a leave request | a device that should rejoin is told to leave for good |\n| the flag for sleepy devices is not set or gets lost | the radio doesn't use its slower retries for them |\n| a finished request keeps its sequence number | later reque",
-      "at": "2026-12-26T00:19:56Z",
+    "item:PR_kwDOByrqxs8AAAABaQJicQ:4b7ff4bbeeef1259ab34c185323a1d3391bc4b090d2554f83465ee95eb707e4f": {
+      "itemId": "PR_kwDOByrqxs8AAAABaQJicQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2088",
+      "text": "Don't send Default Responses to group and broadcast messages\n### Summary\n\nA remote that is bound to a group sends its commands to the whole group. If the coordinator is a member of that group too, zigpy answers commands such as on and off with a Default Response, unless the remote turned it off in the message. The same happens for broadcasts. ZCL R8 2.5.12.2 only allows a Default Response to a unicast command.\n\nThis saves one message to the remote for each of these commands. If the remote is asleep again and doesn't fetch the message in time, sending it fails, and it takes one of the few places for messages in flight until then. A [debug log](https://github.com/zigpy/zha-device-handlers/issues/4298#issuecomment-3476421139) in zigpy/zha-device-handlers#4298 shows such an answer to a MLI Tint remote.\n\nTen group commands from a simulated device lead to 10 messages today, or 30 if the device is a router and they can't be delivered. With this change there are none. It wasn't tested with real devices.\n\n### Changes\n\n- `packet_received()` passes group and broadcast messages to the cluster with the \"disable default response\" flag set in the header. The clusters that send Default Responses already check this flag, also in quirks.\n- Unicast messages are answered as before, and so are requests with an answer of their own, such as Read Attributes. Request listeners still get the header as it was received.\n- The OTA manager is such a listener. If a device sent a failed Upgrade End request to a group or as a broadcast during an update, it would still get a Default Response. OTA clients se",
+      "at": "2026-12-26T01:39:24Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133": {
-      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
-      "url": "https://github.com/zigpy/zigpy/pull/2087",
-      "text": "Test forming, starting and stopping a network",
-      "at": "2026-12-25T23:52:12Z",
+    "862995a609d74c221d8953331690952ca52facbc8e106c3ca8b804ba37b0a78e": {
+      "itemId": "PR_kwDOByrqxs8AAAABaQJicQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2088",
+      "text": "Don't send Default Responses to group and broadcast messages",
+      "at": "2026-12-26T01:30:42Z",
       "kind": "new",
       "excerpted": false
     },
-    "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd": {
-      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
-      "url": "https://github.com/zigpy/zigpy/commit/e1148df08124dc633b8a24190d365251614a3a9a",
-      "text": "Test forming, starting, stopping and leaving a network\n\nCheck the settings written when a network is formed, the periodic tasks\nstarted and stopped with the application, the events other libraries rely\non, the options of leave requests, requests and replies, and that a\nserial port is closed before the disconnect finishes.",
-      "at": "2026-12-25T23:52:08Z",
+    "item:PR_kwDOByrqxs8AAAABaQJroQ:07b2e8f8d9f18bb1f294288e37ac3703f4a2de8a5825732c42ae71982aa56ffa": {
+      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2089",
+      "text": "Test ZDO replies, request options and attributes with the same ID\n### Summary\n\nMany mistakes in the ZCL and ZDO code would go unnoticed: all tests stay green. To find them, about 2,700 single changes were made to `zigpy/zcl`, `zigpy/zdo` and `zigpy/types`, one at a time, and up to 250 tests that run the changed line were run each time. Some more were tried by hand.\n\nMost of the changes that no test noticed don't matter, or other open PRs cover them. This PR adds tests that catch 59 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| A reply to a ZDO request has a new sequence number, an error status or the wrong address | devices that look for the coordinator don't find it |\n| A ZDO request waits for the wrong sequence number | every ZDO request that expects a reply times out, although the device answers |\n| `is_mains_powered` is true for every device | ZHA treats battery devices like mains-powered ones |\n| A failed read loses its status | reading an attribute that the device doesn't support raises an error, instead of returning the values of the others |\n| `expect_reply=False` is ignored for commands | commands without a reply end in a timeout |\n| `priority`, `ask_for_ack`, `use_ieee` or `retry_delay` are ignored for ZCL and ZDO requests | the defaults are used instead |\n| The manufacturer code is ignored for attributes with the same ID | reading or writing them by ID fails |\n| The manufacturer code is lost when an attribute is read again on its own | the device returns another attribute or none |\n\n### Changes\n\nOnly tests change.\n\n- ZDO requ",
+      "at": "2026-12-26T01:44:53Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "999011942368496285b6ddc12f008f61f051ab3a54cab802190977c543daa78b": {
+      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2089",
+      "text": "Test ZDO replies, request options and attributes with the same ID",
+      "at": "2026-12-26T01:30:56Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "c46074dbce14fe5110e27badd2a173c568ac3d9eb7734f6bf4ae1a3d3affa274": {
+      "itemId": "PR_kwDOByrqxs8AAAABaQJroQ",
+      "url": "https://github.com/zigpy/zigpy/commit/39b21c1b99b0deeefbb130377b442ae2c9ee5319",
+      "text": "Test ZDO replies, request options and attributes with the same ID\n\nCheck the replies to ZDO requests of devices byte by byte, that the\noptions of ZCL and ZDO requests are passed on, that the manufacturer code\nselects the right attribute, and the flags of the node descriptor.",
+      "at": "2026-12-26T01:30:53Z",
       "kind": "commit",
       "excerpted": false
     },
-    "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0": {
-      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
-      "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
-      "text": "Check that tasks are cancelled before the radio disconnects\n\nThe shutdown test only looked at the tasks after the shutdown, so it\nalso passed when they were cancelled after the radio was disconnected.\nThe endpoint test also passed when the registration of a configured\nendpoint was never awaited.",
-      "at": "2026-12-26T00:16:34Z",
-      "kind": "commit",
+    "item:I_kwDOOG-yEs8AAAABsjydag:6f623b381bf399de0838a86828edc932360aced64839d8cb02582fe2c9bcb752": {
+      "itemId": "I_kwDOOG-yEs8AAAABsjydag",
+      "url": "https://github.com/zigpy/ziggurat/issues/214",
+      "text": "A ziggurat router removed from the network comes back, as its client isn't told that it left\n### Problem\n\nSeverity: low (the audit's estimate). Only a ziggurat node that isn't the coordinator is affected, in practice a router; zigpy-ziggurat runs ziggurat as the coordinator.\n\nWhen the coordinator removes a ziggurat router from the network, the router leaves and erases the network. Both the server and the OpenThread firmware use `VirtualNvram`, where the client keeps the network's state and writes it in again before each start. The client is not told that the network is gone, so at its next start it restores the network, and the removed router is back on it.",
+      "at": "2026-12-26T06:46:34Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABaSzzdg:1c71a6e4eac33d0ab324b8f36ad618c7d660d74d19409103d0e67c97d16dbc2b": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaSzzdg",
+      "url": "https://github.com/zigpy/ziggurat/pull/215",
+      "text": "Tell the client when a remote device removes us from the network\n### Summary\n\nSeverity: low (the audit's estimate). Only a ziggurat node that isn't the coordinator is affected, in practice a router.\n\nA router that a remote device tells to leave for good stops its network and erases it. With `VirtualNvram`, which the server and the OpenThread firmware use, the client keeps the network's state, and it was not told. At its next start it restored the network, and the removed router was back on it. A connected client now gets a `NetworkLeft` notification.\n\n### Changes\n\n- `Ziggurat::run` publishes `ZigbeeNotification::NetworkLeft` after a remote leave, once the network is stopped and erased.\n- The client protocol gets the notification `NetworkLeft` (0x22), without a payload. `PROTOCOL_VERSION` stays the same. zigpy-ziggurat ignores notifications it doesn't know.\n\n### Open items\n\n- Is a new notification the right signal here, and are the name and the number fine?\n- A client that isn't connected when the router leaves is still not told, and restores the network at its next start. When it connects, the hello only says that no network runs, as after a restart of the server.",
+      "at": "2026-12-26T06:10:40Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b2fb1df8cef267d41aafba3c71f293be43528ef204b10ff71e2808f18d8a9499": {
+      "itemId": "I_kwDOOG-yEs8AAAABsjydag",
+      "url": "https://github.com/zigpy/ziggurat/issues/214",
+      "text": "A ziggurat router removed from the network comes back, as its client isn't told that it left",
+      "at": "2026-12-26T06:10:27Z",
+      "kind": "new",
       "excerpted": false
     },
-    "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707": {
-      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
-      "url": "https://github.com/zigpy/zigpy/pull/2087#pullrequestreview-6511175877",
-      "text": "Looks ready. A second look found two mistakes the tests still missed, and I pushed the fix in 72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c:\n\n- `test_shutdown_stops_tasks` also passed when the watchdog, the backups and the scans were cancelled only after the radio was disconnected. It now checks them while the radio disconnects.\n- `test_register_endpoints` also passed when the registration of a configured endpoint was never awaited.\n\nThree inaccurate comments in the tests are corrected too. I updated the PR description to match: 56 mistakes instead of 54, and the first table row.\n\nThe failed Python 3.14 job at the previous commit was an OTA image that could not be downloaded (`test_tradfri_provider_old` and `test_tradfri_provider_bad_image`). The same job passed in the other run of that commit.\n\nThe drafts zigpy/zigpy#1999 and zigpy/zigpy#2000 remove `device.zdo`, so `test_remove_leave_options` and `test_energy_scan_default` need a change there if this PR is merged first.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite passes with the fix: 1,954 tests. After a last change to comments only, the three changed test files were run again and pass.\n- 20 mistakes put into the code one at a time, among them all rows of the table: the earlier tests for these modules pass with each of them, and at least one new or changed test fails.\n- The two mistakes above, one at a time: the complete test suite from before this PR passes, the tests as first posted pass, and the fixed tests fail.\n- The changed tests for shutdown, endpoints, periodic tasks and the serial port pass",
-      "at": "2026-12-26T00:17:08Z",
+    "4308701378c0b00312f1e03df272b4c626b6786b0f19561810b168ef91b04b9a": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaSzzdg",
+      "url": "https://github.com/zigpy/ziggurat/pull/215",
+      "text": "Tell the client when a remote device removes us from the network",
+      "at": "2026-12-26T06:10:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "100ca240d07c048397249546747aec9fd7c4c610014518e1728fe63553b8c107": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#pullrequestreview-6512892433",
+      "text": "Ready to merge from my side. The choice between this PR and zigpy/zha-device-handlers#4976 was the only reason I left the approval to a maintainer before, and that PR is closed now.\n\nWhat changed since the last review: the quirk also matches `0x8020` and `0x8021`, the models of the 24V room thermostats (without and with a floor sensor), which ZHA can keep for a controller instead of the one on endpoint 232. The test you added for the matching was reverted again, which is right for this repo: quirk matching doesn't get tests here.\n\n### Worth knowing\n\n- Nobody has reported testing this quirk on a controller that ZHA shows as `0x8020` or `0x8021`. ps-nl has a `0x8020` one and offered to test, which would be useful, but I wouldn't hold up the merge for it. One thing to look at in that test is the Battery sensor of a room with a 24V thermostat: these most likely have no battery, and the attached diagnostics only have rooms that report one, so I can't tell what it shows there.\n- `0x8021` hasn't been seen on a controller in this thread. Matching it is still reasonable: it is the same thermostat with a floor sensor, so ZHA can pick it up the same way.\n- An original Icon (`0x0200`) that ZHA shows as one of these two models also gets this quirk and is named \"Icon2 main controller\". I think that is acceptable: these models don't tell the two generations apart, and in the earlier replay of the `0x0200` diagnostics (cached values, not a hardware test) every zone got its entities and an HVAC action from `output_status`.\n- Copilot's open thread asks for `0x8040`, `0x8041` and `0x0042` as ",
+      "at": "2026-12-26T06:37:10Z",
       "kind": "review",
       "excerpted": true
     },
-    "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf": {
-      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
-      "url": "https://github.com/zigpy/zha/pull/1206",
-      "text": "Return raw value for undefined enum values in convert_zcl_value\nSome enum8 fields, such as the metering `unit_of_measure`, may not define a member for every valid value. Passing such a value (for example `7` for liters) as a string raised a `KeyError` in `convert_zcl_value`, because string input was always treated as an enum member name.\n\nThis change parses numeric strings (decimal and hex) before the member-name lookup and falls back to the raw integer when an enum has no member for a numeric value. Conversion of defined members and member names is unchanged, and invalid names still raise.\n\nFixes #369",
-      "at": "2026-12-26T00:30:16Z",
+    "item:PR_kwDOCWxUHM8AAAABOxNs4w:680be4fe96812192cfa9ddf2db40029745631f2673e9e271723e2b52ee73115f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707",
+      "text": "Add Tuya RF Copier ZY-ZRF01 model\n## Proposed change\nAdd quirk for new kind of devices: Smart RF Copier\nDevice allows recording of RF message from remote and replaying it later.\nThis one device supports 8 slots - hence HA will show 8 slots to learn and 8 buttons to transmit.\n\n\n## Additional information\nCloses #5251\n\n\n## Device diagnostics\n[diagnostics_before_quirk.json](https://github.com/user-attachments/files/34771828/diagnostics_before_quirk.json)\n[diagnostics_with_quirk.json](https://github.com/user-attachments/files/34771829/diagnostics_with_quirk.json)\n\n\n## Checklist\n- [x] The changes are tested and work correctly\n- [x] `pre-commit` checks pass / the code has been formatted using Black\n- [x] Tests have been added to verify that the new code works\n- [x] Device diagnostics data has been attached\n\nTuya\nbot-watch: review\nbot: 2.0 migration done\nbot: ready\nnew quirk",
+      "at": "2026-12-26T00:41:19Z",
       "kind": "snapshot",
       "excerpted": false
     },
-    "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a": {
-      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
-      "url": "https://github.com/zigpy/zha/pull/1206",
-      "text": "Return raw value for undefined enum values in convert_zcl_value",
-      "at": "2026-12-26T00:30:16Z",
-      "kind": "new",
+    "b365a9c189391baa44808e25464e5635392988944eaba23098e4ce7e0c94f2a9": {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#issuecomment-8080390859",
+      "text": "Nothing else is needed from you. My approval of da883ec5775af19d5f66b77e1e353a280f5fd47a still stands, and the PR is waiting for a maintainer to do the final review and merge it, which I can't do myself.\n\nSince `dev` has moved on since that review, I checked the PR again merged with the current `dev`: there are no conflicts, so you don't need to update the branch. All tests pass, and with your diagnostics the device still gets its 8 code selects, 8 transmit buttons, two switches and the illuminance sensor.\n",
+      "at": "2026-12-26T00:41:19Z",
+      "kind": "comment",
       "excerpted": false
     },
-    "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
-      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
-      "url": "https://github.com/zigpy/ziggurat/issues/212",
-      "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
-      "at": "2026-12-26T00:27:17Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
-      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
-      "url": "https://github.com/zigpy/ziggurat/issues/212",
-      "text": "Entering an install code for a device that is already on the network breaks its link key",
-      "at": "2026-12-26T00:27:05Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+    "item:PR_kwDOOG-yEs8AAAABaPd-fQ:77970ceb99cdf8e40ad4ddbdf7a00609db42bf965e57e2aee28a9ae8616da4db": {
       "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
       "url": "https://github.com/zigpy/ziggurat/pull/213",
-      "text": "Keep a device's link key until it joins with its install code",
-      "at": "2026-12-26T00:27:15Z",
-      "kind": "new",
-      "excerpted": false
+      "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: if it was a router, no device could join through it any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed. Both also replace a held key with another one.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.",
+      "at": "2026-12-26T00:40:19Z",
+      "kind": "snapshot",
+      "excerpted": true
     },
-    "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+    "0f4da6907135685a79938e2510cb71e585bc37967fadbfed202c4a7dfd992a85": {
       "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
-      "url": "https://github.com/zigpy/ziggurat/pull/213",
-      "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
-      "at": "2026-12-26T00:39:50Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
-      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
-      "url": "https://github.com/zigpy/ziggurat/issues/210",
-      "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
-      "at": "2026-12-25T22:32:55Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
-      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
-      "url": "https://github.com/zigpy/ziggurat/issues/210",
-      "text": "A router can keep rejoining for hours after the coordinator is back",
-      "at": "2026-12-25T22:32:44Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "url": "https://github.com/zigpy/ziggurat/pull/211",
-      "text": "Stop rejoining once the trust center answers again",
-      "at": "2026-12-25T22:32:54Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
-      "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
-      "at": "2026-12-25T22:32:51Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
-      "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
-      "at": "2026-12-25T22:44:51Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "url": "https://github.com/zigpy/ziggurat/pull/211",
-      "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
-      "at": "2026-12-25T22:45:14Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
-      "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
-      "at": "2026-12-25T22:45:14Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#pullrequestreview-6511300175",
+      "text": "Looks ready: no blockers. A second look at this PR led to small corrections, pushed in 7f98a5a22a529db8d24cdc876483c48a2b3b2073. No behaviour changed.\n\n- **Test:** no test failed when a second install code didn't replace one still waiting for the join. Both new tests now cover that.\n- **Comments:** some said that any unique key stays in use until the join. Only a verified key, or one a TCLK seed derives, does.",
+      "at": "2026-12-26T00:40:19Z",
       "kind": "review",
-      "excerpted": true
-    },
-    "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
-      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
-      "url": "https://github.com/zigpy/ziggurat/issues/208",
-      "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
-      "at": "2026-12-25T21:03:50Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
-      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
-      "url": "https://github.com/zigpy/ziggurat/issues/208",
-      "text": "A router can fail to join or rejoin a network over a slow RCP connection",
-      "at": "2026-12-25T21:03:39Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
-      "url": "https://github.com/zigpy/ziggurat/pull/209",
-      "text": "Start a scan's listening time when the beacon request was sent",
-      "at": "2026-12-25T21:03:48Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
-      "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
-      "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
-      "at": "2026-12-25T21:03:45Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
-      "url": "https://github.com/zigpy/ziggurat/pull/209",
-      "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
-      "at": "2026-12-25T21:03:53Z",
-      "kind": "snapshot",
       "excerpted": true
     }
   },
   "items": {
-    "PR_kwDOByrqxs8AAAABaPGQPg": {
-      "id": "PR_kwDOByrqxs8AAAABaPGQPg",
+    "PR_kwDOByrqxs8AAAABaQJicQ": {
+      "id": "PR_kwDOByrqxs8AAAABaQJicQ",
       "repo": "zigpy/zigpy",
-      "number": 2087,
+      "number": 2088,
       "type": "pr",
-      "title": "Test forming, starting and stopping a network",
-      "url": "https://github.com/zigpy/zigpy/pull/2087",
+      "title": "Don't send Default Responses to group and broadcast messages",
+      "url": "https://github.com/zigpy/zigpy/pull/2088",
       "status": "open",
-      "createdAt": "2026-12-25T23:52:12Z",
-      "updatedAt": "2026-12-26T00:19:56Z",
+      "createdAt": "2026-12-26T01:30:42Z",
+      "updatedAt": "2026-12-26T01:39:24Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code improvement",
+        "bot: unrequested PR",
+        "code quality",
+        "performance"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4298",
+        "https://github.com/zigpy/zigpy/issues/1999",
+        "https://github.com/zigpy/zigpy/issues/2000"
+      ],
+      "head": "8543cfde7e64c53d98f722815c5b661a96f4b722",
+      "draft": true
+    },
+    "PR_kwDOByrqxs8AAAABaQJroQ": {
+      "id": "PR_kwDOByrqxs8AAAABaQJroQ",
+      "repo": "zigpy/zigpy",
+      "number": 2089,
+      "type": "pr",
+      "title": "Test ZDO replies, request options and attributes with the same ID",
+      "url": "https://github.com/zigpy/zigpy/pull/2089",
+      "status": "open",
+      "createdAt": "2026-12-26T01:30:56Z",
+      "updatedAt": "2026-12-26T01:44:53Z",
       "labels": [
         "bot-watch: fix",
         "bot: code improvement",
@@ -350,44 +317,100 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zigpy/issues/2081"
+        "https://github.com/zigpy/zigpy/issues/2081",
+        "https://github.com/zigpy/zigpy/issues/1999",
+        "https://github.com/zigpy/zigpy/issues/2000"
       ],
-      "head": "72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+      "head": "55c694b98c7358922d127a8076f19b8ee2221583",
       "draft": false
     },
-    "PR_kwDOLeEdzc8AAAABaPf_Og": {
-      "id": "PR_kwDOLeEdzc8AAAABaPf_Og",
-      "repo": "zigpy/zha",
-      "number": 1206,
-      "type": "pr",
-      "title": "Return raw value for undefined enum values in convert_zcl_value",
-      "url": "https://github.com/zigpy/zha/pull/1206",
-      "status": "open",
-      "createdAt": "2026-12-26T00:30:16Z",
-      "updatedAt": "2026-12-26T00:30:16Z",
-      "labels": [],
-      "author": "amirhussainen",
-      "bot": false,
-      "links": [],
-      "head": "c2e7733f8ea75a7ac7f7b5b4064f2a306f597035",
-      "draft": false
-    },
-    "I_kwDOOG-yEs8AAAABsfswpw": {
-      "id": "I_kwDOOG-yEs8AAAABsfswpw",
+    "I_kwDOOG-yEs8AAAABsjydag": {
+      "id": "I_kwDOOG-yEs8AAAABsjydag",
       "repo": "zigpy/ziggurat",
-      "number": 212,
+      "number": 214,
       "type": "issue",
-      "title": "Entering an install code for a device that is already on the network breaks its link key",
-      "url": "https://github.com/zigpy/ziggurat/issues/212",
+      "title": "A ziggurat router removed from the network comes back, as its client isn't told that it left",
+      "url": "https://github.com/zigpy/ziggurat/issues/214",
       "status": "open",
-      "createdAt": "2026-12-26T00:27:05Z",
-      "updatedAt": "2026-12-26T00:27:17Z",
+      "createdAt": "2026-12-26T06:10:27Z",
+      "updatedAt": "2026-12-26T06:46:34Z",
       "labels": [
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
-      "links": []
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/215"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABaSzzdg": {
+      "id": "PR_kwDOOG-yEs8AAAABaSzzdg",
+      "repo": "zigpy/ziggurat",
+      "number": 215,
+      "type": "pr",
+      "title": "Tell the client when a remote device removes us from the network",
+      "url": "https://github.com/zigpy/ziggurat/pull/215",
+      "status": "open",
+      "createdAt": "2026-12-26T06:10:37Z",
+      "updatedAt": "2026-12-26T06:10:40Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/214"
+      ],
+      "head": "b21cfbe1b40e0d23950fc6ad417955c7e8cff06f",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABL_bMNw": {
+      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5646,
+      "type": "pr",
+      "title": "Add Danfoss Icon2 main controller quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
+      "status": "open",
+      "createdAt": "2026-10-31T17:01:07Z",
+      "updatedAt": "2026-12-26T06:37:10Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "jeppenejsum",
+      "bot": false,
+      "links": [],
+      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABOxNs4w": {
+      "id": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5707,
+      "type": "pr",
+      "title": "Add Tuya RF Copier ZY-ZRF01 model",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707",
+      "status": "open",
+      "createdAt": "2026-11-12T22:13:37Z",
+      "updatedAt": "2026-12-26T00:41:19Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "yrtimiD",
+      "bot": false,
+      "links": [],
+      "head": "da883ec5775af19d5f66b77e1e353a280f5fd47a",
+      "draft": false
     },
     "PR_kwDOOG-yEs8AAAABaPd-fQ": {
       "id": "PR_kwDOOG-yEs8AAAABaPd-fQ",
@@ -398,7 +421,7 @@
       "url": "https://github.com/zigpy/ziggurat/pull/213",
       "status": "open",
       "createdAt": "2026-12-26T00:27:15Z",
-      "updatedAt": "2026-12-26T00:39:50Z",
+      "updatedAt": "2026-12-26T00:40:19Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -411,88 +434,6 @@
         "https://github.com/zigpy/ziggurat/issues/212"
       ],
       "head": "7f98a5a22a529db8d24cdc876483c48a2b3b2073",
-      "draft": false
-    },
-    "I_kwDOOG-yEs8AAAABsePVlw": {
-      "id": "I_kwDOOG-yEs8AAAABsePVlw",
-      "repo": "zigpy/ziggurat",
-      "number": 210,
-      "type": "issue",
-      "title": "A router can keep rejoining for hours after the coordinator is back",
-      "url": "https://github.com/zigpy/ziggurat/issues/210",
-      "status": "open",
-      "createdAt": "2026-12-25T22:32:44Z",
-      "updatedAt": "2026-12-25T22:32:55Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOOG-yEs8AAAABaOSBww": {
-      "id": "PR_kwDOOG-yEs8AAAABaOSBww",
-      "repo": "zigpy/ziggurat",
-      "number": 211,
-      "type": "pr",
-      "title": "Stop rejoining once the trust center answers again",
-      "url": "https://github.com/zigpy/ziggurat/pull/211",
-      "status": "open",
-      "createdAt": "2026-12-25T22:32:54Z",
-      "updatedAt": "2026-12-25T22:45:14Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code audit",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/issues/210"
-      ],
-      "head": "7538c3d6a9e165394d5f239508f8aa07d614a02c",
-      "draft": true
-    },
-    "I_kwDOOG-yEs8AAAABsdFftg": {
-      "id": "I_kwDOOG-yEs8AAAABsdFftg",
-      "repo": "zigpy/ziggurat",
-      "number": 208,
-      "type": "issue",
-      "title": "A router can fail to join or rejoin a network over a slow RCP connection",
-      "url": "https://github.com/zigpy/ziggurat/issues/208",
-      "status": "open",
-      "createdAt": "2026-12-25T21:03:39Z",
-      "updatedAt": "2026-12-25T21:03:50Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOOG-yEs8AAAABaNVuyw": {
-      "id": "PR_kwDOOG-yEs8AAAABaNVuyw",
-      "repo": "zigpy/ziggurat",
-      "number": 209,
-      "type": "pr",
-      "title": "Start a scan's listening time when the beacon request was sent",
-      "url": "https://github.com/zigpy/ziggurat/pull/209",
-      "status": "open",
-      "createdAt": "2026-12-25T21:03:48Z",
-      "updatedAt": "2026-12-25T21:03:53Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: code audit",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/issues/208"
-      ],
-      "head": "7b113e825e9e82f437e5245f6738be234aac119a",
       "draft": false
     }
   }
