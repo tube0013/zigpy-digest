@@ -1,679 +1,387 @@
 {
-  "id": "2026-12-25T18-42-01-256Z",
-  "generatedAt": "2026-12-25T18:42:01.241Z",
-  "bundleHash": "788ce2f59b707b0e14daf4d6d8d7d2fcc153954f2cc677e87436289e423a88d9",
-  "throughSequence": 9618,
-  "overview": "A linked report and PR address Tuya presence sensors that show roughly ten times the measured illuminance. Another ZHA proposal adds quirks for five Hanshow e-paper labels running ZBee firmware. A Ziggurat report and PR address a radio that can listen on the wrong channel after a scan or channel change.",
+  "id": "2026-12-26T00-40-46-460Z",
+  "generatedAt": "2026-12-26T00:40:46.442Z",
+  "bundleHash": "b4e4f500ffa8b3a9b847dc57ee5daeae67f7e527888c2b639e1284fd9328d94b",
+  "throughSequence": 9682,
+  "overview": "Zigpy proposes stronger tests for forming, starting and stopping networks. ZHA proposes accepting numeric values that lack a named enum member. Three linked Ziggurat reports and PRs address install-code registration, router recovery after a coordinator outage and scan timing on slow radio links.",
   "summaries": [
     {
       "itemIds": [
-        "I_kwDOCWxUHM8AAAABsX4jbg",
-        "PR_kwDOCWxUHM8AAAABaKiHXQ"
+        "PR_kwDOByrqxs8AAAABaPGQPg"
       ],
       "audience": "discover",
       "context": {
-        "text": "A Tuya MTG235-ZB-RL owner reported that ZHA displayed roughly ten times the illuminance shown by Zigbee2MQTT and a phone lux meter.",
+        "text": "Zigpy’s test proposal follows a mutation-testing pass that the author says found gaps in coverage for network lifecycle and request behavior.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABsX4jbg:f7793511a2a9c1b25ac668f601f7659a3056d84f851728cd0128d2d610172a8b"
+          "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes dividing illuminance reports by ten for the sensor family. The reporter confirmed that the change corrected their readings on one device.",
+        "text": "The new tests check network-formation settings, request and leave behavior, and cancellation of periodic tasks before the radio disconnects.",
         "evidenceIds": [
-          "48db786c4ad5c6e43018e19c809bc1b37ba2087cfd3eaf9eb94fddd9f5e74888",
-          "5a9976e85b68a999c3c8a713c361eada9c550305d80a90132a2b407492cb6ac6",
-          "item:PR_kwDOCWxUHM8AAAABaKiHXQ:f29196dccfe20dd6911642b2d6c4c51595978e0022a35c94f855de666ad47545",
-          "e235612b999f6384d767a6f0f01d3495c0000b6beb56007e233f5eb7f4fb13fa"
+          "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133",
+          "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd",
+          "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0"
         ]
       },
       "why": {
-        "text": "The PR covers ten manufacturer IDs. Automations that use the inflated values as thresholds may need adjustment if the patch ships.",
+        "text": "They would catch regressions such as leaving a serial port open on shutdown or skipping registration of a configured endpoint.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABaKiHXQ:f29196dccfe20dd6911642b2d6c4c51595978e0022a35c94f855de666ad47545"
+          "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587",
+          "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABaI1Z8Q"
+        "PR_kwDOLeEdzc8AAAABaPf_Og"
       ],
       "audience": "discover",
       "context": {
-        "text": "The ZBee firmware family runs on repurposed Hanshow e-paper shelf labels.",
+        "text": "Some ZCL enums accept numeric values that have no named member, including the metering unit code for liters.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABaI1Z8Q:95726972229c4a5776d49679a68633420d76d22a49ebeb2a364db178c1a433b3"
+          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
         ]
       },
       "changed": {
-        "text": "A new PR proposes ZHA quirks for five label sizes, exposing display layouts, icons, rotation, LED notifications and panel diagnostics.",
+        "text": "A ZHA PR parses decimal and hexadecimal strings before looking up member names and returns the raw integer for an undefined numeric value.",
         "evidenceIds": [
-          "ac2596117288f5e553d4621e2978b9b1c5fed0c40482bc6118555c08e9f02876",
-          "item:PR_kwDOCWxUHM8AAAABaI1Z8Q:95726972229c4a5776d49679a68633420d76d22a49ebeb2a364db178c1a433b3"
+          "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a",
+          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
         ]
       },
       "why": {
-        "text": "The proposed quirks also expose custom image commands on four of the five models.",
+        "text": "This would let callers write numeric values that previously raised a KeyError while retaining validation for invalid names.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABaI1Z8Q:95726972229c4a5776d49679a68633420d76d22a49ebeb2a364db178c1a433b3"
+          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOCWxUHM8AAAABaf2NJA"
-      ],
-      "audience": "input",
-      "context": {
-        "text": "The Aqara FP300 follow-up tracks issues with the built-in presence, PIR and battery quirk.",
-        "evidenceIds": [
-          "085df886f19ceb3061b1afcc70af023c8dc44276eb0751662ef13c59efe82cb7"
-        ]
-      },
-      "changed": {
-        "text": "The tracker now cites a hardware report of four units still sending presence and PIR updates about ten days after pairing with the default 900-second reporting interval.",
-        "evidenceIds": [
-          "085df886f19ceb3061b1afcc70af023c8dc44276eb0751662ef13c59efe82cb7"
-        ]
-      },
-      "why": {
-        "text": "In a separate capture from the same user, presence and PIR continued while the battery stopped updating. The requested diagnostics would show which battery source the built-in quirk sees.",
-        "evidenceIds": [
-          "085df886f19ceb3061b1afcc70af023c8dc44276eb0751662ef13c59efe82cb7"
-        ]
-      },
-      "request": {
-        "text": "Provide Home Assistant device diagnostics taken after Reconfigure with the built-in FP300 quirk applied.",
-        "quote": "We need the unedited \"Download diagnostics\" file from Home Assistant with the built-in quirk applied, taken after a Reconfigure",
-        "evidenceId": "085df886f19ceb3061b1afcc70af023c8dc44276eb0751662ef13c59efe82cb7"
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM6qMsz5"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "This issue reported inverted position for the Schneider S520567W roller-shutter module.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM6qMsz5:a3a0cce27dc314fe88aec51403668526f7b8ef2bc04bcd040e74e475dd5a2013"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed with a contributor pointing to the existing built-in quirk fix in Home Assistant 2025.7.0 and later.",
-        "evidenceIds": [
-          "65f5aee0f6c577eb41b2d601ab8ef6b7d2321d03862c8bc84ffb874932f491e1",
-          "f85d3cfa33a076c667c85a6a66e808753921c8167c82d51eca86c21d7258f3b5"
-        ]
-      },
-      "why": {
-        "text": "The built-in quirk converts Schneider’s position percentage in both directions.",
-        "evidenceIds": [
-          "f85d3cfa33a076c667c85a6a66e808753921c8167c82d51eca86c21d7258f3b5"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM7DSB3c"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The issue concerned custom quirk selection for a Tuya TS0601 smoke detector.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM7DSB3c:55ea5ae9de4edbb716d371ffa97da8a1bb3224901cea766381a56ee6655cb912"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed after a contributor reported that the v2 custom quirk takes precedence on Home Assistant 2026.12.3. The older v1 example applied in their test after its signature matched the device.",
-        "evidenceIds": [
-          "c62474913758235e7786852890735f7716c5e47ac22e4e98efc07f4e71f084c9",
-          "ad4740c37a64bd6d4fa1cccab4c51777d988f1c636e33f8edc42b2d02ca148b8"
-        ]
-      },
-      "why": {
-        "text": "The test distinguishes quirk precedence from whether the device matches the quirk signature.",
-        "evidenceIds": [
-          "ad4740c37a64bd6d4fa1cccab4c51777d988f1c636e33f8edc42b2d02ca148b8"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM7gW13Q"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "This issue reported a minimum-mireds warning for the Third Reality 3RCB01057Z bulb.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM7gW13Q:812e5bb2165ba9804e677e6aa216edc84e768eab4aa11c519d6f107f204b5f04"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed after a contributor confirmed that the warning is gone in Home Assistant 2026.12.3.",
-        "evidenceIds": [
-          "bbb763f8fab93c612b632f1508f79552226010f1b4e6bb0342faf9e98402107e",
-          "312bad5ad594859e455c40f258d7a8de34697bf695804d18d437e5e950f95b71"
-        ]
-      },
-      "why": {
-        "text": "ZHA still uses 153 mireds when the device reports zero. The contributor said the origin of the reported zero remains unclear.",
-        "evidenceIds": [
-          "312bad5ad594859e455c40f258d7a8de34697bf695804d18d437e5e950f95b71"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM72qciM"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The SONOFF S60ZBTPF smart plug was reported to stop updating voltage with its relay off.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM72qciM:84bf170c90d45c39d742b702fa9bc7a9d9070c611601fd8d94222262eb64b991"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed with a contributor pointing to an existing quirk fix included in Home Assistant 2026.8.0.",
-        "evidenceIds": [
-          "d93536121d5ff072e3210b0a1a9eec43680a7ffa19d8d97a29025896a8454233",
-          "a8c6e7bb7523642078d0213a4a6914248b7ddef04109bf59d66306f35f4e52cc"
-        ]
-      },
-      "why": {
-        "text": "The contributor says off-state voltage updates also require plug firmware v2.0.3 or newer.",
-        "evidenceIds": [
-          "a8c6e7bb7523642078d0213a4a6914248b7ddef04109bf59d66306f35f4e52cc"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABGbf4sA"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "A custom Aqara FP300 quirk was reported to make battery readings jump between 0% and 100%.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABGbf4sA:02c6382938d781587d15fac71f1468bac92ee0a4c55c0af3604e762b9af53d26"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed with a contributor pointing to built-in fixes shipped in Home Assistant 2026.11.0.",
-        "evidenceIds": [
-          "e4324f134666e6c321711d85aa379b008a7abeb17d0216bc03f0dcd13d718df9",
-          "e6813377214027fdb34108a0d4f149159b5867a64bfa383a0d18aa960112358c"
-        ]
-      },
-      "why": {
-        "text": "The built-in quirk uses the sensor’s own battery gauge. The separate report of battery updates stopping after pairing remains tracked in #5587.",
-        "evidenceIds": [
-          "e6813377214027fdb34108a0d4f149159b5867a64bfa383a0d18aa960112358c"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABsYQONA",
-        "PR_kwDOOG-yEs8AAAABaJY5bQ"
+        "I_kwDOOG-yEs8AAAABsfswpw",
+        "PR_kwDOOG-yEs8AAAABaPd-fQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "A Ziggurat audit reports that an OpenThread radio co-processor can listen on the wrong channel after a network scan or channel change.",
+        "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsYQONA:918371a26bf4b3b641f68b3655a01dd3d44786677134be871d3ad4b50916b582"
+          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes reading the receive channel after acquiring the radio lock. The author reports passing simulated tests for both cases.",
+        "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
         "evidenceIds": [
-          "43956f9e12a61ee6d2c13cb54211a47a9d3e7b3e9e184c7b8abe3f08c8777c75",
-          "21849b4c47b8ceb33662eb1204dd4633ee9ab521c058fa9102093ad4d20ea524",
-          "item:PR_kwDOOG-yEs8AAAABaJY5bQ:249ab23b4a69ce2fcdd781bc5d199dbb19ab77fb09f65d0cdba0eb2a1620139e"
+          "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+          "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
         ]
       },
       "why": {
-        "text": "The reported race can briefly interrupt messages from devices after a transmit. The author has yet to test the fix on a physical radio.",
+        "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABsYQONA:918371a26bf4b3b641f68b3655a01dd3d44786677134be871d3ad4b50916b582",
-          "item:PR_kwDOOG-yEs8AAAABaJY5bQ:249ab23b4a69ce2fcdd781bc5d199dbb19ab77fb09f65d0cdba0eb2a1620139e"
+          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
+          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsePVlw",
+        "PR_kwDOOG-yEs8AAAABaOSBww"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
+        "evidenceIds": [
+          "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+          "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+          "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+          "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
+        ]
+      },
+      "why": {
+        "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
+          "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
+          "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABsdFftg",
+        "PR_kwDOOG-yEs8AAAABaNVuyw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
+        "evidenceIds": [
+          "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+          "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+          "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+        ]
+      },
+      "why": {
+        "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
         ]
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOCWxUHM8AAAABsX4jbg:f7793511a2a9c1b25ac668f601f7659a3056d84f851728cd0128d2d610172a8b": {
-      "itemId": "I_kwDOCWxUHM8AAAABsX4jbg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6082",
-      "text": "[BUG] Tuya TS0601 _TZE204_clrdrnya (MTG235-ZB-RL): illuminance reported 10x too high\n### Bug description\n\n**Device**\n- Manufacturer / model: _TZE204_clrdrnya / TS0601 (Zigbee2MQTT: Tuya MTG235-ZB-RL)\n- Quirk applied: zhaquirks.tuya.builder:(_TZE204_sbyx0lm6 / TS0601), from zhaquirks/tuya/tuya_motion.py\n- Home Assistant: Core 2026.12.3, Supervisor 2026.12.4, OS 18.4\n\n**Problem**\nIlluminance is reported 10x higher than the real value.\n\nSame sensor, same moment:\n- Phone lux meter: ~25 lx\n- Zigbee2MQTT: ~25 lx\n- ZHA: ~250-280 lx\n\nZHA values when covering and uncovering the sensor:\n- Covered: 78 → 57 → 35 → 16 → 3\n- Uncovered: 152 → 224 (still rising)\nDivided by 10 these are ~0.3 lx and ~22 lx, which match reality.\n\n**Cause**\nDP 104 is reported in tenths of a lux. Zigbee2MQTT's converter divides it:\n\n    [104, \"illuminance\", tuya.valueConverter.divideBy10]\n\nIn tuya_motion.py, the clone() block that lists _TZE204_clrdrnya in .applies_to(...)\nhas:\n\n    .tuya_illuminance(dp_id=104)\n\nwith no scaling. Other DPs in the same block that Z2M divides by 10 (101, 110, 112)\nalready use multiplier=0.1, so DP 104 looks like an oversight. I checked\nilluminance_threshold (DP 110) in ZHA and it shows the correct 0-420 lx range.\n\n**Suggested fix**\ntuya_illuminance() takes a converter argument, so the divide-by-10 can go there:\n\n    .tuya_illuminance(\n        dp_id=104,\n        converter=lambda x: 10000 * math.log10(x / 10) + 1 if x >= 10 else 0,\n    )\n\n(`import math` may be needed in tuya_motion.py.) Raw values below 10 (<1 lx) map to 0\nbecause the ZCL log encoding can't represent illuminance bel",
-      "at": "2026-12-25T17:25:44Z",
+    "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587": {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "url": "https://github.com/zigpy/zigpy/pull/2087",
+      "text": "Test forming, starting and stopping a network\n### Summary\n\nMany mistakes in starting, stopping and forming a network, and in sending requests, would go unnoticed: all tests stay green. To find them, about 3,200 single changes were made to the core modules (`application.py`, `device.py`, `endpoint.py`, `group.py` and smaller ones), one at a time, and the tests that run the changed line were run each time.\n\nMost of the changes that no test noticed don't matter, such as removed log messages. This PR adds tests for ones that would hurt users. They catch 56 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| `shutdown()` doesn't disconnect the radio, or doesn't stop the watchdog, the backups or the topology scans before that | the port stays open, or they go on with a closed radio and the watchdog can report a lost connection |\n| `device_initialized` isn't sent to listeners | ZHA doesn't set up a new device |\n| `initialize()` doesn't start the topology scans, or ignores their settings | there are no scans, or scans although they are turned off |\n| `form_network()` leaves out the security level | the radio is told to use level 0 instead of 5 |\n| `form_network()` ignores the configured channels, the update ID or the key sequence number | a network with other settings than configured |\n| `rejoin` is dropped from a leave request | a device that should rejoin is told to leave for good |\n| the flag for sleepy devices is not set or gets lost | the radio doesn't use its slower retries for them |\n| a finished request keeps its sequence number | later reque",
+      "at": "2026-12-26T00:19:56Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "48db786c4ad5c6e43018e19c809bc1b37ba2087cfd3eaf9eb94fddd9f5e74888": {
-      "itemId": "I_kwDOCWxUHM8AAAABsX4jbg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6082",
-      "text": "[BUG] Tuya TS0601 _TZE204_clrdrnya (MTG235-ZB-RL): illuminance reported 10x too high",
-      "at": "2026-12-25T14:48:20Z",
+    "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133": {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "url": "https://github.com/zigpy/zigpy/pull/2087",
+      "text": "Test forming, starting and stopping a network",
+      "at": "2026-12-25T23:52:12Z",
       "kind": "new",
       "excerpted": false
     },
-    "5a9976e85b68a999c3c8a713c361eada9c550305d80a90132a2b407492cb6ac6": {
-      "itemId": "PR_kwDOCWxUHM8AAAABaKiHXQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
-      "text": "Fix illuminance scaling on Tuya MTG075-ZB-RL presence sensors",
-      "at": "2026-12-25T16:49:36Z",
+    "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd": {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "url": "https://github.com/zigpy/zigpy/commit/e1148df08124dc633b8a24190d365251614a3a9a",
+      "text": "Test forming, starting, stopping and leaving a network\n\nCheck the settings written when a network is formed, the periodic tasks\nstarted and stopped with the application, the events other libraries rely\non, the options of leave requests, requests and replies, and that a\nserial port is closed before the disconnect finishes.",
+      "at": "2026-12-25T23:52:08Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0": {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+      "text": "Check that tasks are cancelled before the radio disconnects\n\nThe shutdown test only looked at the tasks after the shutdown, so it\nalso passed when they were cancelled after the radio was disconnected.\nThe endpoint test also passed when the registration of a configured\nendpoint was never awaited.",
+      "at": "2026-12-26T00:16:34Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707": {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#pullrequestreview-6511175877",
+      "text": "Looks ready. A second look found two mistakes the tests still missed, and I pushed the fix in 72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c:\n\n- `test_shutdown_stops_tasks` also passed when the watchdog, the backups and the scans were cancelled only after the radio was disconnected. It now checks them while the radio disconnects.\n- `test_register_endpoints` also passed when the registration of a configured endpoint was never awaited.\n\nThree inaccurate comments in the tests are corrected too. I updated the PR description to match: 56 mistakes instead of 54, and the first table row.\n\nThe failed Python 3.14 job at the previous commit was an OTA image that could not be downloaded (`test_tradfri_provider_old` and `test_tradfri_provider_bad_image`). The same job passed in the other run of that commit.\n\nThe drafts zigpy/zigpy#1999 and zigpy/zigpy#2000 remove `device.zdo`, so `test_remove_leave_options` and `test_energy_scan_default` need a change there if this PR is merged first.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite passes with the fix: 1,954 tests. After a last change to comments only, the three changed test files were run again and pass.\n- 20 mistakes put into the code one at a time, among them all rows of the table: the earlier tests for these modules pass with each of them, and at least one new or changed test fails.\n- The two mistakes above, one at a time: the complete test suite from before this PR passes, the tests as first posted pass, and the fixed tests fail.\n- The changed tests for shutdown, endpoints, periodic tasks and the serial port pass",
+      "at": "2026-12-26T00:17:08Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf": {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "url": "https://github.com/zigpy/zha/pull/1206",
+      "text": "Return raw value for undefined enum values in convert_zcl_value\nSome enum8 fields, such as the metering `unit_of_measure`, may not define a member for every valid value. Passing such a value (for example `7` for liters) as a string raised a `KeyError` in `convert_zcl_value`, because string input was always treated as an enum member name.\n\nThis change parses numeric strings (decimal and hex) before the member-name lookup and falls back to the raw integer when an enum has no member for a numeric value. Conversion of defined members and member names is unchanged, and invalid names still raise.\n\nFixes #369",
+      "at": "2026-12-26T00:30:16Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a": {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "url": "https://github.com/zigpy/zha/pull/1206",
+      "text": "Return raw value for undefined enum values in convert_zcl_value",
+      "at": "2026-12-26T00:30:16Z",
       "kind": "new",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABaKiHXQ:f29196dccfe20dd6911642b2d6c4c51595978e0022a35c94f855de666ad47545": {
-      "itemId": "PR_kwDOCWxUHM8AAAABaKiHXQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
-      "text": "Fix illuminance scaling on Tuya MTG075-ZB-RL presence sensors\n### Summary\n\nFixes zigpy/zha-device-handlers#6082\n\nThe Tuya MTG075-ZB-RL presence sensor family (MTG035 / MTG075 / MTG235 / MTG275-ZB-RL) reports illuminance (DP 104) in 0.1 lx, but the quirk converted it as if it were in lx, so the illuminance sensor showed values 10x too high. The reporter compared the same `_TZE204_clrdrnya` sensor at the same moment: about 25 lx on a phone lux meter and in Zigbee2MQTT, 250 to 280 lx in ZHA.\n\n### Changes\n\n- Divide DP 104 by 10 before converting it to the ZCL illuminance value. Readings below 1 lx become 0 (\"too low to be measured\"), because the ZCL attribute starts at 1 lx.\n- Add a test for the conversion.\n\nThe quirk block covers ten manufacturer IDs, and the fix applies to all of them:\n\n- `_TZE200_clrdrnya`, `_TZE204_clrdrnya`, `_TZE204_dtzziy1e`, `_TZE204_iaeejhvf`, `_TZE204_mtoaryre`: the vendor's own Zigbee2MQTT converter divides DP 104 by 10 ([mtg035_250205ext.js](https://github.com/wzwenzhi/Wenzhi-ZigBee2mqtt/blob/44b6ec386e90de0ac6b755294b14d082e41a0b40/mtg035_250205ext.js)).\n- `_TZE200_sbyx0lm6`, `_TZE204_sbyx0lm6`, `_TZE200_mp902om5`, `_TZE204_pfayrzcw`: listed in an older converter from the same vendor, which does the same ([ts0601_radar_X75-X25-230705.js](https://github.com/wzwenzhi/Wenzhi-ZigBee2mqtt/blob/44b6ec386e90de0ac6b755294b14d082e41a0b40/ts0601_radar_X75-X25-230705.js)).\n- `_TZE284_4qznlkbu`: not in the vendor's files.\n\nZigbee2MQTT handles all ten IDs in one definition that divides DP 104 by 10.\n\nThe illuminance threshold (DP 110) of the same block already ",
-      "at": "2026-12-25T16:55:48Z",
+    "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
+      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+      "url": "https://github.com/zigpy/ziggurat/issues/212",
+      "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
+      "at": "2026-12-26T00:27:17Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "e235612b999f6384d767a6f0f01d3495c0000b6beb56007e233f5eb7f4fb13fa": {
-      "itemId": "I_kwDOCWxUHM8AAAABsX4jbg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6082#issuecomment-8072235997",
-      "text": "I have downloaded your version and added it to the custom quirks folder, restarted and I confirm that it has fixed the LX issue (the lx now matches with what I see on my phone app). ",
-      "at": "2026-12-25T17:25:39Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABaI1Z8Q:95726972229c4a5776d49679a68633420d76d22a49ebeb2a364db178c1a433b3": {
-      "itemId": "PR_kwDOCWxUHM8AAAABaI1Z8Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6081",
-      "text": "Add steanlab ZBee e-ink ESL quirks (ZBee154, ZBee213, ZBee350, ZBee420, ZBee437)\n## Proposed change\r\n\r\nAdds v2 quirks (`QuirkBuilder`) for the open-source **ZBee** Zigbee 3.0 firmware family running on surplus Hanshow e-paper ESL tags (`manufacturer: \"steanlab\"`):\r\n\r\n- `ZBee154` (1.54\" / 1.60\" Hanshow Nebular/Stellar/Polaris, 5 layouts, 24 icons)\r\n- `ZBee213` (2.13\" Hanshow Stellar & 2.30\" Polaris Pro 230SQ-N, 7 layouts, 32 icons)\r\n- `ZBee350` (3.50\" Hanshow Polaris Pro 350EQ-HN BWRY, 7 layouts, 32 icons)\r\n- `ZBee420` (4.20\" Hanshow Stellar-XL-3N@ / Pro 420R-N BWR, 7 layouts, 32 icons)\r\n- `ZBee437` (4.37\" Hanshow Nebular Pro 437Q-N BWRY, 7 layouts, 32 icons)\r\n\r\nAll models use custom ZCL cluster `0xFC00` (without manufacturer-specific ZCL attribute flags) for display layouts, built-in icons, accent color, dark-theme invert, screen rotation, one-shot RGB LED notifications, and panel diagnostics (`panel_status`, `panel_timeouts`, `panel_temp_raw`, `refresh_seq`). `ZBee213` through `ZBee437` also include cluster `0xFC00` commands `0x10..0x13` for compressed custom image streaming.\r\n\r\n## Additional information\r\n\r\nFirmware, hardware docs, and Zigbee2MQTT / Home Assistant integration repositories:\r\n- https://github.com/steanlab/ZBee154\r\n- https://github.com/steanlab/ZBee213\r\n- https://github.com/steanlab/ZBee350\r\n- https://github.com/steanlab/ZBee420\r\n- https://github.com/steanlab/ZBee437\r\n\r\nNative Zigbee2MQTT support for all five models was recently merged in `Koenkk/zigbee-herdsman-converters` (#14205, #14238, #14241).\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work cor",
-      "at": "2026-12-25T14:52:27Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "ac2596117288f5e553d4621e2978b9b1c5fed0c40482bc6118555c08e9f02876": {
-      "itemId": "PR_kwDOCWxUHM8AAAABaI1Z8Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6081",
-      "text": "Add steanlab ZBee e-ink ESL quirks (ZBee154, ZBee213, ZBee350, ZBee420, ZBee437)",
-      "at": "2026-12-25T14:26:54Z",
+    "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
+      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+      "url": "https://github.com/zigpy/ziggurat/issues/212",
+      "text": "Entering an install code for a device that is already on the network breaks its link key",
+      "at": "2026-12-26T00:27:05Z",
       "kind": "new",
       "excerpted": false
     },
-    "085df886f19ceb3061b1afcc70af023c8dc44276eb0751662ef13c59efe82cb7": {
-      "itemId": "I_kwDOCWxUHM8AAAABaf2NJA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5589",
-      "text": ".\n\n### Open items\n- [ ] **Unmodified device diagnostics.** The dump on zigpy/zha-device-handlers#5530 is a hand-edited one from the earlier big quirk, so it can't be imported as a zigpy/zha snapshot. We need the unedited \"Download diagnostics\" file from Home Assistant with the built-in quirk applied, taken after a Reconfigure (it also shows which battery source a unit actually delivers). The zigpy/zha FP300 snapshots need a regen after the next quirks release.\n- [x] **Definition-only tests.** The four tests that only restate the quirk definition, or round-trip a cached value, were removed in zigpy/zha-device-handlers#5588. Once real diagnostics exist, the zigpy/zha snapshot tests cover the entities.\n- [ ] **Follow-up features, one PR each, in the style of the big quirk:** detection range, LED schedule (and LED off at night), motion sensitivity and the AI options (adaptive sensitivity, interference source self-identification), presence detection mode, absence delay timer, PIR detection interval, target distance (sensor and a \"track target distance\" button), temperature / humidity / illuminance sampling and reporting (interval, threshold, mode), and the spatial learning and restart buttons; the closed zigpy/zha-device-handlers#5259 has the full set. Status: every feature here except the detection range and the LED schedule's start and end time now has an open PR, none merged yet: presence detection sensitivity (motion sensitivity, `0x010C`) in zigpy/zha-device-handlers#5719, the AI options in zigpy/zha-device-handlers#5929, presence detection mode in zigpy/zha-device-handlers",
-      "at": "2026-12-25T13:20:53Z",
-      "kind": "body_changed",
-      "excerpted": true
-    },
-    "item:I_kwDOCWxUHM6qMsz5:a3a0cce27dc314fe88aec51403668526f7b8ef2bc04bcd040e74e475dd5a2013": {
-      "itemId": "I_kwDOCWxUHM6qMsz5",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3869",
-      "text": "[BUG] S520567W Cover inverted: Schneider roller shutter\n### Bug description\n\nThe cover information is inverted with ZHA, with Z2M it's ok.\nCan you explain why and solve the problem ?\n\n### Steps to reproduce\n\nWhen you see the cover is open but the shutter is close and inversely when the cover is closed the sutter is open.\n%tage are inverted too.\n\n### Expected behavior\n\nI wwish when the shutter is open the rller is open etc.\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n[Paste/upload your media here]\n\nthe shutter is closed... but the cover is open\n![Image](https://github.com/user-attachments/assets/d1894625-0aa5-40e7-87f7-689d7c868c22)\n\n</details>\n\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\n[Paste the device signature here]\n\n```\n\n</details>\n\n\n### Diagnostic information\n\n<details><summary>Diagnostic information</summary>\n\n```json\n\n[Paste the diagnostic information here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\nbot: likely fixed\npossible bug",
-      "at": "2026-12-25T13:03:54Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "65f5aee0f6c577eb41b2d601ab8ef6b7d2321d03862c8bc84ffb874932f491e1": {
-      "itemId": "I_kwDOCWxUHM6qMsz5",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3869",
-      "text": "\"closed\"",
-      "at": "2026-12-25T13:03:54Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "f85d3cfa33a076c667c85a6a66e808753921c8167c82d51eca86c21d7258f3b5": {
-      "itemId": "I_kwDOCWxUHM6qMsz5",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3869#issuecomment-8066994025",
-      "text": "The inverted position on the S520567W (`NHPB/SHUTTER/1`) is fixed by zigpy/zha-device-handlers#4130, merged on 2025-06-24. The built-in quirk now converts Schneider's percentage in both directions, the same way the custom quirk posted above does. The fix is in zha-quirks 0.0.139 and newer, so in Home Assistant 2025.7.0 and every later release, including the current 2026.12.3.\n\nClosing as completed. If it still happens with that version, please open a new issue, or ask here for this one to be reopened.\n",
-      "at": "2026-12-25T13:03:53Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM7DSB3c:55ea5ae9de4edbb716d371ffa97da8a1bb3224901cea766381a56ee6655cb912": {
-      "itemId": "I_kwDOCWxUHM7DSB3c",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4212",
-      "text": "[BUG] custom quirk for existing device not working/applied [_TZE284_rccxox8p] for Tuya smoke detector\n### Bug description\n\nI have a couple of quirks in my installation working, without any issue and they are used/override the implemented 'zigpy' version.\nWith a new smoke detector (came in last week, has been implemented already in ZHA) I want to have some modifications to the existing implementation (e.g. battery state and push-button reported to HA).\nWhen adding a new quirk for this, with and without some modifications, the new quirk is never applied. It keeps using:\nQuirk: zigpy.quirks.v2.CustomDeviceV2\nThe log shows (I've added some simple print lines to find if the quirk is loaded) that the quirk loads without errors.\n\nI would expect that a custom quirk would override the one present in ZHA. \n\n\n### Steps to reproduce\n\nUpdated system with latest versions of HA-core and supervisor. \nPlaced the quirk in the folder that is defined in configuration.yaml:\n\n```yaml\nzha:\n  custom_quirks_path: /config/custom_zha_quirks\n```\n\nRemoved/if not already listed the Zigbee device from the devices/entities\nRestarted HA-system to make sure that ZHA loaded everything from scratch\nPaired the zigbee smoke detector.\nAfter paring checked if the correct quirk is applied, this is not the case as it uses  zigpy.quirks.v2.CustomDeviceV2\n\nNote, i've tried mulitple implementations of the quirk without any succes.\n\n### Expected behavior\n\nI expected the custom quirk to override the system version so that additional features can be tested/implemented without harming existing base.\n\n\n### Screenshots/Vide",
-      "at": "2026-12-25T13:00:57Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "c62474913758235e7786852890735f7716c5e47ac22e4e98efc07f4e71f084c9": {
-      "itemId": "I_kwDOCWxUHM7DSB3c",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4212",
-      "text": "\"closed\"",
-      "at": "2026-12-25T13:00:57Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "ad4740c37a64bd6d4fa1cccab4c51777d988f1c636e33f8edc42b2d02ca148b8": {
-      "itemId": "I_kwDOCWxUHM7DSB3c",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4212#issuecomment-8066932590",
-      "text": "Custom quirks now take precedence over the built-in ones, v1 and v2 alike. That came with zigpy/zha-device-handlers#5113, which is in zha-quirks 2.0.0 and newer. Home Assistant 2026.7.0 was the first stable release with it, and the current 2026.12.3 has it as well (zha-quirks 2.5.1).\n\nI tried the two quirks from this issue with the versions in 2026.12.3 and this device's signature:\n\n- The `TuyaQuirkBuilder` quirk from the screenshot is applied instead of the built-in one. The Quirk line on the device page then ends in `(_TZE284_rccxox8p / TS0601)`. With the built-in quirk it ends in `(_TZE200_aycxwiau / TS0601)`.\n- The `CustomDevice` quirk from the first comment is applied once `0x0500` is removed from the input clusters in its `signature`, because the device doesn't have that cluster itself.\n\nThe `TuyaQuirkBuilder` quirk is also picked with the versions of Home Assistant 2025.7, so it was probably in use back then already. The Quirk line showed the same `zigpy.quirks.v2.CustomDeviceV2` for both quirks at that time.\n\nBattery and test button support in the built-in quirk is a separate request, tracked in zigpy/zha-device-handlers#4687. zigpy/zha-device-handlers#5369, which I named for it above, was closed without being merged. Its thread links the pull request that replaces it.\n\nClosing as completed. If it still happens with that version, please open a new issue, or ask here for this one to be reopened.\n",
-      "at": "2026-12-25T13:00:56Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM7gW13Q:812e5bb2165ba9804e677e6aa216edc84e768eab4aa11c519d6f107f204b5f04": {
-      "itemId": "I_kwDOCWxUHM7gW13Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4601",
-      "text": "[BUG] 3RCB01057Z by Third Reality, Inc - [Min mireds is 0, setting to 153] Warning\n### Bug description\n\nPlease check firmware minimum lumen conflict:\n\nDevice: 3RCB01057Z\nby Third Reality, Inc\nConnected via HA Connect ZBT-1\nFirmware: 0x0000004a\nDevice Type: Router\nLQI: 152\nRSSI: -73\n\nLogger: zha.zigbee.cluster_handlers\nSource: components/zha/__init__.py:185\nFirst occurred: 4:04:08 PM (2 occurrences)\nLast logged: 4:04:08 PM\n\n[Min mireds is 0, setting to 153] Please open an issue on the quirks repo to have this device corrected\n\n### Steps to reproduce\n\nCheck logs upon discovery/reboot.\n\n### Expected behavior\n\nThis Third Reality bulb has a firmware which reports its minimum color temperature (mireds) as 0, which is impossible. ZHA automatically corrects this to 153 mireds (the typical minimum for most bulbs).  \n\nIn honesty, this is a Third Reality problem, but much easier to report here.\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Diagnostics information\n\nDevice: 3RCB01057Z\nby Third Reality, Inc\nConnected via HA Connect ZBT-1\nFirmware: 0x0000004a\nDevice Type: Router\nLQI: 152\nRSSI: -73\n\nLogger: zha.zigbee.cluster_handlers\nSource: components/zha/__init__.py:185\nFirst occurred: 4:04:08 PM (2 occurrences)\nLast logged: 4:04:08 PM\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\n[Paste the device signature here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\nbot: likely fi",
-      "at": "2026-12-25T12:56:44Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "bbb763f8fab93c612b632f1508f79552226010f1b4e6bb0342faf9e98402107e": {
-      "itemId": "I_kwDOCWxUHM7gW13Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4601",
-      "text": "\"closed\"",
-      "at": "2026-12-25T12:56:44Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "312bad5ad594859e455c40f258d7a8de34697bf695804d18d437e5e950f95b71": {
-      "itemId": "I_kwDOCWxUHM7gW13Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4601#issuecomment-8066849221",
-      "text": "The warning this issue reports is fixed in released versions: zigpy/zha#657 removed that log line in ZHA 1.4.0, and Home Assistant has included it since 2026.6.0. I checked again against the current release, Home Assistant 2026.12.3 (ZHA 2.5.2): the message is gone from ZHA, and a reported minimum of 0 is still replaced by 153 mireds.\n\nOne correction to my earlier comment: I wrote that the bulb's firmware never fills this value in. Third Reality has said that this model reports 142–454 mireds, so I can't say where the 0 in your log came from. It doesn't change the result: ZHA uses the reported minimum when there is one, and 153 mireds when it is 0.\n\nClosing as completed. If it still happens with that version, please open a new issue, or ask here for this one to be reopened.\n",
-      "at": "2026-12-25T12:56:43Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM72qciM:84bf170c90d45c39d742b702fa9bc7a9d9070c611601fd8d94222262eb64b991": {
-      "itemId": "I_kwDOCWxUHM72qciM",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4866",
-      "text": "S60ZBTPF by SONOFF not updating voltage when off\nHello! I see the issue of Power not resetting to 0 when switching off has been fixed in [1.0.1](https://github.com/zigpy/zha-device-handlers/releases/tag/1.0.1)\nHowever, I can't seem to confirm if this is also fixing the Voltage not updating issue, where Voltage remains the last reported value and not updating any more when switching from On to Off.\nCan this be resolved?\nThanks!\n\nbot: likely fixed",
-      "at": "2026-12-25T12:46:33Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "d93536121d5ff072e3210b0a1a9eec43680a7ffa19d8d97a29025896a8454233": {
-      "itemId": "I_kwDOCWxUHM72qciM",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4866",
-      "text": "\"closed\"",
-      "at": "2026-12-25T12:46:33Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "a8c6e7bb7523642078d0213a4a6914248b7ddef04109bf59d66306f35f4e52cc": {
-      "itemId": "I_kwDOCWxUHM72qciM",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4866#issuecomment-8066602944",
-      "text": "The voltage no longer stops updating while the plug is off: zigpy/zha-device-handlers#5092 limits the workaround that blocked it to plug firmware older than v2.0.3. It is in zha-quirks 2.2.0, which ships with Home Assistant 2026.8.0 and newer (the current release, 2026.12.3, has zha-quirks 2.5.1).\n\nThe plug itself needs firmware v2.0.3 or newer, because older firmware keeps reporting the last values while the relay is off. ZHA offers the update through the plug's firmware update entity, currently up to v2.1.3. One user's plug rejected that update with `INVALID_IMAGE`, which is tracked in zigpy/zigpy-ota#386; if yours does the same, please add it there.\n\nClosing as completed. If it still happens with that version, please open a new issue, or ask here for this one to be reopened.\n",
-      "at": "2026-12-25T12:46:32Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABGbf4sA:02c6382938d781587d15fac71f1468bac92ee0a4c55c0af3604e762b9af53d26": {
-      "itemId": "I_kwDOCWxUHM8AAAABGbf4sA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5116",
-      "text": "[BUG] Aqara FP300 custom quirk battery issue\n### Bug description\n\nI have a different battery issue than the already identified one while using the FP300 with the latest (as of 6/21/2026) custom quirk and latest (as of 6/21/2026) firmware.  Unsure how to pull the version numbers of quirk to confirm, but I did reinstall 6/21 to check.  Firmware on device page is 0x0000412a but unsure about accuracy given its a custom quirk.  Custom quirk from: https://github.com/zigpy/zha-device-handlers/pull/4504\n\nMy battery will bounce between zero and 100, as in the below picture.  this happens regardless of whether the device is idle or active (its a living room device so inactive during the day, active starting around 5-6pm.\n\nSee attached.\n\n<img width=\"600\" height=\"1305\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0cb64a94-229c-4ad2-8316-b5ce7d3ca8f3\" />\n\n### Steps to reproduce\n\nView Battery stats\n\n### Expected behavior\n\nConsistent battery reading\n\n### Screenshots/Video\n\n<details><summary>Screenshots/Video</summary>\n\n<img width=\"600\" height=\"1305\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/32d5b1d9-2517-424f-b1dc-de61383209f3\" />\n\n</details>\n\n\n### Diagnostics information\n\n[zha-FP300-diagnostics-anonymized.json](https://github.com/user-attachments/files/29253917/zha-FP300-diagnostics-anonymized.json)\n\nAnonymized file here.  If full file needed, I'm open to providing it privately.\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\n{\n  \"node_descriptor\": {\n    \"logical_type\": 2,\n    \"complex_descriptor_available\": 0,\n    \"user_desc",
-      "at": "2026-12-25T12:43:15Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "e4324f134666e6c321711d85aa379b008a7abeb17d0216bc03f0dcd13d718df9": {
-      "itemId": "I_kwDOCWxUHM8AAAABGbf4sA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5116",
-      "text": "\"closed\"",
-      "at": "2026-12-25T12:43:15Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "e6813377214027fdb34108a0d4f149159b5867a64bfa383a0d18aa960112358c": {
-      "itemId": "I_kwDOCWxUHM8AAAABGbf4sA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5116#issuecomment-8066512350",
-      "text": "The 0 ↔ 100 % battery jumps are fixed by the built-in FP300 quirk from zigpy/zha-device-handlers#5530 (with zigpy/zha-device-handlers#5531, which makes reads of the Aqara battery data update the battery too). Both are in zha-quirks 2.4.0 and newer. Home Assistant 2026.11.0 was the first stable release with the fix, and the current 2026.12.3 has it as well (zha-quirks 2.5.1).\n\nWith that quirk, the percentage comes only from the sensor's own gauge. A report with 0 mV no longer turns into 0 %, and the sensor's contradicting standard battery reports are ignored. In rich5741's [53 h log with the built-in quirk](https://github.com/zigpy/zha-device-handlers/issues/5587#issuecomment-7250900877), the gauge stayed at 100 in all 20 battery reports.\n\nIf you still have a custom FP300 quirk installed, remove its file and restart Home Assistant, because a custom quirk overrides the built-in one.\n\nThe battery value that stops updating about a day after pairing is a separate problem, tracked in zigpy/zha-device-handlers#5587.\n\nClosing as completed. If it still happens with that version, please open a new issue, or ask here for this one to be reopened.\n",
-      "at": "2026-12-25T12:43:14Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:I_kwDOOG-yEs8AAAABsYQONA:918371a26bf4b3b641f68b3655a01dd3d44786677134be871d3ad4b50916b582": {
-      "itemId": "I_kwDOOG-yEs8AAAABsYQONA",
-      "url": "https://github.com/zigpy/ziggurat/issues/206",
-      "text": "The RCP can listen on the wrong channel after a network scan or a channel change\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWith an OpenThread RCP, the coordinator can stop hearing its network for a while after a network scan or a channel change. It still sends on the right channel, but the radio listens on another one. Messages from devices are then lost, usually until ziggurat sends its next frame. In a quiet network that can be its next link status, which it sends about every 15 seconds.\n\nIt happens when a frame has to wait for the radio at the wrong moment:\n\n- **Network scan:** the frame waits until the scan is over. It is then sent on the home channel, but afterwards the radio goes back to the channel that was being scanned when the frame started to wait.\n- **Channel change:** the frame waits while the radio is moved. It is then sent on the new channel, but afterwards the radio goes back to the old one.\n\nIf another frame follows right away, that one puts the radio back on the right channel, and the gap is very short.\n\nEnergy scans don't cause this, and neither does ziggurat running inside the radio's firmware. I found it by reading the code and haven't seen it on real hardware.\n\n### Evidence\n\nEvery frame can tell the RCP which channel to listen on afterwards, and OpenThread [switches to it](https://github.com/openthread/openthread/blob/00c4c863ae0f4e3d6e81733b19f8590b2f1c6537/src/core/mac/sub_mac.cpp#L743-L753) once the transmit is done.\n\n[`SpinelPhy::transmit`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-phy-",
-      "at": "2026-12-25T15:14:30Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "43956f9e12a61ee6d2c13cb54211a47a9d3e7b3e9e184c7b8abe3f08c8777c75": {
-      "itemId": "I_kwDOOG-yEs8AAAABsYQONA",
-      "url": "https://github.com/zigpy/ziggurat/issues/206",
-      "text": "The RCP can listen on the wrong channel after a network scan or a channel change",
-      "at": "2026-12-25T15:14:18Z",
+    "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/213",
+      "text": "Keep a device's link key until it joins with its install code",
+      "at": "2026-12-26T00:27:15Z",
       "kind": "new",
       "excerpted": false
     },
-    "21849b4c47b8ceb33662eb1204dd4633ee9ab521c058fa9102093ad4d20ea524": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaJY5bQ",
-      "url": "https://github.com/zigpy/ziggurat/pull/207",
-      "text": "Keep the RCP on the home channel after a transmit that waited",
-      "at": "2026-12-25T15:14:28Z",
+    "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/213",
+      "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
+      "at": "2026-12-26T00:39:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
+      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+      "url": "https://github.com/zigpy/ziggurat/issues/210",
+      "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
+      "at": "2026-12-25T22:32:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
+      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+      "url": "https://github.com/zigpy/ziggurat/issues/210",
+      "text": "A router can keep rejoining for hours after the coordinator is back",
+      "at": "2026-12-25T22:32:44Z",
       "kind": "new",
       "excerpted": false
     },
-    "item:PR_kwDOOG-yEs8AAAABaJY5bQ:249ab23b4a69ce2fcdd781bc5d199dbb19ab77fb09f65d0cdba0eb2a1620139e": {
-      "itemId": "PR_kwDOOG-yEs8AAAABaJY5bQ",
-      "url": "https://github.com/zigpy/ziggurat/pull/207",
-      "text": "Keep the RCP on the home channel after a transmit that waited\n### Summary\n\nSeverity: low (the audit's estimate)\n\nEach frame can tell an OpenThread RCP which channel to listen on afterwards. `SpinelPhy::transmit` read that channel before it waited for the radio. If a network scan or a channel change held the radio, the frame could carry the scanned channel or the old one, and the RCP went back there after sending it. The coordinator then didn't hear its network, usually until ziggurat sent its next frame. In a quiet network that can be its next link status, sent about every 15 seconds.\n\n`transmit` now waits for the radio first, then reads the channel.\n\n### Changes\n\n- `SpinelPhy::transmit` takes the radio lock and sends through `SpinelExclusive::transmit`, which reads the channel while it holds the radio. `OtLinkPhy` already uses this order.\n- `SpinelClient::transmit_frame` has no caller left. I didn't remove it.\n- Two new tests, for a scan and for a channel change, use a simulated RCP that keeps track of its receive channel. They need `tokio`, `embedded-io-adapters` and the `tokio` feature of `ziggurat-runtime` as dev-dependencies of `ziggurat-phy-spinel`. No new package enters the lock file.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP. That it switches channels after a transmit comes from [OpenThread's source](https://github.com/openthread/openthread/blob/00c4c863ae0f4",
-      "at": "2026-12-25T15:14:32Z",
+    "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "url": "https://github.com/zigpy/ziggurat/pull/211",
+      "text": "Stop rejoining once the trust center answers again",
+      "at": "2026-12-25T22:32:54Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+      "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+      "at": "2026-12-25T22:32:51Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+      "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+      "at": "2026-12-25T22:44:51Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "url": "https://github.com/zigpy/ziggurat/pull/211",
+      "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
+      "at": "2026-12-25T22:45:14Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+      "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+      "at": "2026-12-25T22:45:14Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "url": "https://github.com/zigpy/ziggurat/issues/208",
+      "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
+      "at": "2026-12-25T21:03:50Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "url": "https://github.com/zigpy/ziggurat/issues/208",
+      "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+      "at": "2026-12-25T21:03:39Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "url": "https://github.com/zigpy/ziggurat/pull/209",
+      "text": "Start a scan's listening time when the beacon request was sent",
+      "at": "2026-12-25T21:03:48Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+      "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+      "at": "2026-12-25T21:03:45Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "url": "https://github.com/zigpy/ziggurat/pull/209",
+      "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
+      "at": "2026-12-25T21:03:53Z",
       "kind": "snapshot",
       "excerpted": true
     }
   },
   "items": {
-    "I_kwDOCWxUHM8AAAABsX4jbg": {
-      "id": "I_kwDOCWxUHM8AAAABsX4jbg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6082,
-      "type": "issue",
-      "title": "[BUG] Tuya TS0601 _TZE204_clrdrnya (MTG235-ZB-RL): illuminance reported 10x too high",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6082",
-      "status": "closed",
-      "createdAt": "2026-12-25T14:48:20Z",
-      "updatedAt": "2026-12-25T17:25:44Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "possible bug",
-        "waiting for reply"
-      ],
-      "author": "OakfieldDrive",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOCWxUHM8AAAABaKiHXQ": {
-      "id": "PR_kwDOCWxUHM8AAAABaKiHXQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6083,
+    "PR_kwDOByrqxs8AAAABaPGQPg": {
+      "id": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "number": 2087,
       "type": "pr",
-      "title": "Fix illuminance scaling on Tuya MTG075-ZB-RL presence sensors",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6083",
+      "title": "Test forming, starting and stopping a network",
+      "url": "https://github.com/zigpy/zigpy/pull/2087",
       "status": "open",
-      "createdAt": "2026-12-25T16:49:36Z",
-      "updatedAt": "2026-12-25T16:55:48Z",
+      "createdAt": "2026-12-25T23:52:12Z",
+      "updatedAt": "2026-12-26T00:19:56Z",
       "labels": [
-        "Tuya",
         "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bot: small PR",
+        "bot: code improvement",
         "bot: unrequested PR",
-        "bugfix"
+        "code quality"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/6082"
+        "https://github.com/zigpy/zigpy/issues/2081"
       ],
-      "head": "6a182424482422390548abc62b1adc589e5ab86c",
+      "head": "72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
       "draft": false
     },
-    "PR_kwDOCWxUHM8AAAABaI1Z8Q": {
-      "id": "PR_kwDOCWxUHM8AAAABaI1Z8Q",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6081,
+    "PR_kwDOLeEdzc8AAAABaPf_Og": {
+      "id": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "number": 1206,
       "type": "pr",
-      "title": "Add steanlab ZBee e-ink ESL quirks (ZBee154, ZBee213, ZBee350, ZBee420, ZBee437)",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6081",
+      "title": "Return raw value for undefined enum values in convert_zcl_value",
+      "url": "https://github.com/zigpy/zha/pull/1206",
       "status": "open",
-      "createdAt": "2026-12-25T14:26:54Z",
-      "updatedAt": "2026-12-25T14:52:27Z",
-      "labels": [
-        "bot: 2.0 migration done",
-        "bot: needs changes",
-        "new quirk"
-      ],
-      "author": "steanlab",
+      "createdAt": "2026-12-26T00:30:16Z",
+      "updatedAt": "2026-12-26T00:30:16Z",
+      "labels": [],
+      "author": "amirhussainen",
       "bot": false,
       "links": [],
-      "head": "32366d9144184a1edae6b94df0b0c55369b0141c",
+      "head": "c2e7733f8ea75a7ac7f7b5b4064f2a306f597035",
       "draft": false
     },
-    "I_kwDOCWxUHM8AAAABaf2NJA": {
-      "id": "I_kwDOCWxUHM8AAAABaf2NJA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5589,
-      "type": "issue",
-      "title": "Aqara FP300: follow-ups after the basic quirk (diagnostics, features, overlapping PR)",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5589",
-      "status": "open",
-      "createdAt": "2026-10-28T05:27:55Z",
-      "updatedAt": "2026-12-25T13:20:53Z",
-      "labels": [
-        "Aqara"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/5587",
-        "https://github.com/zigpy/zha-device-handlers/issues/5530",
-        "https://github.com/zigpy/zha-device-handlers/issues/5588",
-        "https://github.com/zigpy/zha-device-handlers/issues/5259",
-        "https://github.com/zigpy/zha-device-handlers/issues/5719",
-        "https://github.com/zigpy/zha-device-handlers/issues/5929",
-        "https://github.com/zigpy/zha-device-handlers/issues/5923",
-        "https://github.com/zigpy/zha-device-handlers/issues/5924",
-        "https://github.com/zigpy/zha-device-handlers/issues/5925",
-        "https://github.com/zigpy/zha-device-handlers/issues/5926",
-        "https://github.com/zigpy/zha-device-handlers/issues/5918",
-        "https://github.com/zigpy/zha-device-handlers/issues/5919",
-        "https://github.com/zigpy/zha-device-handlers/issues/5920",
-        "https://github.com/zigpy/zha-device-handlers/issues/5921",
-        "https://github.com/zigpy/zha-device-handlers/issues/5922",
-        "https://github.com/zigpy/zha-device-handlers/issues/5927",
-        "https://github.com/zigpy/zha-device-handlers/issues/5928",
-        "https://github.com/zigpy/zha-device-handlers/issues/5930",
-        "https://github.com/zigpy/zha-device-handlers/issues/4504",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/33926",
-        "https://github.com/zigpy/backlog/issues/92",
-        "https://github.com/zigpy/zha-device-handlers/issues/4487",
-        "https://github.com/zigpy/zha-device-handlers/issues/5116"
-      ]
-    },
-    "I_kwDOCWxUHM6qMsz5": {
-      "id": "I_kwDOCWxUHM6qMsz5",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 3869,
-      "type": "issue",
-      "title": "[BUG] S520567W Cover inverted: Schneider roller shutter",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/3869",
-      "status": "closed",
-      "createdAt": "2025-02-15T12:46:48Z",
-      "updatedAt": "2026-12-25T13:03:54Z",
-      "labels": [
-        "bot: likely fixed",
-        "possible bug"
-      ],
-      "author": "bouboun59",
-      "bot": false,
-      "links": []
-    },
-    "I_kwDOCWxUHM7DSB3c": {
-      "id": "I_kwDOCWxUHM7DSB3c",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 4212,
-      "type": "issue",
-      "title": "[BUG] custom quirk for existing device not working/applied [_TZE284_rccxox8p] for Tuya smoke detector",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4212",
-      "status": "closed",
-      "createdAt": "2025-07-30T09:14:39Z",
-      "updatedAt": "2026-12-25T13:00:57Z",
-      "labels": [
-        "Tuya",
-        "bot: likely fixed",
-        "possible bug"
-      ],
-      "author": "SmOeL-swdev",
-      "bot": false,
-      "links": []
-    },
-    "I_kwDOCWxUHM7gW13Q": {
-      "id": "I_kwDOCWxUHM7gW13Q",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 4601,
-      "type": "issue",
-      "title": "[BUG] 3RCB01057Z by Third Reality, Inc - [Min mireds is 0, setting to 153] Warning",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4601",
-      "status": "closed",
-      "createdAt": "2025-12-26T22:35:12Z",
-      "updatedAt": "2026-12-25T12:56:44Z",
-      "labels": [
-        "bot: likely fixed",
-        "firmware bug",
-        "possible bug"
-      ],
-      "author": "QsgNpC8",
-      "bot": false,
-      "links": []
-    },
-    "I_kwDOCWxUHM72qciM": {
-      "id": "I_kwDOCWxUHM72qciM",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 4866,
-      "type": "issue",
-      "title": "S60ZBTPF by SONOFF not updating voltage when off",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/4866",
-      "status": "closed",
-      "createdAt": "2026-03-25T20:30:31Z",
-      "updatedAt": "2026-12-25T12:46:33Z",
-      "labels": [
-        "bot: likely fixed"
-      ],
-      "author": "123unix",
-      "bot": false,
-      "links": []
-    },
-    "I_kwDOCWxUHM8AAAABGbf4sA": {
-      "id": "I_kwDOCWxUHM8AAAABGbf4sA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5116,
-      "type": "issue",
-      "title": "[BUG] Aqara FP300 custom quirk battery issue",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/5116",
-      "status": "closed",
-      "createdAt": "2026-06-23T13:45:30Z",
-      "updatedAt": "2026-12-25T12:43:15Z",
-      "labels": [
-        "Aqara",
-        "bot: likely fixed",
-        "possible bug",
-        "waiting for reply"
-      ],
-      "author": "rich5741",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/pull/4504"
-      ]
-    },
-    "I_kwDOOG-yEs8AAAABsYQONA": {
-      "id": "I_kwDOOG-yEs8AAAABsYQONA",
+    "I_kwDOOG-yEs8AAAABsfswpw": {
+      "id": "I_kwDOOG-yEs8AAAABsfswpw",
       "repo": "zigpy/ziggurat",
-      "number": 206,
+      "number": 212,
       "type": "issue",
-      "title": "The RCP can listen on the wrong channel after a network scan or a channel change",
-      "url": "https://github.com/zigpy/ziggurat/issues/206",
+      "title": "Entering an install code for a device that is already on the network breaks its link key",
+      "url": "https://github.com/zigpy/ziggurat/issues/212",
       "status": "open",
-      "createdAt": "2026-12-25T15:14:18Z",
-      "updatedAt": "2026-12-25T15:14:30Z",
+      "createdAt": "2026-12-26T00:27:05Z",
+      "updatedAt": "2026-12-26T00:27:17Z",
       "labels": [
         "bot: code audit"
       ],
@@ -681,16 +389,16 @@
       "bot": false,
       "links": []
     },
-    "PR_kwDOOG-yEs8AAAABaJY5bQ": {
-      "id": "PR_kwDOOG-yEs8AAAABaJY5bQ",
+    "PR_kwDOOG-yEs8AAAABaPd-fQ": {
+      "id": "PR_kwDOOG-yEs8AAAABaPd-fQ",
       "repo": "zigpy/ziggurat",
-      "number": 207,
+      "number": 213,
       "type": "pr",
-      "title": "Keep the RCP on the home channel after a transmit that waited",
-      "url": "https://github.com/zigpy/ziggurat/pull/207",
+      "title": "Keep a device's link key until it joins with its install code",
+      "url": "https://github.com/zigpy/ziggurat/pull/213",
       "status": "open",
-      "createdAt": "2026-12-25T15:14:28Z",
-      "updatedAt": "2026-12-25T15:14:32Z",
+      "createdAt": "2026-12-26T00:27:15Z",
+      "updatedAt": "2026-12-26T00:39:50Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -700,9 +408,91 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/206"
+        "https://github.com/zigpy/ziggurat/issues/212"
       ],
-      "head": "7f9daf22fdcc58fc06e07c235b01e29d15bf1930",
+      "head": "7f98a5a22a529db8d24cdc876483c48a2b3b2073",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABsePVlw": {
+      "id": "I_kwDOOG-yEs8AAAABsePVlw",
+      "repo": "zigpy/ziggurat",
+      "number": 210,
+      "type": "issue",
+      "title": "A router can keep rejoining for hours after the coordinator is back",
+      "url": "https://github.com/zigpy/ziggurat/issues/210",
+      "status": "open",
+      "createdAt": "2026-12-25T22:32:44Z",
+      "updatedAt": "2026-12-25T22:32:55Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOOG-yEs8AAAABaOSBww": {
+      "id": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "number": 211,
+      "type": "pr",
+      "title": "Stop rejoining once the trust center answers again",
+      "url": "https://github.com/zigpy/ziggurat/pull/211",
+      "status": "open",
+      "createdAt": "2026-12-25T22:32:54Z",
+      "updatedAt": "2026-12-25T22:45:14Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/210"
+      ],
+      "head": "7538c3d6a9e165394d5f239508f8aa07d614a02c",
+      "draft": true
+    },
+    "I_kwDOOG-yEs8AAAABsdFftg": {
+      "id": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "number": 208,
+      "type": "issue",
+      "title": "A router can fail to join or rejoin a network over a slow RCP connection",
+      "url": "https://github.com/zigpy/ziggurat/issues/208",
+      "status": "open",
+      "createdAt": "2026-12-25T21:03:39Z",
+      "updatedAt": "2026-12-25T21:03:50Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOOG-yEs8AAAABaNVuyw": {
+      "id": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "number": 209,
+      "type": "pr",
+      "title": "Start a scan's listening time when the beacon request was sent",
+      "url": "https://github.com/zigpy/ziggurat/pull/209",
+      "status": "open",
+      "createdAt": "2026-12-25T21:03:48Z",
+      "updatedAt": "2026-12-25T21:03:53Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/208"
+      ],
+      "head": "7b113e825e9e82f437e5245f6738be234aac119a",
       "draft": false
     }
   }

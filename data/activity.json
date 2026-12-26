@@ -1,411 +1,411 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T18:42:01.241Z",
-  "retainedFrom": "2026-11-25T18:42:01.241Z",
+  "generatedAt": "2026-12-26T00:40:46.442Z",
+  "retainedFrom": "2026-11-26T00:40:46.442Z",
   "retention": {
     "rawEventDays": 30,
     "closedBodyDays": 30,
     "liveActivityDays": 30
   },
-  "throughSequence": 9618,
+  "throughSequence": 9682,
   "coverage": {
     "zigpy/zigpy-ziggurat:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-ziggurat:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zha-device-handlers:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/bellows:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-znp:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-znp:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-deconz:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-zigate:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-zigate:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Discussions disabled upstream"
     },
     "zigpy/zigpy-xbee:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/zigpy-xbee:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:availability": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:issues": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:inline-comments": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:pulls": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:events": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:releases": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     },
     "zigpy/ziggurat:discussions": {
-      "at": "2026-12-25T18:38:29.447Z",
+      "at": "2026-12-26T00:37:29.550Z",
       "ok": true,
       "detail": "Complete"
     }
@@ -28804,7 +28804,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/5707",
       "status": "open",
       "createdAt": "2026-11-12T22:13:37Z",
-      "updatedAt": "2026-11-18T23:36:19Z",
+      "updatedAt": "2026-12-26T00:36:15Z",
       "labels": [
         "Tuya",
         "bot-watch: review",
@@ -68957,9 +68957,1069 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": []
+    },
+    {
+      "id": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "number": 2087,
+      "type": "pr",
+      "title": "Test forming, starting and stopping a network",
+      "url": "https://github.com/zigpy/zigpy/pull/2087",
+      "status": "open",
+      "createdAt": "2026-12-25T23:52:12Z",
+      "updatedAt": "2026-12-26T00:19:56Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code improvement",
+        "bot: unrequested PR",
+        "code quality"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2081"
+      ],
+      "head": "72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+      "draft": false
+    },
+    {
+      "id": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "number": 1206,
+      "type": "pr",
+      "title": "Return raw value for undefined enum values in convert_zcl_value",
+      "url": "https://github.com/zigpy/zha/pull/1206",
+      "status": "open",
+      "createdAt": "2026-12-26T00:30:16Z",
+      "updatedAt": "2026-12-26T00:30:16Z",
+      "labels": [],
+      "author": "amirhussainen",
+      "bot": false,
+      "links": [],
+      "head": "c2e7733f8ea75a7ac7f7b5b4064f2a306f597035",
+      "draft": false
+    },
+    {
+      "id": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "number": 213,
+      "type": "pr",
+      "title": "Keep a device's link key until it joins with its install code",
+      "url": "https://github.com/zigpy/ziggurat/pull/213",
+      "status": "open",
+      "createdAt": "2026-12-26T00:27:15Z",
+      "updatedAt": "2026-12-26T00:39:50Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/212"
+      ],
+      "head": "7f98a5a22a529db8d24cdc876483c48a2b3b2073",
+      "draft": false
+    },
+    {
+      "id": "I_kwDOOG-yEs8AAAABsfswpw",
+      "repo": "zigpy/ziggurat",
+      "number": 212,
+      "type": "issue",
+      "title": "Entering an install code for a device that is already on the network breaks its link key",
+      "url": "https://github.com/zigpy/ziggurat/issues/212",
+      "status": "open",
+      "createdAt": "2026-12-26T00:27:05Z",
+      "updatedAt": "2026-12-26T00:27:17Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    {
+      "id": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "number": 211,
+      "type": "pr",
+      "title": "Stop rejoining once the trust center answers again",
+      "url": "https://github.com/zigpy/ziggurat/pull/211",
+      "status": "open",
+      "createdAt": "2026-12-25T22:32:54Z",
+      "updatedAt": "2026-12-25T22:45:14Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/210"
+      ],
+      "head": "7538c3d6a9e165394d5f239508f8aa07d614a02c",
+      "draft": true
+    },
+    {
+      "id": "I_kwDOOG-yEs8AAAABsePVlw",
+      "repo": "zigpy/ziggurat",
+      "number": 210,
+      "type": "issue",
+      "title": "A router can keep rejoining for hours after the coordinator is back",
+      "url": "https://github.com/zigpy/ziggurat/issues/210",
+      "status": "open",
+      "createdAt": "2026-12-25T22:32:44Z",
+      "updatedAt": "2026-12-25T22:32:55Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    {
+      "id": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "number": 209,
+      "type": "pr",
+      "title": "Start a scan's listening time when the beacon request was sent",
+      "url": "https://github.com/zigpy/ziggurat/pull/209",
+      "status": "open",
+      "createdAt": "2026-12-25T21:03:48Z",
+      "updatedAt": "2026-12-25T21:03:53Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/208"
+      ],
+      "head": "7b113e825e9e82f437e5245f6738be234aac119a",
+      "draft": false
+    },
+    {
+      "id": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "number": 208,
+      "type": "issue",
+      "title": "A router can fail to join or rejoin a network over a slow RCP connection",
+      "url": "https://github.com/zigpy/ziggurat/issues/208",
+      "status": "open",
+      "createdAt": "2026-12-25T21:03:39Z",
+      "updatedAt": "2026-12-25T21:03:50Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
     }
   ],
   "events": [
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T21:03:40Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/208#event-40730146663",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8e0d346be64cca65ab945dd3ba6cfed1fbe1a6e2186dd56f74521e4b924b1692",
+      "hash": "54c5de78b05863dddfd1188e587fb36a70e79dbc5d566d7d273c387ab4e9be67",
+      "sequence": 9682
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "kind": "issue_type_added",
+      "at": "2026-12-25T21:03:40Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/208#event-40730146826",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "1d050a541a5a196fe27c6f47102e2809388a0060d398998ff799bd725432e232",
+      "hash": "76fb7acec6ff305fda403b8c439addf5728d8c3810cbd1572846c906eb7cadcb",
+      "sequence": 9681
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T21:03:51Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209#event-40730158453",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "0723fb79709f765d051d8f3dfd8cfc2bd4aa4d67fb490a9121d5fd86dd8c7253",
+      "hash": "fbfd8281ac193731db0a8734d957409edfddf2ec01c25b98c34d4253165bc937",
+      "sequence": 9680
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T21:03:51Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209#event-40730158506",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: unrequested PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "343a50a5146586a259c09378d1147dcdffe0b47cefaa7837a000c8f06a24c00e",
+      "hash": "d747590613d341b061e5452a63fe23b6d6bf938b00b8aab9dc5d168f7528e569",
+      "sequence": 9679
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T21:03:51Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209#event-40730158565",
+      "text": "{\"event\":\"labeled\",\"label\":\"bugfix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "27903e8baf4629d6922b51016044a0ca6aa9dd144a7c7da37d3da1fe2f3b7d5c",
+      "hash": "3c0ea831c59618161ca5248b7156f156d970f3cdec580da33e92d3d6b3cae8e4",
+      "sequence": 9678
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T21:03:53Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209#event-40730160350",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot-watch: fix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "07dbbc788672c44fff5c850431764ac271c21d5e5fcb65f2226abb963a8b6906",
+      "hash": "0c4c054a05329ab02a62ce94336a7522c6340bdc06bef7ff8be14564de669a72",
+      "sequence": 9677
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T21:06:26Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209#event-40730335056",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "995465961c88b8e10741f538413edc11ec5f40e8c94bfe33d4c393afe3395a75",
+      "hash": "19cc5d6a92391aa8d6aa2a5261ec5a341d6f66a150e018fe21b73de891542f45",
+      "sequence": 9676
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T21:46:12Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/208#event-40732916974",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "0726ae19158f418ba07d56085a4fbf811fffc8d3abe8670d148b14164928760b",
+      "hash": "6e382df36b7f5e975c314d6d782bd024184f3c928aa976567ab26ad43947e635",
+      "sequence": 9675
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T22:32:46Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/210#event-40735902754",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "2cc49f916f7fa5c5910d50672073ed5d2d882be5e2888e1b66430c20fc87ef9c",
+      "hash": "cd8a02b12e82a616b8e7cebc22721726794add2dca30d6bde6ec196d8da97667",
+      "sequence": 9674
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+      "repo": "zigpy/ziggurat",
+      "kind": "issue_type_added",
+      "at": "2026-12-25T22:32:47Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/210#event-40735903692",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "e383f2dfde932036fc7b2cea4296baa15cbca9e1e9a64e52070f764a17be16d6",
+      "hash": "6fc88f4d9c5b70252d4a30f349674bfd253c9fd8dfe66459109ec11fe1660398",
+      "sequence": 9673
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T22:32:57Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40735914881",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b275583f9a2d157b462863552d29efcd38660625e857d16a9625930c3870cd63",
+      "hash": "c8bdb2f35530a48bc37a00b64a3f7b73650d7de47be71e71b28dfead6f5b3f07",
+      "sequence": 9672
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T22:32:57Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40735914924",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: unrequested PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "4476d52f5dd4137043934d92ebeb94861cbddbe8285ededa0ab326e6ea367902",
+      "hash": "a947b386927423b134a74680422f03a2b2eb699bf52920df4bac82ced978b905",
+      "sequence": 9671
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T22:32:57Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40735914960",
+      "text": "{\"event\":\"labeled\",\"label\":\"bugfix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "572b6d1422ea5a611ef11ac0ec97ba50130eedfaffb593937426a3075dd18cc1",
+      "hash": "3f5818a89973fdc4f8f90197beb772105cdcce6c8706372035ac6454adb3a75a",
+      "sequence": 9670
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-25T22:32:57Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40735915565",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot-watch: fix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "5d2a47001aec77449cc8cffe4c52748312de39b15311f6f22fe65d87db080ee5",
+      "hash": "eb54cd8d187c275c8b767b3ae4a8fcf22481259c2697d693ea34147fbf80118f",
+      "sequence": 9669
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T22:35:29Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40736082099",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "e5eb1e99887ccb947e32ca7c6d684306c87c5207c596c688e3ec7f1e7a6dc67c",
+      "hash": "a737558e50a3ec0ab114278f84469b8fdf077829665985dd6cd2f1a5c8aa43fc",
+      "sequence": 9668
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T22:41:53Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40736481691",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "5829c59da455528929e89e97ac89347a16346f43292e25ce9f5773f7964d64b5",
+      "hash": "d6b60d3ca328338014e3cd2ed614db66a32867d4a229b25830aa7d0eddb6587e",
+      "sequence": 9667
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T22:45:03Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40736683746",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d9ecb8ca23389326c17df453256d26c21f7185cc27052078b91d3119c8751fba",
+      "hash": "65c9473a4315e3e4b500e268c7aa27d26a8c01b531cef1fd8c300563964f0220",
+      "sequence": 9666
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-25T22:47:52Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#event-40736859741",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "4f672693244fb923fec7f903fc915d60b97c2e2658d15af0866fa5c436eefbef",
+      "hash": "e8cdb7d9a1a6c9434b85c4a423a7c655c765e21dec261a253b915ee724917069",
+      "sequence": 9665
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-26T00:27:06Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/212#event-40743130653",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "accaf54761848247633130981ad995498b5bdc4ad0dbe8035b5021b7a892e1f7",
+      "hash": "f8f3bac46887e93c43aa871408b1c9f60e6ca3ffd4a24fb7a734c15042511a90",
+      "sequence": 9664
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+      "repo": "zigpy/ziggurat",
+      "kind": "issue_type_added",
+      "at": "2026-12-26T00:27:07Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/212#event-40743131772",
+      "text": "{\"event\":\"issue_type_added\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8b9d3cd9316f62e0b77a2d98a94f6768810ae1d47e69f6a26fb1fb6aff186005",
+      "hash": "70f02641894c825a461abce470d9c777ebf5b4bb1ee7e1ca70c455f08a7bddb1",
+      "sequence": 9663
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-26T00:27:17Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#event-40743142328",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code audit\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "38dd1ee1e025aebb43a531749a29115b1b75633fdc77e4c7cc7efdb8d5ed498f",
+      "hash": "df0b2651ba26bc81216851d1403185fa9cc0bb054e657de47031b0e7b2540fd7",
+      "sequence": 9662
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-26T00:27:17Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#event-40743142384",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: unrequested PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d317eba6dcc6f814a46b8953cc8ee7f8c6aeb463af4a24c9bccfc4851698e6c7",
+      "hash": "dce1f45a568085c4534afb1c7a50773ef7aa5d9414684684c4e0ccf8971fbf24",
+      "sequence": 9661
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-26T00:27:17Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#event-40743142428",
+      "text": "{\"event\":\"labeled\",\"label\":\"bugfix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "e2ecbea7d37de1cf7206d5db34c4f4d1f2e667dd1e2f237e500534ef09ade5a8",
+      "hash": "b156e2acb08f359e52ab2ae75594edc1b77bc1fe551cc9b1222e34833a59f742",
+      "sequence": 9660
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "labeled",
+      "at": "2026-12-26T00:27:19Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#event-40743143663",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot-watch: fix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "44fe7c6192e28d7c740b44528708785f8cf885aa6f618ba3bb4a4a840696216a",
+      "hash": "03b5112b778cb6011269edb5aaed0b410db75fc951a33a67c5005971b49a6ee7",
+      "sequence": 9659
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "referenced",
+      "at": "2026-12-26T00:32:07Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213#event-40743449318",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "6ab4581943197908e78b7add2f2cb3a3bf724545f7952fd256c24f733c79c8ed",
+      "hash": "507ff46455aae470688ba350ca214d4cae438deba7333d1585762148786a6b91",
+      "sequence": 9658
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "commit",
+      "at": "2026-12-25T21:03:45Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+      "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+      "hash": "d9f03d9e4827b26d7e3d5192fdc94a20fcf6a8fbcd635299010be40c973c9b7b",
+      "sequence": 9657
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "head_changed",
+      "at": "2026-12-25T21:03:53Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+      "text": "\"7b113e825e9e82f437e5245f6738be234aac119a\"",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8bb23e686b7c92758edf479c1ac108c04a482dd028b44185fa345b777adf6ea7",
+      "hash": "315fa57246a4b6d864bf89bb0aa215c8218c986dd964da82946092ca7b207a84",
+      "sequence": 9656
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "commit",
+      "at": "2026-12-25T22:44:51Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+      "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10",
+      "hash": "74667d3393a88ae21ff8d8d142f0faf1ebe71d8094d9a98f1272acc100a90f26",
+      "sequence": 9655
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "commit",
+      "at": "2026-12-25T22:32:51Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+      "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+      "hash": "fe729b0a4e1fa00f2da07449a3ac1703613e7a4e5376a36d2c8591956ea29ce3",
+      "sequence": 9654
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "review",
+      "at": "2026-12-25T22:45:14Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+      "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237",
+      "hash": "8c6248490d38a7286cadca4b37f76a2e6d4ee61b9a45b354d7b14f2d5fd47b7d",
+      "sequence": 9653
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "head_changed",
+      "at": "2026-12-25T22:45:14Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+      "text": "\"7538c3d6a9e165394d5f239508f8aa07d614a02c\"",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "c544919b87184f61111fb51acd8a6d5dfa5339f44dc0a86e4d63597936c741f8",
+      "hash": "b3f5064d0a39501a7ec44a292565bde5a2cc610be7090a63a3eee5855e1fd2d4",
+      "sequence": 9652
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "commit",
+      "at": "2026-12-26T00:39:40Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7f98a5a22a529db8d24cdc876483c48a2b3b2073",
+      "text": "Test replacing a waiting install code and correct the key comments\n\nThe last install code entered counts, also while an earlier one still waits\nfor the device to join. The comments now name the keys that stay in use\nuntil then: a verified one, or one a TCLK seed derives.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "e6bb6f0c58ed0eddb8bfea27c11c74a16e2778b07cf88e2d00764750df49fb88",
+      "hash": "4b66a7cb1e04da3ff552b32eba74ef9a7fcdabd268fd9f2fb695a87777a08e0c",
+      "sequence": 9651
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "commit",
+      "at": "2026-12-26T00:27:11Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7ea0a17bdcd4a99a48f21716d2d3355a06716c4d",
+      "text": "Keep a device's link key until it joins with its install code\n\nRegistering an install code replaced the device's link key at once. A\ndevice that was already on the network and was not reset then no longer\nshared a key with the trust center.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8a52a4b5b6a33fbc9a540e09c4eb78a21c825d3d5cf691af8457cd8fd3bc0a82",
+      "hash": "0d7b6a0eb7e22e720ecda91e675981064286838daa8e22ab9cad7359ab096276",
+      "sequence": 9650
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "head_changed",
+      "at": "2026-12-26T00:39:50Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/commit/7f98a5a22a529db8d24cdc876483c48a2b3b2073",
+      "text": "\"7f98a5a22a529db8d24cdc876483c48a2b3b2073\"",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b1f2bbbe90bdcd3a2160f39a4ad529f4d1db8339e63bd1d40611cea5ec4ea240",
+      "hash": "2b030e43f7d91955e288ab46e4c4e1944809c9c9880f9ed58819c2f3df46a68f",
+      "sequence": 9649
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-25T21:03:39Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/208",
+      "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+      "hash": "0129d3eabd87030df024596419ec71be9802a6aeb34b997e61434f1b6ec2b315",
+      "sequence": 9648
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-25T21:03:48Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/209",
+      "text": "Start a scan's listening time when the beacon request was sent",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+      "hash": "a48e82a7efcfd07552a241af363df5c690fcad58350d54c310c0b293b37ac8ca",
+      "sequence": 9647
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-25T22:32:44Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/210",
+      "text": "A router can keep rejoining for hours after the coordinator is back",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+      "hash": "f4b47ffb440a6a6af2d6268ea73665e233da7ffd9d0abd370e10d994b5dad87a",
+      "sequence": 9646
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-25T22:32:54Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/211",
+      "text": "Stop rejoining once the trust center answers again",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+      "hash": "9aaf1e200a043e85a6cd2d28455f3cec3dd165c58eb9c0d5b63201cb98619c45",
+      "sequence": 9645
+    },
+    {
+      "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-26T00:27:05Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/issues/212",
+      "text": "Entering an install code for a device that is already on the network breaks its link key",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+      "hash": "a907c2e971f4c6c8be04e4559345ea5157ec7d65ea21be8a26a66d250170c5d6",
+      "sequence": 9644
+    },
+    {
+      "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+      "repo": "zigpy/ziggurat",
+      "kind": "new",
+      "at": "2026-12-26T00:27:15Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/ziggurat/pull/213",
+      "text": "Keep a device's link key until it joins with its install code",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+      "hash": "ef22d27c6ecc4cdfcd6e7c7435993b0ff44220615e1664e0020331a454ee8957",
+      "sequence": 9643
+    },
+    {
+      "itemId": "I_kwDOCWxUHM8AAAABj78KJQ",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-25T18:55:57Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5866#event-40721742048",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "DerFireWal",
+      "bot": false,
+      "id": "e6107c4a7ac7e0f1f4f7cb2b4472bc6294b5a89a7d0c8ef2e34406b86e589bcb",
+      "hash": "8f54892e3aa17152af5f0d3687bcc4dc0683b2abe890a59dcc43560bb99d8ebb",
+      "sequence": 9642
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "mentioned",
+      "at": "2026-12-26T00:36:17Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#event-40743730421",
+      "text": "{\"event\":\"mentioned\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "f426e289d86e4d5f80e6a4538c5aabb047a01ff58ad56d3962c6e5c692b590ec",
+      "hash": "41e37bb2b45e41ccf638d09e79c0f7e422502ff6e97742d708e77dc5cfba4852",
+      "sequence": 9641
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "subscribed",
+      "at": "2026-12-26T00:36:17Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#event-40743730520",
+      "text": "{\"event\":\"subscribed\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "709c1480500e6bdfd5eb26226fdbf83979344e13da4faf1a48327a2e56cbaf77",
+      "hash": "1c88a7f616cd46cc92323ebd6255c570a638e0797f2449f8630d9672babacb45",
+      "sequence": 9640
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "referenced",
+      "at": "2026-12-26T00:39:09Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#event-40743929201",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "a64f930c2e57d683aa08cb94cf3b08307e29210802c869f216c60e494951d513",
+      "hash": "cf5ecde47420a924edd51f9b879343a532c742edeb29598d123cef588720565a",
+      "sequence": 9639
+    },
+    {
+      "itemId": "PR_kwDOCWxUHM8AAAABOxNs4w",
+      "repo": "zigpy/zha-device-handlers",
+      "kind": "comment",
+      "at": "2026-12-26T00:36:15Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5707#issuecomment-8080291941",
+      "text": "@zigpy-review-bot , is anything else needed for this PR to be merged?",
+      "author": "yrtimiD",
+      "bot": false,
+      "id": "4f5c950d7ee3b377bc8f2a12c069f254215ce522977c6789d2eac1d5ec22c152",
+      "hash": "b4a1f6fda0b0c67da52d53887765ea979b018555f11430c45e34ca5b6d472881",
+      "sequence": 9638
+    },
+    {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "kind": "commit",
+      "at": "2026-12-26T00:29:58Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha/commit/c2e7733f8ea75a7ac7f7b5b4064f2a306f597035",
+      "text": "Return raw value for undefined enum values in convert_zcl_value",
+      "author": "amirhussainen",
+      "bot": false,
+      "id": "d112dc9fb38d0ec65de00b0d67f98ad84eaf955e55e0e351027d77f53ea90ae0",
+      "hash": "2843800149105ee44e8b3b4ed034a3d6f538d61b5721d3d3f2ef84aad0c623dc",
+      "sequence": 9637
+    },
+    {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "kind": "commit",
+      "at": "2026-12-26T00:29:35Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha/commit/133cd3a4194b6a6ad0c12619b55bbc85804a5be3",
+      "text": "Return raw value for undefined enum values in convert_zcl_value",
+      "author": "amirhussainen",
+      "bot": false,
+      "id": "a41d11a2f6e8fc1ffdfd4853bd4921fafd50aaced88bb31384bf27e1881a262f",
+      "hash": "ee64c77ce3d3856f57a3e7a0aea7cd72aae637610a7a97cffc30457c318e5205",
+      "sequence": 9636
+    },
+    {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "kind": "head_changed",
+      "at": "2026-12-26T00:30:16Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha/commit/c2e7733f8ea75a7ac7f7b5b4064f2a306f597035",
+      "text": "\"c2e7733f8ea75a7ac7f7b5b4064f2a306f597035\"",
+      "author": "amirhussainen",
+      "bot": false,
+      "id": "61086b6b4538112f431c6a45eecd4c40c42cadbee113f254d4be81f0d36250ea",
+      "hash": "ab08cf77e31146aa64dca8fe73bc2521ce6a9c0cbbb9e4aceae03de8e89acecb",
+      "sequence": 9635
+    },
+    {
+      "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+      "repo": "zigpy/zha",
+      "kind": "new",
+      "at": "2026-12-26T00:30:16Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zha/pull/1206",
+      "text": "Return raw value for undefined enum values in convert_zcl_value",
+      "author": "amirhussainen",
+      "bot": false,
+      "id": "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a",
+      "hash": "53a9a5362ef17b92836251c4d9e4d5a44030617168a12511ed42524b611db5c0",
+      "sequence": 9634
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "labeled",
+      "at": "2026-12-25T23:52:14Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40740859803",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: code improvement\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b254148ff3c08ef585e13495e42a9080d09757674c38e4c776c4fd29be6c646c",
+      "hash": "1b3840de08b30a7a8fecd1483cf1c75abefce343caef64526117429b501d2710",
+      "sequence": 9633
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "labeled",
+      "at": "2026-12-25T23:52:14Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40740859886",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot: unrequested PR\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "ef227a18145a07d7528d9029409bbb810811485486c5f4f487b8c9e1b2431eb5",
+      "hash": "795177e8c4254931e57f9ce978e02e27425f25ab2c52a03cc724902a7e820698",
+      "sequence": 9632
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "labeled",
+      "at": "2026-12-25T23:52:15Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40740859966",
+      "text": "{\"event\":\"labeled\",\"label\":\"code quality\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b7b3632db5b636b92b47e36b28ddca4ee4480d977caa4d200c906574451c5f0d",
+      "hash": "3d9e8feecbba66f67470e667430926c527897c1cbc720ce7674a1ed390630d75",
+      "sequence": 9631
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "labeled",
+      "at": "2026-12-25T23:52:15Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40740860444",
+      "text": "{\"event\":\"labeled\",\"label\":\"bot-watch: fix\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "489edb9e60ac50661947899260b5f8474c4d9e8b8b46bf2b716f78bbe655faaf",
+      "hash": "6f1e3062d562cbe857825611a5dbf1ef5924de1b8f734870063fd68ec8263b7a",
+      "sequence": 9630
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "referenced",
+      "at": "2026-12-25T23:54:44Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40741012729",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "f9e7b57a0d259b17ad552962ecdec0fc535a3869f7a4fd7bc6a69902e96f37d9",
+      "hash": "89d5efb3e875df727c8d5c1bf6dc2b9a55b8c4c12942f165ee3114e74f41ff31",
+      "sequence": 9629
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "referenced",
+      "at": "2026-12-26T00:06:07Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40741719267",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "5d87d8bfe57ced518d41474dd39001df79b6fd7c0fe819d802e25d06fc0f5132",
+      "hash": "2e7d75adf6d4091754f0daae974f98dde3986bbf1f5a809e0c1090b5ab0d03d3",
+      "sequence": 9628
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "referenced",
+      "at": "2026-12-26T00:16:37Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40742415943",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "57b9f66b7b018a427385ad840d39e2c36162456e345302585a6721e8974585e6",
+      "hash": "91a7ab4d4dbd418ac80f1bf8b3af889120958eb670759e1a710f27a1aae69da3",
+      "sequence": 9627
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "referenced",
+      "at": "2026-12-26T00:17:01Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40742442092",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "0c01e17d4be6a4fc91e945f8009ed11bfa7702b419279f959593047168249ad4",
+      "hash": "6031936943f50344822508c45a154f960fde22b5ad7af808993f033a0100982e",
+      "sequence": 9626
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "referenced",
+      "at": "2026-12-26T00:20:15Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#event-40742647847",
+      "text": "{\"event\":\"referenced\",\"commit_id\":null}",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "5ffaaad51329c88860008ae7476cb169a54247fb03d343382e02ee2172d5f51b",
+      "hash": "89e9587fb534bbcc0735fbf11b029ae6a0b97cc9c103ab4d1fe015c3a3477cfc",
+      "sequence": 9625
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "commit",
+      "at": "2026-12-26T00:16:34Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+      "text": "Check that tasks are cancelled before the radio disconnects\n\nThe shutdown test only looked at the tasks after the shutdown, so it\nalso passed when they were cancelled after the radio was disconnected.\nThe endpoint test also passed when the registration of a configured\nendpoint was never awaited.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0",
+      "hash": "1132ce4ecb86550c60e8069a4e8a7ebf6f2c482578c9b63b78af0878baef69c9",
+      "sequence": 9624
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "commit",
+      "at": "2026-12-25T23:52:08Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/commit/e1148df08124dc633b8a24190d365251614a3a9a",
+      "text": "Test forming, starting, stopping and leaving a network\n\nCheck the settings written when a network is formed, the periodic tasks\nstarted and stopped with the application, the events other libraries rely\non, the options of leave requests, requests and replies, and that a\nserial port is closed before the disconnect finishes.",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd",
+      "hash": "2b105e1d057cfcb71fcfd1b8dfca37d4bd25b3b8026859634574a6a9f9cf35ab",
+      "sequence": 9623
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "review",
+      "at": "2026-12-26T00:17:08Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#pullrequestreview-6511175877",
+      "text": "Looks ready. A second look found two mistakes the tests still missed, and I pushed the fix in 72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c:\n\n- `test_shutdown_stops_tasks` also passed when the watchdog, the backups and the scans were cancelled only after the radio was disconnected. It now checks them while the radio disconnects.\n- `test_register_endpoints` also passed when the registration of a configured endpoint was never awaited.\n\nThree inaccurate comments in the tests are corrected too. I updated the PR description to match: 56 mistakes instead of 54, and the first table row.\n\nThe failed Python 3.14 job at the previous commit was an OTA image that could not be downloaded (`test_tradfri_provider_old` and `test_tradfri_provider_bad_image`). The same job passed in the other run of that commit.\n\nThe drafts zigpy/zigpy#1999 and zigpy/zigpy#2000 remove `device.zdo`, so `test_remove_leave_options` and `test_energy_scan_default` need a change there if this PR is merged first.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite passes with the fix: 1,954 tests. After a last change to comments only, the three changed test files were run again and pass.\n- 20 mistakes put into the code one at a time, among them all rows of the table: the earlier tests for these modules pass with each of them, and at least one new or changed test fails.\n- The two mistakes above, one at a time: the complete test suite from before this PR passes, the tests as first posted pass, and the fixed tests fail.\n- The changed tests for shutdown, endpoints, periodic tasks and the serial port pass",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707",
+      "hash": "8c1b2d6536ce9db928be285d1aa3978f2f6481a37667b2a6606d265a5f461566",
+      "sequence": 9622
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "head_changed",
+      "at": "2026-12-26T00:19:56Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+      "text": "\"72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c\"",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "60239483225172817998c88267f52b12a19d5d431e9c3821f8a51f6fa23b815e",
+      "hash": "db4d8de417ff1c4662266967fad3bca793c01926d6f3a74fa60db33b6aa4b2c2",
+      "sequence": 9621
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "comment",
+      "at": "2026-12-26T00:19:56Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087#issuecomment-8079520501",
+      "text": "## [Codecov](https://app.codecov.io/gh/zigpy/zigpy/pull/2087?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 99.64%. Comparing base ([`5796880`](https://app.codecov.io/gh/zigpy/zigpy/commit/5796880721ae42847eba8c7942676d7dd37b4c85?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)) to head ([`72469df`](https://app.codecov.io/gh/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy)).\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff             @@\n##              dev    #2087      +/-   ##\n==========================================\n+ Coverage   99.57%   99.64%   +0.06%     \n==========================================\n  Files          64       64              \n  Lines       14989    14989              \n==========================================\n+ Hits        14926    14936      +10     \n+ Misses         63       53      -10     \n```\n</details>\n\n[:umbrella: View full report in Codecov by Harness](https://app.codecov.io/gh/zigpy/zigpy/pull/2087?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zigpy).   \n:loudspeaker: Have feedback on the report? ",
+      "author": "codecov[bot]",
+      "bot": true,
+      "id": "10ee833051ecc9aa77aa1a3dff8559095b4c6ae162e34b47015f51848421f536",
+      "hash": "edc261e5e394b0ee09357d3e7510377eea9505c58ab9096312b8147661a0a93a",
+      "sequence": 9620
+    },
+    {
+      "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+      "repo": "zigpy/zigpy",
+      "kind": "new",
+      "at": "2026-12-25T23:52:12Z",
+      "observedAt": "2026-12-26T00:37:29.550Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2087",
+      "text": "Test forming, starting and stopping a network",
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "id": "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133",
+      "hash": "aaa09cf9e2bb20c132d003d846a05455b865c245a4669b356312a9ccf4b78590",
+      "sequence": 9619
+    },
     {
       "itemId": "I_kwDOOG-yEs8AAAABsYQONA",
       "repo": "zigpy/ziggurat",
@@ -230820,6 +231880,590 @@
       },
       "generatedAt": "2026-12-25T18:42:01.241Z",
       "throughSequence": 9618
+    },
+    "PR_kwDOByrqxs8AAAABaPGQPg": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOByrqxs8AAAABaPGQPg"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "Zigpy’s test proposal follows a mutation-testing pass that the author says found gaps in coverage for network lifecycle and request behavior.",
+          "evidenceIds": [
+            "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587"
+          ]
+        },
+        "changed": {
+          "text": "The new tests check network-formation settings, request and leave behavior, and cancellation of periodic tasks before the radio disconnects.",
+          "evidenceIds": [
+            "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133",
+            "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd",
+            "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0"
+          ]
+        },
+        "why": {
+          "text": "They would catch regressions such as leaving a serial port open on shutdown or skipping registration of a configured endpoint.",
+          "evidenceIds": [
+            "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587",
+            "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707"
+          ]
+        }
+      },
+      "evidence": {
+        "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587": {
+          "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+          "url": "https://github.com/zigpy/zigpy/pull/2087",
+          "text": "Test forming, starting and stopping a network\n### Summary\n\nMany mistakes in starting, stopping and forming a network, and in sending requests, would go unnoticed: all tests stay green. To find them, about 3,200 single changes were made to the core modules (`application.py`, `device.py`, `endpoint.py`, `group.py` and smaller ones), one at a time, and the tests that run the changed line were run each time.\n\nMost of the changes that no test noticed don't matter, such as removed log messages. This PR adds tests for ones that would hurt users. They catch 56 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| `shutdown()` doesn't disconnect the radio, or doesn't stop the watchdog, the backups or the topology scans before that | the port stays open, or they go on with a closed radio and the watchdog can report a lost connection |\n| `device_initialized` isn't sent to listeners | ZHA doesn't set up a new device |\n| `initialize()` doesn't start the topology scans, or ignores their settings | there are no scans, or scans although they are turned off |\n| `form_network()` leaves out the security level | the radio is told to use level 0 instead of 5 |\n| `form_network()` ignores the configured channels, the update ID or the key sequence number | a network with other settings than configured |\n| `rejoin` is dropped from a leave request | a device that should rejoin is told to leave for good |\n| the flag for sleepy devices is not set or gets lost | the radio doesn't use its slower retries for them |\n| a finished request keeps its sequence number | later reque",
+          "at": "2026-12-26T00:19:56Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133": {
+          "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+          "url": "https://github.com/zigpy/zigpy/pull/2087",
+          "text": "Test forming, starting and stopping a network",
+          "at": "2026-12-25T23:52:12Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd": {
+          "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+          "url": "https://github.com/zigpy/zigpy/commit/e1148df08124dc633b8a24190d365251614a3a9a",
+          "text": "Test forming, starting, stopping and leaving a network\n\nCheck the settings written when a network is formed, the periodic tasks\nstarted and stopped with the application, the events other libraries rely\non, the options of leave requests, requests and replies, and that a\nserial port is closed before the disconnect finishes.",
+          "at": "2026-12-25T23:52:08Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0": {
+          "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+          "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+          "text": "Check that tasks are cancelled before the radio disconnects\n\nThe shutdown test only looked at the tasks after the shutdown, so it\nalso passed when they were cancelled after the radio was disconnected.\nThe endpoint test also passed when the registration of a configured\nendpoint was never awaited.",
+          "at": "2026-12-26T00:16:34Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707": {
+          "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+          "url": "https://github.com/zigpy/zigpy/pull/2087#pullrequestreview-6511175877",
+          "text": "Looks ready. A second look found two mistakes the tests still missed, and I pushed the fix in 72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c:\n\n- `test_shutdown_stops_tasks` also passed when the watchdog, the backups and the scans were cancelled only after the radio was disconnected. It now checks them while the radio disconnects.\n- `test_register_endpoints` also passed when the registration of a configured endpoint was never awaited.\n\nThree inaccurate comments in the tests are corrected too. I updated the PR description to match: 56 mistakes instead of 54, and the first table row.\n\nThe failed Python 3.14 job at the previous commit was an OTA image that could not be downloaded (`test_tradfri_provider_old` and `test_tradfri_provider_bad_image`). The same job passed in the other run of that commit.\n\nThe drafts zigpy/zigpy#1999 and zigpy/zigpy#2000 remove `device.zdo`, so `test_remove_leave_options` and `test_energy_scan_default` need a change there if this PR is merged first.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite passes with the fix: 1,954 tests. After a last change to comments only, the three changed test files were run again and pass.\n- 20 mistakes put into the code one at a time, among them all rows of the table: the earlier tests for these modules pass with each of them, and at least one new or changed test fails.\n- The two mistakes above, one at a time: the complete test suite from before this PR passes, the tests as first posted pass, and the fixed tests fail.\n- The changed tests for shutdown, endpoints, periodic tasks and the serial port pass",
+          "at": "2026-12-26T00:17:08Z",
+          "kind": "review",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "PR_kwDOLeEdzc8AAAABaPf_Og": {
+      "summary": {
+        "itemIds": [
+          "PR_kwDOLeEdzc8AAAABaPf_Og"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "Some ZCL enums accept numeric values that have no named member, including the metering unit code for liters.",
+          "evidenceIds": [
+            "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          ]
+        },
+        "changed": {
+          "text": "A ZHA PR parses decimal and hexadecimal strings before looking up member names and returns the raw integer for an undefined numeric value.",
+          "evidenceIds": [
+            "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a",
+            "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          ]
+        },
+        "why": {
+          "text": "This would let callers write numeric values that previously raised a KeyError while retaining validation for invalid names.",
+          "evidenceIds": [
+            "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+          ]
+        }
+      },
+      "evidence": {
+        "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf": {
+          "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+          "url": "https://github.com/zigpy/zha/pull/1206",
+          "text": "Return raw value for undefined enum values in convert_zcl_value\nSome enum8 fields, such as the metering `unit_of_measure`, may not define a member for every valid value. Passing such a value (for example `7` for liters) as a string raised a `KeyError` in `convert_zcl_value`, because string input was always treated as an enum member name.\n\nThis change parses numeric strings (decimal and hex) before the member-name lookup and falls back to the raw integer when an enum has no member for a numeric value. Conversion of defined members and member names is unchanged, and invalid names still raise.\n\nFixes #369",
+          "at": "2026-12-26T00:30:16Z",
+          "kind": "snapshot",
+          "excerpted": false
+        },
+        "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a": {
+          "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+          "url": "https://github.com/zigpy/zha/pull/1206",
+          "text": "Return raw value for undefined enum values in convert_zcl_value",
+          "at": "2026-12-26T00:30:16Z",
+          "kind": "new",
+          "excerpted": false
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "I_kwDOOG-yEs8AAAABsfswpw": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsfswpw",
+          "PR_kwDOOG-yEs8AAAABaPd-fQ"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
+          ]
+        },
+        "changed": {
+          "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
+          "evidenceIds": [
+            "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+            "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+            "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+          ]
+        },
+        "why": {
+          "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
+            "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
+          "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+          "url": "https://github.com/zigpy/ziggurat/issues/212",
+          "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
+          "at": "2026-12-26T00:27:17Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
+          "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+          "url": "https://github.com/zigpy/ziggurat/issues/212",
+          "text": "Entering an install code for a device that is already on the network breaks its link key",
+          "at": "2026-12-26T00:27:05Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+          "url": "https://github.com/zigpy/ziggurat/pull/213",
+          "text": "Keep a device's link key until it joins with its install code",
+          "at": "2026-12-26T00:27:15Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+          "url": "https://github.com/zigpy/ziggurat/pull/213",
+          "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
+          "at": "2026-12-26T00:39:50Z",
+          "kind": "snapshot",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "PR_kwDOOG-yEs8AAAABaPd-fQ": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsfswpw",
+          "PR_kwDOOG-yEs8AAAABaPd-fQ"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
+          ]
+        },
+        "changed": {
+          "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
+          "evidenceIds": [
+            "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+            "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+            "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+          ]
+        },
+        "why": {
+          "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
+            "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
+          "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+          "url": "https://github.com/zigpy/ziggurat/issues/212",
+          "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
+          "at": "2026-12-26T00:27:17Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
+          "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+          "url": "https://github.com/zigpy/ziggurat/issues/212",
+          "text": "Entering an install code for a device that is already on the network breaks its link key",
+          "at": "2026-12-26T00:27:05Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+          "url": "https://github.com/zigpy/ziggurat/pull/213",
+          "text": "Keep a device's link key until it joins with its install code",
+          "at": "2026-12-26T00:27:15Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+          "url": "https://github.com/zigpy/ziggurat/pull/213",
+          "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
+          "at": "2026-12-26T00:39:50Z",
+          "kind": "snapshot",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "I_kwDOOG-yEs8AAAABsePVlw": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsePVlw",
+          "PR_kwDOOG-yEs8AAAABaOSBww"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
+          ]
+        },
+        "changed": {
+          "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
+          "evidenceIds": [
+            "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+            "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+            "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+            "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
+          ]
+        },
+        "why": {
+          "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
+            "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
+            "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
+          "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+          "url": "https://github.com/zigpy/ziggurat/issues/210",
+          "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
+          "at": "2026-12-25T22:32:55Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
+          "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+          "url": "https://github.com/zigpy/ziggurat/issues/210",
+          "text": "A router can keep rejoining for hours after the coordinator is back",
+          "at": "2026-12-25T22:32:44Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211",
+          "text": "Stop rejoining once the trust center answers again",
+          "at": "2026-12-25T22:32:54Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+          "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+          "at": "2026-12-25T22:32:51Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+          "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+          "at": "2026-12-25T22:44:51Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211",
+          "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
+          "at": "2026-12-25T22:45:14Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+          "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+          "at": "2026-12-25T22:45:14Z",
+          "kind": "review",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "PR_kwDOOG-yEs8AAAABaOSBww": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsePVlw",
+          "PR_kwDOOG-yEs8AAAABaOSBww"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
+          ]
+        },
+        "changed": {
+          "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
+          "evidenceIds": [
+            "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+            "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+            "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+            "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
+          ]
+        },
+        "why": {
+          "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
+            "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
+            "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
+          "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+          "url": "https://github.com/zigpy/ziggurat/issues/210",
+          "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
+          "at": "2026-12-25T22:32:55Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
+          "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+          "url": "https://github.com/zigpy/ziggurat/issues/210",
+          "text": "A router can keep rejoining for hours after the coordinator is back",
+          "at": "2026-12-25T22:32:44Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211",
+          "text": "Stop rejoining once the trust center answers again",
+          "at": "2026-12-25T22:32:54Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+          "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+          "at": "2026-12-25T22:32:51Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+          "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+          "at": "2026-12-25T22:44:51Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211",
+          "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
+          "at": "2026-12-25T22:45:14Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+          "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+          "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+          "at": "2026-12-25T22:45:14Z",
+          "kind": "review",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "I_kwDOOG-yEs8AAAABsdFftg": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsdFftg",
+          "PR_kwDOOG-yEs8AAAABaNVuyw"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
+          ]
+        },
+        "changed": {
+          "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
+          "evidenceIds": [
+            "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+            "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+            "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+            "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+          ]
+        },
+        "why": {
+          "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
+          "evidenceIds": [
+            "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
+          "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+          "url": "https://github.com/zigpy/ziggurat/issues/208",
+          "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
+          "at": "2026-12-25T21:03:50Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
+          "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+          "url": "https://github.com/zigpy/ziggurat/issues/208",
+          "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+          "at": "2026-12-25T21:03:39Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/pull/209",
+          "text": "Start a scan's listening time when the beacon request was sent",
+          "at": "2026-12-25T21:03:48Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+          "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+          "at": "2026-12-25T21:03:45Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/pull/209",
+          "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
+          "at": "2026-12-25T21:03:53Z",
+          "kind": "snapshot",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
+    },
+    "PR_kwDOOG-yEs8AAAABaNVuyw": {
+      "summary": {
+        "itemIds": [
+          "I_kwDOOG-yEs8AAAABsdFftg",
+          "PR_kwDOOG-yEs8AAAABaNVuyw"
+        ],
+        "audience": "discover",
+        "context": {
+          "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
+          "evidenceIds": [
+            "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
+          ]
+        },
+        "changed": {
+          "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
+          "evidenceIds": [
+            "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+            "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+            "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+            "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+          ]
+        },
+        "why": {
+          "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
+          "evidenceIds": [
+            "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+          ]
+        }
+      },
+      "evidence": {
+        "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
+          "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+          "url": "https://github.com/zigpy/ziggurat/issues/208",
+          "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
+          "at": "2026-12-25T21:03:50Z",
+          "kind": "snapshot",
+          "excerpted": true
+        },
+        "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
+          "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+          "url": "https://github.com/zigpy/ziggurat/issues/208",
+          "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+          "at": "2026-12-25T21:03:39Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/pull/209",
+          "text": "Start a scan's listening time when the beacon request was sent",
+          "at": "2026-12-25T21:03:48Z",
+          "kind": "new",
+          "excerpted": false
+        },
+        "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+          "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+          "at": "2026-12-25T21:03:45Z",
+          "kind": "commit",
+          "excerpted": false
+        },
+        "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
+          "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+          "url": "https://github.com/zigpy/ziggurat/pull/209",
+          "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
+          "at": "2026-12-25T21:03:53Z",
+          "kind": "snapshot",
+          "excerpted": true
+        }
+      },
+      "generatedAt": "2026-12-26T00:40:46.442Z",
+      "throughSequence": 9682
     }
   },
   "summaryHistory": {
@@ -268567,6 +270211,614 @@
         "generatedAt": "2026-12-25T18:42:01.241Z",
         "throughSequence": 9618,
         "editionId": "2026-12-25T18-42-01-256Z"
+      }
+    ],
+    "PR_kwDOByrqxs8AAAABaPGQPg": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOByrqxs8AAAABaPGQPg"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "Zigpy’s test proposal follows a mutation-testing pass that the author says found gaps in coverage for network lifecycle and request behavior.",
+            "evidenceIds": [
+              "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587"
+            ]
+          },
+          "changed": {
+            "text": "The new tests check network-formation settings, request and leave behavior, and cancellation of periodic tasks before the radio disconnects.",
+            "evidenceIds": [
+              "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133",
+              "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd",
+              "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0"
+            ]
+          },
+          "why": {
+            "text": "They would catch regressions such as leaving a serial port open on shutdown or skipping registration of a configured endpoint.",
+            "evidenceIds": [
+              "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587",
+              "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOByrqxs8AAAABaPGQPg:102446c2d6456fa30bcf5004a5dbdbfe408402c7c9155fdb008883b2bcaa2587": {
+            "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+            "url": "https://github.com/zigpy/zigpy/pull/2087",
+            "text": "Test forming, starting and stopping a network\n### Summary\n\nMany mistakes in starting, stopping and forming a network, and in sending requests, would go unnoticed: all tests stay green. To find them, about 3,200 single changes were made to the core modules (`application.py`, `device.py`, `endpoint.py`, `group.py` and smaller ones), one at a time, and the tests that run the changed line were run each time.\n\nMost of the changes that no test noticed don't matter, such as removed log messages. This PR adds tests for ones that would hurt users. They catch 56 mistakes that no test catches today, for example:\n\n| Mistake | Effect |\n|---|---|\n| `shutdown()` doesn't disconnect the radio, or doesn't stop the watchdog, the backups or the topology scans before that | the port stays open, or they go on with a closed radio and the watchdog can report a lost connection |\n| `device_initialized` isn't sent to listeners | ZHA doesn't set up a new device |\n| `initialize()` doesn't start the topology scans, or ignores their settings | there are no scans, or scans although they are turned off |\n| `form_network()` leaves out the security level | the radio is told to use level 0 instead of 5 |\n| `form_network()` ignores the configured channels, the update ID or the key sequence number | a network with other settings than configured |\n| `rejoin` is dropped from a leave request | a device that should rejoin is told to leave for good |\n| the flag for sleepy devices is not set or gets lost | the radio doesn't use its slower retries for them |\n| a finished request keeps its sequence number | later reque",
+            "at": "2026-12-26T00:19:56Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "b8eea84be0645e168b674eab17a43114627f33ae4f6bdf3a68a5ff35f2b02133": {
+            "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+            "url": "https://github.com/zigpy/zigpy/pull/2087",
+            "text": "Test forming, starting and stopping a network",
+            "at": "2026-12-25T23:52:12Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "8e29be99886ab9f5aa4e135b05be176baa327bf2c6e32c37df35762ed09bb9fd": {
+            "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+            "url": "https://github.com/zigpy/zigpy/commit/e1148df08124dc633b8a24190d365251614a3a9a",
+            "text": "Test forming, starting, stopping and leaving a network\n\nCheck the settings written when a network is formed, the periodic tasks\nstarted and stopped with the application, the events other libraries rely\non, the options of leave requests, requests and replies, and that a\nserial port is closed before the disconnect finishes.",
+            "at": "2026-12-25T23:52:08Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "ffddd9790d8544b068ab569c273ce6e197072cfd425eabc1b68c47bbaccb68e0": {
+            "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+            "url": "https://github.com/zigpy/zigpy/commit/72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c",
+            "text": "Check that tasks are cancelled before the radio disconnects\n\nThe shutdown test only looked at the tasks after the shutdown, so it\nalso passed when they were cancelled after the radio was disconnected.\nThe endpoint test also passed when the registration of a configured\nendpoint was never awaited.",
+            "at": "2026-12-26T00:16:34Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "21c0af83b7276ce877d965d9760982ecd7775f8a7586fd05c4bdf345c64db707": {
+            "itemId": "PR_kwDOByrqxs8AAAABaPGQPg",
+            "url": "https://github.com/zigpy/zigpy/pull/2087#pullrequestreview-6511175877",
+            "text": "Looks ready. A second look found two mistakes the tests still missed, and I pushed the fix in 72469df6d6ae74a48c6c4ed7bc8e5e8afa30cc6c:\n\n- `test_shutdown_stops_tasks` also passed when the watchdog, the backups and the scans were cancelled only after the radio was disconnected. It now checks them while the radio disconnects.\n- `test_register_endpoints` also passed when the registration of a configured endpoint was never awaited.\n\nThree inaccurate comments in the tests are corrected too. I updated the PR description to match: 56 mistakes instead of 54, and the first table row.\n\nThe failed Python 3.14 job at the previous commit was an OTA image that could not be downloaded (`test_tradfri_provider_old` and `test_tradfri_provider_bad_image`). The same job passed in the other run of that commit.\n\nThe drafts zigpy/zigpy#1999 and zigpy/zigpy#2000 remove `device.zdo`, so `test_remove_leave_options` and `test_energy_scan_default` need a change there if this PR is merged first.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite passes with the fix: 1,954 tests. After a last change to comments only, the three changed test files were run again and pass.\n- 20 mistakes put into the code one at a time, among them all rows of the table: the earlier tests for these modules pass with each of them, and at least one new or changed test fails.\n- The two mistakes above, one at a time: the complete test suite from before this PR passes, the tests as first posted pass, and the fixed tests fail.\n- The changed tests for shutdown, endpoints, periodic tasks and the serial port pass",
+            "at": "2026-12-26T00:17:08Z",
+            "kind": "review",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "PR_kwDOLeEdzc8AAAABaPf_Og": [
+      {
+        "summary": {
+          "itemIds": [
+            "PR_kwDOLeEdzc8AAAABaPf_Og"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "Some ZCL enums accept numeric values that have no named member, including the metering unit code for liters.",
+            "evidenceIds": [
+              "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+            ]
+          },
+          "changed": {
+            "text": "A ZHA PR parses decimal and hexadecimal strings before looking up member names and returns the raw integer for an undefined numeric value.",
+            "evidenceIds": [
+              "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a",
+              "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+            ]
+          },
+          "why": {
+            "text": "This would let callers write numeric values that previously raised a KeyError while retaining validation for invalid names.",
+            "evidenceIds": [
+              "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf"
+            ]
+          }
+        },
+        "evidence": {
+          "item:PR_kwDOLeEdzc8AAAABaPf_Og:d10bdb7dbed85750f59df929400d3f15c824a38b1548a2c00735cdbacf9315bf": {
+            "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+            "url": "https://github.com/zigpy/zha/pull/1206",
+            "text": "Return raw value for undefined enum values in convert_zcl_value\nSome enum8 fields, such as the metering `unit_of_measure`, may not define a member for every valid value. Passing such a value (for example `7` for liters) as a string raised a `KeyError` in `convert_zcl_value`, because string input was always treated as an enum member name.\n\nThis change parses numeric strings (decimal and hex) before the member-name lookup and falls back to the raw integer when an enum has no member for a numeric value. Conversion of defined members and member names is unchanged, and invalid names still raise.\n\nFixes #369",
+            "at": "2026-12-26T00:30:16Z",
+            "kind": "snapshot",
+            "excerpted": false
+          },
+          "65ffaf2c171c28350b83b1dce5633663f15f168e878757f8df0e14bba38c919a": {
+            "itemId": "PR_kwDOLeEdzc8AAAABaPf_Og",
+            "url": "https://github.com/zigpy/zha/pull/1206",
+            "text": "Return raw value for undefined enum values in convert_zcl_value",
+            "at": "2026-12-26T00:30:16Z",
+            "kind": "new",
+            "excerpted": false
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "I_kwDOOG-yEs8AAAABsfswpw": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsfswpw",
+            "PR_kwDOOG-yEs8AAAABaPd-fQ"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
+            ]
+          },
+          "changed": {
+            "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
+            "evidenceIds": [
+              "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+              "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+              "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+            ]
+          },
+          "why": {
+            "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
+              "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
+            "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+            "url": "https://github.com/zigpy/ziggurat/issues/212",
+            "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
+            "at": "2026-12-26T00:27:17Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
+            "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+            "url": "https://github.com/zigpy/ziggurat/issues/212",
+            "text": "Entering an install code for a device that is already on the network breaks its link key",
+            "at": "2026-12-26T00:27:05Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+            "url": "https://github.com/zigpy/ziggurat/pull/213",
+            "text": "Keep a device's link key until it joins with its install code",
+            "at": "2026-12-26T00:27:15Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+            "url": "https://github.com/zigpy/ziggurat/pull/213",
+            "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
+            "at": "2026-12-26T00:39:50Z",
+            "kind": "snapshot",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "PR_kwDOOG-yEs8AAAABaPd-fQ": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsfswpw",
+            "PR_kwDOOG-yEs8AAAABaPd-fQ"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A Ziggurat audit reports that registering an install code again can replace the link key a joined device still uses.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f"
+            ]
+          },
+          "changed": {
+            "text": "The linked PR proposes keeping the active link key until the device joins afresh using its install code.",
+            "evidenceIds": [
+              "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07",
+              "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52",
+              "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+            ]
+          },
+          "why": {
+            "text": "Preserving the active key would keep the coordinator and device in agreement and avoid disrupting joins through that router. The author reports verification in tests and simulation.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f",
+              "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsfswpw:9c66c265f1d3f60bd56e0dec9c77866fcb875f1d216007fb3464b6e3da3d2e6f": {
+            "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+            "url": "https://github.com/zigpy/ziggurat/issues/212",
+            "text": "Entering an install code for a device that is already on the network breaks its link key\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nEntering an install code for a device that is already on the network breaks the device's trust center link key. ziggurat replaces the key it negotiated with the device by the one from the install code at once, before the device joins again. A device that isn't factory reset keeps using its negotiated key, which the coordinator no longer has.\n\nThis can happen when someone adds a device by QR code or install code a second time, for example because the first attempt looked stuck, and doesn't reset the device in between. Then:\n\n- **Routers:** no new device can join through the router. The router encrypts its reports about new devices with its negotiated key, so the coordinator can't read them, and the new device never gets the network key. zigpy-ziggurat logs `Could not decrypt an APS command from …`.\n- **Any device:** if it loses the network key or its frame counter and does a trust center rejoin, the coordinator sends the network key encrypted with the install code key. The device can't read it and stays off the network.\n\nNormal messages, such as commands and reports, usually use only the network key and still work, so the cause is hard to see.\n\nThis lasts until the device is reset and paired again. A restart of ziggurat brings the negotiated key back only if zigpy hasn't saved the wrong key in a network backup in the meantime. By default, it makes one at every start of Home Assistant and then regularly, and ziggurat [exports the insta",
+            "at": "2026-12-26T00:27:17Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "83a2e335d455c2637dc2895a84cc0f61a1cd48b80f863af2acca1ec2caeb7c07": {
+            "itemId": "I_kwDOOG-yEs8AAAABsfswpw",
+            "url": "https://github.com/zigpy/ziggurat/issues/212",
+            "text": "Entering an install code for a device that is already on the network breaks its link key",
+            "at": "2026-12-26T00:27:05Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "9e680af2d5977d4a665b3ed7de3dc1cc26215dbf4c3da19da4500e37ffa1bb52": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+            "url": "https://github.com/zigpy/ziggurat/pull/213",
+            "text": "Keep a device's link key until it joins with its install code",
+            "at": "2026-12-26T00:27:15Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaPd-fQ:f956ac0eff82757b42cc426a07f8f62b8b4671bf757b19e5026ceea397b31ba0": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaPd-fQ",
+            "url": "https://github.com/zigpy/ziggurat/pull/213",
+            "text": "Keep a device's link key until it joins with its install code\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nRegistering an install code replaced the device's trust center link key at once, even when the device was on the network with a negotiated key. If the device wasn't reset, the coordinator could no longer read what it encrypts with that key: no device could join through such a router any more, and a trust center rejoin of the device failed.\n\nNow the device's key stays in use until the device joins fresh, and the install code key takes over then.\n\n### Changes\n\n- `TrustCenter::set_provisional_key` holds the install code key apart when the device has a verified key, or when a link key seed derives one for it. Without either, the key goes into the key table at once, as before.\n- A fresh join uses the held key for the network key and moves it into the key table.\n- Two unit tests: one for a verified key, one for a key derived from a seed.\n\nThis doesn't repair a key that was already overwritten and saved in a network backup. The simplest repair is to reset that device and pair it again.\n\n### Testing\n\n- Both new tests fail at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, a device joining through a router whose install code was registered again fails at b7a6a29ad9302656bb87799337292cdaabf49e76 and works with the fix. This check isn't part of the PR.\n- `cargo test --workspace --all-features`, `cargo fmt --check` and the pre-commit clippy command pass.\n- Not tested with real devices.\n\nOpened by the scheduled code audit; not requested ",
+            "at": "2026-12-26T00:39:50Z",
+            "kind": "snapshot",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "I_kwDOOG-yEs8AAAABsePVlw": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsePVlw",
+            "PR_kwDOOG-yEs8AAAABaOSBww"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
+            ]
+          },
+          "changed": {
+            "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
+            "evidenceIds": [
+              "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+              "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+              "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+              "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
+            ]
+          },
+          "why": {
+            "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
+              "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
+              "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
+            "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+            "url": "https://github.com/zigpy/ziggurat/issues/210",
+            "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
+            "at": "2026-12-25T22:32:55Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
+            "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+            "url": "https://github.com/zigpy/ziggurat/issues/210",
+            "text": "A router can keep rejoining for hours after the coordinator is back",
+            "at": "2026-12-25T22:32:44Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211",
+            "text": "Stop rejoining once the trust center answers again",
+            "at": "2026-12-25T22:32:54Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+            "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+            "at": "2026-12-25T22:32:51Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+            "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+            "at": "2026-12-25T22:44:51Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211",
+            "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
+            "at": "2026-12-25T22:45:14Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+            "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+            "at": "2026-12-25T22:45:14Z",
+            "kind": "review",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "PR_kwDOOG-yEs8AAAABaOSBww": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsePVlw",
+            "PR_kwDOOG-yEs8AAAABaOSBww"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A simulator report found that a Ziggurat router could keep trying to rejoin for hours after its coordinator came back, interrupting traffic to devices behind it.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e"
+            ]
+          },
+          "changed": {
+            "text": "The linked draft checks for a trust-center reply before retrying and stops recovery retries once contact returns. It preserves explicit leave-and-rejoin requests.",
+            "evidenceIds": [
+              "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9",
+              "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85",
+              "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237",
+              "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10"
+            ]
+          },
+          "why": {
+            "text": "Restored contact could end repeated routing interruptions. The author reports simulator coverage for recovery and for leave requests received during the outage.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e",
+              "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576",
+              "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsePVlw:acc72c0af061c2ef4f1ae2a00a4dbc7a56b4043ac99823623c443429f377514e": {
+            "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+            "url": "https://github.com/zigpy/ziggurat/issues/210",
+            "text": "A router can keep rejoining for hours after the coordinator is back\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter the coordinator was off for a while, a ziggurat router can keep trying to rejoin the network for hours, although the coordinator is back and the router reaches it. Each attempt takes about a minute, and the router is off the network for most of it. The devices behind it can't be reached in that time. The wait between attempts grows to an hour.\n\nThis happens to a router that connects a group of other routers to the rest of the network. A router that lost the coordinator asks the three best parents it hears to let it rejoin. If all three reach the coordinator only through the router itself, they can't help: while the router waits for the network key, it relays nothing, so the request to the coordinator doesn't get through in time. A parent that could help is often not heard, as the beacons of so many routers collide, or it is not among the best three.\n\nIt starts when the router checks its contact with the coordinator while the coordinator is off. It does that when it starts and then every 24 hours, so a power cut is a likely cause: the router is up before the coordinator.\n\nOnly a router that runs ziggurat is affected, not a ziggurat coordinator. I found this in the simulator, not on real hardware.\n\n### Evidence\n\n[`rejoin_until_rejoined`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/rejoin.rs#L83-L102) goes on until a rejoin works or the stack shuts down. [`Rejoin::attempts`](http",
+            "at": "2026-12-25T22:32:55Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "2770940057fddc72131e36b4a031c0470ce21e291e0b2665554f1c619e49ebf9": {
+            "itemId": "I_kwDOOG-yEs8AAAABsePVlw",
+            "url": "https://github.com/zigpy/ziggurat/issues/210",
+            "text": "A router can keep rejoining for hours after the coordinator is back",
+            "at": "2026-12-25T22:32:44Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "123704b7cb3c88eaeee026153d75a974470e3548e9f594aada54de35b8e9fd85": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211",
+            "text": "Stop rejoining once the trust center answers again",
+            "at": "2026-12-25T22:32:54Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "ead34f18b66449f4e3995edaa27f913bdec157367c99ff1548f7e4a721fbf237": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/commit/26b50751d908885caf3df1b2392e41f3cbbd91a9",
+            "text": "Stop rejoining once the trust center answers again\n\nA router that lost contact with the trust center rejoins until a trust\ncenter rejoin works. It asks the three best parents it hears. If all of\nthem reach the trust center only through the router itself, none can get\nit the network key while it waits for that key off the network. The\nrouter could then go on rejoining for hours after the trust center was\nback, and was off the network for most of each attempt.\n\nBefore each retry, ask the trust center for its node descriptor again,\nas the contact check does, and stop rejoining if it answers. A leave\nrequest with Rejoin set that comes meanwhile keeps the rejoin going until\nit works.",
+            "at": "2026-12-25T22:32:51Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "0f3bccb57daa8508d16fbf9e5ad4872beacffaec25e3ee535730c6cba77deb10": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/commit/7538c3d6a9e165394d5f239508f8aa07d614a02c",
+            "text": "Test a leave request while the trust center is away\n\nA leave request with Rejoin set that comes while the router rejoins for a\nlost trust center must wait for the trust center, and must not get lost.\n\nAlso say in the documentation of `start_rejoin` when a rejoin ends.",
+            "at": "2026-12-25T22:44:51Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaOSBww:ef6bd9d92420fbb2401bf8e4c90af11a8719f929297d3031df8058bc1168a576": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211",
+            "text": "Stop rejoining once the trust center answers again\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA router that lost contact with the trust center rejoins until a rejoin works. It asks the three best parents it hears. If all three reach the trust center only through the router itself, none of them can get it the network key: it relays nothing while it waits for that key. So it could go on rejoining for hours after the trust center was back, and was off the network for most of each attempt.\n\nNow it checks before each retry whether the trust center answers again, and stops rejoining if it does, unless it was also asked to leave and rejoin.\n\n### Changes\n\n- `rejoin_until_rejoined` repeats the contact check (up to three node descriptor requests) before each retry, until the trust center answers, if the rejoin started because contact was lost.\n- A leave request with Rejoin set still leads to a rejoin that runs until it works, also when it comes while the router rejoins because of the lost contact. In that case it starts after the current wait, as before, and tries secure rejoins only once the trust center answers. For that, `rejoining` now holds the reason for the rejoin, and `start_rejoin` takes a `RejoinReason` instead of a `bool`.\n- While the trust center stays away, each retry starts up to 30 seconds later, as the check waits for its answers. The router relays as usual in that time.\n- Three new simulator tests with six routers behind the one that lost contact: it stops rejoining, a leave request after the trust center's return still makes it rejoin, and a leave request du",
+            "at": "2026-12-25T22:45:14Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "96f3d3dfb793535a16f3d834aa528eace19e77446bc6aca2a1034e45cde9c237": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaOSBww",
+            "url": "https://github.com/zigpy/ziggurat/pull/211#pullrequestreview-6510782655",
+            "text": "This looks ready. I found no bug in the fix, and pushed a test for the one case the PR left untested (7538c3d6a9e165394d5f239508f8aa07d614a02c): a leave request that comes while the trust center is still away. The router keeps that request, and rejoins once the trust center is back. The PR description now covers the test.\n\nIt is still a draft. That test was the open point, so a maintainer can mark it ready.\n\nOne rare case stays open, and I would leave it out of this PR: if a rejoin works but the radio then fails while the router takes over its new address, the router can stop rejoining before it announced that address. Before this PR, the next successful rejoin would have announced it.\n\n<details><summary>Verified (6 checks)</summary>\n\n- **The bug and the fix:** without the check, the router still rejoins more than 20 minutes after the trust center is back, and `test_router_stops_rejoining_once_the_trust_center_is_back` fails.\n- **The new test:** it fails if the leave request is ignored, and also if the request makes the router try secure rejoins right away. The second one works through a router behind it, without the trust center.\n- **Other seeds:** the three tests of the outage pass on seeds 1 to 5.\n- **Leave request and contact check:** a leave request at any point of the retry loop is kept until a rejoin works, as both take the same lock. The check before a retry can't overlap the daily one: only the daily one starts a rejoin for lost contact, and it skips its check while a rejoin runs.\n- **BDB 3.1:** section 7.3 lets a router regain contact by a rejoin \"or some other me",
+            "at": "2026-12-25T22:45:14Z",
+            "kind": "review",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "I_kwDOOG-yEs8AAAABsdFftg": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsdFftg",
+            "PR_kwDOOG-yEs8AAAABaNVuyw"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
+            ]
+          },
+          "changed": {
+            "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
+            "evidenceIds": [
+              "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+              "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+              "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+              "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+            ]
+          },
+          "why": {
+            "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
+            "evidenceIds": [
+              "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
+            "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+            "url": "https://github.com/zigpy/ziggurat/issues/208",
+            "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
+            "at": "2026-12-25T21:03:50Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
+            "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+            "url": "https://github.com/zigpy/ziggurat/issues/208",
+            "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+            "at": "2026-12-25T21:03:39Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/pull/209",
+            "text": "Start a scan's listening time when the beacon request was sent",
+            "at": "2026-12-25T21:03:48Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+            "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+            "at": "2026-12-25T21:03:45Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/pull/209",
+            "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
+            "at": "2026-12-25T21:03:53Z",
+            "kind": "snapshot",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
+      }
+    ],
+    "PR_kwDOOG-yEs8AAAABaNVuyw": [
+      {
+        "summary": {
+          "itemIds": [
+            "I_kwDOOG-yEs8AAAABsdFftg",
+            "PR_kwDOOG-yEs8AAAABaNVuyw"
+          ],
+          "audience": "discover",
+          "context": {
+            "text": "A Ziggurat audit found in simulation that slow communication with the radio co-processor can use up the time a router has to listen for beacons when joining or rejoining.",
+            "evidenceIds": [
+              "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4"
+            ]
+          },
+          "changed": {
+            "text": "The linked PR starts the listening window after the radio reports that it sent the beacon request.",
+            "evidenceIds": [
+              "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336",
+              "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2",
+              "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58",
+              "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+            ]
+          },
+          "why": {
+            "text": "This would give replies the full listening window even when radio setup is slow. The author reports successful simulated joins and rejoins with the change.",
+            "evidenceIds": [
+              "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6"
+            ]
+          }
+        },
+        "evidence": {
+          "item:I_kwDOOG-yEs8AAAABsdFftg:634c3fa2dece2f1e00046a552c5ad27b980a15b4b2fa6ac96435b76b5b461aa4": {
+            "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+            "url": "https://github.com/zigpy/ziggurat/issues/208",
+            "text": "A router can fail to join or rejoin a network over a slow RCP connection\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen ziggurat joins a network as a router, or rejoins one, it can fail to find the network if the connection to its RCP is slow. A network-attached RCP on a Wi-Fi link is an example.\n\nOn each channel, ziggurat asks for beacons and listens for a set time, 138 ms at the shortest scan duration. That time already runs while the radio is being set up, which takes 11 commands to the RCP, one after the other. At that duration, from about 13 ms per command on, nothing is left to listen:\n\n- **Rejoin:** always uses the shortest duration and scans one channel at a time, so it can miss the network on every channel.\n- **Join:** the scan usually misses the network if it is on the last or only channel scanned. With the default channel lists that is channel 26. On earlier channels, late beacons can still arrive while the radio is set up for the next one.\n\nOn a faster link the time is only shortened, so parents that answer late can be missed.\n\nA coordinator isn't affected: it doesn't join, and its own network scan counts the time correctly. I found this by reading the code and measured it in the simulator, not on real hardware.\n\n### Evidence\n\n[`Scan::handle_timeout`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-nwk-join/src/discovery.rs#L116-L123) queues the radio setup and the beacon request, and starts the listening time at once. [`apply_config`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cda",
+            "at": "2026-12-25T21:03:50Z",
+            "kind": "snapshot",
+            "excerpted": true
+          },
+          "2f6f41d2ad15d5fcdc6f0e9ddfd8e758281bd63a1c1cc5d026ce882980fd5336": {
+            "itemId": "I_kwDOOG-yEs8AAAABsdFftg",
+            "url": "https://github.com/zigpy/ziggurat/issues/208",
+            "text": "A router can fail to join or rejoin a network over a slow RCP connection",
+            "at": "2026-12-25T21:03:39Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "d4c3c70ff82887d6ad1a5027a71a549c772c31342ed2cba5dba1fba1402ae7b2": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/pull/209",
+            "text": "Start a scan's listening time when the beacon request was sent",
+            "at": "2026-12-25T21:03:48Z",
+            "kind": "new",
+            "excerpted": false
+          },
+          "13cedd80d7723003f60b74106d3224bcde01ffae201f3425b0e7d17a67962b58": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/commit/7b113e825e9e82f437e5245f6738be234aac119a",
+            "text": "Listen to a scanned channel from the beacon request on\n\nThe listening time of a join or rejoin scan started before the radio was\nset up and the beacon request sent. Over a slow link to the RCP the\nsetup could take all of it and leave none for the beacons. 802.15.4\n6.3.1.3 starts the time once the request was sent.",
+            "at": "2026-12-25T21:03:45Z",
+            "kind": "commit",
+            "excerpted": false
+          },
+          "item:PR_kwDOOG-yEs8AAAABaNVuyw:38c2afdfab9b9d6e57c71bdba196391063d160949d078f88b6973df0b315e1a6": {
+            "itemId": "PR_kwDOOG-yEs8AAAABaNVuyw",
+            "url": "https://github.com/zigpy/ziggurat/pull/209",
+            "text": "Start a scan's listening time when the beacon request was sent\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA scan for a network to join or rejoin listens to each channel for a set time, 138 ms at the shortest scan duration. That time started before the radio was set up, which takes 11 commands to an RCP. On a slow link to the RCP, such as one over Wi-Fi, nothing was left to listen. A rejoin then found no parent, and a join usually missed a network on the last or only channel scanned.\n\nThe time now starts when the radio reports the beacon request as sent. IEEE 802.15.4 6.3.1.3 starts it after that transmission too.\n\n### Changes\n\n- `Scan::handle_transmitted` restarts the listening time. `Steering` and `Rejoin` call it when the beacon request was sent; until now they ignored that report while scanning. If the send fails, the scan still listens for the full time, as it did before.\n- A scan takes longer, by at most one listening time per channel.\n- One new test each for joining and rejoining.\n\n### Testing\n\n- Both new tests fail on the code at b7a6a29ad9302656bb87799337292cdaabf49e76 and pass with the fix.\n- In the simulator, with 14 ms per setup command and the shortest scan duration, 3 of 20 joins that scanned only the network's channel worked before, and all 20 with the fix. None of 6 rejoins worked within 10 minutes before; with the fix, all 6 took about a second. The delay in the simulated radio isn't part of this PR.\n- `cargo test --workspace --all-features`, `cargo fmt --all --check` and the pre-commit clippy command pass.\n- Not tested with a real RCP.\n\nOpened by th",
+            "at": "2026-12-25T21:03:53Z",
+            "kind": "snapshot",
+            "excerpted": true
+          }
+        },
+        "generatedAt": "2026-12-26T00:40:46.442Z",
+        "throughSequence": 9682,
+        "editionId": "2026-12-26T00-40-46-460Z"
       }
     ]
   }
