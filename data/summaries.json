@@ -300,36 +300,55 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Danfoss Icon2 quirk also matches the 0x8020 and 0x8021 thermostat IDs that ZHA can see in place of the controller model.",
+        "text": "The Danfoss Icon2 quirk exposes heating activity by zone and extends matching to controllers that ZHA identifies as 0x8020.",
         "evidenceIds": [
-          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+          "item:PR_kwDOCWxUHM8AAAABL_bMNw:b6d512705b1d606b346e861bd207b438d724037e5effcaaa59c8a4312b2d9b55",
+          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0"
         ]
       },
       "changed": {
-        "text": "The author asks for a hardware test on a controller identified as 0x8020. They propose handling the original Icon and writable floor limits in a follow-up PR.",
+        "text": "A tester reports that the quirk matched both the 0x8020 and 0x0210 controllers, and that the 0x8020 showed heating and idle for the zone whose setpoint changed. The reviewer kept their approval after the hardware test.",
         "evidenceIds": [
-          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0",
+          "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b"
         ]
       },
       "why": {
-        "text": "A hardware test would check the widened match on an installed controller.",
+        "text": "The test answers the review question about 0x8020 matching. Hiding the Unknown battery sensor for wired thermostats remains optional.",
         "evidenceIds": [
-          "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf"
+          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0",
+          "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b"
         ]
       }
     },
     "evidence": {
-      "7f3df9c903a3cd8f2a76e04222fed62784a3f7d95fb0eef5900aa1408394cebf": {
+      "item:PR_kwDOCWxUHM8AAAABL_bMNw:b6d512705b1d606b346e861bd207b438d724037e5effcaaa59c8a4312b2d9b55": {
         "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8094641249",
-        "text": "Thanks all, this is really helpful.\n\n@ps-nl: thanks for checking endpoint 232 on both controllers, and for closing #4976. The quirk now also matches `0x8020` and `0x8021`, the 24 V room thermostat models that ZHA can pick up instead of the controller's own model (6d34ee2). A test on your `0x8020` controller would be great. If you still have the quirk from #4976 loaded as a custom quirk, remove it first so the two don't overlap.\n\n@anagram-NOj: thanks for the Reconfigure check on 13 zones and the model table. I'd prefer the original Icon (`0x0200`) in a separate PR on top of this one once it's merged, reusing these clusters with its own `friendly_name`, so this one doesn't grow. The writable floor limits fit well in that follow-up too. I'll leave the Icon2-only room models (`0x8040`–`0x8042`) out until someone sees a controller show up with one of them.\n\n",
-        "at": "2026-12-26T15:21:54Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
+        "text": "Add Danfoss Icon2 main controller quirk\n## Proposed change\n\nAdds a v2 quirk for the Danfoss Icon2 floor heating main controller (`0x0210` Basic, `0x0211` Advanced).\n\nThe controller exposes one endpoint per configured room (1–15) with a Thermostat cluster, and endpoint 232 for the controller itself. Without a quirk, `pi_heating_demand` and `running_state` are not available on the zone endpoints, so the climate entities never show an HVAC action. Danfoss reports zone activity in the manufacturer specific `output_status` attribute (0x4110) instead.\n\nThe quirk:\n\n- adds the Danfoss Icon2 attributes to the Thermostat cluster on every zone (`room_status_code`, `output_status`, `room_floor_sensor_mode`, `floor_min_setpoint`, `floor_max_setpoint`),\n- exposes per zone:\n  - `output_status` as a running binary sensor (`BinarySensorDeviceClass.RUNNING`), with reporting (0–900 s, on change),\n  - `room_status_code` as a diagnostic problem binary sensor. The attribute is a `bitmap16` with the codes from the Danfoss Zigbee API document (missing room thermostat, touch error, floor sensor short circuit / disconnected, battery low, battery critical). It isn't reported; it is read on startup, and a zone reads it again when its `output_status` is reported and the cached value is older than an hour (not for attributes the controller reports as unsupported),\n  - the room thermostat's battery (`battery_percentage_remaining`, `divisor=2`) as a diagnostic sensor. ZHA doesn't create a battery entity by itself because the controller is mains powered, but its battery cluster config still reads it on sta",
+        "at": "2026-12-26T19:38:36Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0": {
+        "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8101491398",
+        "text": "Tested ae3d568 as a custom quirk on both controllers (HA 2026.12.3, zha-quirks 2.5.1), after removing my own quirk.\r\n\r\n- The controller ZHA shows as `0x8020` (2 zones) now gets the quirk, and so does the `0x0210` one (4 zones). Each zone is its own child device, with none for unused zones. Entity IDs didn't change.\r\n- `hvac_action` was there right after the restart. On the `0x8020` controller I raised one zone's setpoint: Running and the HVAC action switched to heating within seconds, for that zone only, and back to idle after I lowered it.\r\n- Reconfigure: `output_status` and `battery_percentage_remaining` reporting were accepted on all 6 zones. Only `occupied_cooling_setpoint` and `system_mode` got INSUFFICIENT_SPACE, on two zones of the 4-zone controller.\r\n- Battery: all 6 rooms have the 24V thermostat (`0x8020`). They return 255 (0xFF, invalid) for `battery_percentage_remaining`, so the Battery sensor stays Unknown. It would be nicer not to create it for those rooms, but it's not a blocker for me.\r\n\r\nHeating only; I didn't test cooling. I used AI help to run the test and write this.",
+        "at": "2026-12-26T19:33:34Z",
         "kind": "comment",
         "excerpted": false
+      },
+      "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8101587985",
+        "text": "Thanks for testing, ps-nl. That was the open point from my review: the quirk now has a hardware test on a controller that ZHA shows as `0x8020`. My approval stands.\n\nThe Battery sensor for rooms with a 24V thermostat can be left out. This is optional and could also go into the follow-up PR.",
+        "at": "2026-12-26T19:38:36Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-26T18:47:49.082Z",
-    "throughSequence": 9849
+    "generatedAt": "2026-12-27T00:46:24.182Z",
+    "throughSequence": 9887
   },
   "PR_kwDOCWxUHM8AAAABVaEUEw": {
     "summary": {
@@ -19850,84 +19869,40 @@
   "I_kwDOOG-yEs8AAAABryWABw": {
     "summary": {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABryWABw",
-        "PR_kwDOOG-yEs8AAAABZqBPSw"
+        "I_kwDOOG-yEs8AAAABryWABw"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A Ziggurat audit report says a relay can acknowledge a frame and then drop it silently after losing its route to the destination.",
+        "text": "The Ziggurat report says a relay can drop a frame after losing its route to the destination, leaving the sender unaware.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABryWABw:2375fefb71e5d50b4b575252641059fdb2e8e920dd29e8c80429640c8adb3cba"
+          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
         ]
       },
       "changed": {
-        "text": "The linked draft PR proposes sending a Link Failure report to the source so it can drop the broken route and rediscover a path.",
+        "text": "The report now links issue #220 and identifies the relay failure report from PR #185 as a prerequisite for clearing routes when a router leaves.",
         "evidenceIds": [
-          "939dbf4aef0112e50640a761d88873ea8a2b34bb9c8fe011a2f2371f27ddcff1",
-          "9833ace132ee4aaa87ca26f19eebf84467b79a674581f238e900d93962d9d2f5",
-          "a3e0338fd2b0e36045cbb567715649fce448dd2b33792f1d8aa7279ca8c91243"
+          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
         ]
       },
       "why": {
-        "text": "The audit reports recovery in simulation after the first frame is lost. The draft still asks whether a lost many-to-one route should be reported to each source or once to the concentrator.",
+        "text": "The report warns that clearing those routes by itself can worsen delivery for messages that pass through a relay.",
         "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABZqBPSw:cf1cd7b59a2ac2484f086e8f4adf0188276dadc17d1381bea9e0c97092f76e98",
-          "7d23347129543409539997c727c81cecc5438bb33a31e128ac844565756dc3ec"
+          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOOG-yEs8AAAABryWABw:2375fefb71e5d50b4b575252641059fdb2e8e920dd29e8c80429640c8adb3cba": {
+      "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b": {
         "itemId": "I_kwDOOG-yEs8AAAABryWABw",
         "url": "https://github.com/zigpy/ziggurat/issues/184",
-        "text": "A relay without a route drops frames silently, and the sender keeps using it\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a ziggurat node relays a frame and has no route to the destination, it drops the frame without telling the sender. The sender got a MAC ACK from the relay, so it keeps its own route through that relay, and every later message to that destination is lost the same way. Nothing reports the broken route to the sender, even when another path works.\n\nA relay gets into this state when its next hop goes away, for example:\n\n- **With traffic:** one frame fails at the next hop, and the relay drops all its routes through it ([nwk.rs](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1124)). At most the source of that one frame gets a report. The other senders through this relay are not told.\n- **Without traffic:** the next hop falls silent and ages out of the relay's neighbor table, and the relay drops its routes through it ([neighbor.rs](https://github.com/zigpy/ziggurat/blob/86662bd97e0c3bee7b78306281dbdbe928edd01b/crates/ziggurat-driver/src/zigbee_stack/neighbor.rs#L146)). No sender is told.\n\nIt affects traffic that passes through a ziggurat router or coordinator, for example from a wall switch bound to a light, and messages to a coordinator through a ziggurat router. It ends when the relay gets a route again: another sender or the destination starts a route discovery that passes through it, or, for messages to the coordinator, the coordinator advertises its route (every 6",
-        "at": "2026-12-24T01:51:55Z",
-        "kind": "snapshot",
-        "excerpted": true
-      },
-      "939dbf4aef0112e50640a761d88873ea8a2b34bb9c8fe011a2f2371f27ddcff1": {
-        "itemId": "I_kwDOOG-yEs8AAAABryWABw",
-        "url": "https://github.com/zigpy/ziggurat/issues/184",
-        "text": "A relay without a route drops frames silently, and the sender keeps using it",
-        "at": "2026-12-24T01:29:07Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "9833ace132ee4aaa87ca26f19eebf84467b79a674581f238e900d93962d9d2f5": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
-        "url": "https://github.com/zigpy/ziggurat/pull/185",
-        "text": "Report frames a relay drops for lack of a route",
-        "at": "2026-12-24T01:29:17Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "a3e0338fd2b0e36045cbb567715649fce448dd2b33792f1d8aa7279ca8c91243": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
-        "url": "https://github.com/zigpy/ziggurat/commit/ff15cc4a0448c6f7016a19abb930398a1f1c4a3f",
-        "text": "Report frames a relay drops for lack of a route\n\nA relay that lost its route to the destination acked the frame and dropped\nit silently. The sender kept its own route through the relay, so every later\nframe was lost too. Tell the sender with a link failure network status, like\nfor a frame the next hop did not take. It drops the route and its next frame\ndiscovers another one.",
-        "at": "2026-12-24T01:29:14Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "item:PR_kwDOOG-yEs8AAAABZqBPSw:cf1cd7b59a2ac2484f086e8f4adf0188276dadc17d1381bea9e0c97092f76e98": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
-        "url": "https://github.com/zigpy/ziggurat/pull/185",
-        "text": "Report frames a relay drops for lack of a route\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nA relay without a route to the destination drops the frame without telling the sender. The sender got a MAC ACK, so it keeps its route through the relay and loses every later message to that destination, even when another path works. The relay loses its route when its next hop ages out, or when another sender's frame fails there. At most that one sender gets a report.\n\nThe relay now reports the dropped frame to its source with a Link Failure network status, like it already does when the next hop doesn't take a frame. A router that gets the report drops its route, and its next frame discovers a new one. For a frame from an end device behind a ziggurat router, the parent must drop the route too. That is a separate fix, zigpy/ziggurat#187.\n\n### Changes\n\n- `relay_unicast_nwk_frame` reports a data frame that it drops right away for lack of a route. Commands, source-routed frames that don't name us, and frames for a group or a broadcast address (NWK multicasts, 0xFFFB) are still dropped silently. Without the last exception, every router that hears a NWK multicast would report it.\n- The code that builds the report moves out of `handle_relay_failure` into `report_route_failure`, which both use. It skips a source that is a broadcast address, which only a malformed frame has: sending a report there can panic in debug builds.\n- The comment in `relay()` now says how the sending router recovers.\n- A new simulator test, `crates/ziggurat-sim/tests/route_errors.rs`: the hop behind a relay ",
-        "at": "2026-12-24T01:44:31Z",
-        "kind": "snapshot",
-        "excerpted": true
-      },
-      "7d23347129543409539997c727c81cecc5438bb33a31e128ac844565756dc3ec": {
-        "itemId": "PR_kwDOOG-yEs8AAAABZqBPSw",
-        "url": "https://github.com/zigpy/ziggurat/pull/185#pullrequestreview-6489595213",
-        "text": "Looks good, no blockers. The PR stays a draft because of the open question below. This was a second look at the bot's own PR, and I pushed one follow-up commit, b08a7d0867a7839f3d9a88461d0be0812056033f:\n\n- **Broadcast source:** a malformed frame that names a broadcast address as its source drew a report to that address, which can panic in `send_unicast` in debug builds. `report_route_failure` now skips such a source. That also covers a relay whose next hop didn't take the frame.\n- **Missing test:** nothing in the PR checked that frames to a broadcast address stay unreported. The new test sends one to 0xFFFB. Without the check, that one broadcast draws 9 report frames.\n\nI updated the PR description to match.\n\n**Open question for a maintainer:** should a relay that lost its many-to-one route report to each source (0x02, as here), or send one 0x0c to the concentrator? One more consequence of 0x02: the source's rediscovered route is no longer marked many-to-one, so it sends no route records until the concentrator's next advertisement.\n\n**Not changed here:** when the next hop doesn't take a relayed network status command, `handle_relay_failure` reports that too, although Zigbee R23.2 §3.6.4.3 says such failures should not be reported. It did so before this PR.\n\n<details><summary>Verified (5 checks)</summary>\n\n- `cargo test --workspace` (246 tests) and the pre-commit clippy command pass at b08a7d0867a7839f3d9a88461d0be0812056033f.\n- The lost-route test fails with `nwk.rs` from 86662bd97e0c3bee7b78306281dbdbe928edd01b and passes with the fix.\n- The broadcast test fails when the br",
-        "at": "2026-12-24T01:44:30Z",
-        "kind": "review",
+        "text": "When a ziggurat node relays a frame and has no route to the destination, it drops the frame without telling the sender. The sender got a MAC ACK from the relay, so it keeps its own route through that relay, and every later message to that destination is lost the same way. Nothing reports the broken route to the sender, even when another path works.\n\n[…]\n\nRelated: zigpy/ziggurat#186, and zigpy/ziggurat#220 (routes through a router that announced its leave are kept; its proposed fix needs zigpy/ziggurat#185 first, because without the report relayed messages can get much worse)",
+        "at": "2026-12-26T22:58:40Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-24T06:48:01.747Z",
-    "throughSequence": 8067
+    "generatedAt": "2026-12-27T00:46:24.182Z",
+    "throughSequence": 9887
   },
   "PR_kwDOOG-yEs8AAAABZqBPSw": {
     "summary": {
@@ -28452,5 +28427,113 @@
     },
     "generatedAt": "2026-12-26T18:47:49.082Z",
     "throughSequence": 9849
+  },
+  "PR_kwDOCWxUHM8AAAABabvGVQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABabvGVQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The ZHA quirk proposal targets the Aqara ZNCLDJ11LM curtain motor, whose reported opening percentage runs in the opposite direction from the Zigbee lift percentage.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+        ]
+      },
+      "changed": {
+        "text": "The new PR proposes exposing live motor state, reading position during and after travel, and filtering target values that the motor echoes before it arrives.",
+        "evidenceIds": [
+          "bbfadc9524adcb26a9110912b7c1e4d2edd5496ea584be616ceffb1b0ed96463",
+          "cc62259c28351ab403634336a4ae1dfecf1774e9aea2be964975769e4af7447a",
+          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+        ]
+      },
+      "why": {
+        "text": "The position filter would keep the cover from appearing to reach its target early. The author flags overlapping position handling in PR #5026 for the same motor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+        ]
+      },
+      "request": {
+        "text": "The PR author asks for the shared position handling with PR #5026 to be coordinated before merging.",
+        "quote": "Please coordinate the shared position handling before merging.",
+        "evidenceId": "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4": {
+        "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6084",
+        "text": "Add a v2 quirk for the mains-powered Aqara ZNCLDJ11LM (`LUMI` / `lumi.curtain`). The motor reports its position on an opening scale, whereas ZCL lift percentages measure closure. The quirk converts position reports, redirects initial reads to Analog Output and writes percentage targets to its present value. Open, close and stop use the native Window Covering commands.\n\n[…]\n\nThe cover follows live motor reports to keep its direction stable between position updates. During a percentage move the device can echo its destination before it arrives. Filter repeated echoes on both position paths and accept the final reading on stop. If no motion is reported, the filter expires after four seconds.\n\n[…]\n\nRelated to #2451 and **overlaps #5026**. This patch targets dev independently. Please coordinate the shared position handling before merging. Only one registration should handle this model. If #5026 lands first, the motor reporting and polling can be integrated into that handler.",
+        "at": "2026-12-26T22:18:43Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "bbfadc9524adcb26a9110912b7c1e4d2edd5496ea584be616ceffb1b0ed96463": {
+        "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6084",
+        "text": "Add live motor state and position support for Aqara lumi.curtain (ZNCLDJ11LM)",
+        "at": "2026-12-26T19:44:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "cc62259c28351ab403634336a4ae1dfecf1774e9aea2be964975769e4af7447a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/48233e7b876c81a38d20687d1728510641af6904",
+        "text": "Track Aqara motor reports, filter setpoint echoes and reduce position polling\n\nProbe motor state at startup and keep cover direction stable between samples. Read position after one second, then every two seconds and on stop. Cover startup, repeated echoes and polling cadence in tests.",
+        "at": "2026-12-26T22:13:28Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-27T00:46:24.182Z",
+    "throughSequence": 9887
+  },
+  "I_kwDOOG-yEs8AAAABswq-mQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABswq-mQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says routes can still point through a router after it leaves the network. The first command over a stale route can fail even when another path exists.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
+        ]
+      },
+      "changed": {
+        "text": "The new report describes a simulator test that reproduces the failed delivery and proposes clearing routes through the departing router.",
+        "evidenceIds": [
+          "50ff98c0607550f9975b2853d9ead3b1cb986531894f2d251a8bc0cf19116cff",
+          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
+        ]
+      },
+      "why": {
+        "text": "The report says the change depends on relay failure reporting proposed in PR #185 so the original sender can find a new path.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024": {
+        "itemId": "I_kwDOOG-yEs8AAAABswq-mQ",
+        "url": "https://github.com/zigpy/ziggurat/issues/220",
+        "text": "A router that is removed from the network announces this to its neighbors. Ziggurat then forgets the router itself, but keeps the routes that go through it. The next message over such a route is sent to the router that has left and is lost, even when there is another path. For example, the first command to a device behind a router that was just removed can fail.\n\n[…]\n\nIn a simulator test, a router reaches the coordinator through either of two others. The one it uses announces its leave and powers off. The next message fails on `dev` at b7a6a29ad9302656bb87799337292cdaabf49e76:\n\n[…]\n\nCall `self.invalidate_routes_via(source)` in `handle_leave`, before `forget_nwk_state`. The test above then passes.\n\n[…]\n\n**This needs zigpy/ziggurat#185 first.** Without it, a router that relays a frame and has no route drops it without telling the sender (zigpy/ziggurat#184). The sender then keeps using that relay, so on its own this line can make relayed messages much worse. It could be added to zigpy/ziggurat#185, or follow it as a separate PR.",
+        "at": "2026-12-26T22:04:50Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "50ff98c0607550f9975b2853d9ead3b1cb986531894f2d251a8bc0cf19116cff": {
+        "itemId": "I_kwDOOG-yEs8AAAABswq-mQ",
+        "url": "https://github.com/zigpy/ziggurat/issues/220",
+        "text": "The next message through a router that just left the network is lost",
+        "at": "2026-12-26T22:04:50Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-27T00:46:24.182Z",
+    "throughSequence": 9887
   }
 }
