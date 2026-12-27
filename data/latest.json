@@ -1,85 +1,63 @@
 {
-  "id": "2026-12-27T12-43-12-525Z",
-  "generatedAt": "2026-12-27T12:43:12.509Z",
-  "bundleHash": "67480721eb2f1935b1aa394da78979ed4ac4c1aa43a42788f1a3e48d363e3bea",
-  "throughSequence": 9952,
-  "overview": "A Zigpy PR proposes timing out individual device lookups during topology scans. A Ziggurat report and linked PR address rejoin responses that battery-powered devices can miss while asleep.",
+  "id": "2026-12-27T18-42-38-870Z",
+  "generatedAt": "2026-12-27T18:42:38.853Z",
+  "bundleHash": "bb02f5217daeab8d00cb03b63bc863a9438ec5a0b460844b7a42cef4087a935a",
+  "throughSequence": 10018,
+  "overview": "A new quirk proposes ZHA support for the Zemismart 213E water meter. A Ziggurat report and linked draft address dropped traffic while a router rejoins during a coordinator outage.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABajfwzg"
+        "PR_kwDOCWxUHM8AAAABanEbnA"
       ],
       "audience": "discover",
       "context": {
-        "text": "Zigpy looks up unknown devices during network topology scans.",
+        "text": "The Zemismart 213E ultrasonic water meter reports water volume, flow, temperature and battery voltage.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a"
+          "item:PR_kwDOCWxUHM8AAAABanEbnA:851ff747aa529980e6e7f8e9958da02a634edec4aa6b21c0498c39f60f7f2f3d"
         ]
       },
       "changed": {
-        "text": "A new PR proposes a 10-second timeout for each lookup and adds a regression test.",
+        "text": "A new PR adds a ZHA quirk for this meter. The author reports testing it on their own unit.",
         "evidenceIds": [
-          "457fc55de66270c8e94911a9180ebef239bcfcd2d63dac3358ee321292a76678",
-          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a",
-          "0f759f55748f15a482b57dbc816d150e26cfdb72b6d1b399a6d5fb6fb85dd2eb"
+          "0f0c3337fc379581d729e90366f52f706a21b730e91540f867fedc223958c5ba",
+          "item:PR_kwDOCWxUHM8AAAABanEbnA:851ff747aa529980e6e7f8e9958da02a634edec4aa6b21c0498c39f60f7f2f3d"
         ]
       },
       "why": {
-        "text": "If a lookup times out, the scan can move on to the remaining addresses.",
+        "text": "The quirk would bring the meter’s usage and diagnostic readings into Home Assistant.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a"
+          "item:PR_kwDOCWxUHM8AAAABanEbnA:851ff747aa529980e6e7f8e9958da02a634edec4aa6b21c0498c39f60f7f2f3d"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABs5avmg",
-        "PR_kwDOOG-yEs8AAAABakbfAw"
+        "I_kwDOOG-yEs8AAAABs-iWNQ",
+        "PR_kwDOOG-yEs8AAAABaol6TQ"
       ],
       "audience": "discover",
       "context": {
-        "text": "A Ziggurat report shows in simulation how a sleepy device can miss a rejoin response when it is refused or assigned a new address.",
+        "text": "A Ziggurat report shows in simulation how a router rejoining during a coordinator outage can acknowledge neighbors’ traffic and then drop it while it waits off-network.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6"
+          "item:I_kwDOOG-yEs8AAAABs-iWNQ:838cfa75db215dc4d6ccbbe4ef67e30e743360ebbd5437e425e1362f5405029b"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes using the rejoin request to decide whether to hold the response until the device polls.",
+        "text": "The linked draft lets the router resume relaying sooner when it can return to the same network. The author asks maintainers whether to lengthen the initial wait.",
         "evidenceIds": [
-          "ffdbb6ac7432d7179f6b96db291ce252e5cb42bac9d3c8156f6e51876c1fad8c",
-          "87f5365de57d4e8949cd0edf46146c952c9f630e75ad81bd596bc4388c1a9642",
-          "16f18695d0348dcfe3fc5a7a4020b0f7455fdb35b1b47375c4026bc5835fbe14"
+          "e15466b257eca9973a4952bb555d699b38a4e77b786053f3bff55d4069d5132d",
+          "87cbbf3dd09e58f9026ad1ed96782e457be7baae19a2c51c86884e15848969fe",
+          "item:I_kwDOOG-yEs8AAAABs-iWNQ:838cfa75db215dc4d6ccbbe4ef67e30e743360ebbd5437e425e1362f5405029b",
+          "item:PR_kwDOOG-yEs8AAAABaol6TQ:a4ea53ee5572894e81839b22e5d0c938edbb1969e52cf03004f5daa899a80943",
+          "acf790736beba90e29d828263b59bb7529805b0ab27cce245ca5b701506fbd1f"
         ]
       },
       "why": {
-        "text": "Waiting for the poll could prevent repeated rejoins when a device sleeps through an immediate reply. The PR reports simulator coverage, with hardware behavior still unverified.",
+        "text": "The author reports 28 lost messages out of 600 in the first ten minutes of simulation, down from 132. The draft can slow rejoins when the coordinator takes longer to respond.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6",
-          "item:PR_kwDOOG-yEs8AAAABakbfAw:76596a3179a241f24a5b18e329ce4d59e64074d9e917d15f450e39f4af27abb8"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOByrqxs8AAAABqJgtbw"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "A ZHA user reports that the topology refresh never finishes in the Home Assistant UI.",
-        "evidenceIds": [
-          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
-        ]
-      },
-      "changed": {
-        "text": "A follow-up reports that zigpy/zigpy#2091 lets a scan continue after a lookup times out. Home Assistant’s WebSocket handler still starts the scan without sending the result the frontend is waiting for.",
-        "evidenceIds": [
-          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
-        ]
-      },
-      "why": {
-        "text": "The lookup timeout and the stalled refresh button need separate fixes.",
-        "evidenceIds": [
-          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
+          "item:I_kwDOOG-yEs8AAAABs-iWNQ:838cfa75db215dc4d6ccbbe4ef67e30e743360ebbd5437e425e1362f5405029b",
+          "item:PR_kwDOOG-yEs8AAAABaol6TQ:a4ea53ee5572894e81839b22e5d0c938edbb1969e52cf03004f5daa899a80943",
+          "acf790736beba90e29d828263b59bb7529805b0ab27cce245ca5b701506fbd1f"
         ]
       }
     },
@@ -89,211 +67,282 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The draft PR addresses Zigbee firmware updates where the device sends its Upgrade End Request after zigpy has already timed out.",
+        "text": "The draft PR handles firmware updates where a device sends its Upgrade End Request after zigpy times out.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABSLU22g:b64f3edeaa9aaeb77388d60ecf3420a4a390c067b8bcf9d8ee5694afa6e27504"
+          "item:PR_kwDOByrqxs8AAAABSLU22g:ceb3d98bb291ed915f61d85ce12644d34c327406f90f420e410183d03ae41933"
         ]
       },
       "changed": {
-        "text": "A LiXee ZLinky_TIC owner reports that the request arrived about 78 seconds after the last image block response. The next upgrade succeeded after they temporarily extended the timeout to 180 seconds.",
+        "text": "A second LiXee ZLinky_TIC owner reports a successful upgrade after raising the timeout to 180 seconds. The PR author confirms the proposed five-minute timeout can land separately and asks the maintainer whether to split it out.",
         "evidenceIds": [
-          "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402"
+          "3ec42be418e849d49d578ffb771ca85839e4369cd15c6f990f2784311bfe9ecd",
+          "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a"
         ]
       },
       "why": {
-        "text": "The hardware report supports waiting longer after the final block, including the draft PR’s proposed increase from 60 seconds to five minutes.",
+        "text": "A standalone timeout increase would cover the delays reported here. Answering requests that arrive after the timeout still requires the broader changes.",
         "evidenceIds": [
-          "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402",
-          "df6aca949786e49698a8f089c7cfd9a7af4f15db8b68cc753f2984419cad6c3c"
+          "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABE4W-jg"
+        "I_kwDOLeEdzc8AAAABqLhmwA"
       ],
       "audience": "following",
       "context": {
-        "text": "The open Heiman HM-5HA-E quirk PR proposes exposing a siren entity for the heat alarm.",
+        "text": "The issue tracks thermostat safety timeouts when ZHA receives unchanged temperature readings and the entity’s freshness timestamp stays put.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABE4W-jg:272d2911d57766ad30a461ec63e66fa6c3d00aff38175e0c2e706baf1b35623f"
+          "item:I_kwDOLeEdzc8AAAABqLhmwA:92192db2c0e1583b11282be3800b324680f39ff8f7fb128816200321621220ef"
         ]
       },
       "changed": {
-        "text": "An owner reports that the standard IAS Warning Device command stayed silent on firmware 0x00000011, while the manufacturer-specific siren control sounded. They ask whether the standard command works on the author’s unit and offer to test changes.",
+        "text": "A user reports that a local workaround captured seven consecutive identical readings and updated a separate timestamp for each report. They ask whether ZHA could expose that behavior directly.",
         "evidenceIds": [
-          "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d"
+          "3d3e569585327a774527aa7566b445673c3423d4b78e4a9c5f29aaeefc1cea17"
         ]
       },
       "why": {
-        "text": "Comparing the two units can help establish whether the proposed siren command works across devices. The reporter tested the commands separately from the PR.",
+        "text": "A per-report timestamp would let a thermostat tell a fresh reading apart from a stalled sensor even when the temperature stays flat.",
         "evidenceIds": [
-          "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d"
+          "item:I_kwDOLeEdzc8AAAABqLhmwA:92192db2c0e1583b11282be3800b324680f39ff8f7fb128816200321621220ef",
+          "3d3e569585327a774527aa7566b445673c3423d4b78e4a9c5f29aaeefc1cea17"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM6vQ30w"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open issue reports missing ZHA controls for the MOES TS0601 curtain switch variant _TZE204_5slehgeo.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM6vQ30w:af8e75f5870f46f1af2f31363bfe369e7edcce1be1473197459247da59589622"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reports that their revised custom quirk supports open, close, stop, position and calibration on that variant. The included _TZE284_5slehgeo variant remains untested.",
+        "evidenceIds": [
+          "ffe0e15c2478223c9ba2a59c0376a2a491832641b857012b6e329c002e48c324"
+        ]
+      },
+      "why": {
+        "text": "The revision also clamps reported position to 0–100% to handle values the switch can send at its travel limits.",
+        "evidenceIds": [
+          "ffe0e15c2478223c9ba2a59c0376a2a491832641b857012b6e329c002e48c324"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7uhNZ7"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed SONOFF MINI-ZB1GP and MINI-ZB1GSP quirk exposes readings from the manufacturer’s power-monitoring cluster.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7uhNZ7:f1ff7346faaf1482bc4791e6bb7e3bd1d383a523698d5ed07b859e1aa165d91c"
+        ]
+      },
+      "changed": {
+        "text": "A MINI-ZB1GP owner reports working power, current, voltage and energy readings. The active-power entity got a different unique ID on their already-paired device.",
+        "evidenceIds": [
+          "7e7824e5802b6119ee3b70518ea46c9313fe87a3135a2088f289cb26d7928892"
+        ]
+      },
+      "why": {
+        "text": "The tester reports that Home Assistant could not migrate the power statistics when they tried to rename the new entity back.",
+        "evidenceIds": [
+          "7e7824e5802b6119ee3b70518ea46c9313fe87a3135a2088f289cb26d7928892"
         ]
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a": {
-      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
-      "url": "https://github.com/zigpy/zigpy/pull/2091",
-      "text": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan\nFixes #2046. Topology.scan() could hang forever when unknown-device IEEE discovery broadcast never completes; added DISCOVER_TIMEOUT=10s per discovery via asyncio.timeout, stuck device skipped, others continue. Regression test added; 19 topology tests pass, ruff clean.\nbugfix",
-      "at": "2026-12-27T09:56:39Z",
+    "item:PR_kwDOCWxUHM8AAAABanEbnA:851ff747aa529980e6e7f8e9958da02a634edec4aa6b21c0498c39f60f7f2f3d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABanEbnA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086",
+      "text": "Add Zemismart 213E ultrasonic water meter quirk\n## Proposed change\r\n\r\nAdding a quirk to support zemismart-213e-water-meter (this one: https://m.zemismart.com/products/213e)\r\n\r\n\r\n## Additional information\r\n\r\nThe device is for measuring water volume and flow. It also reports temperature and batter voltage.\r\nThe code has been written using AI, and verified manually by me by setting up this device and connecting it to my per-existing home assistant setup:\r\nHome assistant core:  2026.10.4 \r\nHome Assistant Operating System: 15.1\r\n\r\n\r\n\r\n## Device diagnostics\r\n\r\nAttached\r\n\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk",
+      "at": "2026-12-27T14:51:00Z",
       "kind": "snapshot",
       "excerpted": false
     },
-    "457fc55de66270c8e94911a9180ebef239bcfcd2d63dac3358ee321292a76678": {
-      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
-      "url": "https://github.com/zigpy/zigpy/pull/2091",
-      "text": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan",
-      "at": "2026-12-27T08:48:42Z",
+    "0f0c3337fc379581d729e90366f52f706a21b730e91540f867fedc223958c5ba": {
+      "itemId": "PR_kwDOCWxUHM8AAAABanEbnA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086",
+      "text": "Add Zemismart 213E ultrasonic water meter quirk",
+      "at": "2026-12-27T14:30:46Z",
       "kind": "new",
       "excerpted": false
     },
-    "0f759f55748f15a482b57dbc816d150e26cfdb72b6d1b399a6d5fb6fb85dd2eb": {
-      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
-      "url": "https://github.com/zigpy/zigpy/commit/9fc713fd97862acde748f70db400b231e5b58588",
-      "text": "Add regression test for topology discovery timeout",
-      "at": "2026-12-27T08:48:22Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6": {
-      "itemId": "I_kwDOOG-yEs8AAAABs5avmg",
-      "url": "https://github.com/zigpy/ziggurat/issues/223",
-      "text": "A sleepy device can miss the answer to its rejoin request and keep rejoining\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA sleepy device that rejoins through ziggurat may not get the answer when it is given a new network address, or when it is refused. Ziggurat sends the rejoin response at once, while the device sleeps. When the device polls for it, it gets nothing, and on its next poll usually a request to leave and rejoin. It then starts over.\n\n- **New address:** ziggurat can give the device another address when it knows a different device by the old one. The response is lost unless that other device is a sleepy child of ziggurat. In the simulator, six rejoins in a row ended this way, so the device stays offline as long as it rejoins like that. This mostly concerns rejoins without the network key (trust center rejoins), as a device that rejoins with the key usually keeps its address.\n- **Refusal:** for example when there is no room for another child. The device isn't told, and may ask the same parent again.\n\nThe other way round, a device that always listens doesn't get its new address at once if the old one belongs to a sleepy child: the response waits for a poll.\n\nZigbee R23.2 3.4.7.1 says the response SHALL use indirect transmission (wait for the device's poll) if the rejoin request says that the receiver is off when idle, and direct transmission otherwise.",
-      "at": "2026-12-27T10:24:09Z",
+    "item:I_kwDOOG-yEs8AAAABs-iWNQ:838cfa75db215dc4d6ccbbe4ef67e30e743360ebbd5437e425e1362f5405029b": {
+      "itemId": "I_kwDOOG-yEs8AAAABs-iWNQ",
+      "url": "https://github.com/zigpy/ziggurat/issues/225",
+      "text": "A router that rejoins while the coordinator is off drops its neighbors' messages for 10 seconds at a time\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhile the coordinator is off, a ziggurat router that looks for it drops the messages of the devices around it, for 10 seconds at a time. A remote that controls a light directly stops working in that time if its messages go through this router.\n\nThis happens after a power cut, for example: the router is back within seconds, the coordinator's host takes minutes. The router doesn't find the coordinator and starts to rejoin the network. After each rejoin request that a neighbor accepts, it waits up to 10 seconds for the network key, which only the coordinator can send. It counts as off the network while it waits. Its radio still acknowledges what the neighbors send, so they think that the router passes the messages on, and don't look for another path.\n\n### Evidence\n\nSimulated: two routers that reach each other only through a third one, which restarts while the coordinator is off. One of the two sends the other a message every second, starting 20 seconds after the restart. Average of eight runs:\n\n| | Lost in the first 10 minutes | Most in a row, worst run | Lost in the next 10 minutes | Most in a row, worst run |\n| --- | --- | --- | --- | --- |\n| Now | 132 of 600 | 12 | 79 of 600 | 10 |\n| With the fix below | 28 of 600 | 4 | 65 of 600 | 10 |\n\nThe fix helps most in the first 10 minutes. After that, the router tries less and less often, and the fix has to let it stay away for longer again.\n\nThe comments in the code describe sh",
+      "at": "2026-12-27T17:59:37Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "ffdbb6ac7432d7179f6b96db291ce252e5cb42bac9d3c8156f6e51876c1fad8c": {
-      "itemId": "I_kwDOOG-yEs8AAAABs5avmg",
-      "url": "https://github.com/zigpy/ziggurat/issues/223",
-      "text": "A sleepy device can miss the answer to its rejoin request and keep rejoining",
-      "at": "2026-12-27T10:23:58Z",
+    "e15466b257eca9973a4952bb555d699b38a4e77b786053f3bff55d4069d5132d": {
+      "itemId": "I_kwDOOG-yEs8AAAABs-iWNQ",
+      "url": "https://github.com/zigpy/ziggurat/issues/225",
+      "text": "A router that rejoins while the coordinator is off drops its neighbors' messages for 10 seconds at a time",
+      "at": "2026-12-27T16:39:45Z",
       "kind": "new",
       "excerpted": false
     },
-    "87f5365de57d4e8949cd0edf46146c952c9f630e75ad81bd596bc4388c1a9642": {
-      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
-      "url": "https://github.com/zigpy/ziggurat/pull/224",
-      "text": "Hold rejoin responses for sleepy devices until they poll",
-      "at": "2026-12-27T10:24:08Z",
+    "87cbbf3dd09e58f9026ad1ed96782e457be7baae19a2c51c86884e15848969fe": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaol6TQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/226",
+      "text": "Wait for the network key on our network when rejoining",
+      "at": "2026-12-27T16:39:55Z",
       "kind": "new",
       "excerpted": false
     },
-    "16f18695d0348dcfe3fc5a7a4020b0f7455fdb35b1b47375c4026bc5835fbe14": {
-      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
-      "url": "https://github.com/zigpy/ziggurat/commit/b149724c38d4f70be267c09abd3c2891a1f3b5ae",
-      "text": "Hold rejoin responses for sleepy devices until they poll\n\nThe response to a rejoin request goes to the address the device had. Whether it waited for\na poll was looked up by that address, among our children. A device that is given another\naddress is no longer found there, and neither is one that is refused as we have no room.\nUnless a sleepy child had the address, the response was sent at once, while the device\nslept.\n\nTake it from the request, as spec 3.4.7.1 asks. When the address belongs to another device\nby now, hold the response for a poll from the address. A device that listens now gets its\nresponse at once also when a sleepy child has its address. Drop a leave or an earlier\nrefusal that waits for the device before a refusal, too, as the device would get it first.",
-      "at": "2026-12-27T10:24:04Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOOG-yEs8AAAABakbfAw:76596a3179a241f24a5b18e329ce4d59e64074d9e917d15f450e39f4af27abb8": {
-      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
-      "url": "https://github.com/zigpy/ziggurat/pull/224",
-      "text": "Hold rejoin responses for sleepy devices until they poll\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA sleepy device that rejoins through ziggurat could miss the answer when it was given a new network address, or when it was refused. The rejoin response was sent at once, while the device slept, so its poll got nothing. Now the response waits for the poll, as Zigbee R23.2 3.4.7.1 asks.\n\nA device can get a new address when ziggurat knows another device by the old one. That mostly concerns rejoins without the network key, as a device that rejoins with it usually keeps its address.\n\n[…]\n\n### Testing\n\n- `crates/ziggurat-sim/tests/sleepy_rejoin.rs`: three of the five tests fail without the fix (a new address for a sleepy and for a listening device, and a refusal). The other two cover an unchanged address, and a device that is accepted after a refusal.\n- `cargo test --workspace` passes, and so does the clippy command of the pre-commit config.\n- Not tested with a real device.",
-      "at": "2026-12-27T10:24:11Z",
+    "item:PR_kwDOOG-yEs8AAAABaol6TQ:a4ea53ee5572894e81839b22e5d0c938edbb1969e52cf03004f5daa899a80943": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaol6TQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/226",
+      "text": "Wait for the network key on our network when rejoining\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhile the coordinator is off, a router that rejoins drops the messages of the devices around it for 10 seconds at a time. After each accepted trust center rejoin request, it waits up to 10 seconds for the network key and counts as off the network. Its radio still acknowledges the messages, so the neighbors think that it passes them on, and don't look for another path.\n\nWith this PR, the router goes back to its network after one second in the first rejoin, and later in each one after that. In the simulator, 28 of 600 messages through such a router are lost in the first 10 minutes, instead of 132.\n\n### Changes\n\n- **Wait for the key:** one second after the rejoin response, the router goes back to its network. It waits there for the rest of the 10 seconds and still accepts the key.\n- **After a failed rejoin:** the next one stays away twice as long: 2, 4, 8 and then the full 10 seconds. The pause between rejoins doubles too, as before.\n- **When it stays away as before:** if the parent is on another channel or PAN ID, or gave the router another address. The key could not reach it on its old network then.\n- **A new key while messages are in flight:** the router now sends and receives while it waits, so its key can be replaced at any moment. A message it sends always has the sequence number of the key it is encrypted with. The frame counter of a message it received under the old key is not stored for the new one, which could have made it ignore that neighbor.\n\n### Open items\n\n-",
+      "at": "2026-12-27T16:57:42Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071": {
-      "itemId": "I_kwDOByrqxs8AAAABqJgtbw",
-      "url": "https://github.com/zigpy/zigpy/issues/2046#issuecomment-8117249155",
-      "text": "zigpy/zigpy#2091 adds the timeout suggested here: each unknown-device lookup gets at most 10 seconds, and one that runs out is skipped. It won't make \"Update topology\" return, though, because the button isn't waiting for the scan. Home Assistant's `zha/topology/update` handler starts the scan in the background and never sends a result, however the scan ends ([websocket_api.py L543-L548 in 2026.12.3](https://github.com/home-assistant/core/blob/88cf139e2cae5a6b00e7c4ee747b0cf28178b572/homeassistant/components/zha/websocket_api.py#L543-L548), the same on Core's `dev`). zigpy/zigpy#2091 is also set to close this issue when it is merged, with that part still open.\n\nWhat zigpy/zigpy#2091 does change is a lookup that fails with a `TimeoutError`, for example when bellows gets no response to a command. Today that error ends the scan and the remaining addresses are not looked up; with the PR, the scan goes on with the next address. A lookup that fails with a `DeliveryError` still ends the scan, with or without the PR. An address that nobody answers for causes neither error, since zigpy doesn't wait for the answer.",
-      "at": "2026-12-27T09:45:31Z",
-      "kind": "comment",
+    "acf790736beba90e29d828263b59bb7529805b0ab27cce245ca5b701506fbd1f": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaol6TQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/226#pullrequestreview-6522582398",
+      "text": "I looked at this again and fixed three things. It looks ready apart from the question to the maintainers in the description: is a slower rejoin with a slow coordinator fine, or should the first wait be longer than a second?\n\n### Fixed\n\n- **The simulator test could pass without a rejoin** (9c05e034a4e1b7fb365b6ac48abd7710cf16f0d6): the router loses no messages if it never rejoins. The test now checks that it rejoins twice.\n- **A neighbor could be ignored after a key change** (fa79814c5bcb8f8c7e9a5b74bc3e701bb69c053c): with this PR, a new network key can arrive while the router sends and receives. If the key was replaced while the router handled a message under the old one, it stored that message's frame counter for the new key. A neighbor that restarts its counter with the new key would then be ignored until it passed the old value.\n- **A message could be lost at a key change** (same commit): it could go out with the old key's sequence number, but encrypted with the new key.\n\nThe last two need a new network key that takes longer than a second to arrive, and a message that the router handles at the very moment it replaces the key. I found them by reading the code, not in a test run. The fix for the frame counter has a unit test and relies on the new key having a new sequence number. The fix on the sending side has no test. I updated the description to match.\n\n<details><summary>Verified (5 checks)</summary>\n\n- **Simulator test on 12 seeds:** never more than 2 messages lost in a row, 11 to 14 of 220 in total. On b7a6a29ad9302656bb87799337292cdaabf49e76, it is 10 or 11 in a row ",
+      "at": "2026-12-27T16:57:42Z",
+      "kind": "review",
       "excerpted": true
     },
-    "item:PR_kwDOByrqxs8AAAABSLU22g:b64f3edeaa9aaeb77388d60ecf3420a4a390c067b8bcf9d8ee5694afa6e27504": {
+    "item:PR_kwDOByrqxs8AAAABSLU22g:ceb3d98bb291ed915f61d85ce12644d34c327406f90f420e410183d03ae41933": {
       "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
       "url": "https://github.com/zigpy/zigpy/pull/2008",
       "text": "Answer OTA Upgrade End requests that arrive after an update ended\n### Summary\n\nPart of zigpy/zigpy#2005. Stacked on zigpy/zigpy#2007.\n\nOutside an update, zigpy only answered Query Next Image and Image Block Requests. An Upgrade End Request got no response at all, not even the Default Response ZCL R8 requires (11.13.9.4, 11.13.9.5), and 11.16 asks the server to answer a resent Upgrade End Request again. That is what a device sends when it takes longer to verify the image than we waited after the last block, or when our Upgrade End Response was lost:\n\n- home-assistant/core#142179: a LiXee ZLinky_TIC sent Upgrade End SUCCESS 75 s after the last block and retried 12 times, unanswered; it never upgraded.\n- zigpy/zigpy#1557: a CC2530-based device needed up to 5 minutes after the last block.\n- Zigbee2MQTT waits up to an hour for the Sonoff TRVZB, which flashes a second MCU before it sends Upgrade End (Koenkk/zigbee-herdsman-converters#6657). zigpy/zigpy#1858 (\"reaches 100 % but firmware never changes\") matches this.\n\nWhat a client does without an answer differs: Silicon Labs' client resends about every 3 s and applies the image after 10 tries, Telink's after 2, TI's sample client keeps waiting, and ZBOSS aborts and discards the download after 90 s. So the update was reported as failed while the device either installed anyway or lost the download.\n\n### Changes\n\n- The OTA manager remembers the image (unless the device then reported a failed verification) once the device has asked for its last block (or that block is about to be sent as part of an image page), also when our send of t",
-      "at": "2026-12-27T11:55:36Z",
+      "at": "2026-12-27T14:21:42Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402": {
+    "3ec42be418e849d49d578ffb771ca85839e4369cd15c6f990f2784311bfe9ecd": {
       "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
-      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8119646386",
-      "text": "I can confirm this issue is still reproducible with the LiXee ZLinky_TIC on Home Assistant Core 2026.12.3.\n\n[…]\n\nThe first successful Upgrade End Request was received approximately **78 seconds after the last observed image block response**, consistent with the previously reported LiXee behavior.\n\nAs a temporary workaround, I loaded the following monkey patch through ZHA's custom quirks mechanism:\n\n`zigpy.ota.manager.FINAL_BLOCK_TIMEOUT = 180`\n\n[…]\n\nAfter restarting Home Assistant, the very next OTA update attempt completed successfully.\n\nI verified the successful upgrade both through the Basic cluster's `sw_build_id` attribute (`4000-0018`) and the native ZHA update entity (`installed_version: 0x00000012`).",
-      "at": "2026-12-27T11:52:25Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "df6aca949786e49698a8f089c7cfd9a7af4f15db8b68cc753f2984419cad6c3c": {
-      "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
-      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8119703981",
-      "text": "Thanks, that is the same delay as in the earlier ZLinky_TIC reports here (73–78 s) and in home-assistant/core#142179 (75 s). Your successful run with a longer timeout also supports the second commit of this PR, which raises `FINAL_BLOCK_TIMEOUT` from 60 s to 5 minutes: an Upgrade End Request 78 s after the last block then arrives while the update is still running.\n\nPlease remove the monkey patch once you're on a Home Assistant version that includes this change. It would keep overriding zigpy's value, so the wait would be 180 s instead of 5 minutes, for every device and not just the ZLinky.\n",
-      "at": "2026-12-27T11:55:35Z",
+      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8122378733",
+      "text": "Another confirmation with a LiXee ZLinky_TIC, this time from firmware v13 (`4000-0013`) to v18 (`4000-0018`), on Home Assistant Core 2026.12.3 with ZHA and an EZSP coordinator.\r\n\r\n- August 2026, v13 → v17, default 60 s timeout: the transfer reached 100 %, then failed with `Status.TIMEOUT` 60 s later. The device stopped updating its meter readings until it was unplugged.\r\n- 27 December 2026, v13 → v18, `FINAL_BLOCK_TIMEOUT` raised to 180 s through a custom quirk: the first attempt succeeded. The device was back on the network about 84 s after the transfer reached 100 %, and `sw_build_id` reads `4000-0018`.\r\n\r\nWould it be possible to ship the timeout change (the second commit) as a separate small PR, without waiting for the rest of the stack? On its own, it already fixes this case, which otherwise leaves the device stuck until someone unplugs it.",
+      "at": "2026-12-27T14:15:54Z",
       "kind": "comment",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABE4W-jg:272d2911d57766ad30a461ec63e66fa6c3d00aff38175e0c2e706baf1b35623f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371",
-      "text": "Add Heiman HM-5HA-E heat alarm\n## Proposed change\r\nWhat's new\r\n1. exposes Siren entity\r\n2. enable remote test control\r\n3. Heartbeat indicator switch\r\n4. the measured battery remaining percentage.",
-      "at": "2026-12-27T09:25:55Z",
+    "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a": {
+      "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
+      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8122491931",
+      "text": "Thanks, that is a useful result, also that the ZLinky stopped updating its readings after the failed update until it was unplugged.\n\nYes, the timeout change can go in on its own. 1ea7e64b6e387d7b828df152548d1fa9c2364de2 only changes `FINAL_BLOCK_TIMEOUT` from 60 s to 5 minutes (and its comment). It applies to `dev` without the rest of the stack, the full test suite passes there with only that change, and the stacked PRs would still merge without conflicts afterwards. It covers the ZLinky delays measured here (73–78 s between the last block and the Upgrade End Request).\n\nWhat would still need the stack:\n\n- A device that takes longer than 5 minutes, or that misses our Upgrade End Response and asks again after the update ended, only gets an answer with the other changes in this PR.\n- If our send of the last block fails, `dev` keeps the 30 s timeout from the block before it, even if the device did get the block. zigpy/zigpy#2007 fixes that.\n\n@TheJulianJES Whether to split it out is your call: should the timeout commit become a separate PR against `dev`? Two ZLinky users here have now updated successfully with nothing but this timeout raised (to 180 s). If you want it, a mention of the bot here asking for that PR is enough.\n",
+      "at": "2026-12-27T14:21:42Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABqLhmwA:92192db2c0e1583b11282be3800b324680f39ff8f7fb128816200321621220ef": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "text": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts\n### Environment\n\n- Home Assistant Core: 2026.12.2\n- Hardware: Raspberry Pi 4, aarch64\n- Integration: ZHA\n- Device: SONOFF SNZB-02DR2\n- Device firmware: 0x00001005\n- zigpy: 2.5.2\n- zigpy-rf: 1.3.0\n- ZHA Toolkit: 2.1.1\n- Versatile Thermostat: 12.1.1\n\n### Problem\n\nRepeated Zigbee temperature reports containing an unchanged temperature value appear not to update the Home Assistant sensor's `last_reported` or `last_updated` timestamps.\n\nThis causes false safety timeouts in thermostat integrations that monitor temperature sensor freshness.\n\n### Verified reporting configuration\n\n- Cluster: Temperature Measurement (0x0402)\n- Attribute: measured_value (0x0000)\n- Minimum reporting interval: 30 seconds\n- Maximum reporting interval: 900 seconds\n- Reportable change: 50 (0.5 °C)\n\n### Observations\n\nZigbee debug logs confirm that identical temperature reports are received approximately every 15 minutes.\n\nHowever, the Home Assistant sensor timestamps remain unchanged, sometimes for more than three hours.\n\nA direct, successful attribute read using ZHA Toolkit with `use_cache: false` also leaves these timestamps unchanged when the temperature value remains identical.\n\nThe device has good signal quality, and no communication failure has been identified.\n\n### Impact\n\nVersatile Thermostat enters safety mode because it considers the temperature measurement outdated, even though the Zigbee device continues to report its temperature.\n\n### Possible cause\n\nThe ZHA library's `maybe_emit_state_cha",
+      "at": "2026-12-27T16:06:09Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371#issuecomment-8116895112",
-      "text": "Thanks for working on this! I have an HM-5HA-E and noticed that the siren entity stays silent on my device.\n\nTested with Home Assistant 2026.12.3, device firmware `0x00000011`:\n\n- **IAS WD (`siren.turn_on`), without a quirk:** no sound with the default tone (`Emergency`, 3 s) or with tone `Burglar` for 10 s. The entity switches to on in both cases. `Burglar` without strobe at high level is also what `SIREN_BASIC` sends, so I would expect the siren entity in this PR to be silent on my device too. I have not run this PR itself.\n- **`siren_for_automation` (0x0012 on cluster 0xFC90):** writing `5` (`Heat_siren`) starts the siren, writing `0` (`Stop`) ends it.\n\n[…]\n\nDoes the IAS WD siren make a sound on your device? If not, it may be worth exposing `siren_for_automation` here. I'm happy to test changes on my device.",
-      "at": "2026-12-27T09:25:55Z",
+    "3d3e569585327a774527aa7566b445673c3423d4b78e4a9c5f29aaeefc1cea17": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8124565436",
+      "text": "Thank you for investigating this issue. We have implemented a local workaround in our Home Assistant heating controller.\n\nWe listen directly for incoming Zigbee temperature attribute reports (cluster 0x0402, attribute 0x0000). Each real report updates a separate timestamp and sequence counter, even when the temperature is unchanged. Cached values and humidity reports do not refresh this timestamp.\n\nOn December 27, seven consecutive temperature reports contained the same value of 21.3°C, arriving approximately every 10 minutes between 15:53 and 16:53 CET. All seven were captured and processed by our workaround.\n\nThis confirms that a per-measurement report timestamp or an event for every received measurement would be useful for reliable automation. Our workaround does not require modifying the ZHA library, but native support would be preferable.\n\nWould you consider adding this functionality to ZHA?",
+      "at": "2026-12-27T16:06:09Z",
       "kind": "comment",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM6vQ30w:af8e75f5870f46f1af2f31363bfe369e7edcce1be1473197459247da59589622": {
+      "itemId": "I_kwDOCWxUHM6vQ30w",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
+      "text": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo\n### Problem description\n\nI added the curtain switch (MOES Zigbee model: ZTS-EUR-C / TS0601 _TZE204_5slehgeo) with ZHA. It doens't show any configuration (like opening, closing, stop), only shows the firmware cxonfiguration.\n\nI tried adding this quirk and included my model numbers:\nhttps://github.com/zigpy/zha-device-handlers/commit/0b97948867e623078ab306d919af48d97994e901\n\nI see the quirk in the device info. But it didn't give any configurations. Can anyone help me solve this?\n\n### Solution description\n\nI would like to see the open,. stop, close buttons (and bakclight) in Home Assistant.\n\n### Screenshots/Video\n\n![Image](https://github.com/user-attachments/assets/2aff894f-2907-4ba0-a5c4-515d28e6edeb)\n\n![Image](https://github.com/user-attachments/assets/399bf7c7-1fb1-4fa7-8e20-7d0a2e2f9714)\n\n[Paste/upload your media here]\n\n</details>\n\n\n### Device signature\n\n<details><summary>Device signature</summary>\n\n```json\n\nTS0601 _TZE204_5slehgeo\n\n```\n\n</details>\n\n\n### Diagnostic information\n\n<details><summary>Diagnostic information</summary>\n\n```json\n\n[Paste the diagnostic information here]\n\n```\n\n</details>\n\n\n### Logs\n\n<details><summary>Logs</summary>\n\n```python\n\n[Paste the logs here]\n\n```\n\n</details>\n\n\n### Custom quirk\n\n<details><summary>Custom quirk</summary>\n\n```python\n\n[Paste your custom quirk here]\n\n```\n\n</details>\n\n\n### Additional information\n\n_No response_\ndevice support request\nstale",
+      "at": "2026-12-27T12:46:44Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "ffe0e15c2478223c9ba2a59c0376a2a491832641b857012b6e329c002e48c324": {
+      "itemId": "I_kwDOCWxUHM6vQ30w",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973#issuecomment-8120653329",
+      "text": "I wrote this with Claude help before finding this post, then added _TZE284_5slehgeo from moes_curtain_5slehgeo.py version. Tested on _TZE204_5slehgeo: open, close, stop, position and calibration work. _TZE284_5slehgeo is included but untested. Compared with moes_curtain_5slehgeo.py, this keeps the reported position within 0–100%, because the switch can overshoot at the ends (e.g. 120 or 255).\n\n[ts0601_moes.py](https://github.com/user-attachments/files/36891045/ts0601_moes.py)",
+      "at": "2026-12-27T12:46:44Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM7uhNZ7:f1ff7346faaf1482bc4791e6bb7e3bd1d383a523698d5ed07b859e1aa165d91c": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "text": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk\n## Proposed change\n\nFixes #5208\n\nAdd a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\nrelay-bearing MINI-ZB1GSP switch.\n\nBoth devices expose standard `ElectricalMeasurement` and `Metering` clusters,\nbut those clusters report sentinel or placeholder values. The usable data is\nreported by the SONOFF/eWeLink manufacturer cluster `0xFC11`.\n\nThe shared quirk:\n\n- exposes power, current, voltage, import/export energy, runtime, frequency,\n  and fault diagnostics from `0xFC11`\n- converts the raw milli-unit values to Home Assistant's native `A`, `V`, `W`,\n  and `kWh` units without overriding the devices' reporting intervals\n- decodes the composite `0x7016` protection configuration and exposes supported\n  thresholds and enable states as native-unit configuration controls\n- serializes protection writes, refreshes `0x7016` before each write, and sends\n  only the merged protection TLV so unrelated settings remain unchanged\n- adds the unadvertised `0x0025` KeepAlive client cluster so encrypted Trust\n  Center reads are answered instead of causing rejoins or network leaves\n- holds energy-counter decreases for 10 seconds and confirms them with an\n  uncached read, filtering transient startup values while accepting confirmed\n  resets and rollbacks\n- provides translated entity metadata\n\nModel-specific behavior:\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n  device is measurement-only; relay-specific protection states remain\n  read-only diagnostics\n- `MINI-ZB1GSP`: retains the standard relay entity w",
+      "at": "2026-12-27T16:15:42Z",
+      "kind": "snapshot",
       "excerpted": true
+    },
+    "7e7824e5802b6119ee3b70518ea46c9313fe87a3135a2088f289cb26d7928892": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#issuecomment-8124760008",
+      "text": "Tested this quirk (commit `2b7cf9b`) as a custom quirk on Home Assistant 2026.12.3 (bundled zha-quirks 2.5.1), MINI-ZB1GP firmware 1.2.7 (OTA file version 4615), joined directly to an EmberZNet coordinator.\n\n**Works:** after restart the quirk is applied and the power, current, voltage and energy entities report correctly. The default −1 W / 0 kWh entities and the OnOff switch/opening entities are gone.\n\n**One observation for devices that were paired before the quirk:** current, voltage and summation kept their existing entities, but active power did not. The pre-quirk ZHA power entity had unique_id `<ieee>-1-2820`, while the quirk uses the suffix `2820-active_power`. HA therefore created a second `…_power_2` entity, and the recorder could not migrate the statistic ID when renaming it back. Matching the default ZHA unique_id for active power (or documenting the rename) would make the switch smoother.\n\nThanks for the work on this!\n",
+      "at": "2026-12-27T16:15:42Z",
+      "kind": "comment",
+      "excerpted": false
     }
   },
   "items": {
-    "PR_kwDOByrqxs8AAAABajfwzg": {
-      "id": "PR_kwDOByrqxs8AAAABajfwzg",
-      "repo": "zigpy/zigpy",
-      "number": 2091,
+    "PR_kwDOCWxUHM8AAAABanEbnA": {
+      "id": "PR_kwDOCWxUHM8AAAABanEbnA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6086,
       "type": "pr",
-      "title": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan",
-      "url": "https://github.com/zigpy/zigpy/pull/2091",
+      "title": "Add Zemismart 213E ultrasonic water meter quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086",
       "status": "open",
-      "createdAt": "2026-12-27T08:48:42Z",
-      "updatedAt": "2026-12-27T09:56:39Z",
+      "createdAt": "2026-12-27T14:30:46Z",
+      "updatedAt": "2026-12-27T14:51:00Z",
       "labels": [
-        "bugfix"
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
       ],
-      "author": "amirhussainen",
+      "author": "tomklino",
       "bot": false,
       "links": [],
-      "head": "9fc713fd97862acde748f70db400b231e5b58588",
+      "head": "869e0f9a06ec5dbc9550de78c872008d5f509934",
       "draft": false
     },
-    "I_kwDOOG-yEs8AAAABs5avmg": {
-      "id": "I_kwDOOG-yEs8AAAABs5avmg",
+    "I_kwDOOG-yEs8AAAABs-iWNQ": {
+      "id": "I_kwDOOG-yEs8AAAABs-iWNQ",
       "repo": "zigpy/ziggurat",
-      "number": 223,
+      "number": 225,
       "type": "issue",
-      "title": "A sleepy device can miss the answer to its rejoin request and keep rejoining",
-      "url": "https://github.com/zigpy/ziggurat/issues/223",
+      "title": "A router that rejoins while the coordinator is off drops its neighbors' messages for 10 seconds at a time",
+      "url": "https://github.com/zigpy/ziggurat/issues/225",
       "status": "open",
-      "createdAt": "2026-12-27T10:23:58Z",
-      "updatedAt": "2026-12-27T10:24:09Z",
+      "createdAt": "2026-12-27T16:39:45Z",
+      "updatedAt": "2026-12-27T17:59:37Z",
       "labels": [
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
-      "links": []
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/226"
+      ]
     },
-    "PR_kwDOOG-yEs8AAAABakbfAw": {
-      "id": "PR_kwDOOG-yEs8AAAABakbfAw",
+    "PR_kwDOOG-yEs8AAAABaol6TQ": {
+      "id": "PR_kwDOOG-yEs8AAAABaol6TQ",
       "repo": "zigpy/ziggurat",
-      "number": 224,
+      "number": 226,
       "type": "pr",
-      "title": "Hold rejoin responses for sleepy devices until they poll",
-      "url": "https://github.com/zigpy/ziggurat/pull/224",
+      "title": "Wait for the network key on our network when rejoining",
+      "url": "https://github.com/zigpy/ziggurat/pull/226",
       "status": "open",
-      "createdAt": "2026-12-27T10:24:08Z",
-      "updatedAt": "2026-12-27T10:24:11Z",
+      "createdAt": "2026-12-27T16:39:55Z",
+      "updatedAt": "2026-12-27T16:57:42Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -303,27 +352,10 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/223"
+        "https://github.com/zigpy/ziggurat/issues/225"
       ],
-      "head": "b149724c38d4f70be267c09abd3c2891a1f3b5ae",
-      "draft": false
-    },
-    "I_kwDOByrqxs8AAAABqJgtbw": {
-      "id": "I_kwDOByrqxs8AAAABqJgtbw",
-      "repo": "zigpy/zigpy",
-      "number": 2046,
-      "type": "issue",
-      "title": "Topology.scan() hangs forever if _find_unknown_devices()'s IEEE lookup for an unknown NWK never gets a reply (no timeout anywhere in the path)",
-      "url": "https://github.com/zigpy/zigpy/issues/2046",
-      "status": "open",
-      "createdAt": "2026-12-19T15:32:12Z",
-      "updatedAt": "2026-12-27T09:45:31Z",
-      "labels": [
-        "HA core"
-      ],
-      "author": "pchr1965",
-      "bot": false,
-      "links": []
+      "head": "fa79814c5bcb8f8c7e9a5b74bc3e701bb69c053c",
+      "draft": true
     },
     "PR_kwDOByrqxs8AAAABSLU22g": {
       "id": "PR_kwDOByrqxs8AAAABSLU22g",
@@ -334,7 +366,7 @@
       "url": "https://github.com/zigpy/zigpy/pull/2008",
       "status": "open",
       "createdAt": "2026-11-26T17:49:49Z",
-      "updatedAt": "2026-12-27T11:55:36Z",
+      "updatedAt": "2026-12-27T14:21:42Z",
       "labels": [
         "bot-watch: fix",
         "bugfix"
@@ -352,25 +384,67 @@
       "head": "ae8c5b802b2d4e57933f535812c4e2046d82877b",
       "draft": true
     },
-    "PR_kwDOCWxUHM8AAAABE4W-jg": {
-      "id": "PR_kwDOCWxUHM8AAAABE4W-jg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5371,
-      "type": "pr",
-      "title": "Add Heiman HM-5HA-E heat alarm",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371",
+    "I_kwDOLeEdzc8AAAABqLhmwA": {
+      "id": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "repo": "zigpy/zha",
+      "number": 1156,
+      "type": "issue",
+      "title": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts",
+      "url": "https://github.com/zigpy/zha/issues/1156",
       "status": "open",
-      "createdAt": "2026-09-24T06:38:08Z",
-      "updatedAt": "2026-12-27T09:25:55Z",
+      "createdAt": "2026-12-19T18:16:26Z",
+      "updatedAt": "2026-12-27T16:06:09Z",
+      "labels": [
+        "entities",
+        "regression"
+      ],
+      "author": "slavol100",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOCWxUHM6vQ30w": {
+      "id": "I_kwDOCWxUHM6vQ30w",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 3973,
+      "type": "issue",
+      "title": "[Device Support Request]  MOES Tuya ZHA smart curtain switch TS0601 _TZE204_5slehgeo",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3973",
+      "status": "open",
+      "createdAt": "2025-03-22T15:02:22Z",
+      "updatedAt": "2026-12-27T12:46:44Z",
+      "labels": [
+        "device support request",
+        "stale"
+      ],
+      "author": "jsnieuwenhuis",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM7uhNZ7": {
+      "id": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5155,
+      "type": "pr",
+      "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "status": "open",
+      "createdAt": "2026-07-06T19:48:24Z",
+      "updatedAt": "2026-12-27T16:15:42Z",
       "labels": [
         "bot: 2.0 migration done",
+        "bot: huge PR",
         "bot: nearly ready",
+        "bot: needs maintainer",
         "new quirk"
       ],
-      "author": "Leo2442926161",
+      "author": "040medien",
       "bot": false,
-      "links": [],
-      "head": "3927cda7ab0cf9556560bb3287d5b18886db3855",
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5155",
+        "https://github.com/zigpy/zha-device-handlers/issues/5700",
+        "https://github.com/zigpy/zha-device-handlers/issues/5782"
+      ],
+      "head": "2b7cf9ba50eaf3ebd97541515484cc481eee268f",
       "draft": false
     }
   }
