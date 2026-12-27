@@ -1,172 +1,299 @@
 {
-  "id": "2026-12-27T06-42-44-480Z",
-  "generatedAt": "2026-12-27T06:42:44.466Z",
-  "bundleHash": "d8ab9ee8cd5c8beb23d0955e84fc605cc5cd8f6ff1a2796bb06650d53b86b829",
-  "throughSequence": 9914,
-  "overview": "A Ziggurat report describes how a failed direct link can leave devices behind a relay cut off from the coordinator. A linked PR proposes notifying the sender so it can find another route.",
+  "id": "2026-12-27T12-43-12-525Z",
+  "generatedAt": "2026-12-27T12:43:12.509Z",
+  "bundleHash": "67480721eb2f1935b1aa394da78979ed4ac4c1aa43a42788f1a3e48d363e3bea",
+  "throughSequence": 9952,
+  "overview": "A Zigpy PR proposes timing out individual device lookups during topology scans. A Ziggurat report and linked PR address rejoin responses that battery-powered devices can miss while asleep.",
   "summaries": [
     {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABs1Kwig",
-        "PR_kwDOOG-yEs8AAAABag-swA"
+        "PR_kwDOByrqxs8AAAABajfwzg"
       ],
       "audience": "discover",
       "context": {
-        "text": "A Ziggurat audit reports that a relay can keep trying a stale direct link to the coordinator for about a minute, even when an alternate route is available. The original sender can miss the failure notice and keep using the same relay.",
+        "text": "Zigpy looks up unknown devices during network topology scans.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57",
-          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a"
         ]
       },
       "changed": {
-        "text": "The linked PR proposes reporting the failure to the sender unless the failed hop belongs to the many-to-one route. It adds a simulator regression test and a unit test for the next-hop check.",
+        "text": "A new PR proposes a 10-second timeout for each lookup and adds a regression test.",
         "evidenceIds": [
-          "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d",
-          "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e",
-          "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17",
-          "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93",
-          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+          "457fc55de66270c8e94911a9180ebef239bcfcd2d63dac3358ee321292a76678",
+          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a",
+          "0f759f55748f15a482b57dbc816d150e26cfdb72b6d1b399a6d5fb6fb85dd2eb"
         ]
       },
       "why": {
-        "text": "Notifying the sender lets it try route discovery sooner. The PR notes that it can still pick the same relay while the neighbor entry is stale, and that an end device's parent needs the separate route-clearing change in PR #187.",
+        "text": "If a lookup times out, the scan can move on to the remaining addresses.",
         "evidenceIds": [
-          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+          "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOByrqxs8AAAABZ6rWuw"
+        "I_kwDOOG-yEs8AAAABs5avmg",
+        "PR_kwDOOG-yEs8AAAABakbfAw"
       ],
-      "audience": "following",
+      "audience": "discover",
       "context": {
-        "text": "Zigpy's proposed fix matches OTA attribute replies from devices such as the SMLIGHT ZREL-MG24 when they carry the wrong ZCL direction flag.",
+        "text": "A Ziggurat report shows in simulation how a sleepy device can miss a rejoin response when it is refused or assigned a new address.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
+          "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6"
         ]
       },
       "changed": {
-        "text": "A reviewer reports testing on the ZREL-MG24 and confirms that the new wrong-direction regression tests fail without the patch and pass with it. The author then corrected a stale comment about the fallback cluster lookup.",
+        "text": "The linked PR proposes using the rejoin request to decide whether to hold the response until the device polls.",
         "evidenceIds": [
-          "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb",
-          "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884"
+          "ffdbb6ac7432d7179f6b96db291ce252e5cb42bac9d3c8156f6e51876c1fad8c",
+          "87f5365de57d4e8949cd0edf46146c952c9f630e75ad81bd596bc4388c1a9642",
+          "16f18695d0348dcfe3fc5a7a4020b0f7455fdb35b1b47375c4026bc5835fbe14"
         ]
       },
       "why": {
-        "text": "If the reply fails to match its pending read, the OTA query can time out and prevent the device interview from completing.",
+        "text": "Waiting for the poll could prevent repeated rejoins when a device sleeps through an immediate reply. The PR reports simulator coverage, with hardware behavior still unverified.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
+          "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6",
+          "item:PR_kwDOOG-yEs8AAAABakbfAw:76596a3179a241f24a5b18e329ce4d59e64074d9e917d15f450e39f4af27abb8"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABqJgtbw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A ZHA user reports that the topology refresh never finishes in the Home Assistant UI.",
+        "evidenceIds": [
+          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up reports that zigpy/zigpy#2091 lets a scan continue after a lookup times out. Home Assistant’s WebSocket handler still starts the scan without sending the result the frontend is waiting for.",
+        "evidenceIds": [
+          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
+        ]
+      },
+      "why": {
+        "text": "The lookup timeout and the stalled refresh button need separate fixes.",
+        "evidenceIds": [
+          "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABSLU22g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft PR addresses Zigbee firmware updates where the device sends its Upgrade End Request after zigpy has already timed out.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABSLU22g:b64f3edeaa9aaeb77388d60ecf3420a4a390c067b8bcf9d8ee5694afa6e27504"
+        ]
+      },
+      "changed": {
+        "text": "A LiXee ZLinky_TIC owner reports that the request arrived about 78 seconds after the last image block response. The next upgrade succeeded after they temporarily extended the timeout to 180 seconds.",
+        "evidenceIds": [
+          "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402"
+        ]
+      },
+      "why": {
+        "text": "The hardware report supports waiting longer after the final block, including the draft PR’s proposed increase from 60 seconds to five minutes.",
+        "evidenceIds": [
+          "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402",
+          "df6aca949786e49698a8f089c7cfd9a7af4f15db8b68cc753f2984419cad6c3c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABE4W-jg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open Heiman HM-5HA-E quirk PR proposes exposing a siren entity for the heat alarm.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABE4W-jg:272d2911d57766ad30a461ec63e66fa6c3d00aff38175e0c2e706baf1b35623f"
+        ]
+      },
+      "changed": {
+        "text": "An owner reports that the standard IAS Warning Device command stayed silent on firmware 0x00000011, while the manufacturer-specific siren control sounded. They ask whether the standard command works on the author’s unit and offer to test changes.",
+        "evidenceIds": [
+          "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d"
+        ]
+      },
+      "why": {
+        "text": "Comparing the two units can help establish whether the proposed siren command works across devices. The reporter tested the commands separately from the PR.",
+        "evidenceIds": [
+          "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d"
         ]
       }
     }
   ],
   "evidence": {
-    "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57": {
-      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
-      "url": "https://github.com/zigpy/ziggurat/issues/221",
-      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists. Their messages to the coordinator are lost until the router's neighbor entry for the coordinator ages out.\n\nA router sends a frame straight to a neighbor over a good link (cost 1 or 2), even when its routing table has another way there. After the link breaks, that goes on until the neighbor entry ages out after four link status periods (60 seconds). Meanwhile the router gets a many-to-one route to the coordinator through another router, from the next many-to-one route request or from a route discovery.\n\n[`handle_relay_failure`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1114-L1131) only checks whether the router has a many-to-one route to the destination, not whether the failed frame used it. So it reports a broken many-to-one route (0x0c) towards the coordinator and returns. The device that sent the frame gets no link failure, keeps its route through this router, and loses the next frame the same way.\n\nZigbee R23.2, 3.6.4.8.1 asks for the many-to-one report only when the frame was forwarded \"using a routing table entry with the many-to-one field set to TRUE\". Otherwise the source of the frame gets a link failure, or a source route failure for a source-routed frame.\n\n### Evidence\n\nA simulator ",
-      "at": "2026-12-27T04:49:56Z",
+    "item:PR_kwDOByrqxs8AAAABajfwzg:4fe8377d5c330615a58c1ce6edb831274fdc95cdcd8a4fbe7794328e468af30a": {
+      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
+      "url": "https://github.com/zigpy/zigpy/pull/2091",
+      "text": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan\nFixes #2046. Topology.scan() could hang forever when unknown-device IEEE discovery broadcast never completes; added DISCOVER_TIMEOUT=10s per discovery via asyncio.timeout, stuck device skipped, others continue. Regression test added; 19 topology tests pass, ruff clean.\nbugfix",
+      "at": "2026-12-27T09:56:39Z",
       "kind": "snapshot",
-      "excerpted": true
+      "excerpted": false
     },
-    "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf": {
-      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
-      "url": "https://github.com/zigpy/ziggurat/pull/222",
-      "text": "Report a failed direct send to the frame's source\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists.\n\nThe router keeps sending straight to the coordinator until its neighbor entry ages out, even when its many-to-one route already goes through another router. When such a direct frame failed, `handle_relay_failure` still reported a broken many-to-one route, as it only checked that there is one. The source of the frame was not told and kept sending through this router.\n\nNow a many-to-one route failure is only reported when the next hop that failed is the one of that route (Zigbee R23.2, 3.6.4.8.1). Otherwise the source gets a link failure, drops its route and finds another way. Frames with a source route are reported as before.\n\n### Changes\n\n- `Routing::is_many_to_one_route` is now `is_many_to_one_route_via` and also compares the next hop. `handle_relay_failure` passes the next hop that failed.\n- A unit test for that check, and a simulator test with a relay that loses its link to the coordinator while its many-to-one route goes through another router.\n- The doc comment of `invalidate_via` is back on its function.\n\n### Open items\n\n- A router still prefers the direct link until the neighbor entry ages out. So a sender can find a route through the same router again and lose another message.\n- For a frame from an end device, the link failure goes to the end device. Its parent only drops the broken route with zigpy/ziggurat#187.",
-      "at": "2026-12-27T04:18:20Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d": {
-      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
-      "url": "https://github.com/zigpy/ziggurat/issues/221",
-      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
-      "at": "2026-12-27T04:09:00Z",
+    "457fc55de66270c8e94911a9180ebef239bcfcd2d63dac3358ee321292a76678": {
+      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
+      "url": "https://github.com/zigpy/zigpy/pull/2091",
+      "text": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan",
+      "at": "2026-12-27T08:48:42Z",
       "kind": "new",
       "excerpted": false
     },
-    "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e": {
-      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
-      "url": "https://github.com/zigpy/ziggurat/pull/222",
-      "text": "Report a failed direct send to the frame's source",
-      "at": "2026-12-27T04:09:10Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17": {
-      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
-      "url": "https://github.com/zigpy/ziggurat/commit/5875a3975d7b39976e08ba96e06e6465aee6dbee",
-      "text": "Report a failed direct send to the frame's source\n\nA relay sends a frame straight to a neighbor over a good link, even when its\nrouting table has another way there. When such a frame to a concentrator\nfailed, the relay still reported a broken many-to-one route if it had one,\nalthough that route went through another router. The frame's source heard\nnothing and kept sending through the relay until the relay's neighbor entry\naged out.\n\nReport a many-to-one route failure only when the failed next hop is the\nroute's (spec 3.6.4.8.1). Otherwise the source gets a link failure and finds\nanother way.",
-      "at": "2026-12-27T04:09:07Z",
+    "0f759f55748f15a482b57dbc816d150e26cfdb72b6d1b399a6d5fb6fb85dd2eb": {
+      "itemId": "PR_kwDOByrqxs8AAAABajfwzg",
+      "url": "https://github.com/zigpy/zigpy/commit/9fc713fd97862acde748f70db400b231e5b58588",
+      "text": "Add regression test for topology discovery timeout",
+      "at": "2026-12-27T08:48:22Z",
       "kind": "commit",
       "excerpted": false
     },
-    "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93": {
-      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
-      "url": "https://github.com/zigpy/ziggurat/commit/24ebeea84ec305d7d5402e5983e0bab6f97a238b",
-      "text": "Test which next hop belongs to a many-to-one route\n\nCover `is_many_to_one_route_via` with a unit test: the route's own next hop, the\nconcentrator itself, an invalidated route, and a route from a plain route request.\n\nThe doc comment of `invalidate_via` had ended up on the function above it. Move it\nback.",
-      "at": "2026-12-27T04:17:32Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304": {
-      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
-      "url": "https://github.com/zigpy/zigpy/pull/2075",
-      "text": "Match replies with the wrong ZCL direction to their requests\n### Summary\n\nFixes zigpy/zigpy#2074. Related: zigpy/zigpy#1640.\n\nSome devices answer an attribute read on their OTA client cluster with the direction bit of the request (`0x18`, server to client) instead of client to server (`0x10`). The cluster lookup tolerates this since zigpy/zigpy#1639, but the reply was still looked up among the pending requests with the wrong direction, so it never completed its request. The interview has read `current_file_version` from the OTA client cluster since zigpy 0.90.0 (zigpy/zigpy#1631), and this read timing out fails the interview, so these devices can't join.\n\nReported for the SMLIGHT `ZREL-MG24` in zigpy/zigpy#2074 and the SONOFF NSPanel Pro in router mode (`NSPanelP-Router`) in zigpy/zigpy#1640, both with the received frame.\n\n### Changes\n\n- `Device.packet_received`: a general response (e.g. Read Attributes Response, Default Response) that matches no pending request as received is matched with the direction that fits the cluster it was routed to.\n- Cluster commands are not changed, because their direction is part of what identifies the command. Neither are requests and attribute reports sent by the device, which are never replies.\n- Nothing changes for an endpoint that has both the server and the client side of the cluster: its frames are routed by their direction, as before.\n- The comment in `_find_zcl_cluster` no longer says that the lookup with the flipped direction will be removed, since this fix depends on it.\n\n### Testing\n\n- Added an interview test that uses the reply cap",
-      "at": "2026-12-27T01:48:08Z",
+    "item:I_kwDOOG-yEs8AAAABs5avmg:1eba54054e710c122b7908b4100df144cecc4fc48f536ada25018de649fb26d6": {
+      "itemId": "I_kwDOOG-yEs8AAAABs5avmg",
+      "url": "https://github.com/zigpy/ziggurat/issues/223",
+      "text": "A sleepy device can miss the answer to its rejoin request and keep rejoining\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA sleepy device that rejoins through ziggurat may not get the answer when it is given a new network address, or when it is refused. Ziggurat sends the rejoin response at once, while the device sleeps. When the device polls for it, it gets nothing, and on its next poll usually a request to leave and rejoin. It then starts over.\n\n- **New address:** ziggurat can give the device another address when it knows a different device by the old one. The response is lost unless that other device is a sleepy child of ziggurat. In the simulator, six rejoins in a row ended this way, so the device stays offline as long as it rejoins like that. This mostly concerns rejoins without the network key (trust center rejoins), as a device that rejoins with the key usually keeps its address.\n- **Refusal:** for example when there is no room for another child. The device isn't told, and may ask the same parent again.\n\nThe other way round, a device that always listens doesn't get its new address at once if the old one belongs to a sleepy child: the response waits for a poll.\n\nZigbee R23.2 3.4.7.1 says the response SHALL use indirect transmission (wait for the device's poll) if the rejoin request says that the receiver is off when idle, and direct transmission otherwise.",
+      "at": "2026-12-27T10:24:09Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb": {
-      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
-      "url": "https://github.com/zigpy/zigpy/pull/2075#issuecomment-8108894896",
-      "text": "Reviewed and tested on a ZREL-MG24 (details in #2074), looks good to me. The new wrong-direction tests fail without the change and pass with it.\n\nOne non-blocking note: the comment in `_find_zcl_cluster` still says the flipped lookup \"will be removed in 2025.9.0\". This fix now depends on it, so the comment should probably be updated.\n",
-      "at": "2026-12-27T01:40:33Z",
+    "ffdbb6ac7432d7179f6b96db291ce252e5cb42bac9d3c8156f6e51876c1fad8c": {
+      "itemId": "I_kwDOOG-yEs8AAAABs5avmg",
+      "url": "https://github.com/zigpy/ziggurat/issues/223",
+      "text": "A sleepy device can miss the answer to its rejoin request and keep rejoining",
+      "at": "2026-12-27T10:23:58Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "87f5365de57d4e8949cd0edf46146c952c9f630e75ad81bd596bc4388c1a9642": {
+      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
+      "url": "https://github.com/zigpy/ziggurat/pull/224",
+      "text": "Hold rejoin responses for sleepy devices until they poll",
+      "at": "2026-12-27T10:24:08Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "16f18695d0348dcfe3fc5a7a4020b0f7455fdb35b1b47375c4026bc5835fbe14": {
+      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
+      "url": "https://github.com/zigpy/ziggurat/commit/b149724c38d4f70be267c09abd3c2891a1f3b5ae",
+      "text": "Hold rejoin responses for sleepy devices until they poll\n\nThe response to a rejoin request goes to the address the device had. Whether it waited for\na poll was looked up by that address, among our children. A device that is given another\naddress is no longer found there, and neither is one that is refused as we have no room.\nUnless a sleepy child had the address, the response was sent at once, while the device\nslept.\n\nTake it from the request, as spec 3.4.7.1 asks. When the address belongs to another device\nby now, hold the response for a poll from the address. A device that listens now gets its\nresponse at once also when a sleepy child has its address. Drop a leave or an earlier\nrefusal that waits for the device before a refusal, too, as the device would get it first.",
+      "at": "2026-12-27T10:24:04Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABakbfAw:76596a3179a241f24a5b18e329ce4d59e64074d9e917d15f450e39f4af27abb8": {
+      "itemId": "PR_kwDOOG-yEs8AAAABakbfAw",
+      "url": "https://github.com/zigpy/ziggurat/pull/224",
+      "text": "Hold rejoin responses for sleepy devices until they poll\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA sleepy device that rejoins through ziggurat could miss the answer when it was given a new network address, or when it was refused. The rejoin response was sent at once, while the device slept, so its poll got nothing. Now the response waits for the poll, as Zigbee R23.2 3.4.7.1 asks.\n\nA device can get a new address when ziggurat knows another device by the old one. That mostly concerns rejoins without the network key, as a device that rejoins with it usually keeps its address.\n\n[…]\n\n### Testing\n\n- `crates/ziggurat-sim/tests/sleepy_rejoin.rs`: three of the five tests fail without the fix (a new address for a sleepy and for a listening device, and a refusal). The other two cover an unchanged address, and a device that is accepted after a refusal.\n- `cargo test --workspace` passes, and so does the clippy command of the pre-commit config.\n- Not tested with a real device.",
+      "at": "2026-12-27T10:24:11Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "ad1a3e8582c21b38c80dd6b9bc620d5d28fa0956a8d66e66966a627d4a49b071": {
+      "itemId": "I_kwDOByrqxs8AAAABqJgtbw",
+      "url": "https://github.com/zigpy/zigpy/issues/2046#issuecomment-8117249155",
+      "text": "zigpy/zigpy#2091 adds the timeout suggested here: each unknown-device lookup gets at most 10 seconds, and one that runs out is skipped. It won't make \"Update topology\" return, though, because the button isn't waiting for the scan. Home Assistant's `zha/topology/update` handler starts the scan in the background and never sends a result, however the scan ends ([websocket_api.py L543-L548 in 2026.12.3](https://github.com/home-assistant/core/blob/88cf139e2cae5a6b00e7c4ee747b0cf28178b572/homeassistant/components/zha/websocket_api.py#L543-L548), the same on Core's `dev`). zigpy/zigpy#2091 is also set to close this issue when it is merged, with that part still open.\n\nWhat zigpy/zigpy#2091 does change is a lookup that fails with a `TimeoutError`, for example when bellows gets no response to a command. Today that error ends the scan and the remaining addresses are not looked up; with the PR, the scan goes on with the next address. A lookup that fails with a `DeliveryError` still ends the scan, with or without the PR. An address that nobody answers for causes neither error, since zigpy doesn't wait for the answer.",
+      "at": "2026-12-27T09:45:31Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOByrqxs8AAAABSLU22g:b64f3edeaa9aaeb77388d60ecf3420a4a390c067b8bcf9d8ee5694afa6e27504": {
+      "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
+      "url": "https://github.com/zigpy/zigpy/pull/2008",
+      "text": "Answer OTA Upgrade End requests that arrive after an update ended\n### Summary\n\nPart of zigpy/zigpy#2005. Stacked on zigpy/zigpy#2007.\n\nOutside an update, zigpy only answered Query Next Image and Image Block Requests. An Upgrade End Request got no response at all, not even the Default Response ZCL R8 requires (11.13.9.4, 11.13.9.5), and 11.16 asks the server to answer a resent Upgrade End Request again. That is what a device sends when it takes longer to verify the image than we waited after the last block, or when our Upgrade End Response was lost:\n\n- home-assistant/core#142179: a LiXee ZLinky_TIC sent Upgrade End SUCCESS 75 s after the last block and retried 12 times, unanswered; it never upgraded.\n- zigpy/zigpy#1557: a CC2530-based device needed up to 5 minutes after the last block.\n- Zigbee2MQTT waits up to an hour for the Sonoff TRVZB, which flashes a second MCU before it sends Upgrade End (Koenkk/zigbee-herdsman-converters#6657). zigpy/zigpy#1858 (\"reaches 100 % but firmware never changes\") matches this.\n\nWhat a client does without an answer differs: Silicon Labs' client resends about every 3 s and applies the image after 10 tries, Telink's after 2, TI's sample client keeps waiting, and ZBOSS aborts and discards the download after 90 s. So the update was reported as failed while the device either installed anyway or lost the download.\n\n### Changes\n\n- The OTA manager remembers the image (unless the device then reported a failed verification) once the device has asked for its last block (or that block is about to be sent as part of an image page), also when our send of t",
+      "at": "2026-12-27T11:55:36Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "97e2a1a9289b5ca4d5e88971d03b22ca6814c393183ea16627e5e4e6fc955402": {
+      "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
+      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8119646386",
+      "text": "I can confirm this issue is still reproducible with the LiXee ZLinky_TIC on Home Assistant Core 2026.12.3.\n\n[…]\n\nThe first successful Upgrade End Request was received approximately **78 seconds after the last observed image block response**, consistent with the previously reported LiXee behavior.\n\nAs a temporary workaround, I loaded the following monkey patch through ZHA's custom quirks mechanism:\n\n`zigpy.ota.manager.FINAL_BLOCK_TIMEOUT = 180`\n\n[…]\n\nAfter restarting Home Assistant, the very next OTA update attempt completed successfully.\n\nI verified the successful upgrade both through the Basic cluster's `sw_build_id` attribute (`4000-0018`) and the native ZHA update entity (`installed_version: 0x00000012`).",
+      "at": "2026-12-27T11:52:25Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "df6aca949786e49698a8f089c7cfd9a7af4f15db8b68cc753f2984419cad6c3c": {
+      "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
+      "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8119703981",
+      "text": "Thanks, that is the same delay as in the earlier ZLinky_TIC reports here (73–78 s) and in home-assistant/core#142179 (75 s). Your successful run with a longer timeout also supports the second commit of this PR, which raises `FINAL_BLOCK_TIMEOUT` from 60 s to 5 minutes: an Upgrade End Request 78 s after the last block then arrives while the update is still running.\n\nPlease remove the monkey patch once you're on a Home Assistant version that includes this change. It would keep overriding zigpy's value, so the wait would be 180 s instead of 5 minutes, for every device and not just the ZLinky.\n",
+      "at": "2026-12-27T11:55:35Z",
       "kind": "comment",
       "excerpted": false
     },
-    "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884": {
-      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
-      "url": "https://github.com/zigpy/zigpy/commit/c08c838d0647baf53e77aa2771f29e46fa3d32db",
-      "text": "Update the comment on the flipped cluster direction lookup\n\nThe lookup was not removed in 2025.9.0, and matching replies with the wrong\ndirection to their requests depends on it.",
-      "at": "2026-12-27T01:45:07Z",
-      "kind": "commit",
-      "excerpted": false
+    "item:PR_kwDOCWxUHM8AAAABE4W-jg:272d2911d57766ad30a461ec63e66fa6c3d00aff38175e0c2e706baf1b35623f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371",
+      "text": "Add Heiman HM-5HA-E heat alarm\n## Proposed change\r\nWhat's new\r\n1. exposes Siren entity\r\n2. enable remote test control\r\n3. Heartbeat indicator switch\r\n4. the measured battery remaining percentage.",
+      "at": "2026-12-27T09:25:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "4bc233bb577dac1b09ee20bed1b4c3d46095498908b741ef2ef65a9921dd393d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371#issuecomment-8116895112",
+      "text": "Thanks for working on this! I have an HM-5HA-E and noticed that the siren entity stays silent on my device.\n\nTested with Home Assistant 2026.12.3, device firmware `0x00000011`:\n\n- **IAS WD (`siren.turn_on`), without a quirk:** no sound with the default tone (`Emergency`, 3 s) or with tone `Burglar` for 10 s. The entity switches to on in both cases. `Burglar` without strobe at high level is also what `SIREN_BASIC` sends, so I would expect the siren entity in this PR to be silent on my device too. I have not run this PR itself.\n- **`siren_for_automation` (0x0012 on cluster 0xFC90):** writing `5` (`Heat_siren`) starts the siren, writing `0` (`Stop`) ends it.\n\n[…]\n\nDoes the IAS WD siren make a sound on your device? If not, it may be worth exposing `siren_for_automation` here. I'm happy to test changes on my device.",
+      "at": "2026-12-27T09:25:55Z",
+      "kind": "comment",
+      "excerpted": true
     }
   },
   "items": {
-    "I_kwDOOG-yEs8AAAABs1Kwig": {
-      "id": "I_kwDOOG-yEs8AAAABs1Kwig",
-      "repo": "zigpy/ziggurat",
-      "number": 221,
-      "type": "issue",
-      "title": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
-      "url": "https://github.com/zigpy/ziggurat/issues/221",
+    "PR_kwDOByrqxs8AAAABajfwzg": {
+      "id": "PR_kwDOByrqxs8AAAABajfwzg",
+      "repo": "zigpy/zigpy",
+      "number": 2091,
+      "type": "pr",
+      "title": "topology: time out unknown-device discovery so one stuck lookup cannot wedge the scan",
+      "url": "https://github.com/zigpy/zigpy/pull/2091",
       "status": "open",
-      "createdAt": "2026-12-27T04:09:00Z",
-      "updatedAt": "2026-12-27T04:49:56Z",
+      "createdAt": "2026-12-27T08:48:42Z",
+      "updatedAt": "2026-12-27T09:56:39Z",
+      "labels": [
+        "bugfix"
+      ],
+      "author": "amirhussainen",
+      "bot": false,
+      "links": [],
+      "head": "9fc713fd97862acde748f70db400b231e5b58588",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABs5avmg": {
+      "id": "I_kwDOOG-yEs8AAAABs5avmg",
+      "repo": "zigpy/ziggurat",
+      "number": 223,
+      "type": "issue",
+      "title": "A sleepy device can miss the answer to its rejoin request and keep rejoining",
+      "url": "https://github.com/zigpy/ziggurat/issues/223",
+      "status": "open",
+      "createdAt": "2026-12-27T10:23:58Z",
+      "updatedAt": "2026-12-27T10:24:09Z",
       "labels": [
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/issues/222",
-        "https://github.com/zigpy/ziggurat/issues/187",
-        "https://github.com/zigpy/ziggurat/issues/186"
-      ]
+      "links": []
     },
-    "PR_kwDOOG-yEs8AAAABag-swA": {
-      "id": "PR_kwDOOG-yEs8AAAABag-swA",
+    "PR_kwDOOG-yEs8AAAABakbfAw": {
+      "id": "PR_kwDOOG-yEs8AAAABakbfAw",
       "repo": "zigpy/ziggurat",
-      "number": 222,
+      "number": 224,
       "type": "pr",
-      "title": "Report a failed direct send to the frame's source",
-      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "title": "Hold rejoin responses for sleepy devices until they poll",
+      "url": "https://github.com/zigpy/ziggurat/pull/224",
       "status": "open",
-      "createdAt": "2026-12-27T04:09:10Z",
-      "updatedAt": "2026-12-27T04:18:20Z",
+      "createdAt": "2026-12-27T10:24:08Z",
+      "updatedAt": "2026-12-27T10:24:11Z",
       "labels": [
         "bot-watch: fix",
         "bot: code audit",
@@ -176,36 +303,74 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/187",
-        "https://github.com/zigpy/ziggurat/issues/221"
+        "https://github.com/zigpy/ziggurat/issues/223"
       ],
-      "head": "24ebeea84ec305d7d5402e5983e0bab6f97a238b",
+      "head": "b149724c38d4f70be267c09abd3c2891a1f3b5ae",
       "draft": false
     },
-    "PR_kwDOByrqxs8AAAABZ6rWuw": {
-      "id": "PR_kwDOByrqxs8AAAABZ6rWuw",
+    "I_kwDOByrqxs8AAAABqJgtbw": {
+      "id": "I_kwDOByrqxs8AAAABqJgtbw",
       "repo": "zigpy/zigpy",
-      "number": 2075,
-      "type": "pr",
-      "title": "Match replies with the wrong ZCL direction to their requests",
-      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "number": 2046,
+      "type": "issue",
+      "title": "Topology.scan() hangs forever if _find_unknown_devices()'s IEEE lookup for an unknown NWK never gets a reply (no timeout anywhere in the path)",
+      "url": "https://github.com/zigpy/zigpy/issues/2046",
       "status": "open",
-      "createdAt": "2026-12-24T19:33:38Z",
-      "updatedAt": "2026-12-27T01:48:08Z",
+      "createdAt": "2026-12-19T15:32:12Z",
+      "updatedAt": "2026-12-27T09:45:31Z",
+      "labels": [
+        "HA core"
+      ],
+      "author": "pchr1965",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOByrqxs8AAAABSLU22g": {
+      "id": "PR_kwDOByrqxs8AAAABSLU22g",
+      "repo": "zigpy/zigpy",
+      "number": 2008,
+      "type": "pr",
+      "title": "Answer OTA Upgrade End requests that arrive after an update ended",
+      "url": "https://github.com/zigpy/zigpy/pull/2008",
+      "status": "open",
+      "createdAt": "2026-11-26T17:49:49Z",
+      "updatedAt": "2026-12-27T11:55:36Z",
       "labels": [
         "bot-watch: fix",
-        "bot: unrequested PR",
         "bugfix"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/zigpy/issues/2074",
-        "https://github.com/zigpy/zigpy/issues/1640",
-        "https://github.com/zigpy/zigpy/issues/1639",
-        "https://github.com/zigpy/zigpy/issues/1631"
+        "https://github.com/zigpy/zigpy/issues/2005",
+        "https://github.com/zigpy/zigpy/issues/2007",
+        "https://github.com/home-assistant/core/issues/142179",
+        "https://github.com/zigpy/zigpy/issues/1557",
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/6657",
+        "https://github.com/zigpy/zigpy/issues/1858"
       ],
-      "head": "c08c838d0647baf53e77aa2771f29e46fa3d32db",
+      "head": "ae8c5b802b2d4e57933f535812c4e2046d82877b",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABE4W-jg": {
+      "id": "PR_kwDOCWxUHM8AAAABE4W-jg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5371,
+      "type": "pr",
+      "title": "Add Heiman HM-5HA-E heat alarm",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5371",
+      "status": "open",
+      "createdAt": "2026-09-24T06:38:08Z",
+      "updatedAt": "2026-12-27T09:25:55Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "Leo2442926161",
+      "bot": false,
+      "links": [],
+      "head": "3927cda7ab0cf9556560bb3287d5b18886db3855",
       "draft": false
     }
   }
