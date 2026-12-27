@@ -1,280 +1,212 @@
 {
-  "id": "2026-12-27T00-46-24-199Z",
-  "generatedAt": "2026-12-27T00:46:24.182Z",
-  "bundleHash": "158bac10c5c6fa893d5facacc281e51aeb993785e44a149319cf8e6be7e41168",
-  "throughSequence": 9887,
-  "overview": "A new Aqara curtain quirk proposes live motor state and position updates. A Ziggurat report details how a stale route can drop a message after a router leaves the network.",
+  "id": "2026-12-27T06-42-44-480Z",
+  "generatedAt": "2026-12-27T06:42:44.466Z",
+  "bundleHash": "d8ab9ee8cd5c8beb23d0955e84fc605cc5cd8f6ff1a2796bb06650d53b86b829",
+  "throughSequence": 9914,
+  "overview": "A Ziggurat report describes how a failed direct link can leave devices behind a relay cut off from the coordinator. A linked PR proposes notifying the sender so it can find another route.",
   "summaries": [
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABabvGVQ"
+        "I_kwDOOG-yEs8AAAABs1Kwig",
+        "PR_kwDOOG-yEs8AAAABag-swA"
       ],
       "audience": "discover",
       "context": {
-        "text": "The ZHA quirk proposal targets the Aqara ZNCLDJ11LM curtain motor, whose reported opening percentage runs in the opposite direction from the Zigbee lift percentage.",
+        "text": "A Ziggurat audit reports that a relay can keep trying a stale direct link to the coordinator for about a minute, even when an alternate route is available. The original sender can miss the failure notice and keep using the same relay.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+          "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57",
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
         ]
       },
       "changed": {
-        "text": "The new PR proposes exposing live motor state, reading position during and after travel, and filtering target values that the motor echoes before it arrives.",
+        "text": "The linked PR proposes reporting the failure to the sender unless the failed hop belongs to the many-to-one route. It adds a simulator regression test and a unit test for the next-hop check.",
         "evidenceIds": [
-          "bbfadc9524adcb26a9110912b7c1e4d2edd5496ea584be616ceffb1b0ed96463",
-          "cc62259c28351ab403634336a4ae1dfecf1774e9aea2be964975769e4af7447a",
-          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
+          "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d",
+          "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e",
+          "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17",
+          "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93",
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
         ]
       },
       "why": {
-        "text": "The position filter would keep the cover from appearing to reach its target early. The author flags overlapping position handling in PR #5026 for the same motor.",
+        "text": "Notifying the sender lets it try route discovery sooner. The PR notes that it can still pick the same relay while the neighbor entry is stale, and that an end device's parent needs the separate route-clearing change in PR #187.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
-        ]
-      },
-      "request": {
-        "text": "The PR author asks for the shared position handling with PR #5026 to be coordinated before merging.",
-        "quote": "Please coordinate the shared position handling before merging.",
-        "evidenceId": "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4"
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABswq-mQ"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A Ziggurat report says routes can still point through a router after it leaves the network. The first command over a stale route can fail even when another path exists.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
-        ]
-      },
-      "changed": {
-        "text": "The new report describes a simulator test that reproduces the failed delivery and proposes clearing routes through the departing router.",
-        "evidenceIds": [
-          "50ff98c0607550f9975b2853d9ead3b1cb986531894f2d251a8bc0cf19116cff",
-          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
-        ]
-      },
-      "why": {
-        "text": "The report says the change depends on relay failure reporting proposed in PR #185 so the original sender can find a new path.",
-        "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024"
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
         ]
       }
     },
     {
       "itemIds": [
-        "PR_kwDOCWxUHM8AAAABL_bMNw"
+        "PR_kwDOByrqxs8AAAABZ6rWuw"
       ],
       "audience": "following",
       "context": {
-        "text": "The Danfoss Icon2 quirk exposes heating activity by zone and extends matching to controllers that ZHA identifies as 0x8020.",
+        "text": "Zigpy's proposed fix matches OTA attribute replies from devices such as the SMLIGHT ZREL-MG24 when they carry the wrong ZCL direction flag.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL_bMNw:b6d512705b1d606b346e861bd207b438d724037e5effcaaa59c8a4312b2d9b55",
-          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0"
+          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
         ]
       },
       "changed": {
-        "text": "A tester reports that the quirk matched both the 0x8020 and 0x0210 controllers, and that the 0x8020 showed heating and idle for the zone whose setpoint changed. The reviewer kept their approval after the hardware test.",
+        "text": "A reviewer reports testing on the ZREL-MG24 and confirms that the new wrong-direction regression tests fail without the patch and pass with it. The author then corrected a stale comment about the fallback cluster lookup.",
         "evidenceIds": [
-          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0",
-          "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b"
+          "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb",
+          "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884"
         ]
       },
       "why": {
-        "text": "The test answers the review question about 0x8020 matching. Hiding the Unknown battery sensor for wired thermostats remains optional.",
+        "text": "If the reply fails to match its pending read, the OTA query can time out and prevent the device interview from completing.",
         "evidenceIds": [
-          "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0",
-          "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOOG-yEs8AAAABryWABw"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Ziggurat report says a relay can drop a frame after losing its route to the destination, leaving the sender unaware.",
-        "evidenceIds": [
-          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
-        ]
-      },
-      "changed": {
-        "text": "The report now links issue #220 and identifies the relay failure report from PR #185 as a prerequisite for clearing routes when a router leaves.",
-        "evidenceIds": [
-          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
-        ]
-      },
-      "why": {
-        "text": "The report warns that clearing those routes by itself can worsen delivery for messages that pass through a relay.",
-        "evidenceIds": [
-          "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b"
+          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
         ]
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOCWxUHM8AAAABabvGVQ:b6b1a42a8bffea454f2cfa1ca4fd5954490a8cf7106fdf4dfda0b18fbf44ebe4": {
-      "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6084",
-      "text": "Add a v2 quirk for the mains-powered Aqara ZNCLDJ11LM (`LUMI` / `lumi.curtain`). The motor reports its position on an opening scale, whereas ZCL lift percentages measure closure. The quirk converts position reports, redirects initial reads to Analog Output and writes percentage targets to its present value. Open, close and stop use the native Window Covering commands.\n\n[…]\n\nThe cover follows live motor reports to keep its direction stable between position updates. During a percentage move the device can echo its destination before it arrives. Filter repeated echoes on both position paths and accept the final reading on stop. If no motion is reported, the filter expires after four seconds.\n\n[…]\n\nRelated to #2451 and **overlaps #5026**. This patch targets dev independently. Please coordinate the shared position handling before merging. Only one registration should handle this model. If #5026 lands first, the motor reporting and polling can be integrated into that handler.",
-      "at": "2026-12-26T22:18:43Z",
+    "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57": {
+      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
+      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists. Their messages to the coordinator are lost until the router's neighbor entry for the coordinator ages out.\n\nA router sends a frame straight to a neighbor over a good link (cost 1 or 2), even when its routing table has another way there. After the link breaks, that goes on until the neighbor entry ages out after four link status periods (60 seconds). Meanwhile the router gets a many-to-one route to the coordinator through another router, from the next many-to-one route request or from a route discovery.\n\n[`handle_relay_failure`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1114-L1131) only checks whether the router has a many-to-one route to the destination, not whether the failed frame used it. So it reports a broken many-to-one route (0x0c) towards the coordinator and returns. The device that sent the frame gets no link failure, keeps its route through this router, and loses the next frame the same way.\n\nZigbee R23.2, 3.6.4.8.1 asks for the many-to-one report only when the frame was forwarded \"using a routing table entry with the many-to-one field set to TRUE\". Otherwise the source of the frame gets a link failure, or a source route failure for a source-routed frame.\n\n### Evidence\n\nA simulator ",
+      "at": "2026-12-27T04:49:56Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "bbfadc9524adcb26a9110912b7c1e4d2edd5496ea584be616ceffb1b0ed96463": {
-      "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6084",
-      "text": "Add live motor state and position support for Aqara lumi.curtain (ZNCLDJ11LM)",
-      "at": "2026-12-26T19:44:44Z",
+    "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "text": "Report a failed direct send to the frame's source\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists.\n\nThe router keeps sending straight to the coordinator until its neighbor entry ages out, even when its many-to-one route already goes through another router. When such a direct frame failed, `handle_relay_failure` still reported a broken many-to-one route, as it only checked that there is one. The source of the frame was not told and kept sending through this router.\n\nNow a many-to-one route failure is only reported when the next hop that failed is the one of that route (Zigbee R23.2, 3.6.4.8.1). Otherwise the source gets a link failure, drops its route and finds another way. Frames with a source route are reported as before.\n\n### Changes\n\n- `Routing::is_many_to_one_route` is now `is_many_to_one_route_via` and also compares the next hop. `handle_relay_failure` passes the next hop that failed.\n- A unit test for that check, and a simulator test with a relay that loses its link to the coordinator while its many-to-one route goes through another router.\n- The doc comment of `invalidate_via` is back on its function.\n\n### Open items\n\n- A router still prefers the direct link until the neighbor entry ages out. So a sender can find a route through the same router again and lose another message.\n- For a frame from an end device, the link failure goes to the end device. Its parent only drops the broken route with zigpy/ziggurat#187.",
+      "at": "2026-12-27T04:18:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d": {
+      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
+      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
+      "at": "2026-12-27T04:09:00Z",
       "kind": "new",
       "excerpted": false
     },
-    "cc62259c28351ab403634336a4ae1dfecf1774e9aea2be964975769e4af7447a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABabvGVQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/48233e7b876c81a38d20687d1728510641af6904",
-      "text": "Track Aqara motor reports, filter setpoint echoes and reduce position polling\n\nProbe motor state at startup and keep cover direction stable between samples. Read position after one second, then every two seconds and on stop. Cover startup, repeated echoes and polling cadence in tests.",
-      "at": "2026-12-26T22:13:28Z",
+    "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "text": "Report a failed direct send to the frame's source",
+      "at": "2026-12-27T04:09:10Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/commit/5875a3975d7b39976e08ba96e06e6465aee6dbee",
+      "text": "Report a failed direct send to the frame's source\n\nA relay sends a frame straight to a neighbor over a good link, even when its\nrouting table has another way there. When such a frame to a concentrator\nfailed, the relay still reported a broken many-to-one route if it had one,\nalthough that route went through another router. The frame's source heard\nnothing and kept sending through the relay until the relay's neighbor entry\naged out.\n\nReport a many-to-one route failure only when the failed next hop is the\nroute's (spec 3.6.4.8.1). Otherwise the source gets a link failure and finds\nanother way.",
+      "at": "2026-12-27T04:09:07Z",
       "kind": "commit",
       "excerpted": false
     },
-    "item:I_kwDOOG-yEs8AAAABswq-mQ:00f7085a92d6563273fce8f049c4dca895650c52a2d6128d9731ce4f4170b024": {
-      "itemId": "I_kwDOOG-yEs8AAAABswq-mQ",
-      "url": "https://github.com/zigpy/ziggurat/issues/220",
-      "text": "A router that is removed from the network announces this to its neighbors. Ziggurat then forgets the router itself, but keeps the routes that go through it. The next message over such a route is sent to the router that has left and is lost, even when there is another path. For example, the first command to a device behind a router that was just removed can fail.\n\n[…]\n\nIn a simulator test, a router reaches the coordinator through either of two others. The one it uses announces its leave and powers off. The next message fails on `dev` at b7a6a29ad9302656bb87799337292cdaabf49e76:\n\n[…]\n\nCall `self.invalidate_routes_via(source)` in `handle_leave`, before `forget_nwk_state`. The test above then passes.\n\n[…]\n\n**This needs zigpy/ziggurat#185 first.** Without it, a router that relays a frame and has no route drops it without telling the sender (zigpy/ziggurat#184). The sender then keeps using that relay, so on its own this line can make relayed messages much worse. It could be added to zigpy/ziggurat#185, or follow it as a separate PR.",
-      "at": "2026-12-26T22:04:50Z",
+    "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/commit/24ebeea84ec305d7d5402e5983e0bab6f97a238b",
+      "text": "Test which next hop belongs to a many-to-one route\n\nCover `is_many_to_one_route_via` with a unit test: the route's own next hop, the\nconcentrator itself, an invalidated route, and a route from a plain route request.\n\nThe doc comment of `invalidate_via` had ended up on the function above it. Move it\nback.",
+      "at": "2026-12-27T04:17:32Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "text": "Match replies with the wrong ZCL direction to their requests\n### Summary\n\nFixes zigpy/zigpy#2074. Related: zigpy/zigpy#1640.\n\nSome devices answer an attribute read on their OTA client cluster with the direction bit of the request (`0x18`, server to client) instead of client to server (`0x10`). The cluster lookup tolerates this since zigpy/zigpy#1639, but the reply was still looked up among the pending requests with the wrong direction, so it never completed its request. The interview has read `current_file_version` from the OTA client cluster since zigpy 0.90.0 (zigpy/zigpy#1631), and this read timing out fails the interview, so these devices can't join.\n\nReported for the SMLIGHT `ZREL-MG24` in zigpy/zigpy#2074 and the SONOFF NSPanel Pro in router mode (`NSPanelP-Router`) in zigpy/zigpy#1640, both with the received frame.\n\n### Changes\n\n- `Device.packet_received`: a general response (e.g. Read Attributes Response, Default Response) that matches no pending request as received is matched with the direction that fits the cluster it was routed to.\n- Cluster commands are not changed, because their direction is part of what identifies the command. Neither are requests and attribute reports sent by the device, which are never replies.\n- Nothing changes for an endpoint that has both the server and the client side of the cluster: its frames are routed by their direction, as before.\n- The comment in `_find_zcl_cluster` no longer says that the lookup with the flipped direction will be removed, since this fix depends on it.\n\n### Testing\n\n- Added an interview test that uses the reply cap",
+      "at": "2026-12-27T01:48:08Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "50ff98c0607550f9975b2853d9ead3b1cb986531894f2d251a8bc0cf19116cff": {
-      "itemId": "I_kwDOOG-yEs8AAAABswq-mQ",
-      "url": "https://github.com/zigpy/ziggurat/issues/220",
-      "text": "The next message through a router that just left the network is lost",
-      "at": "2026-12-26T22:04:50Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABL_bMNw:b6d512705b1d606b346e861bd207b438d724037e5effcaaa59c8a4312b2d9b55": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-      "text": "Add Danfoss Icon2 main controller quirk\n## Proposed change\n\nAdds a v2 quirk for the Danfoss Icon2 floor heating main controller (`0x0210` Basic, `0x0211` Advanced).\n\nThe controller exposes one endpoint per configured room (1–15) with a Thermostat cluster, and endpoint 232 for the controller itself. Without a quirk, `pi_heating_demand` and `running_state` are not available on the zone endpoints, so the climate entities never show an HVAC action. Danfoss reports zone activity in the manufacturer specific `output_status` attribute (0x4110) instead.\n\nThe quirk:\n\n- adds the Danfoss Icon2 attributes to the Thermostat cluster on every zone (`room_status_code`, `output_status`, `room_floor_sensor_mode`, `floor_min_setpoint`, `floor_max_setpoint`),\n- exposes per zone:\n  - `output_status` as a running binary sensor (`BinarySensorDeviceClass.RUNNING`), with reporting (0–900 s, on change),\n  - `room_status_code` as a diagnostic problem binary sensor. The attribute is a `bitmap16` with the codes from the Danfoss Zigbee API document (missing room thermostat, touch error, floor sensor short circuit / disconnected, battery low, battery critical). It isn't reported; it is read on startup, and a zone reads it again when its `output_status` is reported and the cached value is older than an hour (not for attributes the controller reports as unsupported),\n  - the room thermostat's battery (`battery_percentage_remaining`, `divisor=2`) as a diagnostic sensor. ZHA doesn't create a battery entity by itself because the controller is mains powered, but its battery cluster config still reads it on sta",
-      "at": "2026-12-26T19:38:36Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "4cfa3a614dd0956d6a8619d4d1eb9fb7ad6950b790b660f54a29cf46364a91a0": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8101491398",
-      "text": "Tested ae3d568 as a custom quirk on both controllers (HA 2026.12.3, zha-quirks 2.5.1), after removing my own quirk.\r\n\r\n- The controller ZHA shows as `0x8020` (2 zones) now gets the quirk, and so does the `0x0210` one (4 zones). Each zone is its own child device, with none for unused zones. Entity IDs didn't change.\r\n- `hvac_action` was there right after the restart. On the `0x8020` controller I raised one zone's setpoint: Running and the HVAC action switched to heating within seconds, for that zone only, and back to idle after I lowered it.\r\n- Reconfigure: `output_status` and `battery_percentage_remaining` reporting were accepted on all 6 zones. Only `occupied_cooling_setpoint` and `system_mode` got INSUFFICIENT_SPACE, on two zones of the 4-zone controller.\r\n- Battery: all 6 rooms have the 24V thermostat (`0x8020`). They return 255 (0xFF, invalid) for `battery_percentage_remaining`, so the Battery sensor stays Unknown. It would be nicer not to create it for those rooms, but it's not a blocker for me.\r\n\r\nHeating only; I didn't test cooling. I used AI help to run the test and write this.",
-      "at": "2026-12-26T19:33:34Z",
+    "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075#issuecomment-8108894896",
+      "text": "Reviewed and tested on a ZREL-MG24 (details in #2074), looks good to me. The new wrong-direction tests fail without the change and pass with it.\n\nOne non-blocking note: the comment in `_find_zcl_cluster` still says the flipped lookup \"will be removed in 2025.9.0\". This fix now depends on it, so the comment should probably be updated.\n",
+      "at": "2026-12-27T01:40:33Z",
       "kind": "comment",
       "excerpted": false
     },
-    "6419c78ed71ed21a5ee38894decef702898bcc72d92aba95e2398163a819885b": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8101587985",
-      "text": "Thanks for testing, ps-nl. That was the open point from my review: the quirk now has a hardware test on a controller that ZHA shows as `0x8020`. My approval stands.\n\nThe Battery sensor for rooms with a 24V thermostat can be left out. This is optional and could also go into the follow-up PR.",
-      "at": "2026-12-26T19:38:36Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "b1270b99c6e3122e887559b34196cae7e0335ed94bf014b44b38df506c04564b": {
-      "itemId": "I_kwDOOG-yEs8AAAABryWABw",
-      "url": "https://github.com/zigpy/ziggurat/issues/184",
-      "text": "When a ziggurat node relays a frame and has no route to the destination, it drops the frame without telling the sender. The sender got a MAC ACK from the relay, so it keeps its own route through that relay, and every later message to that destination is lost the same way. Nothing reports the broken route to the sender, even when another path works.\n\n[…]\n\nRelated: zigpy/ziggurat#186, and zigpy/ziggurat#220 (routes through a router that announced its leave are kept; its proposed fix needs zigpy/ziggurat#185 first, because without the report relayed messages can get much worse)",
-      "at": "2026-12-26T22:58:40Z",
-      "kind": "body_changed",
-      "excerpted": true
+    "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/commit/c08c838d0647baf53e77aa2771f29e46fa3d32db",
+      "text": "Update the comment on the flipped cluster direction lookup\n\nThe lookup was not removed in 2025.9.0, and matching replies with the wrong\ndirection to their requests depends on it.",
+      "at": "2026-12-27T01:45:07Z",
+      "kind": "commit",
+      "excerpted": false
     }
   },
   "items": {
-    "PR_kwDOCWxUHM8AAAABabvGVQ": {
-      "id": "PR_kwDOCWxUHM8AAAABabvGVQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6084,
-      "type": "pr",
-      "title": "Add live motor state and position support for Aqara lumi.curtain (ZNCLDJ11LM)",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6084",
-      "status": "open",
-      "createdAt": "2026-12-26T19:44:44Z",
-      "updatedAt": "2026-12-26T22:18:43Z",
-      "labels": [
-        "Aqara",
-        "bot: 2.0 migration done",
-        "bot: needs changes",
-        "bot: needs maintainer",
-        "new quirk"
-      ],
-      "author": "MindKcker",
-      "bot": false,
-      "links": [],
-      "head": "48233e7b876c81a38d20687d1728510641af6904",
-      "draft": false
-    },
-    "I_kwDOOG-yEs8AAAABswq-mQ": {
-      "id": "I_kwDOOG-yEs8AAAABswq-mQ",
+    "I_kwDOOG-yEs8AAAABs1Kwig": {
+      "id": "I_kwDOOG-yEs8AAAABs1Kwig",
       "repo": "zigpy/ziggurat",
-      "number": 220,
+      "number": 221,
       "type": "issue",
-      "title": "The next message through a router that just left the network is lost",
-      "url": "https://github.com/zigpy/ziggurat/issues/220",
+      "title": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
       "status": "open",
-      "createdAt": "2026-12-26T22:04:50Z",
-      "updatedAt": "2026-12-26T22:04:50Z",
+      "createdAt": "2026-12-27T04:09:00Z",
+      "updatedAt": "2026-12-27T04:49:56Z",
       "labels": [
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
-        "https://github.com/zigpy/ziggurat/issues/185",
-        "https://github.com/zigpy/ziggurat/issues/184"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABL_bMNw": {
-      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5646,
-      "type": "pr",
-      "title": "Add Danfoss Icon2 main controller quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-      "status": "open",
-      "createdAt": "2026-10-31T17:01:07Z",
-      "updatedAt": "2026-12-26T19:38:36Z",
-      "labels": [
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "new quirk"
-      ],
-      "author": "jeppenejsum",
-      "bot": false,
-      "links": [],
-      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
-      "draft": false
-    },
-    "I_kwDOOG-yEs8AAAABryWABw": {
-      "id": "I_kwDOOG-yEs8AAAABryWABw",
-      "repo": "zigpy/ziggurat",
-      "number": 184,
-      "type": "issue",
-      "title": "A relay without a route drops frames silently, and the sender keeps using it",
-      "url": "https://github.com/zigpy/ziggurat/issues/184",
-      "status": "open",
-      "createdAt": "2026-12-24T01:29:07Z",
-      "updatedAt": "2026-12-26T22:58:40Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/ziggurat/pull/185",
-        "https://github.com/zigpy/ziggurat/issues/185",
+        "https://github.com/zigpy/ziggurat/issues/222",
         "https://github.com/zigpy/ziggurat/issues/187",
-        "https://github.com/zigpy/ziggurat/issues/186",
-        "https://github.com/zigpy/ziggurat/issues/220"
+        "https://github.com/zigpy/ziggurat/issues/186"
       ]
+    },
+    "PR_kwDOOG-yEs8AAAABag-swA": {
+      "id": "PR_kwDOOG-yEs8AAAABag-swA",
+      "repo": "zigpy/ziggurat",
+      "number": 222,
+      "type": "pr",
+      "title": "Report a failed direct send to the frame's source",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "status": "open",
+      "createdAt": "2026-12-27T04:09:10Z",
+      "updatedAt": "2026-12-27T04:18:20Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/187",
+        "https://github.com/zigpy/ziggurat/issues/221"
+      ],
+      "head": "24ebeea84ec305d7d5402e5983e0bab6f97a238b",
+      "draft": false
+    },
+    "PR_kwDOByrqxs8AAAABZ6rWuw": {
+      "id": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "repo": "zigpy/zigpy",
+      "number": 2075,
+      "type": "pr",
+      "title": "Match replies with the wrong ZCL direction to their requests",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "status": "open",
+      "createdAt": "2026-12-24T19:33:38Z",
+      "updatedAt": "2026-12-27T01:48:08Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2074",
+        "https://github.com/zigpy/zigpy/issues/1640",
+        "https://github.com/zigpy/zigpy/issues/1639",
+        "https://github.com/zigpy/zigpy/issues/1631"
+      ],
+      "head": "c08c838d0647baf53e77aa2771f29e46fa3d32db",
+      "draft": false
     }
   }
 }

@@ -1,0 +1,212 @@
+{
+  "id": "2026-12-27T06-42-44-480Z",
+  "generatedAt": "2026-12-27T06:42:44.466Z",
+  "bundleHash": "d8ab9ee8cd5c8beb23d0955e84fc605cc5cd8f6ff1a2796bb06650d53b86b829",
+  "throughSequence": 9914,
+  "overview": "A Ziggurat report describes how a failed direct link can leave devices behind a relay cut off from the coordinator. A linked PR proposes notifying the sender so it can find another route.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABs1Kwig",
+        "PR_kwDOOG-yEs8AAAABag-swA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat audit reports that a relay can keep trying a stale direct link to the coordinator for about a minute, even when an alternate route is available. The original sender can miss the failure notice and keep using the same relay.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57",
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes reporting the failure to the sender unless the failed hop belongs to the many-to-one route. It adds a simulator regression test and a unit test for the next-hop check.",
+        "evidenceIds": [
+          "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d",
+          "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e",
+          "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17",
+          "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93",
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+        ]
+      },
+      "why": {
+        "text": "Notifying the sender lets it try route discovery sooner. The PR notes that it can still pick the same relay while the neighbor entry is stale, and that an end device's parent needs the separate route-clearing change in PR #187.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABZ6rWuw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Zigpy's proposed fix matches OTA attribute replies from devices such as the SMLIGHT ZREL-MG24 when they carry the wrong ZCL direction flag.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer reports testing on the ZREL-MG24 and confirms that the new wrong-direction regression tests fail without the patch and pass with it. The author then corrected a stale comment about the fallback cluster lookup.",
+        "evidenceIds": [
+          "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb",
+          "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884"
+        ]
+      },
+      "why": {
+        "text": "If the reply fails to match its pending read, the OTA query can time out and prevent the device interview from completing.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOOG-yEs8AAAABs1Kwig:65374ab1bc3648d02f541ebc9b8a97c714d5179a73a6f2ee55200878b3072c57": {
+      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
+      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists. Their messages to the coordinator are lost until the router's neighbor entry for the coordinator ages out.\n\nA router sends a frame straight to a neighbor over a good link (cost 1 or 2), even when its routing table has another way there. After the link breaks, that goes on until the neighbor entry ages out after four link status periods (60 seconds). Meanwhile the router gets a many-to-one route to the coordinator through another router, from the next many-to-one route request or from a route discovery.\n\n[`handle_relay_failure`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L1114-L1131) only checks whether the router has a many-to-one route to the destination, not whether the failed frame used it. So it reports a broken many-to-one route (0x0c) towards the coordinator and returns. The device that sent the frame gets no link failure, keeps its route through this router, and loses the next frame the same way.\n\nZigbee R23.2, 3.6.4.8.1 asks for the many-to-one report only when the frame was forwarded \"using a routing table entry with the many-to-one field set to TRUE\". Otherwise the source of the frame gets a link failure, or a source route failure for a source-routed frame.\n\n### Evidence\n\nA simulator ",
+      "at": "2026-12-27T04:49:56Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABag-swA:c8e422ba13f3bb4125d2121ae2c125fd88e24e40db9b2ca9e552df5816af93cf": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "text": "Report a failed direct send to the frame's source\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nWhen a router loses its radio link to the coordinator, the devices that send through it can be cut off for about a minute, although another path exists.\n\nThe router keeps sending straight to the coordinator until its neighbor entry ages out, even when its many-to-one route already goes through another router. When such a direct frame failed, `handle_relay_failure` still reported a broken many-to-one route, as it only checked that there is one. The source of the frame was not told and kept sending through this router.\n\nNow a many-to-one route failure is only reported when the next hop that failed is the one of that route (Zigbee R23.2, 3.6.4.8.1). Otherwise the source gets a link failure, drops its route and finds another way. Frames with a source route are reported as before.\n\n### Changes\n\n- `Routing::is_many_to_one_route` is now `is_many_to_one_route_via` and also compares the next hop. `handle_relay_failure` passes the next hop that failed.\n- A unit test for that check, and a simulator test with a relay that loses its link to the coordinator while its many-to-one route goes through another router.\n- The doc comment of `invalidate_via` is back on its function.\n\n### Open items\n\n- A router still prefers the direct link until the neighbor entry ages out. So a sender can find a route through the same router again and lose another message.\n- For a frame from an end device, the link failure goes to the end device. Its parent only drops the broken route with zigpy/ziggurat#187.",
+      "at": "2026-12-27T04:18:20Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "37e474701d541cd2e4e9bf235d66ae36e1df3b608c3c9fa6a2b6778918a3080d": {
+      "itemId": "I_kwDOOG-yEs8AAAABs1Kwig",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
+      "text": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
+      "at": "2026-12-27T04:09:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "30833dff8e4ea171598136a58dc588deab42adc5215908be87e3c11281797e0e": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "text": "Report a failed direct send to the frame's source",
+      "at": "2026-12-27T04:09:10Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "1eea53873182fb880e2bfc06d5ca18468883914b25fe7e46fca92e3769b4af17": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/commit/5875a3975d7b39976e08ba96e06e6465aee6dbee",
+      "text": "Report a failed direct send to the frame's source\n\nA relay sends a frame straight to a neighbor over a good link, even when its\nrouting table has another way there. When such a frame to a concentrator\nfailed, the relay still reported a broken many-to-one route if it had one,\nalthough that route went through another router. The frame's source heard\nnothing and kept sending through the relay until the relay's neighbor entry\naged out.\n\nReport a many-to-one route failure only when the failed next hop is the\nroute's (spec 3.6.4.8.1). Otherwise the source gets a link failure and finds\nanother way.",
+      "at": "2026-12-27T04:09:07Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "dc5fe784df1e40b2b1bad92bc1d8ca19e054678c76e771a0ad87cca8e7486d93": {
+      "itemId": "PR_kwDOOG-yEs8AAAABag-swA",
+      "url": "https://github.com/zigpy/ziggurat/commit/24ebeea84ec305d7d5402e5983e0bab6f97a238b",
+      "text": "Test which next hop belongs to a many-to-one route\n\nCover `is_many_to_one_route_via` with a unit test: the route's own next hop, the\nconcentrator itself, an invalidated route, and a route from a plain route request.\n\nThe doc comment of `invalidate_via` had ended up on the function above it. Move it\nback.",
+      "at": "2026-12-27T04:17:32Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOByrqxs8AAAABZ6rWuw:f7081f8c04012f78bad062131b455b8e4b24e5f9fd2545ee8478952b58358304": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "text": "Match replies with the wrong ZCL direction to their requests\n### Summary\n\nFixes zigpy/zigpy#2074. Related: zigpy/zigpy#1640.\n\nSome devices answer an attribute read on their OTA client cluster with the direction bit of the request (`0x18`, server to client) instead of client to server (`0x10`). The cluster lookup tolerates this since zigpy/zigpy#1639, but the reply was still looked up among the pending requests with the wrong direction, so it never completed its request. The interview has read `current_file_version` from the OTA client cluster since zigpy 0.90.0 (zigpy/zigpy#1631), and this read timing out fails the interview, so these devices can't join.\n\nReported for the SMLIGHT `ZREL-MG24` in zigpy/zigpy#2074 and the SONOFF NSPanel Pro in router mode (`NSPanelP-Router`) in zigpy/zigpy#1640, both with the received frame.\n\n### Changes\n\n- `Device.packet_received`: a general response (e.g. Read Attributes Response, Default Response) that matches no pending request as received is matched with the direction that fits the cluster it was routed to.\n- Cluster commands are not changed, because their direction is part of what identifies the command. Neither are requests and attribute reports sent by the device, which are never replies.\n- Nothing changes for an endpoint that has both the server and the client side of the cluster: its frames are routed by their direction, as before.\n- The comment in `_find_zcl_cluster` no longer says that the lookup with the flipped direction will be removed, since this fix depends on it.\n\n### Testing\n\n- Added an interview test that uses the reply cap",
+      "at": "2026-12-27T01:48:08Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b8e7c60e4f04eaac912626f8ca1f27cd91116cdb47791a11a70ce6119d4eefbb": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/pull/2075#issuecomment-8108894896",
+      "text": "Reviewed and tested on a ZREL-MG24 (details in #2074), looks good to me. The new wrong-direction tests fail without the change and pass with it.\n\nOne non-blocking note: the comment in `_find_zcl_cluster` still says the flipped lookup \"will be removed in 2025.9.0\". This fix now depends on it, so the comment should probably be updated.\n",
+      "at": "2026-12-27T01:40:33Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "e8bd2deb633b748285eb99e8d89855d621f432674a97a30d85f0104e4f162884": {
+      "itemId": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "url": "https://github.com/zigpy/zigpy/commit/c08c838d0647baf53e77aa2771f29e46fa3d32db",
+      "text": "Update the comment on the flipped cluster direction lookup\n\nThe lookup was not removed in 2025.9.0, and matching replies with the wrong\ndirection to their requests depends on it.",
+      "at": "2026-12-27T01:45:07Z",
+      "kind": "commit",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOOG-yEs8AAAABs1Kwig": {
+      "id": "I_kwDOOG-yEs8AAAABs1Kwig",
+      "repo": "zigpy/ziggurat",
+      "number": 221,
+      "type": "issue",
+      "title": "Devices behind a router that lost its link to the coordinator can be cut off for about a minute",
+      "url": "https://github.com/zigpy/ziggurat/issues/221",
+      "status": "open",
+      "createdAt": "2026-12-27T04:09:00Z",
+      "updatedAt": "2026-12-27T04:49:56Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/222",
+        "https://github.com/zigpy/ziggurat/issues/187",
+        "https://github.com/zigpy/ziggurat/issues/186"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABag-swA": {
+      "id": "PR_kwDOOG-yEs8AAAABag-swA",
+      "repo": "zigpy/ziggurat",
+      "number": 222,
+      "type": "pr",
+      "title": "Report a failed direct send to the frame's source",
+      "url": "https://github.com/zigpy/ziggurat/pull/222",
+      "status": "open",
+      "createdAt": "2026-12-27T04:09:10Z",
+      "updatedAt": "2026-12-27T04:18:20Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/187",
+        "https://github.com/zigpy/ziggurat/issues/221"
+      ],
+      "head": "24ebeea84ec305d7d5402e5983e0bab6f97a238b",
+      "draft": false
+    },
+    "PR_kwDOByrqxs8AAAABZ6rWuw": {
+      "id": "PR_kwDOByrqxs8AAAABZ6rWuw",
+      "repo": "zigpy/zigpy",
+      "number": 2075,
+      "type": "pr",
+      "title": "Match replies with the wrong ZCL direction to their requests",
+      "url": "https://github.com/zigpy/zigpy/pull/2075",
+      "status": "open",
+      "createdAt": "2026-12-24T19:33:38Z",
+      "updatedAt": "2026-12-27T01:48:08Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy/issues/2074",
+        "https://github.com/zigpy/zigpy/issues/1640",
+        "https://github.com/zigpy/zigpy/issues/1639",
+        "https://github.com/zigpy/zigpy/issues/1631"
+      ],
+      "head": "c08c838d0647baf53e77aa2771f29e46fa3d32db",
+      "draft": false
+    }
+  }
+}
