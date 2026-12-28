@@ -16034,46 +16034,62 @@
       "itemIds": [
         "I_kwDOCWxUHM8AAAABrPlxcw"
       ],
-      "audience": "following",
+      "audience": "input",
       "context": {
-        "text": "A report says ZHA classifies two Heiman carbon monoxide alarms as smoke sensors.",
+        "text": "Older firmware on two Heiman CO alarm models reports a smoke zone type. A pending quirk would label those models as carbon monoxide alarms.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABrPlxcw:4880811735f22b3195dc11a06a455f35963e7710d5e42672d5a613eec1ba64db"
+          "d5676387713be96eb8a26df556c83aa3345298d8f442b03843f8fd916d7d1cd2",
+          "41eb4282e86ca77d7dd8166ce5d14dc1003b699968d5b56fee5df8865caaebbb"
         ]
       },
       "changed": {
-        "text": "A commenter says the issue was fixed in device firmware. The reply gives no firmware version.",
+        "text": "A contributor says installed alarms can receive the corrected firmware over the air and plans to submit firmware files. The fixed versions are still unspecified.",
         "evidenceIds": [
-          "17a03c258f2f407378c0f20c69c22839ae190fe44f2484bcba7fb259f526287c"
+          "78f4e4d4ad1a6b4fdf932d57fbe5e5d4cf221bbaecf46354c924e78a89b348db",
+          "41eb4282e86ca77d7dd8166ce5d14dc1003b699968d5b56fee5df8865caaebbb"
         ]
       },
       "why": {
-        "text": "The firmware report adds a possible resolution for affected devices. The applicable version and behavior on existing units remain unclear from the reply.",
+        "text": "The version numbers would help owners identify firmware with the corrected zone type.",
         "evidenceIds": [
-          "17a03c258f2f407378c0f20c69c22839ae190fe44f2484bcba7fb259f526287c"
+          "d5676387713be96eb8a26df556c83aa3345298d8f442b03843f8fd916d7d1cd2",
+          "41eb4282e86ca77d7dd8166ce5d14dc1003b699968d5b56fee5df8865caaebbb"
         ]
+      },
+      "request": {
+        "text": "Identify the first corrected firmware versions for HS1CA-E-PLUS and HM-722ESY-E-PLUS.",
+        "quote": "When you have the version numbers with the fix for the HS1CA-E-PLUS and the HM-722ESY-E-PLUS, please post them here.",
+        "evidenceId": "41eb4282e86ca77d7dd8166ce5d14dc1003b699968d5b56fee5df8865caaebbb"
       }
     },
     "evidence": {
-      "item:I_kwDOCWxUHM8AAAABrPlxcw:4880811735f22b3195dc11a06a455f35963e7710d5e42672d5a613eec1ba64db": {
+      "d5676387713be96eb8a26df556c83aa3345298d8f442b03843f8fd916d7d1cd2": {
         "itemId": "I_kwDOCWxUHM8AAAABrPlxcw",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/6055",
-        "text": "Heiman CO alarms HS1CA-E-PLUS and HM-722ESY-E-PLUS are shown as smoke sensors instead of carbon monoxide\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe Heiman CO alarms HS1CA-E-PLUS and HM-722ESY-E-PLUS get an alarm entity with the device class smoke in Home Assistant, not carbon monoxide. When the alarm detects CO, anything that goes by the device class (the icon, automations, notifications) treats it as smoke, and an automation for carbon monoxide sensors never fires for these alarms.\n\n### Evidence\n\n- Both alarms report IAS Zone type 0x0028 (Fire Sensor) instead of 0x002B (Carbon Monoxide Sensor). The device diagnostics attached to zigpy/zha-device-handlers#5011 (HS1CA-E-PLUS) and zigpy/zha-device-handlers#5013 (HM-722ESY-E-PLUS) both have `zone_type` 40.\n- ZHA picks the device class of the alarm entity from the zone type, so both get `smoke`. ZHA's own snapshots of these two devices show `\"device_class\": \"smoke\"` for the `IASZone` entity.\n- Both devices only detect CO. Zigbee2MQTT exposes their alarm as `carbon_monoxide`, and they have a CO concentration cluster (0x040C).\n- The HM-636THV-AC-M smoke and CO alarm is not affected: it has a second IAS Zone with type 0x002B.",
-        "at": "2026-12-28T06:15:28Z",
-        "kind": "snapshot",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6055#issuecomment-8144722534",
+        "text": "Thanks, good to know that the newer firmware fixes this.\n\nThe alarms in the diagnostics from zigpy/zha-device-handlers#5011 and zigpy/zha-device-handlers#5013 have firmware file version `0x00000020` (HS1CA-E-PLUS) and `0x00000010` (HM-722ESY-E-PLUS), and both report zone type 0x0028 (Fire Sensor). Alarms that stay on such a firmware are still shown as smoke sensors. zigpy/zha-device-handlers#6056 covers those: it shows both models as carbon monoxide alarms whatever zone type they report. For an alarm that already reports 0x002B (Carbon Monoxide Sensor), the alarm entity is the same with and without that PR.\n\nTwo questions about the firmware:\n\n- Which firmware version has the fix, for each of the two models?\n- Can alarms that are already installed get it as an OTA update? I found no OTA file for either model in [zigpy/zigpy-ota](https://github.com/zigpy/zigpy-ota) or [Koenkk/zigbee-OTA](https://github.com/Koenkk/zigbee-OTA).",
+        "at": "2026-12-28T08:47:05Z",
+        "kind": "comment",
         "excerpted": true
       },
-      "17a03c258f2f407378c0f20c69c22839ae190fe44f2484bcba7fb259f526287c": {
+      "41eb4282e86ca77d7dd8166ce5d14dc1003b699968d5b56fee5df8865caaebbb": {
         "itemId": "I_kwDOCWxUHM8AAAABrPlxcw",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/6055#issuecomment-8141248814",
-        "text": "@zigpy-review-bot  we has fixed that with device firmware",
-        "at": "2026-12-28T06:15:28Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6055#issuecomment-8147660565",
+        "text": "Thanks, uploading the firmware to [zigpy/zigpy-ota](https://github.com/zigpy/zigpy-ota) sounds good.\n\nOn your question: the alarm entity in Home Assistant still turns on when the device reports an alarm, only its type is wrong. That matters for automations and notifications that go by the type: they treat a CO alarm as smoke, or don't react at all if they only look for carbon monoxide sensors. zigpy/zha-device-handlers#6056 (open, not merged yet) corrects the type for the current firmware too, so it doesn't depend on the upload.\n\nFor the upload:\n\n- The [file upload form](https://github.com/zigpy/zigpy-ota/issues/new?template=02-submit-ota-file.yml) takes one OTA file per issue, so the two models need one issue each. Please mention the corrected zone type in the release notes, since Home Assistant shows them with the update.\n- Users don't need to remove and re-add the alarm after the update, unlike what was said in zigpy/zigpy-ota#52 at that time. ZHA now interviews the device again after an OTA update and reads the zone type from the new firmware.\n\nWhen you have the version numbers with the fix for the HS1CA-E-PLUS and the HM-722ESY-E-PLUS, please post them here.",
+        "at": "2026-12-28T10:44:53Z",
         "kind": "comment",
-        "excerpted": false
+        "excerpted": true
+      },
+      "78f4e4d4ad1a6b4fdf932d57fbe5e5d4cf221bbaecf46354c924e78a89b348db": {
+        "itemId": "I_kwDOCWxUHM8AAAABrPlxcw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6055#issuecomment-8147246591",
+        "text": "* Which firmware version has the fix, for each of the two models?\nLeo: I will check with that, I will upload to Zigpy OTA repo, it's not a big issue, right?\n\n* Can alarms that are already installed get it as an OTA update? I found no OTA file for either model in [zigpy/zigpy-ota]\nLeo: yes, it can be updated via OTA",
+        "at": "2026-12-28T10:27:52Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-28T06:44:56.313Z",
-    "throughSequence": 10288
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   },
   "PR_kwDOCWxUHM8AAAABZM-_OA": {
     "summary": {
@@ -16721,67 +16737,57 @@
   "PR_kwDODojvD88AAAABZO4Okw": {
     "summary": {
       "itemIds": [
-        "I_kwDODojvD88AAAABrR2uyA",
         "PR_kwDODojvD88AAAABZO4Okw"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A zigpy-znp report says the README example uses timeout keys the configuration schema rejects.",
+        "text": "This README PR corrects two timeout option names that zigpy-znp rejected in its own example.",
         "evidenceIds": [
-          "item:I_kwDODojvD88AAAABrR2uyA:ceee85da899bf681e4ebc767c78b615146feda65df6eebfaaf47e5fed3fdefb3"
+          "item:PR_kwDODojvD88AAAABZO4Okw:d12798d8700d428352bef9e23e46e6c378a2b781a01a15a6dfde261f067ffd1b"
         ]
       },
       "changed": {
-        "text": "The linked documentation PR replaces them with sync_request_timeout and async_response_timeout and keeps their defaults.",
+        "text": "The author expanded the edit to remove an obsolete option and network setup tool, and link to the revised zigpy release-testing instructions.",
         "evidenceIds": [
-          "594be9d3db78cfc1bef525b00f51d7760cb1b5b4908a759cb8c206d33f636041",
-          "8d18e03c2c27ce3e7c9fd03a2fea3c64474fd0c1b36240f1f2407f8ac9d3abba",
-          "item:PR_kwDODojvD88AAAABZO4Okw:601f69865da30ba8c5b0157b607006bb68713d189bf6713d6ec9d585a5c2a95f"
+          "3231d9a51355f43499418db0a611ad95b755b8a5c9b1996966405b26b8838065",
+          "3005a98f6ef04536d2c35b8e59a213b56338bacbcc239f1314e9d22c135f2d8f"
         ]
       },
       "why": {
-        "text": "The documented example would pass timeout-key validation when copied into a ZHA configuration.",
+        "text": "The README now points readers to zigpy-cli for network formation. The linked release-testing instructions depend on a separate update in zigpy.",
         "evidenceIds": [
-          "item:PR_kwDODojvD88AAAABZO4Okw:601f69865da30ba8c5b0157b607006bb68713d189bf6713d6ec9d585a5c2a95f"
+          "item:PR_kwDODojvD88AAAABZO4Okw:d12798d8700d428352bef9e23e46e6c378a2b781a01a15a6dfde261f067ffd1b"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDODojvD88AAAABrR2uyA:ceee85da899bf681e4ebc767c78b615146feda65df6eebfaaf47e5fed3fdefb3": {
-        "itemId": "I_kwDODojvD88AAAABrR2uyA",
-        "url": "https://github.com/zigpy/zigpy-znp/issues/315",
-        "text": "README documents timeout options the config schema rejects, so copying the example stops ZHA from starting\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThe README's `znp_config` example documents two timeout options under names the config schema doesn't know. A user who copies the block into `configuration.yaml`, or sets one of the two timeouts, gets `extra keys not allowed @ data['znp_config']['sreq_timeout']` (or the same for `arsp_timeout`), and ZHA doesn't start.\n\n| README | Config schema |\n| --- | --- |\n| `sreq_timeout` | `sync_request_timeout` |\n| `arsp_timeout` | `async_response_timeout` |\n\nThe README lists them as the default configuration ([README.md](https://github.com/zigpy/zigpy-znp/blob/c758243c72b21e994799aba7918a04bd0d786f3b/README.md?plain=1#L48-L82)). The schema already had the longer names ([config.py](https://github.com/zigpy/zigpy-znp/blob/c758243c72b21e994799aba7918a04bd0d786f3b/zigpy_znp/config.py#L83-L84)) when 7a79e962052777ebc59e81601e3b2315043d9c90 added the README block with the short ones in September 2020. The other keys in the block are correct.\n\nHome Assistant accepts any dictionary under `zigpy_config`, so its own config check doesn't report this. The error only appears when ZHA creates the radio application.\n\n### Evidence\n\nA test that reads the keys from the README block and passes the documented timeouts to `CONFIG_SCHEMA` fails at c758243c72b21e994799aba7918a04bd0d786f3b. It proved the bug and is not part of the fix.\n\n<details><summary>Test output</summary>\n\n```\nE       voluptuous.error.MultipleInvalid: extra keys not allowed @ data[",
-        "at": "2026-12-23T00:11:57Z",
+      "item:PR_kwDODojvD88AAAABZO4Okw:d12798d8700d428352bef9e23e46e6c378a2b781a01a15a6dfde261f067ffd1b": {
+        "itemId": "PR_kwDODojvD88AAAABZO4Okw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/316",
+        "text": "Update the documentation and fix the timeout option names\n### Summary\n\nSeverity: low (the audit's estimate)\n\nThe README's `znp_config` example named two timeout options `sreq_timeout` and `arsp_timeout`. The config schema calls them `sync_request_timeout` and `async_response_timeout` and rejects unknown keys, so with the example copied into `configuration.yaml`, ZHA failed to start with `extra keys not allowed`. This PR puts the names the schema accepts in the README.\n\n### Changes\n\n- `README.md`: rename `sreq_timeout` to `sync_request_timeout` and `arsp_timeout` to `async_response_timeout`. The default values stay the same; they already match the schema.\n- `README.md`: removed the option `auto_reconnect_retry_delay` and the tool `form_network`, which don't exist anymore. `TOOLS.md` uses [zigpy-cli](https://github.com/zigpy/zigpy-cli) to form a network.\n- `README.md`: the steps for testing `dev` used the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). It links to the steps in zigpy now, which a separate PR updates there and which should be merged first.\n- Python 3.11 is the minimum version, `venv` is used instead of `virtualenv`, and dead links are replaced.\n\n### Testing\n\n- A check that is not part of this PR reads the keys from the README block and passes the documented timeouts to `CONFIG_SCHEMA`. At c758243c72b21e994799aba7918a04bd0d786f3b it failed with `extra keys not allowed @ data['znp_config']['sreq_timeout']`. With this change every documented key is known to the schema and both timeouts are accepted.\n-",
+        "at": "2026-12-28T07:07:28Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "594be9d3db78cfc1bef525b00f51d7760cb1b5b4908a759cb8c206d33f636041": {
-        "itemId": "I_kwDODojvD88AAAABrR2uyA",
-        "url": "https://github.com/zigpy/zigpy-znp/issues/315",
-        "text": "README documents timeout options the config schema rejects, so copying the example stops ZHA from starting",
-        "at": "2026-12-22T22:41:43Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "8d18e03c2c27ce3e7c9fd03a2fea3c64474fd0c1b36240f1f2407f8ac9d3abba": {
+      "3231d9a51355f43499418db0a611ad95b755b8a5c9b1996966405b26b8838065": {
         "itemId": "PR_kwDODojvD88AAAABZO4Okw",
         "url": "https://github.com/zigpy/zigpy-znp/pull/316",
-        "text": "Fix the timeout option names in the README",
-        "at": "2026-12-22T22:41:53Z",
-        "kind": "new",
-        "excerpted": false
+        "text": "### Summary\n\nSeverity: low (the audit's estimate)\n\nThe README's `znp_config` example named two timeout options `sreq_timeout` and `arsp_timeout`. The config schema calls them `sync_request_timeout` and `async_response_timeout` and rejects unknown keys, so with the example copied into `configuration.yaml`, ZHA failed to start with `extra keys not allowed`. This PR puts the names the schema accepts in the README.\n\n### Changes\n\n- `README.md`: rename `sreq_timeout` to `sync_request_timeout` and `arsp_timeout` to `async_response_timeout`. The default values stay the same; they already match the schema.\n- `README.md`: removed the option `auto_reconnect_retry_delay` and the tool `form_network`, which don't exist anymore. `TOOLS.md` uses [zigpy-cli](https://github.com/zigpy/zigpy-cli) to form a network.\n- `README.md`: the steps for testing `dev` used the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). It links to the steps in zigpy now, which a separate PR updates there and which should be merged first.\n- Python 3.11 is the minimum version, `venv` is used instead of `virtualenv`, and dead links are replaced.\n\n### Testing\n\n- A check that is not part of this PR reads the keys from the README block and passes the documented timeouts to `CONFIG_SCHEMA`. At c758243c72b21e994799aba7918a04bd0d786f3b it failed with `extra keys not allowed @ data['znp_config']['sreq_timeout']`. With this change every documented key is known to the schema and both timeouts are accepted.\n- No code changes. codespell passes.\n\nOpened by the schedul",
+        "at": "2026-12-28T07:07:28Z",
+        "kind": "body_changed",
+        "excerpted": true
       },
-      "item:PR_kwDODojvD88AAAABZO4Okw:601f69865da30ba8c5b0157b607006bb68713d189bf6713d6ec9d585a5c2a95f": {
+      "3005a98f6ef04536d2c35b8e59a213b56338bacbcc239f1314e9d22c135f2d8f": {
         "itemId": "PR_kwDODojvD88AAAABZO4Okw",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/316",
-        "text": "Fix the timeout option names in the README\n### Summary\n\nSeverity: low (the audit's estimate)\n\nThe README's `znp_config` example named two timeout options `sreq_timeout` and `arsp_timeout`. The config schema calls them `sync_request_timeout` and `async_response_timeout` and rejects unknown keys, so with the example copied into `configuration.yaml`, ZHA failed to start with `extra keys not allowed`. This PR puts the names the schema accepts in the README.\n\n### Changes\n\n- `README.md`: rename `sreq_timeout` to `sync_request_timeout` and `arsp_timeout` to `async_response_timeout`. The default values stay the same; they already match the schema.\n\n### Testing\n\n- A check that is not part of this PR reads the keys from the README block and passes the documented timeouts to `CONFIG_SCHEMA`. At c758243c72b21e994799aba7918a04bd0d786f3b it failed with `extra keys not allowed @ data['znp_config']['sreq_timeout']`. With this change every documented key is known to the schema and both timeouts are accepted.\n- No code changes. codespell passes.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zigpy-znp#315\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix\ndocumentation",
-        "at": "2026-12-23T00:11:54Z",
-        "kind": "snapshot",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/812626d87837c70e42512db64f1cf79c8140b81f",
+        "text": "Update the rest of the documentation",
+        "at": "2026-12-28T07:04:01Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-23T00:45:22.029Z",
-    "throughSequence": 7603
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   },
   "I_kwDODojvD88AAAABrR3HgA": {
     "summary": {
@@ -28859,53 +28865,63 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The draft PR handles firmware updates where a device sends its Upgrade End Request after zigpy times out.",
+        "text": "This draft proposes answering late Upgrade End Requests and extending the wait after the last firmware block from one minute to five.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABSLU22g:ceb3d98bb291ed915f61d85ce12644d34c327406f90f420e410183d03ae41933"
+          "item:PR_kwDOByrqxs8AAAABSLU22g:f21bb409e93f2c23f35b1f90458ffeb9d3287d478c0ab7bf3e7a64b876e6ac52",
+          "5bc7269c957a68983fdcab34946c11aa34134322704b7a1fe98661f8caa734fa"
         ]
       },
       "changed": {
-        "text": "A second LiXee ZLinky_TIC owner reports a successful upgrade after raising the timeout to 180 seconds. The PR author confirms the proposed five-minute timeout can land separately and asks the maintainer whether to split it out.",
+        "text": "The ZLinky_TIC maker traced the 73–78-second wait to older firmware logging each flash read as it verifies the image. The author confirmed that splitting the timeout change remains a maintainer decision.",
         "evidenceIds": [
-          "3ec42be418e849d49d578ffb771ca85839e4369cd15c6f990f2784311bfe9ecd",
-          "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a"
+          "54ca0afbf3f65e5e6032be133b08e1c891597d3dbe73ed503a8629e72fcb77c5",
+          "4c6e1ad5e72aea4f3491f2667f36890e9d63e4b858c86a136967c7a345e98082"
         ]
       },
       "why": {
-        "text": "A standalone timeout increase would cover the delays reported here. Answering requests that arrive after the timeout still requires the broader changes.",
+        "text": "The slow check runs on v15 and earlier during the update that would replace that firmware. The maker expects shorter waits from v16 onward and has yet to measure them.",
         "evidenceIds": [
-          "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a"
+          "54ca0afbf3f65e5e6032be133b08e1c891597d3dbe73ed503a8629e72fcb77c5",
+          "4c6e1ad5e72aea4f3491f2667f36890e9d63e4b858c86a136967c7a345e98082"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOByrqxs8AAAABSLU22g:ceb3d98bb291ed915f61d85ce12644d34c327406f90f420e410183d03ae41933": {
+      "item:PR_kwDOByrqxs8AAAABSLU22g:f21bb409e93f2c23f35b1f90458ffeb9d3287d478c0ab7bf3e7a64b876e6ac52": {
         "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
         "url": "https://github.com/zigpy/zigpy/pull/2008",
         "text": "Answer OTA Upgrade End requests that arrive after an update ended\n### Summary\n\nPart of zigpy/zigpy#2005. Stacked on zigpy/zigpy#2007.\n\nOutside an update, zigpy only answered Query Next Image and Image Block Requests. An Upgrade End Request got no response at all, not even the Default Response ZCL R8 requires (11.13.9.4, 11.13.9.5), and 11.16 asks the server to answer a resent Upgrade End Request again. That is what a device sends when it takes longer to verify the image than we waited after the last block, or when our Upgrade End Response was lost:\n\n- home-assistant/core#142179: a LiXee ZLinky_TIC sent Upgrade End SUCCESS 75 s after the last block and retried 12 times, unanswered; it never upgraded.\n- zigpy/zigpy#1557: a CC2530-based device needed up to 5 minutes after the last block.\n- Zigbee2MQTT waits up to an hour for the Sonoff TRVZB, which flashes a second MCU before it sends Upgrade End (Koenkk/zigbee-herdsman-converters#6657). zigpy/zigpy#1858 (\"reaches 100 % but firmware never changes\") matches this.\n\nWhat a client does without an answer differs: Silicon Labs' client resends about every 3 s and applies the image after 10 tries, Telink's after 2, TI's sample client keeps waiting, and ZBOSS aborts and discards the download after 90 s. So the update was reported as failed while the device either installed anyway or lost the download.\n\n### Changes\n\n- The OTA manager remembers the image (unless the device then reported a failed verification) once the device has asked for its last block (or that block is about to be sent as part of an image page), also when our send of t",
-        "at": "2026-12-27T14:21:42Z",
+        "at": "2026-12-28T11:13:07Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "3ec42be418e849d49d578ffb771ca85839e4369cd15c6f990f2784311bfe9ecd": {
+      "5bc7269c957a68983fdcab34946c11aa34134322704b7a1fe98661f8caa734fa": {
         "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
-        "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8122378733",
-        "text": "Another confirmation with a LiXee ZLinky_TIC, this time from firmware v13 (`4000-0013`) to v18 (`4000-0018`), on Home Assistant Core 2026.12.3 with ZHA and an EZSP coordinator.\r\n\r\n- August 2026, v13 → v17, default 60 s timeout: the transfer reached 100 %, then failed with `Status.TIMEOUT` 60 s later. The device stopped updating its meter readings until it was unplugged.\r\n- 27 December 2026, v13 → v18, `FINAL_BLOCK_TIMEOUT` raised to 180 s through a custom quirk: the first attempt succeeded. The device was back on the network about 84 s after the transfer reached 100 %, and `sw_build_id` reads `4000-0018`.\r\n\r\nWould it be possible to ship the timeout change (the second commit) as a separate small PR, without waiting for the rest of the stack? On its own, it already fixes this case, which otherwise leaves the device stuck until someone unplugs it.",
-        "at": "2026-12-27T14:15:54Z",
+        "url": "https://github.com/zigpy/zigpy/pull/2008",
+        "text": "### Summary\n\nPart of zigpy/zigpy#2005. Stacked on zigpy/zigpy#2007.\n\nOutside an update, zigpy only answered Query Next Image and Image Block Requests. An Upgrade End Request got no response at all, not even the Default Response ZCL R8 requires (11.13.9.4, 11.13.9.5), and 11.16 asks the server to answer a resent Upgrade End Request again. That is what a device sends when it takes longer to verify the image than we waited after the last block, or when our Upgrade End Response was lost:\n\n- home-assistant/core#142179: a LiXee ZLinky_TIC sent Upgrade End SUCCESS 75 s after the last block and retried 12 times, unanswered; it never upgraded.\n- zigpy/zigpy#1557: a CC2530-based device needed up to 5 minutes after the last block.\n- Zigbee2MQTT waits up to an hour for the Sonoff TRVZB, which flashes a second MCU before it sends Upgrade End (Koenkk/zigbee-herdsman-converters#6657). zigpy/zigpy#1858 (\"reaches 100 % but firmware never changes\") matches this.\n\nWhat a client does without an answer differs: Silicon Labs' client resends about every 3 s and applies the image after 10 tries, Telink's after 2, TI's sample client keeps waiting, and ZBOSS aborts and discards the download after 90 s. So the update was reported as failed while the device either installed anyway or lost the download.\n\n### Changes\n\n- The OTA manager remembers the image (unless the device then reported a failed verification) once the device has asked for its last block (or that block is about to be sent as part of an image page), also when our send of that block is still being retried or failed, since the device may h",
+        "at": "2026-12-28T11:13:07Z",
+        "kind": "body_changed",
+        "excerpted": true
+      },
+      "54ca0afbf3f65e5e6032be133b08e1c891597d3dbe73ed503a8629e72fcb77c5": {
+        "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
+        "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8144967243",
+        "text": "Hi, I'm the maker of the ZLinky_TIC. Thanks for working on this!\r\n\r\nI looked into the 73–78 s delay, and it comes from our firmware. After the last block, the device checks the whole image, and versions up to v15 print a debug line for every flash read during that check. That alone takes about 70 s at 115200 baud.\r\n\r\nThis trace is off in the source since v16, so the delay should be much shorter when updating *from* v16 or later (I haven't measured it). But devices still running v15 or older will always need more than 60 s, and only a longer timeout on your side can help them.\r\n\r\nSo the separate timeout change (60 s to 5 minutes) would be very welcome.",
+        "at": "2026-12-28T08:57:21Z",
         "kind": "comment",
         "excerpted": false
       },
-      "4be14a7479aaed23ad059d6783bee9922397afe728c1ff4cac72b4975f4cc42a": {
+      "4c6e1ad5e72aea4f3491f2667f36890e9d63e4b858c86a136967c7a345e98082": {
         "itemId": "PR_kwDOByrqxs8AAAABSLU22g",
-        "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8122491931",
-        "text": "Thanks, that is a useful result, also that the ZLinky stopped updating its readings after the failed update until it was unplugged.\n\nYes, the timeout change can go in on its own. 1ea7e64b6e387d7b828df152548d1fa9c2364de2 only changes `FINAL_BLOCK_TIMEOUT` from 60 s to 5 minutes (and its comment). It applies to `dev` without the rest of the stack, the full test suite passes there with only that change, and the stacked PRs would still merge without conflicts afterwards. It covers the ZLinky delays measured here (73–78 s between the last block and the Upgrade End Request).\n\nWhat would still need the stack:\n\n- A device that takes longer than 5 minutes, or that misses our Upgrade End Response and asks again after the update ended, only gets an answer with the other changes in this PR.\n- If our send of the last block fails, `dev` keeps the 30 s timeout from the block before it, even if the device did get the block. zigpy/zigpy#2007 fixes that.\n\n@TheJulianJES Whether to split it out is your call: should the timeout commit become a separate PR against `dev`? Two ZLinky users here have now updated successfully with nothing but this timeout raised (to 180 s). If you want it, a mention of the bot here asking for that PR is enough.\n",
-        "at": "2026-12-27T14:21:42Z",
+        "url": "https://github.com/zigpy/zigpy/pull/2008#issuecomment-8145041649",
+        "text": "Thanks for tracking this down, that explains why every ZLinky report here has nearly the same delay. It also shows that a firmware update can't help devices still on v15 or older: they run the slow check during the very update that would remove it, so the server has to wait longer.\n\n5 minutes leaves plenty of room for the 73–78 s measured here. The other part of this PR would also help these devices: if an update has timed out anyway, zigpy still answers when the device sends its Upgrade End Request again.\n\nWhether the timeout change becomes a separate PR is still open and up to the maintainers. Your explanation is a good argument for it.\n",
+        "at": "2026-12-28T09:00:30Z",
         "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-27T18:42:38.853Z",
-    "throughSequence": 10018
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   },
   "PR_kwDOCWxUHM8AAAABE4W-jg": {
     "summary": {
@@ -28914,41 +28930,44 @@
       ],
       "audience": "following",
       "context": {
-        "text": "An HM-5HA-E owner reported that the standard IAS Warning Device siren command stayed silent on their unit.",
+        "text": "The HM-5HA-E heat alarm quirk is under review. A prior request asked an owner to retry the standard siren action on the proposed quirk.",
         "evidenceIds": [
-          "1cb701269aaaa14254a2ca3fb06628c63e7c433f1568cd8e58a085fb9188aa05"
+          "20e79a3ffffc717df763c861bda3b791f1d57c3f9f9bde91445ae02535993cb0"
         ]
       },
       "changed": {
-        "text": "The PR author asks the owner to load the proposed quirk and retry the standard siren action with an explicit duration.",
+        "text": "The owner reports that the siren stayed silent with the quirk applied and a duration set. A manufacturer-specific control did sound it during the same test.",
         "evidenceIds": [
-          "1cb701269aaaa14254a2ca3fb06628c63e7c433f1568cd8e58a085fb9188aa05"
+          "20e79a3ffffc717df763c861bda3b791f1d57c3f9f9bde91445ae02535993cb0"
         ]
       },
       "why": {
-        "text": "A retest would check the proposed siren entity on the hardware where the owner observed the silent response.",
+        "text": "The contributor is checking the standard command with colleagues and asked whether the manufacturer-specific control could replace the exposed warning-device siren.",
         "evidenceIds": [
-          "1cb701269aaaa14254a2ca3fb06628c63e7c433f1568cd8e58a085fb9188aa05"
+          "4a11bdcb2a3cedad3f974329081b4bd408fbd6e2bc7a6303ee197888d19c9556"
         ]
-      },
-      "request": {
-        "text": "The Heiman PR author asks the owner to load the quirk in local ZHA for a siren retest.",
-        "quote": "could you place this Quirk file to your local ZHA？",
-        "evidenceId": "1cb701269aaaa14254a2ca3fb06628c63e7c433f1568cd8e58a085fb9188aa05"
       }
     },
     "evidence": {
-      "1cb701269aaaa14254a2ca3fb06628c63e7c433f1568cd8e58a085fb9188aa05": {
+      "20e79a3ffffc717df763c861bda3b791f1d57c3f9f9bde91445ae02535993cb0": {
         "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5371#issuecomment-8141434266",
-        "text": "> Thanks for working on this! I have an HM-5HA-E and noticed that the siren entity stays silent on my device.\r\n> \r\n> Tested with Home Assistant 2026.12.3, device firmware `0x00000011`:\r\n> \r\n> * **IAS WD (`siren.turn_on`), without a quirk:** no sound with the default tone (`Emergency`, 3 s) or with tone `Burglar` for 10 s. The entity switches to on in both cases. `Burglar` without strobe at high level is also what `SIREN_BASIC` sends, so I would expect the siren entity in this PR to be silent on my device too. I have not run this PR itself.\r\n> * **`siren_for_automation` (0x0012 on cluster 0xFC90):** writing `5` (`Heat_siren`) starts the siren, writing `0` (`Stop`) ends it.\r\n>\n\n…\n\ncould you place this Quirk file to your local ZHA？ there are several unused parameters with IAS WD cluster, if you would like to use the WD  activating the siren, could you please run",
-        "at": "2026-12-28T06:24:09Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5371#issuecomment-8142657659",
+        "text": "Hi @Leo2442926161, thanks for the quick reply! I loaded your quirk file locally (`hm_5ha_e.py` from commit 3927cda, replacing my own quirk) and ran the test. Unfortunately, the siren stays silent on my device with `duration: 300` as well.\n\n**Setup:** HM-5HA-E, firmware `0x00000011`, Home Assistant 2026.12.3. ZHA showed your quirk as applied, and I was standing next to the device.\n\n| # | Command | Result |\n|---|---|---|\n| 1 | `siren.turn_on`, `duration: 300`, turned off after about 9 s | silent |\n| 2 | `siren.turn_on`, `duration: 300`, left on for about 30 s | silent |\n| 3 | `siren_for_automation` (0x0012 on 0xFC90) = `5` (`Heat_siren`) | **siren sounds** |\n| 4 | `siren_for_automation` = `0` (`Stop`) | siren stops |\n| 5 | `zha.warning_device_warn`, mode 2 (Fire), level 3, strobe on, 300 s, stopped after about 10 s | silent |\n| 6 | `zha.warning_device_warn`, mode 3 (Emergency), level 3, strobe on, 300 s, stopped after about 10 s | silent |\n\nAll commands were sent without errors, and the siren entity switched to `on` in tests 1 and 2. Tests 1 to 6 were all done with your quirk loaded.",
+        "at": "2026-12-28T07:18:40Z",
         "kind": "comment",
         "excerpted": true
+      },
+      "4a11bdcb2a3cedad3f974329081b4bd408fbd6e2bc7a6303ee197888d19c9556": {
+        "itemId": "PR_kwDOCWxUHM8AAAABE4W-jg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5371#issuecomment-8148000916",
+        "text": "\r\n> 1. Does `siren.turn_on` make a sound on your device? If so, which firmware version does it have?\r\n\r\nLeo: Iet me double check with my colleagues, will get back to you.\r\n\r\n> 2. If it is silent on yours too, would it make sense to leave out the IAS WD siren entity for this model and only expose `siren_for_automation`?\r\n\r\nLeo: `siren_for_automation` should be better, and it can exposes different pattern of sounds, not sure if I can replace it, @zigpy-review-bot  could you take a look on `siren_for_automation` entity? if we can replace WD to Heiman custom attributes?",
+        "at": "2026-12-28T10:59:32Z",
+        "kind": "comment",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-28T06:44:56.313Z",
-    "throughSequence": 10288
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   },
   "PR_kwDOCWxUHM8AAAABanEbnA": {
     "summary": {
@@ -29982,85 +30001,49 @@
   "I_kwDOOG-yEs8AAAABtJboRA": {
     "summary": {
       "itemIds": [
-        "I_kwDOOG-yEs8AAAABtJboRA",
-        "PR_kwDOOG-yEs8AAAABaxidvg"
+        "I_kwDOOG-yEs8AAAABtJboRA"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A Ziggurat simulator report shows a radio can keep acknowledging packets after its network stack stops.",
+        "text": "The report tracks Ziggurat radios that keep acknowledging frames after the Zigbee stack stops, which can interfere with an adapter migration.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABtJboRA:8cbc8d33473b2b9507d7fb1ec4ac442e1da5c49c65e5be374cb3cb79e079228c"
+          "item:I_kwDOOG-yEs8AAAABtJboRA:c84d74d5cdead6ac8aa1a0e61a20916db3602c5c0514e875101959ca2ed9c321"
         ]
       },
       "changed": {
-        "text": "The linked draft takes the radio off the old network after shutdown, leave, reset or a failed join. The updated simulator tests check for lingering acknowledgments on every channel.",
+        "text": "The author clarified that the linked draft still leaves an old radio active after a server restart alone. They also raised whether Shutdown should take the radio off the network.",
         "evidenceIds": [
-          "b0f28e99773db2d7a90ec7abeb4254c326d3c63d32b70bb9088d727970ad78f7",
-          "76f3aeee02c169a6754ebd0912086b37920397256eb82342df09a40e941a7039",
-          "0e4d8b8b5d3c8ebddf9f2c7ef3602a18db932fa871ac1ea24f7c8f239119ab8a",
-          "8a2000bace0f2f6cdda9bba1d1a632cbb404802623d07653d8e454074c153f94"
+          "b3aa086a4a7f2caa2a82b8587461736fc79861919c0cae555b4e3358d8b549e2"
         ]
       },
       "why": {
-        "text": "This could matter when a powered old coordinator remains nearby after an adapter migration. The draft leaves shutdown behavior open for a maintainer decision.",
+        "text": "The shutdown choice affects migration because the driver currently resets the old coordinator with a Shutdown command.",
         "evidenceIds": [
-          "item:I_kwDOOG-yEs8AAAABtJboRA:8cbc8d33473b2b9507d7fb1ec4ac442e1da5c49c65e5be374cb3cb79e079228c",
-          "item:PR_kwDOOG-yEs8AAAABaxidvg:b14eae1ecf708493496a0199cecbe862a2befdb3faa9333aea7438f2d85ec5b1"
+          "b3aa086a4a7f2caa2a82b8587461736fc79861919c0cae555b4e3358d8b549e2",
+          "item:I_kwDOOG-yEs8AAAABtJboRA:c84d74d5cdead6ac8aa1a0e61a20916db3602c5c0514e875101959ca2ed9c321"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOOG-yEs8AAAABtJboRA:8cbc8d33473b2b9507d7fb1ec4ac442e1da5c49c65e5be374cb3cb79e079228c": {
+      "item:I_kwDOOG-yEs8AAAABtJboRA:c84d74d5cdead6ac8aa1a0e61a20916db3602c5c0514e875101959ca2ed9c321": {
         "itemId": "I_kwDOOG-yEs8AAAABtJboRA",
         "url": "https://github.com/zigpy/ziggurat/issues/231",
         "text": "The radio keeps acknowledging messages after ziggurat stopped or left its network\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen ziggurat stops a network, the radio stays on it. `Shutdown`, `Leave` and `FactoryReset` stop the stack, but the radio keeps the network's PAN ID and the node's short and IEEE address. A radio acknowledges frames to its own addresses by itself, so it goes on ACKing for a node that no longer runs. The sender of such a frame believes it arrived, although nobody handles it. A join that fails after the node got its address can leave the radio in the same state.\n\nThis matters in two cases:\n\n- **Migrating to another adapter.** If the old radio is reset in the migration, Home Assistant does so before it restores the network on the new one, and for ziggurat that reset [is a `Shutdown`](https://github.com/zigpy/zigpy-ziggurat/blob/df7c13673d60e484adfc62c79e3cec85c50d767f/zigpy_ziggurat/zigbee/application.py#L609-L611). The old radio keeps answering as 0x0000 for as long as it is powered and nothing programs it again. It then ACKs frames meant for the new coordinator, including ones the new coordinator did not hear, so the sender's radio does not repeat them.\n- **A ziggurat router that leaves the network.** Its sleepy children keep polling it. Each poll is ACKed with \"no message for you\", so by their polls they cannot tell that their parent is gone and that they need a new one.\n\n### Evidence\n\n[`stop_stack`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/ziggurat.rs#L425-L433) shuts the s",
-        "at": "2026-12-28T05:46:24Z",
+        "at": "2026-12-28T09:36:32Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "b0f28e99773db2d7a90ec7abeb4254c326d3c63d32b70bb9088d727970ad78f7": {
+      "b3aa086a4a7f2caa2a82b8587461736fc79861919c0cae555b4e3358d8b549e2": {
         "itemId": "I_kwDOOG-yEs8AAAABtJboRA",
         "url": "https://github.com/zigpy/ziggurat/issues/231",
-        "text": "The radio keeps acknowledging messages after ziggurat stopped or left its network",
-        "at": "2026-12-28T05:46:12Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "76f3aeee02c169a6754ebd0912086b37920397256eb82342df09a40e941a7039": {
-        "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
-        "url": "https://github.com/zigpy/ziggurat/pull/232",
-        "text": "Take the radio off a network that stopped",
-        "at": "2026-12-28T05:46:23Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "0e4d8b8b5d3c8ebddf9f2c7ef3602a18db932fa871ac1ea24f7c8f239119ab8a": {
-        "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
-        "url": "https://github.com/zigpy/ziggurat/commit/c843c21ba7a44c1fb706ee0d1b05f37ee1a8b5b9",
-        "text": "Take the radio off a network that stopped\n\nAfter a shutdown, a leave or a factory reset, only the radio's frame-pending\ntable was cleared. After a network that did not start, or a join that failed\nwhile steering, not even that. The radio kept the network's PAN ID and our\naddresses, and went on ACKing frames to a node that no longer runs. Program it\nwith the addresses of no device instead, as for a capture, and try again at\nthe next stop if that failed.\n\nA stopping stack can leave a transmit or an energy scan in flight. OpenThread\nmay refuse to configure the embedded radio meanwhile, so wait it out first.",
-        "at": "2026-12-28T05:46:19Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "8a2000bace0f2f6cdda9bba1d1a632cbb404802623d07653d8e454074c153f94": {
-        "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
-        "url": "https://github.com/zigpy/ziggurat/commit/b7a7a3a5120a3295b310d52223accb5bd9152fe5",
-        "text": "Test that a stopped radio has no addresses on any channel\n\nA stop also tunes the radio to channel 11, so a frame repeated on the network's channel got no ACK even with the addresses still set. The tests now repeat it on every channel. A new test checks that a shutdown without a network keeps a capture running.",
-        "at": "2026-12-28T06:19:08Z",
-        "kind": "commit",
-        "excerpted": false
-      },
-      "item:PR_kwDOOG-yEs8AAAABaxidvg:b14eae1ecf708493496a0199cecbe862a2befdb3faa9333aea7438f2d85ec5b1": {
-        "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
-        "url": "https://github.com/zigpy/ziggurat/pull/232",
-        "text": "Take the radio off a network that stopped\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nAfter a `Shutdown`, a `Leave` or a `FactoryReset`, the radio kept the network's PAN ID and the node's addresses. It went on ACKing frames for a node that no longer runs, so their senders believed they arrived. When Home Assistant resets an old ziggurat radio in a migration, that is such a `Shutdown`: the old radio then keeps answering as 0x0000 next to the new coordinator. The sleepy children of a ziggurat router that left get their polls ACKed too, and cannot tell from them that their parent is gone.\n\nThe radio now gets the addresses of no device once the node is off its network.\n\n### Changes\n\n- `Ziggurat` programs the radio with PAN ID and short address 0xFFFF and IEEE address 0, and tunes it to channel 11, once its network stopped, and after a network that did not start or was not joined. This also clears the frame-pending table, as a stop did before.\n- It remembers whether the radio may still have a network's addresses. If programming it fails, the next stop tries again. If the radio has none, a stop only clears the frame-pending table, as it may be capturing packets for another client.\n- The embedded radio (`ziggurat-phy-otlink`) waits out a transmit or energy scan in flight before it sends, scans or restarts the receiver. A stopping stack can stop waiting for one, and OpenThread may refuse to configure the radio until it is done. Without this, the new configuration could make a `Shutdown` or `Configure` fail.\n- Over Spinel, a stop that takes the radio off its network now wa",
-        "at": "2026-12-28T06:25:50Z",
-        "kind": "snapshot",
+        "text": "Status: the draft zigpy/ziggurat#232 does this. It leaves out one case: a restarted server does not program an RCP by itself. If the previous process left the RCP on a network, it goes on ACKing until a client starts or joins a network, starts a capture, resets the radio, or sends a `Shutdown`, `Leave` or `FactoryReset`. One question is open there: `Shutdown` keeps the stored network, so the node may start it again. Should it take the radio off the network too, as the draft does, or should only `Leave` and `FactoryReset`? If only those two do, the old radio in a migration keeps ACKing, because its reset is a `Shutdown`.",
+        "at": "2026-12-28T09:36:32Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-28T06:44:56.313Z",
-    "throughSequence": 10288
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   },
   "PR_kwDOOG-yEs8AAAABaxidvg": {
     "summary": {
@@ -30699,5 +30682,1624 @@
     },
     "generatedAt": "2026-12-28T06:44:56.313Z",
     "throughSequence": 10288
+  },
+  "I_kwDOByrqxs8AAAABtNMwgg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABtNMwgg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A LiXee ZLinky_TIC owner reports that two meters running firmware v13 stayed on that version after a ZHA update reached 100%.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABtNMwgg:2b5e7af8afd36659b66e6daa3c0a969829ed8f6725f5d3634e3df3d815a45593"
+        ]
+      },
+      "changed": {
+        "text": "The new report puts the first Upgrade End Request about 75.5 seconds after the last block. A reply confirms zigpy stops waiting after 60 seconds.",
+        "evidenceIds": [
+          "84e7687adfe1e68300dfc3ea116b9c407c152f9bac19a12cda7bf3c2a7497f1e",
+          "item:I_kwDOByrqxs8AAAABtNMwgg:2b5e7af8afd36659b66e6daa3c0a969829ed8f6725f5d3634e3df3d815a45593",
+          "f4efe115963547f90c75896ccab83eb947506e7974fcfe0c9732196cced66fa6"
+        ]
+      },
+      "why": {
+        "text": "The linked draft proposes waiting five minutes and answering late retries after a timeout. Both changes could help meters on older firmware finish the update.",
+        "evidenceIds": [
+          "f4efe115963547f90c75896ccab83eb947506e7974fcfe0c9732196cced66fa6"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOByrqxs8AAAABtNMwgg:2b5e7af8afd36659b66e6daa3c0a969829ed8f6725f5d3634e3df3d815a45593": {
+        "itemId": "I_kwDOByrqxs8AAAABtNMwgg",
+        "url": "https://github.com/zigpy/zigpy/issues/2098",
+        "text": "LiXee ZLinky_TIC OTA: upgrade_end arrives after the 60-second timeout\n## Environment\n\n- Home Assistant Core: 2026.12.3\n- Home Assistant OS: 18.5\n- ZHA: 2.5.2\n- Zigbee coordinator: Sonoff ZBDongle-P (CC2652P / Z-Stack)\n- Device: LiXee ZLinky_TIC hardware v1.0\n- Installed firmware: 4000-0013 (0x0000000d)\n- Target firmware: 4000-0018 (0x00000012)\n- Two ZLinky devices are affected.\n\n## Description\n\nOTA updates repeatedly fail after reaching 100%.\n\nBoth ZLinky devices remain on firmware 4000-0013 after the update attempt. The LED remains lit before, during and after the update.\n\nHome Assistant displays the following error.\n\n`The whole firmware image was sent, but the device did not confirm the update.`\n\n## Debug log timeline\n\nThe following timestamps are from the ZHA debug log, in local time (UTC+01:00).\n\n- 10:08:10.309 — Last OTA image block sent.\n- 10:09:10.385 — Home Assistant reports the update as failed, approximately 60 seconds later.\n- 10:09:25.849 — The ZLinky sends `upgrade_end` with `Status.SUCCESS` and `file_version=18`.\n- 10:09:31.133 — The device sends `upgrade_end` again.\n- Further `upgrade_end` requests arrive approximately every 6 seconds.\n\nThe first successful Upgrade End Request arrives approximately 75.5 seconds after the last image block.\n\nI could not find an outgoing `UpgradeEndResponse` (command 0x07) to this device after the timeout in the captured log.",
+        "at": "2026-12-28T11:02:13Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "84e7687adfe1e68300dfc3ea116b9c407c152f9bac19a12cda7bf3c2a7497f1e": {
+        "itemId": "I_kwDOByrqxs8AAAABtNMwgg",
+        "url": "https://github.com/zigpy/zigpy/issues/2098",
+        "text": "LiXee ZLinky_TIC OTA: upgrade_end arrives after the 60-second timeout",
+        "at": "2026-12-28T09:34:37Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f4efe115963547f90c75896ccab83eb947506e7974fcfe0c9732196cced66fa6": {
+        "itemId": "I_kwDOByrqxs8AAAABtNMwgg",
+        "url": "https://github.com/zigpy/zigpy/issues/2098#issuecomment-8148076459",
+        "text": "Your reading is right: zigpy waits 60 s for the Upgrade End Request after the last block, and your ZLinky needs about 75 s. After the timeout nothing in zigpy answers the request, so the device resends it a few times and then drops the image. Other ZLinky users measured 73–78 s, and the ZLinky's maker [traced the delay to the device's firmware up to v15](https://github.com/zigpy/zigpy/pull/2008#issuecomment-8144967243), which checks the whole image slowly before it reports back. Your devices are on v13.\n\nzigpy/zigpy#2008 (an open draft, not in any release yet) covers this case. It raises the wait to 5 minutes, and it also answers an Upgrade End Request that arrives after the update has already timed out.",
+        "at": "2026-12-28T11:02:13Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOByrqxs8AAAABa0-pcw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABa0-pcw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Some devices restart during an OTA update before acknowledging the Upgrade End Response. The PR author says zigpy can report a failure even when the update succeeds.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABa0-pcw:aa48f9048c02611a2354aec142dd825588f8aafb35aed7187e2bb3bd6195e154"
+        ]
+      },
+      "changed": {
+        "text": "The new PR gives devices a one-second delay before restarting. A review identifies ZHA and Home Assistant tests that will need to expect the new value when they adopt it.",
+        "evidenceIds": [
+          "8f84a663be3502833d1d4aa215a4daaa9d840a09d78faf535e066e1ae4f8cc44",
+          "item:PR_kwDOByrqxs8AAAABa0-pcw:aa48f9048c02611a2354aec142dd825588f8aafb35aed7187e2bb3bd6195e154",
+          "4cd8a4c47d408868e7089fc713224c60e373966ed593e5b79ce0d08eda448293"
+        ]
+      },
+      "why": {
+        "text": "The author reports that eWeLink bulbs, a Nordic test device and a Telink plug all acknowledged the response in their one-second trials.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABa0-pcw:aa48f9048c02611a2354aec142dd825588f8aafb35aed7187e2bb3bd6195e154"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABa0-pcw:aa48f9048c02611a2354aec142dd825588f8aafb35aed7187e2bb3bd6195e154": {
+        "itemId": "PR_kwDOByrqxs8AAAABa0-pcw",
+        "url": "https://github.com/zigpy/zigpy/pull/2099",
+        "text": "Give devices 1 s to acknowledge the OTA Upgrade End Response\nzigpy tells the device to restart now (`upgrade_time=0`). Some devices obey a bit too well. They restart before they send the APS ack. zigpy then reports `FAILURE` although the update worked.\n\n1 s delay gives the ack a head start. Zigbee2MQTT sends the same. Some devices wait on their own, for example those with Silicon Labs' OTA client (3 s). Others do not.\n\nMissing acks in my tests:\n\n| Device | 0 s | 1 s |\n|---|---|---|\n| eWeLink CK-BL702-AL-01 bulbs | 3 of 3 | 0 of 4 |\n| nRF52840, Nordic's `zigbee_fota` | 2 of 2 | 0 of 2 |\n| Telink plug | 5 of 21 | 0 of 21 |\n| SONOFF TRV-ZBT | 0 of 2 | 0 of 2 |\n\nPart of #2005.\n\nbot-watch: review\nbugfix",
+        "at": "2026-12-28T11:12:41Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8f84a663be3502833d1d4aa215a4daaa9d840a09d78faf535e066e1ae4f8cc44": {
+        "itemId": "PR_kwDOByrqxs8AAAABa0-pcw",
+        "url": "https://github.com/zigpy/zigpy/pull/2099",
+        "text": "Give devices 1 s to acknowledge the OTA Upgrade End Response",
+        "at": "2026-12-28T09:52:45Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4cd8a4c47d408868e7089fc713224c60e373966ed593e5b79ce0d08eda448293": {
+        "itemId": "PR_kwDOByrqxs8AAAABa0-pcw",
+        "url": "https://github.com/zigpy/zigpy/pull/2099#pullrequestreview-6529160454",
+        "text": "Looks good: a 1 s offset is valid, it is what Zigbee2MQTT sends, and nothing that zigpy does after the update depends on the old value.\n\nTwo follow-ups for the maintainers, nothing to change in this PR:\n\n- **zha's test needs the new value when it moves to a zigpy release with this change.** `test_firmware_update_success` asserts `cmd.upgrade_time == 0` ([tests/test_update.py](https://github.com/zigpy/zha/blob/dev/tests/test_update.py)) and fails against this branch. With the assertion changed to 1, that file passes. HA Core's `tests/components/zha/test_update.py` has the same assertion. Only the tests are affected, no zha code reads the field.\n- **zigpy/zigpy#2008 should use 1 as well.** It adds a second Upgrade End Response, for requests that arrive after an update has ended, and still sends `upgrade_time=0` there.",
+        "at": "2026-12-28T10:37:52Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOByrqxs8AAAABayna4Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABayna4Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new zigpy PR describes partial Zigbee channel changes where devices move after an early broadcast but a later failure leaves the coordinator behind.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayna4Q:17dc922158d8ede5f24c321ce31baab2f158980306ecd099a3e1ae8902985a17"
+        ]
+      },
+      "changed": {
+        "text": "The proposed code tries the remaining broadcasts after an error and moves the coordinator if at least one broadcast succeeds.",
+        "evidenceIds": [
+          "3734c232dd1a3c491ff059cf8cb4f91d2790a9e371fc1a61c00fa7357d7547bb",
+          "85357bbd2e287717a12446e5f0018e9c39d0e89770ba61d68ecb65979b96afd2",
+          "item:PR_kwDOByrqxs8AAAABayna4Q:17dc922158d8ede5f24c321ce31baab2f158980306ecd099a3e1ae8902985a17"
+        ]
+      },
+      "why": {
+        "text": "This would let the coordinator follow devices that heard an earlier broadcast. The author added tests for partial and total broadcast failure.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayna4Q:17dc922158d8ede5f24c321ce31baab2f158980306ecd099a3e1ae8902985a17"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABayna4Q:17dc922158d8ede5f24c321ce31baab2f158980306ecd099a3e1ae8902985a17": {
+        "itemId": "PR_kwDOByrqxs8AAAABayna4Q",
+        "url": "https://github.com/zigpy/zigpy/pull/2096",
+        "text": "Finish a channel change if a broadcast fails\n### Summary\n\nTo change the channel, zigpy announces it with several broadcasts and then moves the coordinator. If one of the broadcasts failed, the change was aborted. Devices that had received an earlier one moved to the new channel anyway, but the coordinator stayed on the old one until the change was repeated.\n\n### Changes\n\n- If a broadcast fails, a warning is logged and the remaining ones are still sent. If at least one was sent, the coordinator moves as well.\n- If all fail, the last error is raised and the coordinator stays. Before, the first failure ended the change right away.\n\n### Testing\n\n- New test for both cases. It fails on `dev`.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:14:02Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "3734c232dd1a3c491ff059cf8cb4f91d2790a9e371fc1a61c00fa7357d7547bb": {
+        "itemId": "PR_kwDOByrqxs8AAAABayna4Q",
+        "url": "https://github.com/zigpy/zigpy/pull/2096",
+        "text": "Finish a channel change if a broadcast fails",
+        "at": "2026-12-28T07:10:48Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "85357bbd2e287717a12446e5f0018e9c39d0e89770ba61d68ecb65979b96afd2": {
+        "itemId": "PR_kwDOByrqxs8AAAABayna4Q",
+        "url": "https://github.com/zigpy/zigpy/commit/d5640e450d8aa30cf93c91c49be206d752806c2a",
+        "text": "Finish a channel change if a broadcast fails",
+        "at": "2026-12-28T06:46:26Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOByrqxs8AAAABaynXeg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABaynXeg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy can retain a removed device in memory if it sends a malformed response to the leave request, according to the PR author.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABaynXeg:0273b2a1c889d9c2d4caf5000109f40c7005a7d0260e876caa27d5a548dc42f2"
+        ]
+      },
+      "changed": {
+        "text": "A new PR proposes logging the failed request and still clearing the device from zigpy.",
+        "evidenceIds": [
+          "e15801111161e6437bb04bce4d190a4ef345725ff96677676d3e035da609496c",
+          "1f8db7f3d7eab1ef029ff618616ec4e7e00abb24fd21ff6e4ac7b888dbe351fb",
+          "item:PR_kwDOByrqxs8AAAABaynXeg:0273b2a1c889d9c2d4caf5000109f40c7005a7d0260e876caa27d5a548dc42f2"
+        ]
+      },
+      "why": {
+        "text": "The stale record can interfere with pairing the same device again. The author added a regression test using a malformed response.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABaynXeg:0273b2a1c889d9c2d4caf5000109f40c7005a7d0260e876caa27d5a548dc42f2"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABaynXeg:0273b2a1c889d9c2d4caf5000109f40c7005a7d0260e876caa27d5a548dc42f2": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynXeg",
+        "url": "https://github.com/zigpy/zigpy/pull/2095",
+        "text": "Forget a removed device if its leave response is invalid\n### Summary\n\nWhen a device is removed, zigpy asks it to leave the network and then forgets it. Only timeouts and delivery errors of that request were handled. With any other error, for example a malformed response of the device, it stayed registered in zigpy, although ZHA had already removed it and its database entry was being deleted. If it was paired again with the same network address, nothing happened until a restart. With another address it showed up again, but was not saved to the database, so it was gone after the next restart.\n\n### Changes\n\n- The device is forgotten whatever error the request fails with. The error is logged at debug level, as before.\n\n### Testing\n\n- New test with a malformed response. It fails on `dev`.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:13:53Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "e15801111161e6437bb04bce4d190a4ef345725ff96677676d3e035da609496c": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynXeg",
+        "url": "https://github.com/zigpy/zigpy/pull/2095",
+        "text": "Forget a removed device if its leave response is invalid",
+        "at": "2026-12-28T07:10:45Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "1f8db7f3d7eab1ef029ff618616ec4e7e00abb24fd21ff6e4ac7b888dbe351fb": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynXeg",
+        "url": "https://github.com/zigpy/zigpy/commit/ef42661522247cec6d003ffcdeaf68150a0b4b04",
+        "text": "Forget a removed device if its leave response is invalid",
+        "at": "2026-12-28T06:46:26Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOByrqxs8AAAABaynexA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABaynexA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The PR says that removing an unknown group with a fallback value can fire a group-removal event carrying that fallback.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABaynexA:c167234eacb25711f2de6fa746e099004ae4b96f829cdf2009691ccb96f56f0b"
+        ]
+      },
+      "changed": {
+        "text": "A new cleanup PR consolidates the group removal code and adds a test that the event is suppressed for an unknown group.",
+        "evidenceIds": [
+          "310917d760210943090aac70837b5f346d9912ef1ed66c0bef0dd7f829784c47",
+          "0d0f60314ca8199d837cf5efa8f02b46e7b013679c25ede2eb0c250d5deb67da",
+          "item:PR_kwDOByrqxs8AAAABaynexA:c167234eacb25711f2de6fa746e099004ae4b96f829cdf2009691ccb96f56f0b"
+        ]
+      },
+      "why": {
+        "text": "Listeners would receive removal events only for groups that existed.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABaynexA:c167234eacb25711f2de6fa746e099004ae4b96f829cdf2009691ccb96f56f0b"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABaynexA:c167234eacb25711f2de6fa746e099004ae4b96f829cdf2009691ccb96f56f0b": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynexA",
+        "url": "https://github.com/zigpy/zigpy/pull/2097",
+        "text": "Remove unused code and simplify Groups.pop\n### Summary\n\nRemoves things that nothing uses and shortens `Groups.pop`.\n\n### Changes\n\n- `Groups.pop` had the same code twice, for a group and for a group ID. If the ID was unknown and a default was given, it also sent a `group_removed` event with the default instead of a group. It doesn't anymore, and there is a test for it.\n- Removed `zigpy.ota.validators.check_invalid`, which only its own tests used. ZHA, zha-quirks and the radio libraries don't use it either.\n- Removed three problem matchers in `.github/workflows/matchers` that no workflow uses. The one for Python is still used.\n- Removed four mypy overrides for modules that no longer have errors.\n- Fixed a warning of pytest about a generator in `parametrize`, and a docstring.\n\n### Testing\n\n- Full test suite and pre-commit.\n\nbot-watch: fix\ncode quality\nsimplification",
+        "at": "2026-12-28T07:14:40Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "310917d760210943090aac70837b5f346d9912ef1ed66c0bef0dd7f829784c47": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynexA",
+        "url": "https://github.com/zigpy/zigpy/pull/2097",
+        "text": "Remove unused code and simplify Groups.pop",
+        "at": "2026-12-28T07:10:52Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0d0f60314ca8199d837cf5efa8f02b46e7b013679c25ede2eb0c250d5deb67da": {
+        "itemId": "PR_kwDOByrqxs8AAAABaynexA",
+        "url": "https://github.com/zigpy/zigpy/commit/044b1caa80c45e7caad39047f45484101e30e96d",
+        "text": "Remove unused code and simplify Groups.pop",
+        "at": "2026-12-28T07:10:03Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOByrqxs8AAAABayiMNg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABayiMNg",
+        "PR_kwDOCee5kM8AAAABayiynQ",
+        "PR_kwDOBy1iEc8AAAABayiugA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy's instructions for trying library releases use an add-on that the PR author says stopped working with Home Assistant 2026.11.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      },
+      "changed": {
+        "text": "The new zigpy documentation PR describes how to test a specific release. ZiGate and XBee have linked proposals that point to the updated instructions.",
+        "evidenceIds": [
+          "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2",
+          "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01",
+          "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1",
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb",
+          "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40",
+          "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c"
+        ]
+      },
+      "why": {
+        "text": "The author reports checking that Home Assistant's integration loader installs the specified versions of zigpy and Bellows.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation\n### Summary\n\nThe instructions for testing a new release use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). This replaces them and corrects other outdated parts of the documentation.\n\n### Changes\n\n- To test a release, ZHA is copied to `custom_components` and the release is added to the requirements in its manifest. Home Assistant then installs it. The other radio libraries link to these steps.\n- Updated the list of events: `connection_lost`, `device_reinterviewed`, `device_reinterview_failure`, `device_last_seen_updated` and `group_member_removed` were missing, and `node_descriptor_updated` and `unknown_cluster_message` don't exist anymore. Each event is now listed under the object that sends it.\n- ruff is named instead of black and isort.\n- The README names the sources of firmware that are enabled by default: [zigpy-ota](https://github.com/zigpy/zigpy-ota), LEDVANCE and SONOFF. Inovelli and ThirdReality are no longer listed, their providers don't load anything anymore.\n- Replaced dead links.\n\n### Testing\n\n- Requested every link.\n- Followed the steps for testing a release with the files of Home Assistant 2026.11.1, for `zigpy==2.5.2` and for `bellows==1.3.0`. Its loader used the copy of ZHA and installed the release, and a second start kept it. This ran only Home Assistant's code for loading integrations, without a Zigbee radio.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:44:54Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:04:47Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:23Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174#pullrequestreview-6527450394",
+        "text": "The README changes are correct as of 8acb2565050dcdc1592a15cc2d474cdd27505fbd. I pushed a fix for the one thing I found, nothing else is open.\n\nzigpy/zigpy#2094 should be merged first: until then, the new link under \"Testing new releases\" leads to the old steps with the add-on \"Custom deps deployment\".\n\nFixed in 8acb2565050dcdc1592a15cc2d474cdd27505fbd: the link to the SmartThings documentation was dead as well, `docs.smartthings.com` doesn't exist anymore. The text stays, without the link.",
+        "at": "2026-12-28T07:50:26Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation\n### Changes\n\n- To test a new release, the README links to the steps in zigpy. The ones it had use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). The new steps come with zigpy/zigpy#2094, which should be merged first.\n- Replaced dead links.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:07:23Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCee5kM8AAAABayiynQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABayiMNg",
+        "PR_kwDOCee5kM8AAAABayiynQ",
+        "PR_kwDOBy1iEc8AAAABayiugA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy's instructions for trying library releases use an add-on that the PR author says stopped working with Home Assistant 2026.11.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      },
+      "changed": {
+        "text": "The new zigpy documentation PR describes how to test a specific release. ZiGate and XBee have linked proposals that point to the updated instructions.",
+        "evidenceIds": [
+          "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2",
+          "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01",
+          "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1",
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb",
+          "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40",
+          "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c"
+        ]
+      },
+      "why": {
+        "text": "The author reports checking that Home Assistant's integration loader installs the specified versions of zigpy and Bellows.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation\n### Summary\n\nThe instructions for testing a new release use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). This replaces them and corrects other outdated parts of the documentation.\n\n### Changes\n\n- To test a release, ZHA is copied to `custom_components` and the release is added to the requirements in its manifest. Home Assistant then installs it. The other radio libraries link to these steps.\n- Updated the list of events: `connection_lost`, `device_reinterviewed`, `device_reinterview_failure`, `device_last_seen_updated` and `group_member_removed` were missing, and `node_descriptor_updated` and `unknown_cluster_message` don't exist anymore. Each event is now listed under the object that sends it.\n- ruff is named instead of black and isort.\n- The README names the sources of firmware that are enabled by default: [zigpy-ota](https://github.com/zigpy/zigpy-ota), LEDVANCE and SONOFF. Inovelli and ThirdReality are no longer listed, their providers don't load anything anymore.\n- Replaced dead links.\n\n### Testing\n\n- Requested every link.\n- Followed the steps for testing a release with the files of Home Assistant 2026.11.1, for `zigpy==2.5.2` and for `bellows==1.3.0`. Its loader used the copy of ZHA and installed the release, and a second start kept it. This ran only Home Assistant's code for loading integrations, without a Zigbee radio.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:44:54Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:04:47Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:23Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174#pullrequestreview-6527450394",
+        "text": "The README changes are correct as of 8acb2565050dcdc1592a15cc2d474cdd27505fbd. I pushed a fix for the one thing I found, nothing else is open.\n\nzigpy/zigpy#2094 should be merged first: until then, the new link under \"Testing new releases\" leads to the old steps with the add-on \"Custom deps deployment\".\n\nFixed in 8acb2565050dcdc1592a15cc2d474cdd27505fbd: the link to the SmartThings documentation was dead as well, `docs.smartthings.com` doesn't exist anymore. The text stays, without the link.",
+        "at": "2026-12-28T07:50:26Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation\n### Changes\n\n- To test a new release, the README links to the steps in zigpy. The ones it had use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). The new steps come with zigpy/zigpy#2094, which should be merged first.\n- Replaced dead links.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:07:23Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOBy1iEc8AAAABayiugA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABayiMNg",
+        "PR_kwDOCee5kM8AAAABayiynQ",
+        "PR_kwDOBy1iEc8AAAABayiugA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy's instructions for trying library releases use an add-on that the PR author says stopped working with Home Assistant 2026.11.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      },
+      "changed": {
+        "text": "The new zigpy documentation PR describes how to test a specific release. ZiGate and XBee have linked proposals that point to the updated instructions.",
+        "evidenceIds": [
+          "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2",
+          "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01",
+          "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1",
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb",
+          "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40",
+          "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c"
+        ]
+      },
+      "why": {
+        "text": "The author reports checking that Home Assistant's integration loader installs the specified versions of zigpy and Bellows.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOByrqxs8AAAABayiMNg:3f77356fec081ef8d78bf147c0cbb9e429b63055bc7d1eabe917792160433beb": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation\n### Summary\n\nThe instructions for testing a new release use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). This replaces them and corrects other outdated parts of the documentation.\n\n### Changes\n\n- To test a release, ZHA is copied to `custom_components` and the release is added to the requirements in its manifest. Home Assistant then installs it. The other radio libraries link to these steps.\n- Updated the list of events: `connection_lost`, `device_reinterviewed`, `device_reinterview_failure`, `device_last_seen_updated` and `group_member_removed` were missing, and `node_descriptor_updated` and `unknown_cluster_message` don't exist anymore. Each event is now listed under the object that sends it.\n- ruff is named instead of black and isort.\n- The README names the sources of firmware that are enabled by default: [zigpy-ota](https://github.com/zigpy/zigpy-ota), LEDVANCE and SONOFF. Inovelli and ThirdReality are no longer listed, their providers don't load anything anymore.\n- Replaced dead links.\n\n### Testing\n\n- Requested every link.\n- Followed the steps for testing a release with the files of Home Assistant 2026.11.1, for `zigpy==2.5.2` and for `bellows==1.3.0`. Its loader used the copy of ZHA and installed the release, and a second start kept it. This ran only Home Assistant's code for loading integrations, without a Zigbee radio.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:44:54Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8f494e60b733941ccebc63309e07263e7d42ebb9dbac3461fb9872614f09b6e2": {
+        "itemId": "PR_kwDOByrqxs8AAAABayiMNg",
+        "url": "https://github.com/zigpy/zigpy/pull/2094",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:04:47Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "34bcdaa1b0d518969ebc41b1da4d234918caee9e034a50f11b0895bc771aea01": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "694b69e821051b155b01720d92edb4d2f4f749a40c2324927afc8296e93810a1": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation",
+        "at": "2026-12-28T07:05:23Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7be0edfd6d6bc9f0e4be1270e56d20b4b7cbc4614f53b2ff255597a07c387e40": {
+        "itemId": "PR_kwDOCee5kM8AAAABayiynQ",
+        "url": "https://github.com/zigpy/zigpy-zigate/pull/174#pullrequestreview-6527450394",
+        "text": "The README changes are correct as of 8acb2565050dcdc1592a15cc2d474cdd27505fbd. I pushed a fix for the one thing I found, nothing else is open.\n\nzigpy/zigpy#2094 should be merged first: until then, the new link under \"Testing new releases\" leads to the old steps with the add-on \"Custom deps deployment\".\n\nFixed in 8acb2565050dcdc1592a15cc2d474cdd27505fbd: the link to the SmartThings documentation was dead as well, `docs.smartthings.com` doesn't exist anymore. The text stays, without the link.",
+        "at": "2026-12-28T07:50:26Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "item:PR_kwDOBy1iEc8AAAABayiugA:15c4cae636b35f0a4fe15b758f0689077c387403837da7c07994d01ffe73500c": {
+        "itemId": "PR_kwDOBy1iEc8AAAABayiugA",
+        "url": "https://github.com/zigpy/zigpy-xbee/pull/188",
+        "text": "Update the documentation\n### Changes\n\n- To test a new release, the README links to the steps in zigpy. The ones it had use the add-on \"Custom deps deployment\", which has no effect since Home Assistant 2026.11 (home-assistant/core#168155). The new steps come with zigpy/zigpy#2094, which should be merged first.\n- Replaced dead links.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:07:23Z",
+        "kind": "snapshot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "I_kwDOByrqxs8AAAABi1CFiA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABi1CFiA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The OTA audit tracks problems in zigpy's firmware update server and related proposals.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABi1CFiA:37f7e0ad8a89b94e850f21a0b666a3c1defcc840ad1726655b14c3bb47625491"
+        ]
+      },
+      "changed": {
+        "text": "It now links the new LiXee timeout report and the independent one-second Upgrade End Response proposal.",
+        "evidenceIds": [
+          "8bdf33dac9f636d921a863c7cf341de8af416b0dd0fa31fd17deda8b525e3e97"
+        ]
+      },
+      "why": {
+        "text": "The audit distinguishes a late verification request from a device that restarts before acknowledging the server's response.",
+        "evidenceIds": [
+          "8bdf33dac9f636d921a863c7cf341de8af416b0dd0fa31fd17deda8b525e3e97"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOByrqxs8AAAABi1CFiA:37f7e0ad8a89b94e850f21a0b666a3c1defcc840ad1726655b14c3bb47625491": {
+        "itemId": "I_kwDOByrqxs8AAAABi1CFiA",
+        "url": "https://github.com/zigpy/zigpy/issues/2005",
+        "text": "OTA: findings from an audit against the spec, other implementations and failure reports\n### Summary\n\nThis collects the results of an audit of zigpy's OTA server role on `dev` (109461b). It compared the code with ZCL R8 chapter 11, the reference OTA clients from Silicon Labs, TI and Telink, and the servers of Zigbee2MQTT, deCONZ, Silicon Labs, TI, ZBOSS and openHAB. It also drew on about 90 OTA failure reports from the zigpy org, Home Assistant Core and the Home Assistant forum. Most of the zigpy bugs below were reproduced with a test against `dev`; the others come from reading the code.\n\nThe fixes that are ready are in the PRs below. Everything else is listed afterwards, roughly by impact, so it can be picked up or split into issues.\n\n### PRs\n\nStacked, each on the previous one, in this order:\n\n1. zigpy/zigpy#2006: a failed Poll Control setup no longer ends the update, and the device's OTA requests are answered while it is being set up (zigpy/zigpy#1980, zigpy/zha#1029).\n2. zigpy/zigpy#2007: the stall timer restarts when the device requests a block, not only once our answer has been sent (the mid-transfer aborts in zigpy/zigpy#1897).\n3. zigpy/zigpy#2008: Upgrade End requests that arrive after the update stopped waiting are answered, and the wait after the last block goes from 60 s to 5 minutes (zigpy/zigpy#2098, home-assistant/core#142179: a LiXee ZLinky_TIC on firmware v15 or older sends Upgrade End 73–78 s after the last block).\n4. zigpy/zigpy#2009: a query for the device's other image type no longer ends the update (zigpy/zha#925).\n5. zigpy/zigpy#2010: Image Page requests",
+        "at": "2026-12-28T11:20:54Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8bdf33dac9f636d921a863c7cf341de8af416b0dd0fa31fd17deda8b525e3e97": {
+        "itemId": "I_kwDOByrqxs8AAAABi1CFiA",
+        "url": "https://github.com/zigpy/zigpy/issues/2005",
+        "text": "### PRs\n\nStacked, each on the previous one, in this order:\n\n1. zigpy/zigpy#2006: a failed Poll Control setup no longer ends the update, and the device's OTA requests are answered while it is being set up (zigpy/zigpy#1980, zigpy/zha#1029).\n2. zigpy/zigpy#2007: the stall timer restarts when the device requests a block, not only once our answer has been sent (the mid-transfer aborts in zigpy/zigpy#1897).\n3. zigpy/zigpy#2008: Upgrade End requests that arrive after the update stopped waiting are answered, and the wait after the last block goes from 60 s to 5 minutes (zigpy/zigpy#2098, home-assistant/core#142179: a LiXee ZLinky_TIC on firmware v15 or older sends Upgrade End 73–78 s after the last block).\n4. zigpy/zigpy#2009: a query for the device's other image type no longer ends the update (zigpy/zha#925).\n5. zigpy/zigpy#2010: Image Page requests: one page at a time, nothing sent after the update ends, no APS ack.\n\nIndependent:\n\n- zigpy/zigpy#2011: newer images excluded by `min/max_current_file_version` are no longer returned as downgrades, which ZHA showed as an update that can't be installed.\n- zigpy/zigpy#2099 (by jabla): the Upgrade End Response tells the device to upgrade in 1 s instead of right away, so devices that restart at once can still acknowledge it (see the failed Upgrade End Response below).",
+        "at": "2026-12-28T11:20:54Z",
+        "kind": "body_changed",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "I_kwDOLeEdzc8AAAABtLEe1g": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtLEe1g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new ZHA report describes slow removal of an unresponsive device because its group leave commands are sent in sequence and each can time out.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtLEe1g:fbc82e6404451a5e280684e77d5a603a49b403337a9fe0ee30e82d8302b5639c"
+        ]
+      },
+      "changed": {
+        "text": "The author simulated a 61-second wait for one endpoint in four groups. They propose skipping group commands for unavailable devices and stopping at the first failure on other devices.",
+        "evidenceIds": [
+          "8e04dcba2c900e32ada9465f8d6172dfb04e6b185cb640eb6fc724be5aa32e77",
+          "item:I_kwDOLeEdzc8AAAABtLEe1g:fbc82e6404451a5e280684e77d5a603a49b403337a9fe0ee30e82d8302b5639c"
+        ]
+      },
+      "why": {
+        "text": "The device would still be asked to leave the network. A reachable device that misses a group command could skip the remaining group requests.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtLEe1g:fbc82e6404451a5e280684e77d5a603a49b403337a9fe0ee30e82d8302b5639c"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABtLEe1g:fbc82e6404451a5e280684e77d5a603a49b403337a9fe0ee30e82d8302b5639c": {
+        "itemId": "I_kwDOLeEdzc8AAAABtLEe1g",
+        "url": "https://github.com/zigpy/zha/issues/1216",
+        "text": "Removing a device that no longer responds takes 15 seconds for each of its groups\n### Problem\n\nRemoving a device that no longer responds, such as a dead bulb, takes about 15 seconds for each of its group memberships. `Gateway.async_remove_device` first asks the device to leave every group, one command after the other, and each one waits for three attempts of five seconds. Home Assistant's `zha.remove` action waits for all of it, and the device only disappears afterwards.\n\n| Device that doesn't answer | Today | Option a, shown as unavailable | Option b |\n| --- | --- | --- | --- |\n| 1 endpoint in 1 group | 15 s | 0 s | 15 s |\n| 1 endpoint in 4 groups | 61 s | 0 s | 15 s |\n| 2 endpoints in 4 groups | 122 s | 0 s | 15 s |\n\nThese are simulated times with zigpy's timeouts. If the radio reports a failed delivery earlier, it takes less: 25 s instead of 61 s if it does so after 2 s.\n\n### Proposal\n\n- **(a)** Send no group commands to a device that is unavailable. It is still asked to leave the network. A mains powered device only becomes unavailable after two hours by default, so this doesn't help right after a bulb died.\n- **(b)** Stop at the first group command that fails. This also covers a device that is still shown as available.\n- **(c)** Keep it as it is.\n\nI'd take (a) and (b) together. The difference to today: a device that is reachable after all, but missed one command, or is wrongly shown as unavailable, isn't asked to leave its other groups. It is still asked to leave the network right after.\n\nA patch for both with a test is ready. It also sends each group command once: tod",
+        "at": "2026-12-28T07:31:16Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8e04dcba2c900e32ada9465f8d6172dfb04e6b185cb640eb6fc724be5aa32e77": {
+        "itemId": "I_kwDOLeEdzc8AAAABtLEe1g",
+        "url": "https://github.com/zigpy/zha/issues/1216",
+        "text": "Removing a device that no longer responds takes 15 seconds for each of its groups",
+        "at": "2026-12-28T07:31:16Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABay5yDg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABay5yDg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA's gateway, device and group behavior have gaps in test coverage, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABay5yDg:0e139c3653a289a73c6b044c14ea627e8201563d4f5c08ad7b490eb7b8063c67"
+        ]
+      },
+      "changed": {
+        "text": "The proposal adds 13 tests covering group events, shutdown, device availability and quirk configuration. A follow-up tightens the checks for event routing and a failed bind.",
+        "evidenceIds": [
+          "4dd5d4a560dbfb06d8d38ed0b7b34664479d8bd663f716500d0b0ff816ccb408",
+          "b304463d5482469ec8bcd195e5035ba725672bbc7a7eac3862709893dffb85ce",
+          "item:PR_kwDOLeEdzc8AAAABay5yDg:0e139c3653a289a73c6b044c14ea627e8201563d4f5c08ad7b490eb7b8063c67"
+        ]
+      },
+      "why": {
+        "text": "The author reports that the new tests catch 134 simulated code changes that existing tests missed.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABay5yDg:0e139c3653a289a73c6b044c14ea627e8201563d4f5c08ad7b490eb7b8063c67"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABay5yDg:0e139c3653a289a73c6b044c14ea627e8201563d4f5c08ad7b490eb7b8063c67": {
+        "itemId": "PR_kwDOLeEdzc8AAAABay5yDg",
+        "url": "https://github.com/zigpy/zha/pull/1215",
+        "text": "Test groups, shutdown, quirk configuration and more of the gateway\n### Summary\n\nThese tests catch 134 mistakes in 86 places of the gateway, device and group code that no test notices today. Examples:\n\n- The events for added, changed and removed groups are never sent, so Home Assistant doesn't learn about them.\n- The members of a removed group are never told to leave it.\n- A stored group doesn't follow its members after a restart.\n- The configuration that a quirk brings along is never applied, or ZHA configures a device whose quirk rules that out.\n- A device that becomes unavailable doesn't trigger `device_offline`, or its attributes aren't read again once it is back.\n- Normal tasks and untracked background tasks keep running after a shutdown.\n- A remote is bound to the wrong endpoint of the coordinator.\n\nThey were found by changing about 2,800 things in the code, one at a time, and running the tests that cover the changed line.\n\n### Changes\n\n- `tests/test_group.py` (new): the events of a group, and a group restored at startup.\n- `tests/test_gateway.py`: the options for the application controller, tasks at shutdown, a device that joins again while it is set up, and a failing listener of the global updater.\n- `tests/test_device.py`: a device that goes offline and comes back, the configuration of quirks, binding to a group when one cluster fails, `get_entity()`, and the topology in the device information.\n- `tests/test_application_helpers.py`: binding a remote to the coordinator.\n- `tests/test_green_power_device.py`: the diagnostics of a Green Power device.\n\nNo code outside th",
+        "at": "2026-12-28T08:39:18Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "4dd5d4a560dbfb06d8d38ed0b7b34664479d8bd663f716500d0b0ff816ccb408": {
+        "itemId": "PR_kwDOLeEdzc8AAAABay5yDg",
+        "url": "https://github.com/zigpy/zha/pull/1215",
+        "text": "Test groups, shutdown, quirk configuration and more of the gateway",
+        "at": "2026-12-28T07:31:04Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b304463d5482469ec8bcd195e5035ba725672bbc7a7eac3862709893dffb85ce": {
+        "itemId": "PR_kwDOLeEdzc8AAAABay5yDg",
+        "url": "https://github.com/zigpy/zha/commit/f159efa0650e040a238108c2e417f688798d635b",
+        "text": "Check the topic of group events and the failing bind request\n\nThe test of the group events now notices when an event is sent to the\nlisteners of another type, and the test of binding to a group when the\nrequest that fails is never sent. The read after a device came back has\nto be awaited, and the signature only has to be equal. A comment about starting the radio is corrected.",
+        "at": "2026-12-28T08:34:26Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABaywvTg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABaywvTg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new ZHA PR describes heating setpoint ranges that offer fractional values such as 20.85 °C or block adjustment when a thermostat reports an unusable limit.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABaywvTg:5da2d050df7f26b4b71f9dc94ae53259486120212f55285474809b1fcc8e953a"
+        ]
+      },
+      "changed": {
+        "text": "The proposal aligns fallback limits to 0.5 °C steps and ignores reported limits that leave no valid value.",
+        "evidenceIds": [
+          "fcb7d507fba98825af5e2b5d75713da0e07abb915251be93823d3a5837b90f07",
+          "aed434ba8aab6ad257d9fa6449694b16fef4836861eec8f7b26e53fc5ba4d633",
+          "item:PR_kwDOLeEdzc8AAAABaywvTg:5da2d050df7f26b4b71f9dc94ae53259486120212f55285474809b1fcc8e953a"
+        ]
+      },
+      "why": {
+        "text": "The change targets thermostats with missing limits and models such as the Aqara W500, which the author says reports a maximum below its minimum.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABaywvTg:5da2d050df7f26b4b71f9dc94ae53259486120212f55285474809b1fcc8e953a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABaywvTg:5da2d050df7f26b4b71f9dc94ae53259486120212f55285474809b1fcc8e953a": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywvTg",
+        "url": "https://github.com/zigpy/zha/pull/1214",
+        "text": "Fix the range of the heat setpoint limits\n### Summary\n\nThe numbers for the lowest and highest heating setpoint had an unusable range with some thermostats:\n\n- If a thermostat reports no absolute limits, the lowest value was -273.15 °C. Home Assistant steps from there in steps of 0.5 °C, so it offers values like 20.85 °C. This affects 19 test devices, for example from Bosch, Danfoss and Eurotronic.\n- The Aqara W500 reports 1 °C as its highest absolute limit, which is lower than its lowest setpoint, so the highest setpoint could not be changed.\n\n### Changes\n\n- Without absolute limits, -273 °C and 327.5 °C are used instead, which are multiples of 0.5 °C. The two numbers still limit each other.\n- An absolute limit is ignored if it leaves no valid value or if it's the \"invalid\" value of the Zigbee specification.\n\nA smaller default range would be nicer to use, but could exclude values that a device allows.\n\n### Testing\n\n- New test for missing, invalid and unusable limits. It fails on `dev`.\n- Regenerated the test devices. Only the ranges of these numbers change.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:24:32Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "fcb7d507fba98825af5e2b5d75713da0e07abb915251be93823d3a5837b90f07": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywvTg",
+        "url": "https://github.com/zigpy/zha/pull/1214",
+        "text": "Fix the range of the heat setpoint limits",
+        "at": "2026-12-28T07:20:24Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "aed434ba8aab6ad257d9fa6449694b16fef4836861eec8f7b26e53fc5ba4d633": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywvTg",
+        "url": "https://github.com/zigpy/zha/commit/9653796e592ce0c0d07eb60bb673bf8d73af30b4",
+        "text": "Fix the range of the heat setpoint limits",
+        "at": "2026-12-28T07:18:56Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABaywrMw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABaywrMw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA can show a siren or button command as successful even when the device rejects it, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABaywrMw:54880c4466a1e73b2f6258a1ce67be5b5845685fe35d467ddd83acaf7a83700e"
+        ]
+      },
+      "changed": {
+        "text": "The proposed change raises an error on a failed Zigbee Default Response and keeps the siren's previous state.",
+        "evidenceIds": [
+          "592fe6d0811b107ac32f89d1ed37bdb5155e5292f518f9f156ecc6e03a7b4f53",
+          "b94bf02b86d271e50144f6c9d9a3993737b9f838e35b3ab6d7afc854f2cb0485",
+          "item:PR_kwDOLeEdzc8AAAABaywrMw:54880c4466a1e73b2f6258a1ce67be5b5845685fe35d467ddd83acaf7a83700e"
+        ]
+      },
+      "why": {
+        "text": "Automations would stop at the failing step unless they explicitly continue on error.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABaywrMw:54880c4466a1e73b2f6258a1ce67be5b5845685fe35d467ddd83acaf7a83700e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABaywrMw:54880c4466a1e73b2f6258a1ce67be5b5845685fe35d467ddd83acaf7a83700e": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywrMw",
+        "url": "https://github.com/zigpy/zha/pull/1213",
+        "text": "Raise an error if sirens or buttons get rejected\n### Summary\n\nIf a siren rejected a command, ZHA ignored that. It showed the siren as turned on for the whole duration although it was silent, or as turned off although it was still sounding. Buttons that send a command had the same problem: pressing them seemed to work.\n\n### Changes\n\n- Sirens and buttons raise an error if the device answers with a Default Response that contains a failure. The state of the siren stays as it was. zigpy/zha#1056 does the same for locks.\n\n### Behaviour change\n\nAn automation now stops at such a step, unless it has `continue_on_error`. This also applies to the Identify button and to the actions `zha.warning_device_warn` and `zha.warning_device_squawk`.\n\n### Testing\n\n- New test for sirens and an extended one for buttons. Both fail on `dev`.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:23:46Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "592fe6d0811b107ac32f89d1ed37bdb5155e5292f518f9f156ecc6e03a7b4f53": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywrMw",
+        "url": "https://github.com/zigpy/zha/pull/1213",
+        "text": "Raise an error if sirens or buttons get rejected",
+        "at": "2026-12-28T07:20:20Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b94bf02b86d271e50144f6c9d9a3993737b9f838e35b3ab6d7afc854f2cb0485": {
+        "itemId": "PR_kwDOLeEdzc8AAAABaywrMw",
+        "url": "https://github.com/zigpy/zha/commit/9196d85384b695d37c68f79b7bc39907af7a1d8f",
+        "text": "Raise an error if sirens or buttons get rejected",
+        "at": "2026-12-28T07:18:56Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABayf-Sg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABayf-Sg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new ZHA PR adds device classes and units available in Home Assistant 2026.12.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf-Sg:fdc32047e9caf6f0bf6a7db56318b3729b1db4ca3183e687884fd78dddd8cadb"
+        ]
+      },
+      "changed": {
+        "text": "The proposed additions include glass-break zones, radon readings and the therm unit for applicable BACnet analog entities.",
+        "evidenceIds": [
+          "209fa9017c97dc85d2de396897117514433aaa61336556494146a1fc05466c8c",
+          "3755d27bf7727e01ca5341d4ce5d0cc6e24b92e70d6604f6b4a5a1fb2a9da49f",
+          "c771f60b6b2f398b49d4394790520ceacdd38b7935496568a5b1145b8d09f68c",
+          "item:PR_kwDOLeEdzc8AAAABayf-Sg:fdc32047e9caf6f0bf6a7db56318b3729b1db4ca3183e687884fd78dddd8cadb"
+        ]
+      },
+      "why": {
+        "text": "Existing glass-break zones keep their unique IDs. The author reports passing tests and says the fixtures lack glass-break zones and therm devices.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf-Sg:fdc32047e9caf6f0bf6a7db56318b3729b1db4ca3183e687884fd78dddd8cadb"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABayf-Sg:fdc32047e9caf6f0bf6a7db56318b3729b1db4ca3183e687884fd78dddd8cadb": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf-Sg",
+        "url": "https://github.com/zigpy/zha/pull/1210",
+        "text": "Add the device classes and units of Home Assistant 2026.12\n### Summary\n\nAdds device classes and units that Home Assistant 2026.12 has and ZHA doesn't.\n\nFixes zigpy/zha#896.\n\n### Changes\n\n- Binary sensors: device class `glass_break`. IAS zones with the type \"Glass break sensor\" use it. An existing one that is not the main entity of its device is renamed from \"IAS zone\" to \"Glass break\", the main entity keeps the name of the device. The unique ID stays.\n- Sensors and numbers: device class `radon` and its units, Bq/m³ and pCi/L.\n- Units `atm` (pressure) and `thm` (energy). Analog outputs, and analog inputs without an application type, now show `thm` instead of `therm` when their BACnet unit is therms.\n\n### Testing\n\n- `tools/compare_constants.py` no longer reports these.\n- The full test suite passes. No test device has this zone type or the therms unit.\n\nbot-watch: fix\nnew feature",
+        "at": "2026-12-28T07:23:34Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "209fa9017c97dc85d2de396897117514433aaa61336556494146a1fc05466c8c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf-Sg",
+        "url": "https://github.com/zigpy/zha/pull/1210",
+        "text": "Add the device classes and units of Home Assistant 2026.12",
+        "at": "2026-12-28T07:02:12Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "3755d27bf7727e01ca5341d4ce5d0cc6e24b92e70d6604f6b4a5a1fb2a9da49f": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf-Sg",
+        "url": "https://github.com/zigpy/zha/pull/1210#pullrequestreview-6527171430",
+        "text": "Looks ready once CI is green on the new head. A second look at the PR found two things, both fixed:\n\n- The BACnet unit map still had the plain string \"therm\". It uses the new `UnitOfEnergy.THERM` now (9a296f017cabf062bcfc37cc414e91d2425cb8ee), so analog outputs, and analog inputs without an application type, show `thm` when their unit is therms.\n- The description said that an existing glass break entity is always renamed. That is only true when it is not the main entity of its device, which keeps the name of the device. I updated the description for both points.",
+        "at": "2026-12-28T07:20:13Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "c771f60b6b2f398b49d4394790520ceacdd38b7935496568a5b1145b8d09f68c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf-Sg",
+        "url": "https://github.com/zigpy/zha/commit/9a296f017cabf062bcfc37cc414e91d2425cb8ee",
+        "text": "Use the therm unit for the BACnet engineering unit\n\nHome Assistant now has a unit for therms, \"thm\", which it can convert. The map still used the plain string \"therm\".",
+        "at": "2026-12-28T07:15:20Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABayf6Cw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABayf6Cw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA currently copies the base state of some entities to add fields when checking whether their state changed.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf6Cw:54c9f2714cbe1d057b8ffd660168cb4fc124c4474a859958bb1c63c04d925a81"
+        ]
+      },
+      "changed": {
+        "text": "A new PR collects those fields first and builds the base state once.",
+        "evidenceIds": [
+          "70a69f56a96167b8ef696716a9da034373ba457dd8185327c1f0f2b06cbf79fc",
+          "fab51ac9697d44b42149a1689deeda86992d8662f64749b188dc827ead3bc306",
+          "item:PR_kwDOLeEdzc8AAAABayf6Cw:54c9f2714cbe1d057b8ffd660168cb4fc124c4474a859958bb1c63c04d925a81"
+        ]
+      },
+      "why": {
+        "text": "The author reports about 11 microseconds per state, down from 19, and equivalent behavior in 25,004 comparisons.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf6Cw:54c9f2714cbe1d057b8ffd660168cb4fc124c4474a859958bb1c63c04d925a81"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABayf6Cw:54c9f2714cbe1d057b8ffd660168cb4fc124c4474a859958bb1c63c04d925a81": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf6Cw",
+        "url": "https://github.com/zigpy/zha/pull/1209",
+        "text": "Create the base state of entities once\nStacked on zigpy/zha#1190, which changes the same lines.\n\n### Summary\n\nThe state of an entity is built from a base state. `BaseEntity` created that, and `PlatformEntity` and `ZclPlatformEntity` each copied it with `dataclasses.replace` to fill in a few more fields. ZHA does this whenever an entity may have changed. This is item 12 of zigpy/backlog#91.\n\n### Changes\n\n- The classes collect the arguments in `_base_state_kwargs` and the base state is created once.\n- Three `type: ignore` comments are no longer needed.\n\n### Testing\n\n- Creating a state takes about 11 instead of 19 µs.\n- Same states and same exceptions as before in 25,004 comparisons with 384 devices, groups, and random and malformed values.\n\nbot-watch: fix\ncode quality\nperformance",
+        "at": "2026-12-28T07:07:08Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "70a69f56a96167b8ef696716a9da034373ba457dd8185327c1f0f2b06cbf79fc": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf6Cw",
+        "url": "https://github.com/zigpy/zha/pull/1209",
+        "text": "Create the base state of entities once",
+        "at": "2026-12-28T07:02:07Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "fab51ac9697d44b42149a1689deeda86992d8662f64749b188dc827ead3bc306": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf6Cw",
+        "url": "https://github.com/zigpy/zha/commit/f2910cef3fad674acf44998019bdac2a2c345111",
+        "text": "Create entity states once",
+        "at": "2026-12-28T06:46:27Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABayf2kQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABayf2kQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA's background Identify and keypad replies can produce asyncio errors when a device goes back to sleep, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf2kQ:f859a8e1aeb65704b21b6af786b670946ff66221d0963b8b2dc98ea9c5eeff08"
+        ]
+      },
+      "changed": {
+        "text": "The proposal logs timeouts and zigpy errors at debug level. A follow-up preserves the order of a keypad's requested Default Response and later replies.",
+        "evidenceIds": [
+          "10c79b93e73ace9ad6ed6b26f5ec80ec92b4f21a167e19040668ace1074ff428",
+          "2c429c830c58f526f21719e22f3db7b26a4ada19619aaa185ca853fd87fd8977",
+          "1c89912d72566e956a9c0a0576ca126c7765a6a4fb1e7ab70b3ee38479267bd7",
+          "item:PR_kwDOLeEdzc8AAAABayf2kQ:f859a8e1aeb65704b21b6af786b670946ff66221d0963b8b2dc98ea9c5eeff08"
+        ]
+      },
+      "why": {
+        "text": "Tests cover a keypad that fails to answer and the order of its replies.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayf2kQ:f859a8e1aeb65704b21b6af786b670946ff66221d0963b8b2dc98ea9c5eeff08",
+          "1c89912d72566e956a9c0a0576ca126c7765a6a4fb1e7ab70b3ee38479267bd7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABayf2kQ:f859a8e1aeb65704b21b6af786b670946ff66221d0963b8b2dc98ea9c5eeff08": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf2kQ",
+        "url": "https://github.com/zigpy/zha/pull/1208",
+        "text": "Don't log errors if background requests fail\n### Summary\n\nZHA sends some requests without waiting for them: the identify effect after a device has joined, and the replies to keypads. It's normal that they fail, for example because the device went back to sleep. asyncio then logged an error with a traceback: \"Task exception was never retrieved\".\n\n### Changes\n\n- `Gateway.async_send_in_background` sends such a request and logs a failure at debug level. Only timeouts and errors of zigpy are treated like this.\n\n### Testing\n\n- New test for a keypad that doesn't answer. It fails on `dev`.\n- New test that the default response a keypad asked for is still sent before the other replies.\n\nzigpy/zha#1041 changes one of the same calls, so whichever is merged second needs a small merge.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:31:32Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "10c79b93e73ace9ad6ed6b26f5ec80ec92b4f21a167e19040668ace1074ff428": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf2kQ",
+        "url": "https://github.com/zigpy/zha/pull/1208",
+        "text": "Don't log errors if background requests fail",
+        "at": "2026-12-28T07:02:03Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2c429c830c58f526f21719e22f3db7b26a4ada19619aaa185ca853fd87fd8977": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf2kQ",
+        "url": "https://github.com/zigpy/zha/commit/1c4c8d6395bcfd66372792245364b3f5cb28f5fb",
+        "text": "Don't log errors if background requests fail",
+        "at": "2026-12-28T06:55:26Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "1c89912d72566e956a9c0a0576ca126c7765a6a4fb1e7ab70b3ee38479267bd7": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayf2kQ",
+        "url": "https://github.com/zigpy/zha/commit/16a89941751c670c17d003124cee897476b05b98",
+        "text": "Send the replies to keypads after the default response again\n\nStarted eagerly, they were sent before the default response the keypad asked\nfor, which then had to wait for them.",
+        "at": "2026-12-28T07:19:37Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOLeEdzc8AAAABayibLw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABayibLw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA's contributor README describes an outdated setup flow, according to a documentation PR.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABayibLw:05435d9a1aaa477d0d4be93763e4b26122ad62aedeaad7eeb9d50662ad7664ac"
+        ]
+      },
+      "changed": {
+        "text": "The proposal explains when to run the setup script and how to activate the environment it creates before regenerating diagnostics.",
+        "evidenceIds": [
+          "fb52561430ba472432a83c6aad84f01b7ce0b6b3a30dfe6c3116eb86db9869c7",
+          "87c1b00b41fb7662e450cae701a41a4e8f88b660e0f3e3bb6a10d24b588560ff",
+          "fd02a0f9df7046538986601b5d9184976a00aa2272ea5d0a7362420690d5386d",
+          "item:PR_kwDOLeEdzc8AAAABayibLw:05435d9a1aaa477d0d4be93763e4b26122ad62aedeaad7eeb9d50662ad7664ac"
+        ]
+      },
+      "why": {
+        "text": "The review reports that running the diagnostics command under system Python can fail to import zigpy.",
+        "evidenceIds": [
+          "87c1b00b41fb7662e450cae701a41a4e8f88b660e0f3e3bb6a10d24b588560ff"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABayibLw:05435d9a1aaa477d0d4be93763e4b26122ad62aedeaad7eeb9d50662ad7664ac": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayibLw",
+        "url": "https://github.com/zigpy/zha/pull/1212",
+        "text": "Update the README\n### Changes\n\n- Setting up a development environment: the README described steps that `script/setup` no longer does, for example installing a `requirements_test.txt` that doesn't exist. It now says what the script does, and that it should run with no other virtual environment active.\n- Added the missing step to activate `.venv`, which the command that regenerates the diagnostics needs.\n- Updated the license links to the page's current address. The old one redirects there.\n\nbot-watch: fix\ncode quality\ndocumentation",
+        "at": "2026-12-28T07:47:48Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "fb52561430ba472432a83c6aad84f01b7ce0b6b3a30dfe6c3116eb86db9869c7": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayibLw",
+        "url": "https://github.com/zigpy/zha/pull/1212",
+        "text": "Update the README",
+        "at": "2026-12-28T07:05:03Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "87c1b00b41fb7662e450cae701a41a4e8f88b660e0f3e3bb6a10d24b588560ff": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayibLw",
+        "url": "https://github.com/zigpy/zha/pull/1212#pullrequestreview-6527391196",
+        "text": "Two of the setup instructions were wrong. I fixed both in 0da1a9422acaa0007224809922b91b956c61bd79, and nothing else in the README change needs work.\n\n- **Virtual environment:** the README said the script creates `.venv` only if no virtual environment is active. `uv sync` ignores another active environment and always uses `.venv`, and the script then stops with `pre-commit: command not found`. The README now says to run it with no other environment active.\n- **Activation:** the script can't activate `.venv` in the caller's shell, so the diagnostics command in the next step failed with `No module named 'zigpy'` when run with the system Python. Activating `.venv` is now its own step.\n\nI also updated the PR description to match: the setup and license lines, and a new line for the activation step.\n\nNot changed here, since this PR only touches the README: `script/setup` itself fails with another environment active, and also when it is run a second time without `.venv` active (`uv venv` refuses to replace an existing `.venv`; seen with uv 0.13.10). Fixing the script would be a separate PR, if a maintainer wants it.",
+        "at": "2026-12-28T07:44:12Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "fd02a0f9df7046538986601b5d9184976a00aa2272ea5d0a7362420690d5386d": {
+        "itemId": "PR_kwDOLeEdzc8AAAABayibLw",
+        "url": "https://github.com/zigpy/zha/commit/0da1a9422acaa0007224809922b91b956c61bd79",
+        "text": "Describe the virtual environment steps correctly\n\nscript/setup always installs into .venv, also when another virtual environment is active, and then fails to find pre-commit. The diagnostics command needs .venv activated.",
+        "at": "2026-12-28T07:43:38Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygUfA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygUfA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Three ZHA sensors are missing metadata: a Third Reality blind's battery unit and state classes for two Bosch RTH0 temperature readings.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygUfA:4710e4debedd397694f38d061eee21f8434100e49265d693bf9fe0a3cb57d240"
+        ]
+      },
+      "changed": {
+        "text": "The new PR adds the percent unit for the blind and enables long-term statistics for the Bosch temperatures.",
+        "evidenceIds": [
+          "469644f3b2e766685914d0439242df652ae0bf56b1f344b7bcf90072c2aa4ab1",
+          "item:PR_kwDOCWxUHM8AAAABaygUfA:4710e4debedd397694f38d061eee21f8434100e49265d693bf9fe0a3cb57d240"
+        ]
+      },
+      "why": {
+        "text": "A simulated Home Assistant test found that existing battery statistics display 100 times too high after the unit change. New samples display correctly.",
+        "evidenceIds": [
+          "9aa8837ddf4d1360f42e903833b36619c29a2240baf6a5b9acc19a540928128d",
+          "item:PR_kwDOCWxUHM8AAAABaygUfA:4710e4debedd397694f38d061eee21f8434100e49265d693bf9fe0a3cb57d240"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygUfA:4710e4debedd397694f38d061eee21f8434100e49265d693bf9fe0a3cb57d240": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygUfA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6092",
+        "text": "Add missing unit and state classes of three sensors\n### Summary\n\nAdds missing details to three sensors.\n\n### Changes\n\n- Third Reality blind 3RSB02015Z: \"Last remaining battery percentage\" has the unit %. Home Assistant logs a warning for a battery sensor without it.\n- Bosch room thermostat RTH0: the local and external temperature have a state class, so Home Assistant keeps long-term statistics for them.\n\n### Effect on existing 3RSB02015Z users\n\nThe battery sensor already has long-term statistics without a unit. Home Assistant can convert \"no unit\" to %, so it does that without asking: the statistics from before the update are shown 100 times too high (85 becomes 8500 %), new ones are correct. Deleting the old statistics of this sensor in the [statistics tools](https://my.home-assistant.io/redirect/developer_statistics) removes the wrong values. The entity itself stays the same.\n\n### Testing\n\n- The full test suite passes.\n- Regenerating the five RTH0 diagnostics in ZHA only changes the state class of these two sensors. There are no diagnostics of the 3RSB02015Z in ZHA.\n- The effect on the statistics was reproduced with a simulated battery sensor in Home Assistant Core's test environment, not on a device.\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nbugfix",
+        "at": "2026-12-28T07:39:17Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "469644f3b2e766685914d0439242df652ae0bf56b1f344b7bcf90072c2aa4ab1": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygUfA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6092",
+        "text": "Add missing unit and state classes of three sensors",
+        "at": "2026-12-28T07:02:35Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9aa8837ddf4d1360f42e903833b36619c29a2240baf6a5b9acc19a540928128d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygUfA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6092#issuecomment-8143122136",
+        "text": "I reviewed this PR and the code is fine, but the description was wrong about existing users of the Third Reality blind, so I corrected it.\n\nHome Assistant does not ask them to confirm the new unit. It converts \"no unit\" to % on its own, so this sensor's long-term statistics from before the update are shown 100 times too high (85 becomes 8500 %). New ones are correct. Users can delete the old statistics of the sensor. I still think the unit should be added, since any fix for the missing % has this effect.",
+        "at": "2026-12-28T07:39:13Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygNaQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygNaQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new quirk PR says the ZG-204ZM motion sensor uses a different value for radar-only mode than ZHA currently sends.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygNaQ:0e3a4cca8b33bc260a9c0440e8999bd8b412eb49d658c4f642415ccdf900a1c7"
+        ]
+      },
+      "changed": {
+        "text": "The proposal changes radar-only mode from 3 to 2, matching Zigbee2MQTT's setting.",
+        "evidenceIds": [
+          "776ec0767566ba66ee1e083cc7e8bd659917d066af968c01447ea75f64524018",
+          "item:PR_kwDOCWxUHM8AAAABaygNaQ:0e3a4cca8b33bc260a9c0440e8999bd8b412eb49d658c4f642415ccdf900a1c7"
+        ]
+      },
+      "why": {
+        "text": "The author cites testing on a related sensor and says this model still needs hardware verification.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygNaQ:0e3a4cca8b33bc260a9c0440e8999bd8b412eb49d658c4f642415ccdf900a1c7"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygNaQ:0e3a4cca8b33bc260a9c0440e8999bd8b412eb49d658c4f642415ccdf900a1c7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygNaQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6090",
+        "text": "Fix the radar-only mode of the ZG-204ZM\n### Summary\n\nThe motion detection mode \"Only radar\" of the ZG-204ZM was written as 3, but it is 2. Zigbee2MQTT, which the quirk is based on, has 2, and so does zigpy/zha-device-handlers#5946 for a related sensor. It was tested on that one: 2 is applied, 3 is ignored.\n\n### Changes\n\n- \"Only radar\" is 2.\n\nNot tested on a ZG-204ZM. zigpy/zha-device-handlers#5946 adds an enum of its own because of the wrong value, which isn't needed after this.\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nbugfix",
+        "at": "2026-12-28T07:33:33Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "776ec0767566ba66ee1e083cc7e8bd659917d066af968c01447ea75f64524018": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygNaQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6090",
+        "text": "Fix the radar-only mode of the ZG-204ZM",
+        "at": "2026-12-28T07:02:27Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygRAg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygRAg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new PR reports that CentraLite 3450-L and 3450-L2 button triggers never fire, while a short press on the EB-SB-1B can fire twice.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygRAg:01ed4f233ff800affc056a8f709eaf635bc9f2967ec358083fbf6d79c2dc0d1b"
+        ]
+      },
+      "changed": {
+        "text": "The proposal matches the CentraLite press command and limits the EB-SB-1B short-press trigger to commands.",
+        "evidenceIds": [
+          "e040d9695e51ec10cd1fe9c6b42cea2879f0f9131d4a0aec8675972b972cd11d",
+          "item:PR_kwDOCWxUHM8AAAABaygRAg:01ed4f233ff800affc056a8f709eaf635bc9f2967ec358083fbf6d79c2dc0d1b"
+        ]
+      },
+      "why": {
+        "text": "The author reports that simulations reproduced and verified the fixes. Hardware testing is pending.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygRAg:01ed4f233ff800affc056a8f709eaf635bc9f2967ec358083fbf6d79c2dc0d1b"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygRAg:01ed4f233ff800affc056a8f709eaf635bc9f2967ec358083fbf6d79c2dc0d1b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygRAg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6091",
+        "text": "Fix device triggers of CentraLite 3450-L and EB-SB-1B\n### Summary\n\nFixes the device triggers of two remotes:\n\n- CentraLite 3450-L and 3450-L2: the triggers waited for the command `press`, but every button sends `on` when it's pressed and `off` when it's released. None of them could fire.\n- Sourcing & Creation EB-SB-1B: the trigger for a short press also matched the attribute update that the command causes, so automations ran twice.\n\n### Changes\n\n- The triggers of the CentraLite remotes use `on`.\n- The trigger of the EB-SB-1B only matches the commands.\n\n### Testing\n\n- Checked with simulated commands before and after. Not tested on a device.\n\nzigpy/zha-device-handlers#4499 changes the same files, so whichever is merged second needs a small merge.\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nbugfix",
+        "at": "2026-12-28T07:32:44Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "e040d9695e51ec10cd1fe9c6b42cea2879f0f9131d4a0aec8675972b972cd11d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygRAg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6091",
+        "text": "Fix device triggers of CentraLite 3450-L and EB-SB-1B",
+        "at": "2026-12-28T07:02:31Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygJuA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygJuA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The NEO NAS-WV03B has two valve states beyond those declared in its ZHA quirk, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygJuA:15e13dbe28ce88aa5cd2810b3b73ac94ad79331967ce877ee32072139dd7a884"
+        ]
+      },
+      "changed": {
+        "text": "The proposal adds states for opening the valve from the app and from its button.",
+        "evidenceIds": [
+          "8c5685131053a123a63f2ee9bf8de2afe77a3e8d14d975138ca69ef8d0d5965d",
+          "item:PR_kwDOCWxUHM8AAAABaygJuA:15e13dbe28ce88aa5cd2810b3b73ac94ad79331967ce877ee32072139dd7a884"
+        ]
+      },
+      "why": {
+        "text": "Home Assistant currently rejects those readings as undeclared options, the author says. The values come from Zigbee2MQTT and are untested on hardware in the PR.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygJuA:15e13dbe28ce88aa5cd2810b3b73ac94ad79331967ce877ee32072139dd7a884"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygJuA:15e13dbe28ce88aa5cd2810b3b73ac94ad79331967ce877ee32072139dd7a884": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygJuA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6089",
+        "text": "Add missing valve states of the NEO NAS-WV03B\n### Summary\n\nThe valve status of the NEO NAS-WV03B has two more values: opened from the app (3) and opened with the button (4). ZHA reported them as `undefined_0x03` and `undefined_0x04`. These are not among the options of the sensor, so Home Assistant rejects them. The values are from Zigbee2MQTT.\n\n### Changes\n\n- Added both values.\n\nNot tested on a device.\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nbugfix",
+        "at": "2026-12-28T07:28:27Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "8c5685131053a123a63f2ee9bf8de2afe77a3e8d14d975138ca69ef8d0d5965d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygJuA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6089",
+        "text": "Add missing valve states of the NEO NAS-WV03B",
+        "at": "2026-12-28T07:02:23Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygFfA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygFfA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Owners of the Tuya ZM-35ZH-Q variant _TZE200_gjldowol reported inverted occupancy in ZHA.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygFfA:6b2bdc5238901854a6bd8c9b675891ff3a9dcbb8af1f67a08ed4b2bb54330e39"
+        ]
+      },
+      "changed": {
+        "text": "The new quirk PR interprets a zero reading as occupied, matching the custom quirks linked by the author.",
+        "evidenceIds": [
+          "23c15eb213a953b5b038c9727ede099ee2c016f3603d14073845e0b7bd5e3fac",
+          "item:PR_kwDOCWxUHM8AAAABaygFfA:6b2bdc5238901854a6bd8c9b675891ff3a9dcbb8af1f67a08ed4b2bb54330e39"
+        ]
+      },
+      "why": {
+        "text": "This would make motion mark the sensor occupied. The author updated the test and says hardware testing is pending.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygFfA:6b2bdc5238901854a6bd8c9b675891ff3a9dcbb8af1f67a08ed4b2bb54330e39"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygFfA:6b2bdc5238901854a6bd8c9b675891ff3a9dcbb8af1f67a08ed4b2bb54330e39": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygFfA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6088",
+        "text": "Fix inverted occupancy of Tuya ZM-35ZH-Q `_TZE200_gjldowol`\n### Summary\n\nThe occupancy of the Tuya motion sensor `_TZE200_gjldowol` (ZM-35ZH-Q) is inverted: datapoint 1 is 0 if there is motion. The custom quirks that users posted in zigpy/zha-device-handlers#3322 (confirmed by a second user) and zigpy/zha-device-handlers#3469 have it that way, and so do Zigbee2MQTT and our quirk for the related ZG-204ZL.\n\n### Changes\n\n- 0 means occupied.\n\n### Testing\n\n- Adapted the test of the sensor. Not tested on a device.\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\nbugfix",
+        "at": "2026-12-28T07:28:13Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "23c15eb213a953b5b038c9727ede099ee2c016f3603d14073845e0b7bd5e3fac": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygFfA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6088",
+        "text": "Fix inverted occupancy of Tuya ZM-35ZH-Q `_TZE200_gjldowol`",
+        "at": "2026-12-28T07:02:19Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOCWxUHM8AAAABaygBlA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABaygBlA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The PR reports that Home Assistant can miss device triggers when v2 quirks turn list arguments into tuples, including on two Aqara H1 remotes in command mode.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygBlA:a00556211606cd5ab343865de2b5a900cbbfc0495fd2fc05529e93d68076c96d"
+        ]
+      },
+      "changed": {
+        "text": "A new PR restores lists when passing trigger data to the device while keeping the quirk definitions immutable.",
+        "evidenceIds": [
+          "1dea9e3976f43b1898572330f8afc1c43a92955236dc76ee835dc41308b944b9",
+          "item:PR_kwDOCWxUHM8AAAABaygBlA:a00556211606cd5ab343865de2b5a900cbbfc0495fd2fc05529e93d68076c96d"
+        ]
+      },
+      "why": {
+        "text": "The author reports a regression test and a check using Home Assistant's event comparison.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABaygBlA:a00556211606cd5ab343865de2b5a900cbbfc0495fd2fc05529e93d68076c96d"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABaygBlA:a00556211606cd5ab343865de2b5a900cbbfc0495fd2fc05529e93d68076c96d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygBlA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6087",
+        "text": "Fix device triggers with a list in args of v2 quirks\n### Summary\n\nDevice triggers of v2 quirks with a list in `ARGS`, also an empty one, never fire in Home Assistant. The builder makes the data of a quirk immutable, which turns lists into tuples. Home Assistant compares the data of a trigger with the event, whose `args` are a list, and a list never equals a tuple.\n\nThis affects the Aqara H1 remotes (`lumi.remote.b18ac1` and `lumi.remote.b28ac1`) in command mode today, and v2 quirks in open PRs like zigpy/zha-device-handlers#4499.\n\n### Changes\n\n- The tuples in the data of a trigger are converted back to lists when it is given to the device. The definition of the quirk stays immutable.\n\n### Testing\n\n- New test. It fails on `dev`.\n- Checked with a copy of Home Assistant's comparison: on `dev`, none of these triggers matches its event.\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbugfix",
+        "at": "2026-12-28T07:23:38Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "1dea9e3976f43b1898572330f8afc1c43a92955236dc76ee835dc41308b944b9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaygBlA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6087",
+        "text": "Fix device triggers with a list in args of v2 quirks",
+        "at": "2026-12-28T07:02:15Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "I_kwDOCWxUHM7i0dC7": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM7i0dC7"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The IKEA BILRESA scroll wheel support thread covers access to all three channels in ZHA.",
+        "evidenceIds": [
+          "dd042e7cf1990d5e6305f35b66b5a24a5adc4a398c0286863df10536fe7ff324"
+        ]
+      },
+      "changed": {
+        "text": "A contributor shared a custom integration for Silicon Labs coordinators. They tested it in simulation and cited one user who unlocked all three channels on a ZBDongle-E.",
+        "evidenceIds": [
+          "dd042e7cf1990d5e6305f35b66b5a24a5adc4a398c0286863df10536fe7ff324"
+        ]
+      },
+      "why": {
+        "text": "The report documents a hardware result for that adapter while built-in support remains open.",
+        "evidenceIds": [
+          "dd042e7cf1990d5e6305f35b66b5a24a5adc4a398c0286863df10536fe7ff324"
+        ]
+      }
+    },
+    "evidence": {
+      "dd042e7cf1990d5e6305f35b66b5a24a5adc4a398c0286863df10536fe7ff324": {
+        "itemId": "I_kwDOCWxUHM7i0dC7",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/4647#issuecomment-8149496922",
+        "text": "For the scroll wheel (E2490), in case it helps while this is open: I made a small custom integration that unlocks channels 2 and 3 on ZHA without a Touchlink light. The coordinator answers as the light. It also gives one event for each click and turn, with the channel.\n\nI run Zigbee2MQTT at home, so I tested the ZHA version only with a simulated stick and remote. One user has unlocked all three channels on real hardware: ZBDongle-E, EmberZNet 9.1.1, Home Assistant 2026.12.2. It needs a Silicon Labs coordinator, so it does not help with a ConBee.\n\nhttps://github.com/minimalistikz-FF/ikea-bilresa-zigbee/blob/main/docs/zha.md",
+        "at": "2026-12-28T11:59:36Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOBLhC9c8AAAABaynl-g": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABaynl-g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Bellows can disconnect before it finishes closing the join window during a Home Assistant restart or ZHA reload, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABaynl-g:827bb37e6ca1103f1adc04e289d85003ad952ac8fb2e48ff39dafbba0ddb49df"
+        ]
+      },
+      "changed": {
+        "text": "The proposal waits up to two seconds for cleanup and protects a newer connection from overlapping disconnect calls.",
+        "evidenceIds": [
+          "918fc3f199eb2942803cc882c6f16e9bb70b87b46eae0c52c53e256b69980147",
+          "78ef8879491d3769efc567c0ba367df5c0adec0fda9d91f373c42c20d4add593",
+          "item:PR_kwDOBLhC9c8AAAABaynl-g:827bb37e6ca1103f1adc04e289d85003ad952ac8fb2e48ff39dafbba0ddb49df"
+        ]
+      },
+      "why": {
+        "text": "Tests cover a silent adapter, cancellation and overlapping disconnect calls. The author says hardware testing is pending.",
+        "evidenceIds": [
+          "1340cbc4c491b4f818aa7290cbb76310d9f2c048b83bd45a1dd09ff51798fad9",
+          "item:PR_kwDOBLhC9c8AAAABaynl-g:827bb37e6ca1103f1adc04e289d85003ad952ac8fb2e48ff39dafbba0ddb49df"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABaynl-g:827bb37e6ca1103f1adc04e289d85003ad952ac8fb2e48ff39dafbba0ddb49df": {
+        "itemId": "PR_kwDOBLhC9c8AAAABaynl-g",
+        "url": "https://github.com/zigpy/bellows/pull/832",
+        "text": "Stop joining before disconnecting\n### Summary\n\nWhen Home Assistant is restarted or ZHA is reloaded while devices can join, bellows closed the connection without waiting for the join keys to be removed and the policy for joining to be restored. The cleanup then failed: \"Task 'join_window' failed\" is usually logged, and a timer, sometimes also the task, is left behind.\n\n### Changes\n\n- `disconnect` waits for this cleanup first, but at most 2 seconds. The connection is also closed if the cleanup fails or the wait is cancelled. If the NCP doesn't respond in time, the cleanup stays unfinished and the error can still be logged.\n- If two calls of `disconnect` overlap, the slower one doesn't drop a connection made in the meantime.\n\n### Testing\n\n- New tests for shutting down while devices can join, for an NCP that doesn't respond within the 2 seconds, for cancelling the wait, and for overlapping calls of `disconnect`. All of them fail on `dev`.\n- Full test suite. Not tested on hardware.\n\nThis changes the same lines as zigpy/bellows#751. Whichever is merged second needs a small merge.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T08:27:32Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "918fc3f199eb2942803cc882c6f16e9bb70b87b46eae0c52c53e256b69980147": {
+        "itemId": "PR_kwDOBLhC9c8AAAABaynl-g",
+        "url": "https://github.com/zigpy/bellows/pull/832",
+        "text": "Stop joining before disconnecting",
+        "at": "2026-12-28T07:10:59Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "78ef8879491d3769efc567c0ba367df5c0adec0fda9d91f373c42c20d4add593": {
+        "itemId": "PR_kwDOBLhC9c8AAAABaynl-g",
+        "url": "https://github.com/zigpy/bellows/commit/edb6c82b1a5ad789854be1bd6a2bba8aea9c59bf",
+        "text": "Keep a newer connection when `disconnect` calls overlap\n\nThe first call waits for the join window, a second one can disconnect and the\napplication connect again in the meantime.",
+        "at": "2026-12-28T08:21:00Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "1340cbc4c491b4f818aa7290cbb76310d9f2c048b83bd45a1dd09ff51798fad9": {
+        "itemId": "PR_kwDOBLhC9c8AAAABaynl-g",
+        "url": "https://github.com/zigpy/bellows/pull/832#pullrequestreview-6527771931",
+        "text": "Looks ready. My second look found two gaps, and I fixed both:\n\n- No test covered the 2 second limit. The new test in 1e8bed78cd1cc5a982bf2205d2460522c71fffc0 fails if the limit is removed or its `TimeoutError` is no longer suppressed.\n- If a second `disconnect` finished while the first was still waiting, and the application then connected again, the first call dropped the new connection. edb6c82b1a5ad789854be1bd6a2bba8aea9c59bf fixes that, with a test. ZHA doesn't do this.\n\nI also updated the PR description to match.\n\nIn a few rare cases the cleanup can still stay unfinished, as on `dev`. I left these as they are:\n\n- **The NCP doesn't respond:** the connection is closed after 2 seconds, but the cleanup task outlives `disconnect`. If the NCP still acknowledges frames, the task fails after the 10 second command timeout and logs the error. If the NCP is completely silent, the task either fails right away or stays pending, because its next command can be handed to a thread that is already stopping.\n- **The join window is already being closed**, by another `disconnect` or by `permit(0)`: `disconnect` doesn't wait for that and closes the connection in the middle of it.\n- **`permit` is still opening the join window:** there is no window to close yet, so the join key and the open join policy can be left on the NCP.",
+        "at": "2026-12-28T08:25:33Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDOBLhC9c8AAAABayniZA": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOBLhC9c8AAAABayniZA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The new PR reports that a timed-out or cancelled group subscription can leave a slot unavailable in Bellows until restart.",
+        "evidenceIds": [
+          "item:PR_kwDOBLhC9c8AAAABayniZA:b64b9acf12951312f75209217bb5813697c459317eefa1d9c520af1571a4eb17"
+        ]
+      },
+      "changed": {
+        "text": "The proposal marks the multicast-table slot free again when the adapter fails to respond or the request is cancelled.",
+        "evidenceIds": [
+          "100c5f21e55f8ca285a08052dbecb494f09fe11e0cd87e93a77b540375edbc98",
+          "2993ddd1143e9e9785de61f032eebada946cdcd60c22f62228789d5b98e7e27b",
+          "item:PR_kwDOBLhC9c8AAAABayniZA:b64b9acf12951312f75209217bb5813697c459317eefa1d9c520af1571a4eb17"
+        ]
+      },
+      "why": {
+        "text": "This would prevent lost slots from filling the table over time. The review notes that a lost reply after a successful write can still leave a duplicate entry on the adapter.",
+        "evidenceIds": [
+          "8644071878e02da81634b5e4c42241a1fa0272ad793159a8c7265ba854694644",
+          "item:PR_kwDOBLhC9c8AAAABayniZA:b64b9acf12951312f75209217bb5813697c459317eefa1d9c520af1571a4eb17"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOBLhC9c8AAAABayniZA:b64b9acf12951312f75209217bb5813697c459317eefa1d9c520af1571a4eb17": {
+        "itemId": "PR_kwDOBLhC9c8AAAABayniZA",
+        "url": "https://github.com/zigpy/bellows/pull/831",
+        "text": "Keep the multicast table entry if the NCP doesn't respond\n### Summary\n\nbellows takes a free entry of the multicast table before it writes a group to it. If the NCP didn't respond to that command, or the request was cancelled, bellows counted the entry as neither used nor free until a restart. The table is small, so this can end with \"No more available slots\".\n\n### Changes\n\n- The entry is free again if there is no response, or if the request is cancelled.\n\n### Testing\n\n- New test for a missing response and for a cancelled request. Both cases fail on `dev`.\n- Full test suite.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:57:07Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "100c5f21e55f8ca285a08052dbecb494f09fe11e0cd87e93a77b540375edbc98": {
+        "itemId": "PR_kwDOBLhC9c8AAAABayniZA",
+        "url": "https://github.com/zigpy/bellows/pull/831",
+        "text": "Keep the multicast table entry if the NCP doesn't respond",
+        "at": "2026-12-28T07:10:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2993ddd1143e9e9785de61f032eebada946cdcd60c22f62228789d5b98e7e27b": {
+        "itemId": "PR_kwDOBLhC9c8AAAABayniZA",
+        "url": "https://github.com/zigpy/bellows/commit/17f0e720a0829271f35b7109d84643523c84ea6a",
+        "text": "Test a cancelled group subscription too\n\nThe table entry is also free again if the request is cancelled.",
+        "at": "2026-12-28T07:54:41Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "8644071878e02da81634b5e4c42241a1fa0272ad793159a8c7265ba854694644": {
+        "itemId": "PR_kwDOBLhC9c8AAAABayniZA",
+        "url": "https://github.com/zigpy/bellows/pull/831#pullrequestreview-6527490821",
+        "text": "Looks ready. I looked at this again and pushed one test-only commit, 17f0e720a0829271f35b7109d84643523c84ea6a: the new test now also covers a cancelled request. Before, it still passed when the handler caught only `Exception`, which misses cancellation.\n\nIf the NCP did write the entry and only its response was lost, trying again can put the group into a second entry. After unsubscribing, the first one then stays on the NCP until bellows uses that entry for another group. This also happens on `dev`, except that there bellows never uses the entry again, so I left it as is.",
+        "at": "2026-12-28T07:55:17Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDODojvD88AAAABaynt_g": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDODojvD88AAAABaynt_g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy-znp declares support for zigpy 1.5.0, although its Green Power handling uses a constant introduced in 2.4.0.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABaynt_g:cc53a9b934fbd08bd722ae7c131c93ca8e9d6c43e9b0e116ed7648c39a10e81f"
+        ]
+      },
+      "changed": {
+        "text": "The new PR raises the declared minimum to zigpy 2.4.0 and uses the same version for mypy in pre-commit.",
+        "evidenceIds": [
+          "56ff117043616c7c47e877a0bf74eb9e9fa15d0379d9b4ac3dec7a2c13a4ebd8",
+          "cefe6dba2d884141bf8b1efb255ec5d24f8727326a686362f54db2f3309c43e6",
+          "item:PR_kwDODojvD88AAAABaynt_g:cc53a9b934fbd08bd722ae7c131c93ca8e9d6c43e9b0e116ed7648c39a10e81f"
+        ]
+      },
+      "why": {
+        "text": "The author reports six tests fail with 1.5.0. Home Assistant already uses a newer version.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABaynt_g:cc53a9b934fbd08bd722ae7c131c93ca8e9d6c43e9b0e116ed7648c39a10e81f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDODojvD88AAAABaynt_g:cc53a9b934fbd08bd722ae7c131c93ca8e9d6c43e9b0e116ed7648c39a10e81f": {
+        "itemId": "PR_kwDODojvD88AAAABaynt_g",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/326",
+        "text": "Require zigpy 2.4.0\n### Changes\n\n- zigpy 2.4.0 is the minimum version. zigpy-znp uses `GREENPOWER_ENDPOINT_ID` to send Green Power frames, which only exists since that version, but it declared that it works with 1.5.0. Six of its tests fail with that version. Home Assistant is not affected, because it has a newer version.\n- The mypy hook in `.pre-commit-config.yaml` uses the same minimum version.\n- Updated a docstring: `_send_request_raw` is used by `send_packet` now.\n\nbot-watch: fix\ncode quality",
+        "at": "2026-12-28T08:08:34Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "56ff117043616c7c47e877a0bf74eb9e9fa15d0379d9b4ac3dec7a2c13a4ebd8": {
+        "itemId": "PR_kwDODojvD88AAAABaynt_g",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/326",
+        "text": "Require zigpy 2.4.0",
+        "at": "2026-12-28T07:11:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "cefe6dba2d884141bf8b1efb255ec5d24f8727326a686362f54db2f3309c43e6": {
+        "itemId": "PR_kwDODojvD88AAAABaynt_g",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/9cc40920eefba8029717b698025090c6508880a4",
+        "text": "Use zigpy 2.4.0 for mypy in pre-commit too",
+        "at": "2026-12-28T08:05:35Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
+  },
+  "PR_kwDODojvD88AAAABaynp_Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDODojvD88AAAABaynp_Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Zigpy-znp can emit asyncio errors after an abandoned packet confirmation or a cancelled connection attempt, according to a new PR.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABaynp_Q:1d85c2c5630ce004782ad72caaabb1b6d5cefc218c2e8094c1dc6b41c23b405f"
+        ]
+      },
+      "changed": {
+        "text": "The proposal collects background exceptions, logs missed group confirmations at debug level and cancels adapter setup when the connection attempt is cancelled.",
+        "evidenceIds": [
+          "35450e7fa1a691c86f5572fcca16bf40da62c195054664dd654dbb2e6e49ccfb",
+          "48e1b5405006136afd1eb1c4b54ab74f6c30b8b395c1e8aaf034fd0ba5ab589d",
+          "item:PR_kwDODojvD88AAAABaynp_Q:1d85c2c5630ce004782ad72caaabb1b6d5cefc218c2e8094c1dc6b41c23b405f"
+        ]
+      },
+      "why": {
+        "text": "Callers waiting for a packet confirmation would still receive a timeout. New tests cover the three background cases.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABaynp_Q:1d85c2c5630ce004782ad72caaabb1b6d5cefc218c2e8094c1dc6b41c23b405f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDODojvD88AAAABaynp_Q:1d85c2c5630ce004782ad72caaabb1b6d5cefc218c2e8094c1dc6b41c23b405f": {
+        "itemId": "PR_kwDODojvD88AAAABaynp_Q",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/325",
+        "text": "Don't log errors for requests nobody waits for\n### Summary\n\nSome tasks could end with nobody waiting for them, and asyncio then logs an error with a traceback:\n\n- If the confirmation of a sent packet never arrives, `send_packet` times out, but the request goes on in the background and times out later: \"Task exception was never retrieved\".\n- The same happens for a packet to a group, where `send_packet` doesn't wait for the confirmation.\n- If connecting is cancelled early, the task that toggles the pins and pings the radio goes on with the closed port.\n\n### Changes\n\n- The exception of the request in the background is retrieved, so it's no longer logged. `send_packet` raises the timeout as before.\n- A missing confirmation for a group is logged at debug level.\n- That task is also cancelled when connecting is cancelled.\n\n### Testing\n\n- New tests for all three. They fail on `dev`.\n\nbot-watch: fix\nbugfix",
+        "at": "2026-12-28T07:13:46Z",
+        "kind": "snapshot",
+        "excerpted": false
+      },
+      "35450e7fa1a691c86f5572fcca16bf40da62c195054664dd654dbb2e6e49ccfb": {
+        "itemId": "PR_kwDODojvD88AAAABaynp_Q",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/325",
+        "text": "Don't log errors for requests nobody waits for",
+        "at": "2026-12-28T07:11:03Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "48e1b5405006136afd1eb1c4b54ab74f6c30b8b395c1e8aaf034fd0ba5ab589d": {
+        "itemId": "PR_kwDODojvD88AAAABaynp_Q",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/3ad903fe40db8d9c57ebdeee5ec197e59776608d",
+        "text": "Don't log errors for requests nobody waits for",
+        "at": "2026-12-28T06:57:29Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T12:40:41.410Z",
+    "throughSequence": 10656
   }
 }
