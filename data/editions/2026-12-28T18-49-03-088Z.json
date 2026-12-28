@@ -1,0 +1,1069 @@
+{
+  "id": "2026-12-28T18-49-03-088Z",
+  "generatedAt": "2026-12-28T18:49:03.064Z",
+  "bundleHash": "27f2de5e8401630058fedc5060d33d2f82bbed76ecf4b658b58c5358ec237f3a",
+  "throughSequence": 10774,
+  "overview": "The new Danfoss Ally report examines scheduled setpoint changes, and an IKEA BILRESA draft exposes scroll-wheel levels. Three Ziggurat proposals address commands dropped during energy scans, stale source routes and overlapping transmissions in the simulator.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABtXVqDw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new Danfoss Ally report says Home Assistant sends the same immediate-response command for manual and scheduled setpoint changes.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABtXVqDw:9d926cad86438f506b19acfb762b858238835cb4e1a9b7af3a80dc767b37e7bb"
+        ]
+      },
+      "changed": {
+        "text": "The reporter says seven eTRV0103 valves accepted setpoints with a custom quirk that writes only the attribute. They ask which behavior maintainers would accept.",
+        "evidenceIds": [
+          "fb19d85908ac7f968181304b9e1901c581ac6f7a3775e85aa16cd4a981649e33",
+          "item:I_kwDOCWxUHM8AAAABtXVqDw:9d926cad86438f506b19acfb762b858238835cb4e1a9b7af3a80dc767b37e7bb"
+        ]
+      },
+      "why": {
+        "text": "The report cites Danfoss guidance that the immediate-response command can cancel valve calibration during a schedule. The reporter has yet to reproduce that effect.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABtXVqDw:9d926cad86438f506b19acfb762b858238835cb4e1a9b7af3a80dc767b37e7bb"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABa9bTuw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The IKEA BILRESA scroll-wheel remote sends an absolute level when the wheel turns.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABa9bTuw:71f14198a189a1d5bb64eb593a5dedf5c4b0e30f9e7d826b5fca84362243693f"
+        ]
+      },
+      "changed": {
+        "text": "The draft quirk adds an event entity that reports each received level, including repeats.",
+        "evidenceIds": [
+          "17a17670eb6c46a3a6feb1f03331f35304ff1d8e1361af88ddcb4551a82af044",
+          "item:PR_kwDOCWxUHM8AAAABa9bTuw:71f14198a189a1d5bb64eb593a5dedf5c4b0e30f9e7d826b5fca84362243693f"
+        ]
+      },
+      "why": {
+        "text": "The reported level carries no direction. The proposal leaves click events and hardware validation open.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABa9bTuw:71f14198a189a1d5bb64eb593a5dedf5c4b0e30f9e7d826b5fca84362243693f"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNxR_GQ",
+        "I_kwDOCWxUHM6rf-0I"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The GLEDOPTO GL-C-003P quirk proposal addresses controllers that show color-temperature controls in RGB mode.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNxR_GQ:3a5463e11f15fc277ec16cd005937eb773aecdb7b0db0ddd3a6c0bcafafefa98"
+        ]
+      },
+      "changed": {
+        "text": "A second user says the custom quirk solved the issue. The pull request description now records that confirmation.",
+        "evidenceIds": [
+          "72be50b7cbd4dcd0224f1c50f3cc712705fca2a1b7fddd0967e390f3590743fe",
+          "6a36cd442852e02f08cee2ff93950d291d07ff01fe267dd8a195812e2c30d7f7",
+          "c93da015c9d5c16644f10344778d9cecd4f7fc000a752f67d8092d0d0c20505e",
+          "item:PR_kwDOCWxUHM8AAAABNxR_GQ:3a5463e11f15fc277ec16cd005937eb773aecdb7b0db0ddd3a6c0bcafafefa98"
+        ]
+      },
+      "why": {
+        "text": "The proposal is awaiting review. The two reports provide hardware evidence that it restores RGB controls on the tested units.",
+        "evidenceIds": [
+          "6a36cd442852e02f08cee2ff93950d291d07ff01fe267dd8a195812e2c30d7f7",
+          "item:PR_kwDOCWxUHM8AAAABNxR_GQ:3a5463e11f15fc277ec16cd005937eb773aecdb7b0db0ddd3a6c0bcafafefa98"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7sPB46"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara Multi-State Sensor P100 quirk proposes contact sensing, motion events and device configuration.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7sPB46:881d3b97d5f87cb3d3cc0576e521254935eb82e09c5f8686466869a57f60cbae"
+        ]
+      },
+      "changed": {
+        "text": "The author reports hardware checks in both modes. A new commit also maps the initial zero reading to Unknown for orientation and posture.",
+        "evidenceIds": [
+          "bd9eab094b9f086a470c5545b10fd394576b4e97034c2a95a10847fe373ef423",
+          "e5e0c1783eb8dfe5a09ddde3932166bd3fae18438e406cdd6316c25f31e55754",
+          "item:PR_kwDOCWxUHM7sPB46:881d3b97d5f87cb3d3cc0576e521254935eb82e09c5f8686466869a57f60cbae"
+        ]
+      },
+      "why": {
+        "text": "The commit says this lets Home Assistant create the two diagnostic entities before the sensor has determined their values.",
+        "evidenceIds": [
+          "e5e0c1783eb8dfe5a09ddde3932166bd3fae18438e406cdd6316c25f31e55754"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM6w0i0D"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The older Stello Allia HT402 pull request proposed adding power and energy sensors.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM6w0i0D:f860989c51b839914e3f3c341d730279743a0be12d9b190e3157ccb4f44765bf"
+        ]
+      },
+      "changed": {
+        "text": "The pull request closed after a closing comment pointed to PR #6038 as its replacement.",
+        "evidenceIds": [
+          "b9f7d1db9ab7bacbed7d849b6e8bf34bc0d71158f36044713b8d04e87953cd16",
+          "4c303f759438e9320054d62a982cdbae757ce98d35608e91d097f02c74d371f6"
+        ]
+      },
+      "why": {
+        "text": "PR #6038 is now the thread to follow for the sensor proposal.",
+        "evidenceIds": [
+          "4c303f759438e9320054d62a982cdbae757ce98d35608e91d097f02c74d371f6"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABQ_695w"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Danfoss Ally time-zone proposal corrects the UTC offset and sends daylight-saving transitions to the valve.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABQ_695w:c0c3844199504978957edeb27f25e8fdfa3c9276a97b2ba223229ed5b0139bb5"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports that seven eTRV0103 valves read back the expected values using the custom quirk with an additional clock-resync change.",
+        "evidenceIds": [
+          "f037f95f70eec05eb78fc669f01cd124208c3068b4b9d74eff3656a85bdd9074",
+          "1dad78ba3b9068556c0db474d2c2736c6adcf2ef95e337087787f91ebb12c7d6"
+        ]
+      },
+      "why": {
+        "text": "The tester could not verify the valves' own weekly schedules or whether resync clears E10. They plan to submit the resync separately.",
+        "evidenceIds": [
+          "1dad78ba3b9068556c0db474d2c2736c6adcf2ef95e337087787f91ebb12c7d6",
+          "27adc9a3d03ee8d0556ddcecc7a6cb21640b5c74d46b6a179308490be17838cc"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABJ72OdQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara vibration sensor quirk adds a Low, Medium and High sensitivity selector.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABJ72OdQ:31f4e64fc9f5e06794fd2c9129b0ce5cef361c2d9130dc762431ea593d53057d"
+        ]
+      },
+      "changed": {
+        "text": "A tester says a paired lumi.vibration.aq1 accepted all three settings and its response changed. They also found incorrect negative orientation angles.",
+        "evidenceIds": [
+          "9871d872e6eac2f7f96bdadc61db30dbbd819b4416a93b05d6762afca7b1900a"
+        ]
+      },
+      "why": {
+        "text": "The author plans to address the existing orientation bug separately.",
+        "evidenceIds": [
+          "e83e1eaa90cdeb07b35ace79fb511da42e34e1c9b44e3909078bf535ea9cc001"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7hCNxF"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The pending Tuya TS0601 proposal targets the _TZE284_3urschql soil sensor.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7hCNxF:0646cb8ba31d29b778b3277bca23793c91fff49f249b5a24406a11e80e5da2d6"
+        ]
+      },
+      "changed": {
+        "text": "An owner supplied diagnostics and reports temperature, soil moisture and battery readings with the same mappings in a custom quirk.",
+        "evidenceIds": [
+          "4375d9be16826806758d26529bff25b38ccc4503e52dc4a995cccdeec728519d"
+        ]
+      },
+      "why": {
+        "text": "The owner's quirk leaves brightness unmapped, so brightness still lacks confirmation from this test.",
+        "evidenceIds": [
+          "4375d9be16826806758d26529bff25b38ccc4503e52dc4a995cccdeec728519d"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM67KQ6j"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The existing Move to Level thread also covers how to expose the IKEA BILRESA scroll wheel in Home Assistant.",
+        "evidenceIds": [
+          "0586df020018cef6d53aca87145869d08d64f989148bbc71521af4a28b942bcf",
+          "73064a916f2591684ec01d8deb33bd2f4efbd95bc98826cddf0047fae1a50de4"
+        ]
+      },
+      "changed": {
+        "text": "The discussion points to PR #5209 for the BILRESA quirk and requests diagnostics for the 09BA wheel.",
+        "evidenceIds": [
+          "0586df020018cef6d53aca87145869d08d64f989148bbc71521af4a28b942bcf"
+        ]
+      },
+      "why": {
+        "text": "The wheel sends absolute levels, which leaves rotation direction an open design question for automation events.",
+        "evidenceIds": [
+          "0586df020018cef6d53aca87145869d08d64f989148bbc71521af4a28b942bcf",
+          "73064a916f2591684ec01d8deb33bd2f4efbd95bc98826cddf0047fae1a50de4"
+        ]
+      },
+      "request": {
+        "text": "Attach device diagnostics for the IKEA BILRESA 09BA scroll wheel to PR #5209.",
+        "quote": "could you attach the device diagnostics for your scroll wheel there?",
+        "evidenceId": "0586df020018cef6d53aca87145869d08d64f989148bbc71521af4a28b942bcf"
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABtWJesw",
+        "PR_kwDOOG-yEs8AAAABa8OpAg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says the embedded firmware can drop requests queued during an energy scan.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtWJesw:74dedf35b81deeac3fc9115de8f312eabd97522848107228f83a0185aab4570d"
+        ]
+      },
+      "changed": {
+        "text": "The linked proposal raises the firmware queue from 16 to 64 requests. The author reports that a host test received replies to all 40 queued requests.",
+        "evidenceIds": [
+          "3fbb473041dd5ce43071fba25837e5217129433fc18808c898e7502d0bd0dbb8",
+          "3210b97b1dfde73b54604498727a4e5e5515ffe7351af87e6a0e1fbde7dac84c",
+          "item:PR_kwDOOG-yEs8AAAABa8OpAg:ad08678dd7530a4a2024285c3374779afc85cbb7785f8f7d7e55d291485dcdc7"
+        ]
+      },
+      "why": {
+        "text": "The extra space could prevent dropped commands during a scan. Device testing is still pending.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtWJesw:74dedf35b81deeac3fc9115de8f312eabd97522848107228f83a0185aab4570d",
+          "item:PR_kwDOOG-yEs8AAAABa8OpAg:ad08678dd7530a4a2024285c3374779afc85cbb7785f8f7d7e55d291485dcdc7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABtUO7cw",
+        "PR_kwDOOG-yEs8AAAABa6njqQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat simulator report describes commands continuing to use stale source routes after a router loses power.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtUO7cw:62687482f6b47756a3f8ba8a72f5071b665a4bc4749b3be85da735a85f0f639c"
+        ]
+      },
+      "changed": {
+        "text": "The linked proposal removes all source routes through a next hop once a unicast fails for lack of an acknowledgment.",
+        "evidenceIds": [
+          "7d1ae4734c5571ef6022060a9d26a0381b5719fb4fae4117a27172d181148184",
+          "527dc9f01d8611dc55bdaf14d01d61e4350816d0b08b808d0a32209d74af08f3",
+          "item:PR_kwDOOG-yEs8AAAABa6njqQ:c3affcb32da1e864d51f4cfc28162bc31e1b5d50bd336ce90beb66df722a0b9c"
+        ]
+      },
+      "why": {
+        "text": "With source routing enabled, later messages to other devices behind that router can try an alternate route or trigger route discovery.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtUO7cw:62687482f6b47756a3f8ba8a72f5071b665a4bc4749b3be85da735a85f0f639c",
+          "item:PR_kwDOOG-yEs8AAAABa6njqQ:c3affcb32da1e864d51f4cfc28162bc31e1b5d50bd336ce90beb66df722a0b9c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABtST7Jg",
+        "PR_kwDOOG-yEs8AAAABa5AM2Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report says the simulator sometimes overlaps a radio's transmission with its own acknowledgment.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtST7Jg:6f8d79d89b37a22c2050776469f1c89c88ee543d7d7a1f9f058bca2dc25b8a75"
+        ]
+      },
+      "changed": {
+        "text": "The linked proposal processes due radio-medium events before checking whether the radio should wait for its acknowledgment to finish.",
+        "evidenceIds": [
+          "a20f37dda871c9a3bbfb85e5b9e1f2481deea1ad14dc3456e352ff5b1ef5ffbc",
+          "606a770c5a96c3e436e8896ac9aa0931688722e5910d3869d1c2d59b43ef545e",
+          "item:PR_kwDOOG-yEs8AAAABa5AM2Q:c91da279c9f726e970a16bfbb62c81ffafa17948034ed6b7bca5281940cf9e1e"
+        ]
+      },
+      "why": {
+        "text": "The change would prevent simulated self-interference that can depress link-quality readings or drop a frame.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtST7Jg:6f8d79d89b37a22c2050776469f1c89c88ee543d7d7a1f9f058bca2dc25b8a75",
+          "item:PR_kwDOOG-yEs8AAAABa5AM2Q:c91da279c9f726e970a16bfbb62c81ffafa17948034ed6b7bca5281940cf9e1e"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABaxidvg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Ziggurat draft takes the radio off the old network after shutdown, leave or reset.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABaxidvg:a3605da4ac9f177714d9bed96765b5021d9fe64ec0b0e07458da453027eea0b5"
+        ]
+      },
+      "changed": {
+        "text": "A ZBDongle-P tester reports that it acknowledged all 25 polls after shutdown before the fix and zero of 25 with the patch.",
+        "evidenceIds": [
+          "8c613e87cd155193d1a7b5c10113fcb3f6f66d5ccfe3ffc968d9b1b580f85a97",
+          "0d9a8a8b3664eeaef8df78d96733d60f9b0300e45e1b7d018d53309478643c3b"
+        ]
+      },
+      "why": {
+        "text": "The patch depends on the old radio receiving Shutdown. The author says the radio can keep acknowledging polls if the server process is killed while the stick stays powered.",
+        "evidenceIds": [
+          "0d9a8a8b3664eeaef8df78d96733d60f9b0300e45e1b7d018d53309478643c3b"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOCWxUHM8AAAABtXVqDw:9d926cad86438f506b19acfb762b858238835cb4e1a9b7af3a80dc767b37e7bb": {
+      "itemId": "I_kwDOCWxUHM8AAAABtXVqDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6094",
+      "text": "Danfoss Ally: every setpoint change from HA is sent as \"user interaction\" (type 1), including schedules\n\n[…]\n\n`DanfossThermostatCluster.write_attributes()` sends every `occupied_heating_setpoint` change twice: as an attribute write, and then as `setpoint_command` with type 1 (\"User interaction\"). Type 1 makes the TRV react as if someone had turned the dial.\n\n[…]\n\n- Slide 13: \"User interaction (setpoint command type 1) cancels the Adaptation Run!!!\" So a schedule that changes the setpoint during the 1–3 h valve calibration would abort it.\n\n[…]\n\nI run a custom quirk that only writes the attribute, on seven eTRV0103. In the ZHA debug log, a setpoint change from HA is a single `Write_Attributes` without command 0x40, and the TRVs take over the new setpoint. According to Danfoss (slide 17), this is equivalent to `setpoint_command` type 0.\n\n[…]\n\nI'd suggest option 2, with the switch off by default. Which approach would you accept? I'm happy to open a PR.",
+      "at": "2026-12-28T18:44:36Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "fb19d85908ac7f968181304b9e1901c581ac6f7a3775e85aa16cd4a981649e33": {
+      "itemId": "I_kwDOCWxUHM8AAAABtXVqDw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6094",
+      "text": "Danfoss Ally: every setpoint change from HA is sent as \"user interaction\" (type 1), including schedules",
+      "at": "2026-12-28T18:14:37Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABa9bTuw:71f14198a189a1d5bb64eb593a5dedf5c4b0e30f9e7d826b5fca84362243693f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABa9bTuw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6095",
+      "text": "Add scroll wheel level event entity for IKEA BILRESA\n### Summary\n\nThis adds an event entity for the scroll wheel of the IKEA BILRESA remote E2490 (`09BA`), as asked for in zigpy/zha-device-handlers#4613. Turning the wheel makes the remote send `move_to_level` with an absolute level that it keeps itself, without a direction or a number of steps. The entity shows the last level sent.\n\nThis is a draft to discuss how the wheel should be exposed. An absolute level isn't great for automations, but it's a start.\n\n[…]\n\n- `zhaquirks/event.py` (new): `LevelEvent`, an event entity for controls that only send an absolute level. It fires a `level` event with the level as event data (`level`, 0 to 255 as sent) for every `move_to_level` and `move_to_level_with_on_off` on its cluster, also when the level is the same as before. It isn't IKEA-specific, as zigpy/backlog#84 lists other dials that send an absolute level (older Lutron Aurora firmware, ROBB ROB_200-018-0).\n\n[…]\n\n- **Buttons.** The clicks aren't covered here.\n\n[…]\n\n- **Hardware test and diagnostics.** This hasn't been tested with a real remote yet, and there are no diagnostics for the `09BA`. A custom quirk for testing is in zigpy/zha-device-handlers#4613.",
+      "at": "2026-12-28T18:33:57Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "17a17670eb6c46a3a6feb1f03331f35304ff1d8e1361af88ddcb4551a82af044": {
+      "itemId": "PR_kwDOCWxUHM8AAAABa9bTuw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6095",
+      "text": "Add scroll wheel level event entity for IKEA BILRESA",
+      "at": "2026-12-28T18:27:09Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABNxR_GQ:3a5463e11f15fc277ec16cd005937eb773aecdb7b0db0ddd3a6c0bcafafefa98": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "text": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls\n### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light bec",
+      "at": "2026-12-28T18:42:04Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "72be50b7cbd4dcd0224f1c50f3cc712705fca2a1b7fddd0967e390f3590743fe": {
+      "itemId": "I_kwDOCWxUHM6rf-0I",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3903#issuecomment-8160171366",
+      "text": "Thanks, the quirk solved the issue for me",
+      "at": "2026-12-28T18:29:04Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "6a36cd442852e02f08cee2ff93950d291d07ff01fe267dd8a195812e2c30d7f7": {
+      "itemId": "I_kwDOCWxUHM6rf-0I",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3903#issuecomment-8160549042",
+      "text": "Thanks for testing and reporting back! With the earlier test in https://github.com/zigpy/zha-device-handlers/pull/5682#issuecomment-7090229652, two users have now confirmed the fix. zigpy/zha-device-handlers#5682 is out of draft and waiting for a review. It isn't merged yet, so no Home Assistant release includes the quirk so far.\n\nUntil one does, you can keep using the custom quirk. Once you've updated to a release that includes it, delete `glc003p.py` from your `zha_custom_quirks` folder and restart Home Assistant. A custom quirk takes precedence over the built-in one, so the old copy would otherwise stay in use.\n",
+      "at": "2026-12-28T18:42:07Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "c93da015c9d5c16644f10344778d9cecd4f7fc000a752f67d8092d0d0c20505e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "text": "### Summary\n\nGLEDOPTO multi-mode LED controllers (GL-C-001P, GL-C-002P, GL-C-201P, GL-C-301P, ...) report the model GL-C-003P when they are set to RGB mode (blue indicator). ZHA then sets the light up with color temperature controls only, and there is no color wheel.\n\nFixes #3903\nFixes #3444\n\n### Cause\n\nIn RGB mode, the Color cluster reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop) without the XY bit, as two database records of these controllers in RGB mode show in Koenkk/zigbee2mqtt#24091 (date codes 20230721 and 20240821). ZHA only controls color through XY, so it adds no color mode. It does add color temperature, because it still gets a `color_temperature` value from the device (`_color_temp_supported` in ZHA's `zha/application/platforms/light/__init__.py`). A custom quirk in #3444 that set `color_capabilities` to 25 (hue/saturation and XY, plus the color temperature bit) got a working color wheel, but also a color temperature slider that did nothing.\n\n### Changes\n\n- `zhaquirks/gledopto/glc003p.py`: new v2 quirk for GLEDOPTO GL-C-003P that replaces the server Color cluster with `GledoptoRGBColorCluster`, which reports constant `color_capabilities` (the device's own bits plus XY) and `None` for `color_temperature` and `start_up_color_temperature`. This is the approach the existing Candeo C-ZB-LC20-RGB quirk takes (`zhaquirks/candeo/__init__.py`, `CandeoRGBColorCluster`); that controller has GLEDOPTO's manufacturer code (4687) and the same endpoint 11 cluster layout.\n- The light becomes XY only and keeps its colorloop effect. Its unique_id (`{ieee}",
+      "at": "2026-12-28T18:42:04Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM7sPB46:881d3b97d5f87cb3d3cc0576e521254935eb82e09c5f8686466869a57f60cbae": {
+      "itemId": "PR_kwDOCWxUHM7sPB46",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5134",
+      "text": "Add Aqara Multi-State Sensor P100 (lumi.vibration.agl002)\nThe P100 (DWZTCGQ11LM) is a dual-mode door/window + object sensor. Without a quirk, ZHA mis-maps it to a door lock plus a generic on/off switch and exposes none of the Aqara configuration attributes.\n\nThis quirk:\n- removes the spurious lock, switch and analog-input default entities\n- emits the motion events (triple tap, movement, vibration, orientation, fall) from DoorLock attribute 0x0055 as zha_events / device automation triggers\n- exposes the contact (door/window) state as the primary binary sensor\n- exposes device mode, door/window type, sensitivity, report interval and the per-event detection toggles as configuration entities\n- exposes orientation and device posture as read-only diagnostics\n- reads battery from tags 23/24 inside the Aqara heartbeat attribute 0x00F7\n\nAttribute IDs, types and lookups match the upstream zigbee-herdsman-converters definition (Koenkk/zigbee-herdsman-converters#11974) and the device diagnostics. Includes tests for the action event handling, entity discovery and the battery forwarding.\n\nFixes #5009\n\n[…]\n\n**Both modes are verified on hardware** (door/window mode by me, object mode by",
+      "at": "2026-12-28T17:58:02Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bd9eab094b9f086a470c5545b10fd394576b4e97034c2a95a10847fe373ef423": {
+      "itemId": "PR_kwDOCWxUHM7sPB46",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5134",
+      "text": "The P100 (DWZTCGQ11LM) is a dual-mode door/window + object sensor. Without a quirk, ZHA mis-maps it to a door lock plus a generic on/off switch and exposes none of the Aqara configuration attributes.\n\nThis quirk:\n- removes the spurious lock, switch and analog-input default entities\n- emits the motion events (triple tap, movement, vibration, orientation, fall) from DoorLock attribute 0x0055 as zha_events / device automation triggers\n- exposes the contact (door/window) state as the primary binary sensor\n- exposes device mode, door/window type, sensitivity, report interval and the per-event detection toggles as configuration entities\n- exposes orientation and device posture as read-only diagnostics\n- reads battery from tags 23/24 inside the Aqara heartbeat attribute 0x00F7\n\nAttribute IDs, types and lookups match the upstream zigbee-herdsman-converters definition (Koenkk/zigbee-herdsman-converters#11974) and the device diagnostics. Includes tests for the action event handling, entity discovery and the battery forwarding.\n\nFixes #5009\n\n[…]\n\n**Both modes are verified on hardware** (door/window mode by me, object mode by",
+      "at": "2026-12-28T17:58:02Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "e5e0c1783eb8dfe5a09ddde3932166bd3fae18438e406cdd6316c25f31e55754": {
+      "itemId": "PR_kwDOCWxUHM7sPB46",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/02843835552c712040d25750ff8c38eae850a059",
+      "text": "Add Unknown state to P100 orientation and posture\n\nThe device reads back 0 for both attributes until it has determined a\nvalue. 0 was not a member of either enum, so Home Assistant rejected the\nstate and the Orientation and Device posture entities were never created.\n\nCo-Authored-By: Claude Opus 5.6",
+      "at": "2026-12-28T17:52:07Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM6w0i0D:f860989c51b839914e3f3c341d730279743a0be12d9b190e3157ccb4f44765bf": {
+      "itemId": "PR_kwDOCWxUHM6w0i0D",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4453",
+      "text": "Add Stelpro (Stello) Allia HT402 power and energy sensors\n## Proposed change\r\nThis is a quirks V2 configuration that allows reading of the proprietary/manufacturer power consumption (W) and Energy (Wh) attributes for Stelpro (identified as \"Stello\" by ZHA) Allia HT402 (Hilo-sold) thermostats.\n\n[…]",
+      "at": "2026-12-28T16:03:46Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "b9f7d1db9ab7bacbed7d849b6e8bf34bc0d71158f36044713b8d04e87953cd16": {
+      "itemId": "PR_kwDOCWxUHM6w0i0D",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4453",
+      "text": "\"closed\"",
+      "at": "2026-12-28T16:03:46Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "4c303f759438e9320054d62a982cdbae757ce98d35608e91d097f02c74d371f6": {
+      "itemId": "PR_kwDOCWxUHM6w0i0D",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4453#issuecomment-8156187070",
+      "text": "Closing this as https://github.com/zigpy/zha-device-handlers/pull/6038 superseedes it.",
+      "at": "2026-12-28T16:03:46Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABQ_695w:c0c3844199504978957edeb27f25e8fdfa3c9276a97b2ba223229ed5b0139bb5": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQ_695w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5778",
+      "text": "Fix the Danfoss Ally time zone sign and send DST\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Danfoss Ally quirk (also the Popp and Hive variants) writes the time to the valve's Time cluster on bind, but sends `time_zone` with the wrong sign: Python's `time.timezone` counts seconds west of UTC, while ZCL TimeZone is the offset east of UTC (ZCL R8 §3.12.2.2.3, \"Standard Time = Time + TimeZone\"). A valve in Central Europe was told UTC-1 instead of UTC+1, two hours behind (three in summer, as no DST was sent), so a weekly schedule it runs on its local clock would fire that late. With the host process on UTC, the valve was told UTC whatever Home Assistant's configured time zone is.\n\n### Changes\n\n- `DanfossTimeCluster.write_time()` computes the Time cluster values with `zigpy.time.TimeSnapshot.compute()` from the application's configured time zone (`local_timezone`, set by ZHA since zigpy/zha#974), falling back to the system's local time, the same source and sign convention as zigpy's own Time cluster server.\n- It now also writes `dst_start`, `dst_end` and `dst_shift` (the current or next DST interval), as Zigbee2MQTT does for these valves; without a configured time zone DstStart and DstEnd are written as the non-value 0xFFFFFFFF and DstShift as 0, and `time_zone` carries the current local offset.\n- `time_status` stays Synchronized (only bit 1 set), as before.\n- Unchanged: the time is still written only at bind, so the DST interval is not renewed for later years until the next bind or reconfigure (Zigbee2MQTT also re-syncs on announce and daily).\n\n### Testing\n\n- New",
+      "at": "2026-12-28T16:49:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f037f95f70eec05eb78fc669f01cd124208c3068b4b9d74eff3656a85bdd9074": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQ_695w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5778#issuecomment-8155142679",
+      "text": "I tested this PR's time code on seven Danfoss Ally eTRVs (eTRV0103), as a custom quirk in HA 2026.12.3, time zone Europe/Zurich, together with a small re-sync change of mine on top. All seven accepted the write and read back the expected values: `time_zone` 3600, `dst_start` 859510800, `dst_end` 878259599 (the 2027 transitions), `dst_shift` 3600 and `time_status` 2, with `time` within 2 seconds.\n\nAs the description says, the time is still written only at bind. My change writes it again on the first report after startup, weekly, and when the TRV reports error E10 (invalid clock, e.g. after a battery change). I'd be happy to open it as a follow-up PR once this is merged, if that's welcome.\n",
+      "at": "2026-12-28T15:26:52Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "1dad78ba3b9068556c0db474d2c2736c6adcf2ef95e337087787f91ebb12c7d6": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQ_695w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5778#issuecomment-8155243884",
+      "text": "Thanks for testing this on real valves. The values are the right ones for Europe/Zurich: `dst_start` 859510800 is 2027-03-28 01:00:00 UTC, and `dst_end` 878259599 is 2027-10-31 00:59:59 UTC, the last second of DST (ZCL counts DstEnd as inside the interval). So the eTRV0103 accepts and stores all six attributes, which had only been checked in unit tests so far.\n\nWhat the read-back can't show is whether the valve uses them for its own clock. If you have a weekly schedule stored on one of the valves, does it now switch at the right local time? And did error E10 clear after your change wrote the time again?\n\nThe re-sync is a real gap that this PR leaves out on purpose, and a separate PR after this one is merged is the right shape for it. Whether to take it is up to the maintainers. Two things that would help its review:\n\n- E10 should be `Invalid_clock_information` (0x0200) in `sw_error_code` on `DanfossDiagnosticCluster`. If the valve reports it again before the write takes effect, the quirk shouldn't write the time on every report.\n- It is custom code, so it needs tests for each trigger (first report, weekly, E10).\n\nFor the maintainers: this PR was a draft until someone had tried it on a device. I have no open findings on it, and CI is green. The schedule question above is the only part not confirmed on hardware; the sign follows ZCL R8 §3.12.2.2.3 and matches what Zigbee2MQTT writes to these valves. From my side it can be marked ready for review.\n",
+      "at": "2026-12-28T15:30:26Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "27adc9a3d03ee8d0556ddcecc7a6cb21640b5c74d46b6a179308490be17838cc": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQ_695w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5778#issuecomment-8157466390",
+      "text": "I can't confirm either on hardware: I don't use the valves' own weekly schedules (Home Assistant controls the setpoints), and none of the seven valves was reporting E10 during the test, so that trigger is only covered by unit tests so far.\n\nThe follow-up already limits the writes: at most one automatic write every 10 minutes, also when E10 is reported repeatedly or a write fails. It has tests for the first report, weekly and E10 triggers. I'll open it once this PR is merged.\n",
+      "at": "2026-12-28T16:49:41Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABJ72OdQ:31f4e64fc9f5e06794fd2c9129b0ce5cef361c2d9130dc762431ea593d53057d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABJ72OdQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5509",
+      "text": "Add sensitivity select to Aqara vibration sensor (lumi.vibration.aq1)\n\n## Proposed change\n\nOwners of the Aqara vibration sensor (`lumi.vibration.aq1`) cannot change its sensitivity from ZHA today. The default is often too sensitive (doors, washing machines, mailboxes trigger on every small knock) or not sensitive enough, and the only fix is a manual cluster write from the \"Manage Zigbee device\" dialog. zigbee2mqtt has exposed this setting for years.\n\nThis PR converts the quirk to quirks v2 and adds a config select entity, \"Sensitivity\" (Low / Medium / High), backed by the manufacturer specific Basic cluster attribute `0xFF0D` (uint8, manufacturer code `0x115F`). Raw values match zigbee2mqtt: Low `0x15`, Medium `0x0B`, High `0x01` (lower raw value means more sensitive).\n\nThe v2 conversion keeps the existing behavior:\n\n- Same cluster layout as the v1 replacement: custom Basic (server and client), Xiaomi power configuration (CR2032), device temperature, local IAS zone for vibration motion, the `MultistateInput` cluster that the device reports under the DoorLock cluster id, DoorLock client cluster on ep 1 and `MultistateInput` server cluster on ep 2 removed, configuration skipped.\n- Same `zha_event`s (Vibration motion, Tilt with degrees, Drop, `current_orientation`, `vibration_strength`) and the existing \"device tilted\" trigger.\n- `manufacturer_id_override = 0x115F` kept on the device class; the new attribute also sets `manufacturer_code` explicitly so it does not hit the zigpy deprecation warning.\n\n## Additional information\n\n- Entities can only be declared from v2 quirks now, ",
+      "at": "2026-12-28T18:42:42Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "9871d872e6eac2f7f96bdadc61db30dbbd819b4416a93b05d6762afca7b1900a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABJ72OdQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5509#issuecomment-8159554731",
+      "text": "Hi @zivgin, I tested this PR on a real `lumi.vibration.aq1` (mounted on a patio door), since hardware testing was still open in the checklist. It works on my device, thank you!\n\n[…]\n\n- All three options were accepted by the sensor, and its behavior changed accordingly.\n\n[…]\n\n**One bug I noticed, not introduced by this PR:** the orientation angles are wrong when an axis is negative.",
+      "at": "2026-12-28T18:06:04Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "e83e1eaa90cdeb07b35ace79fb511da42e34e1c9b44e3909078bf535ea9cc001": {
+      "itemId": "PR_kwDOCWxUHM8AAAABJ72OdQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5509#issuecomment-8159668097",
+      "text": "Thanks a lot @semih44 for testing this on real hardware, the table and diagnostics are really helpful. Good catch on the orientation values being read as unsigned. I agree it belongs in a separate PR since it changes the rawValue fields, so I'll open one for that once this and #5510 are in.",
+      "at": "2026-12-28T18:10:16Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM7hCNxF:0646cb8ba31d29b778b3277bca23793c91fff49f249b5a24406a11e80e5da2d6": {
+      "itemId": "PR_kwDOCWxUHM7hCNxF",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5048",
+      "text": "Add Tuya TS0601 soil sensor _TZE284_3urschql\n## Proposed change\r\n\r\nAdd support for a Tuya TS0601 soil sensor variant.\r\n\r\nManufacturer: `_TZE284_3urschql`  \r\nModel: `TS0601`\r\n\r\nDatapoints:\r\n- DP 2: brightness level enum\r\n- DP 3: soil moisture\r\n- DP 5: temperature\r\n- DP 15: battery percentage\r\n\r\n## Additional information\r\n\r\nTested locally with ZHA. Temperature, soil moisture, battery, and brightness level entities are created successfully.\r\n\r\n## Device diagnostics\r\n\r\nNot attached yet.\r\n\r\n## Checklist\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [ ] Tests have been added to verify that the new code works\r\n- [ ] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration needed\nbot: nearly ready\nbot: small PR\nnew quirk",
+      "at": "2026-12-28T18:27:59Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "4375d9be16826806758d26529bff25b38ccc4503e52dc4a995cccdeec728519d": {
+      "itemId": "PR_kwDOCWxUHM7hCNxF",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5048#issuecomment-8160142306",
+      "text": "Hi, I own one of these sensors (`_TZE284_3urschql` / `TS0601`) and can offer the device diagnostics that are still missing here.\n\nI run it with a custom quirk that uses the same mapping as this PR for temperature (DP 5, scale 10), soil moisture (DP 3) and battery (DP 15). All three entities are created and report values on Home Assistant 2026.12.3 (zha 2.5.2, zha-quirks 2.5.1). My quirk does not map DP 2 (brightness level), so I can't confirm that one.\n\n[…]",
+      "at": "2026-12-28T18:27:59Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "0586df020018cef6d53aca87145869d08d64f989148bbc71521af4a28b942bcf": {
+      "itemId": "PR_kwDOCWxUHM67KQ6j",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613#issuecomment-8158366970",
+      "text": "on there.\n\nzigpy/zha-device-handlers#5209 doesn't follow this yet, as it still adds device triggers for the `09BA`, so it will be adjusted before it's merged.\n\nOne thing that would help with that PR: could you attach the device diagnostics for your scroll wheel there? I couldn't find any for the `09BA` yet.\n",
+      "at": "2026-12-28T17:22:05Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "73064a916f2591684ec01d8deb33bd2f4efbd95bc98826cddf0047fae1a50de4": {
+      "itemId": "PR_kwDOCWxUHM67KQ6j",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613#issuecomment-8159727056",
+      "text": "Yeah. The above seems accurate. I don't think we want to add new constants at this point for ZCL command definitions already defined in zigpy. Removing old ones will be hard to do though, as a lot of custom quirks will be using them. If you need to use it in a custom quirk for now, just use the string, or (ideally) the ZCL command def with `.name` (after importing the command def at the top).\n\nIf we really want to add this constant though, following the old system, I guess we could do that. We just won't be able to merge a PR adding new device triggers at this point due to HA disallowing this.\n\nThe added information for which quirks this constant would otherwise be useful is good. For the IKEA BILRESA, it seems to hard to expose something in HA that follows guidelines and is thus useful for automation triggers and so on. If we only get an absolute current level out of this device, it's not ideal to automate with, I think. It would be better if it sent \"(started) rotating left/right\" commands and so on.\n\n@zigpy-review-bot AFAIK no other integration in HA reports an absolute level as sent by the IKEA BILRESA as an event entity. This is really not ideal but could we make an event entity that just shows the last sent current level? This wouldn't be great to use in automations but it's a start. If it's possible, post a custom quirk here so it can be tested locally. You may need to use a custom ZHA device/entity. Do review rounds before posting.\n\nIf it makes sense, also open a draft PR (possibly with a cleaner implementation that, unlike the custom quirk, doesn't require everythi",
+      "at": "2026-12-28T18:13:54Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABtWJesw:74dedf35b81deeac3fc9115de8f312eabd97522848107228f83a0185aab4570d": {
+      "itemId": "I_kwDOOG-yEs8AAAABtWJesw",
+      "url": "https://github.com/zigpy/ziggurat/issues/239",
+      "text": "Commands sent during an energy scan can be dropped when ziggurat runs on the device\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWith ziggurat running on the device (the firmware for the ZBT-2, ESP32-C6 and nRF52840), commands can be delayed by half a minute or lost while an energy scan runs. Home Assistant runs one when you download the ZHA diagnostics or let ZHA pick a new channel, and it takes about 4 seconds for all channels. If more than 16 requests arrive in that time, for example because one action switches 20 lights, the firmware drops the rest without any reply.\n\n- A dropped command to a device is only sent again after 30 seconds, when the client stops waiting for its confirmation.\n- A dropped group command is lost, as zigpy doesn't send those again.\n- Other dropped requests, such as opening the network for joining, wait forever, as the client has no timeout for them. The open zigpy/zigpy-ziggurat#23 would add one.\n\nThe ziggurat server is not affected.\n\n### Evidence\n\n- [The firmware's request queue](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-ot/src/lib.rs#L80-L82) holds 16 requests, and [ziggurat_host_frame](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-ot/src/lib.rs#L407-L411) ignores that a request didn't fit. The Spinel write that carried it still succeeds, so the client can't tell.\n- [The session](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-protocol/src/dispatch.rs#L122-L135) handles one request at a ti",
+      "at": "2026-12-28T17:15:02Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "3fbb473041dd5ce43071fba25837e5217129433fc18808c898e7502d0bd0dbb8": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa8OpAg",
+      "url": "https://github.com/zigpy/ziggurat/pull/240",
+      "text": "Make room for the client's requests during a scan on the embedded firmware",
+      "at": "2026-12-28T17:15:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "3210b97b1dfde73b54604498727a4e5e5515ffe7351af87e6a0e1fbde7dac84c": {
+      "itemId": "I_kwDOOG-yEs8AAAABtWJesw",
+      "url": "https://github.com/zigpy/ziggurat/issues/239",
+      "text": "Commands sent during an energy scan can be dropped when ziggurat runs on the device",
+      "at": "2026-12-28T17:14:50Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABa8OpAg:ad08678dd7530a4a2024285c3374779afc85cbb7785f8f7d7e55d291485dcdc7": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa8OpAg",
+      "url": "https://github.com/zigpy/ziggurat/pull/240",
+      "text": "Make room for the client's requests during a scan on the embedded firmware\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWith ziggurat running on the device, the firmware dropped requests without a reply when more than 16 arrived during a scan. An energy scan of all channels takes about 4 seconds, and the Python client sends up to 32 packets at once over serial. So commands to devices could arrive 30 seconds late, and group commands could get lost. This makes room for those 32 packets and as many other requests.\n\n### Changes\n\n- The firmware's request queue holds 64 requests instead of 16. This costs 576 bytes of static memory, and the waiting requests themselves take a few KB of heap during a scan.\n- A first host test for `crates/ziggurat-ot`, which runs the firmware's entry points over a platform layer in memory. The crate is not part of the workspace, so CI builds it but doesn't run this test.\n\n### Testing\n\n- The new test sends 40 requests during an energy scan of 16 channels. Before the fix, only the scan and the first 16 requests got a reply. Now all of them do, in order. Run it in `crates/ziggurat-ot` with `cargo test --target x86_64-unknown-linux-gnu`.\n- `cargo clippy --tests --target x86_64-unknown-linux-gnu` on the crate shows no warnings. The firmware itself was not built or run on a device.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/ziggurat#239\n\nbot-watch: fix\nbot: code audit\nbot: unrequested PR\nbugfix",
+      "at": "2026-12-28T17:15:04Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "item:I_kwDOOG-yEs8AAAABtUO7cw:62687482f6b47756a3f8ba8a72f5071b665a4bc4749b3be85da735a85f0f639c": {
+      "itemId": "I_kwDOOG-yEs8AAAABtUO7cw",
+      "url": "https://github.com/zigpy/ziggurat/issues/237",
+      "text": "Each device behind a router that lost power costs a lost message with source routing\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThis needs source routing to be turned on, which it is not by default. When a router next to the coordinator loses power, the coordinator loses one message for each device it reaches through that router, for up to about a minute. The first lost message shows that the router doesn't answer, but the coordinator doesn't apply that to the other devices, even when another path exists. So several commands in a row can fail, each to a different device.\n\nWhen all attempts at a frame fail, [`handle_unicast_send_failure`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/nwk.rs#L756-L780) stops using the routing table entries that go through the next hop, but removes only the source route of the frame's own destination. The source routes of other devices through that router stay, and [`route_to`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-zigbee/src/nwk/routing.rs#L661-L691) prefers them to the routing table. Each is used until a message to its own device fails, the router's link ages out, or the device sends a new route record.\n\nzigpy/ziggurat#220 is about a router that announces that it leaves. This one just stops answering.\n\n[…]",
+      "at": "2026-12-28T15:41:19Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "7d1ae4734c5571ef6022060a9d26a0381b5719fb4fae4117a27172d181148184": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa6njqQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/238",
+      "text": "Drop every source route through a next hop that doesn't answer",
+      "at": "2026-12-28T15:41:17Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "527dc9f01d8611dc55bdaf14d01d61e4350816d0b08b808d0a32209d74af08f3": {
+      "itemId": "I_kwDOOG-yEs8AAAABtUO7cw",
+      "url": "https://github.com/zigpy/ziggurat/issues/237",
+      "text": "Each device behind a router that lost power costs a lost message with source routing",
+      "at": "2026-12-28T15:41:07Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABa6njqQ:c3affcb32da1e864d51f4cfc28162bc31e1b5d50bd336ce90beb66df722a0b9c": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa6njqQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/238",
+      "text": "Drop every source route through a next hop that doesn't answer\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWith source routing turned on, a router next to the coordinator that loses power costs one message for each device behind it. A failed send only removes the source route of its own destination. The source routes of the other devices through that router stay in use until each has lost a message of its own, the router's link ages out (up to about a minute), or the device sends a new route record.\n\nNow all source routes that start with a next hop are removed once a send to it finally failed for lack of an ACK.\n\n### Changes\n\n- `Routing::remove_route_records_via` removes the route records whose first hop is a given router: the last relay, or the destination itself if there are no relays.\n- `run_send_actions` calls it, through `drop_source_routes_via`, when a unicast failed with `NwkNoAck`. This also covers frames we relay. Nothing changes for sends that end with a busy channel or a radio error.\n- The removed source routes are also erased from the NVRAM. With `VirtualNvram`, the client gets a `RouteRecordRemoved` notification for each, unless a new route record has replaced it by then.\n\n### Open items\n\n- **More than 64 devices behind one router:** their notifications are sent all at once, and a client's event queue holds 64. The oldest events are dropped, which can include a received message that was still waiting.\n- **A router that is on but fails to ACK a frame** until the attempts run out loses its source routes too. The routing table entries through it are already",
+      "at": "2026-12-28T15:41:21Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABtST7Jg:6f8d79d89b37a22c2050776469f1c89c88ee543d7d7a1f9f058bca2dc25b8a75": {
+      "itemId": "I_kwDOOG-yEs8AAAABtST7Jg",
+      "url": "https://github.com/zigpy/ziggurat/issues/235",
+      "text": "A simulated radio can transmit a frame and its own ACK at the same time\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA radio in the simulator (`ziggurat-sim`) can have two frames of its own on air at once: a frame it transmits and its ACK to a frame it just received. A real radio has one transmitter and cannot do that.\n\nThe simulator counts each of the two as interference for the other. As both go out at the same power, the peer gets the transmitted frame with an LQI of 0 on the best of links, and sometimes loses it or the ACK. That LQI is also one of the last three samples whose median sets the link cost, so a single one rarely changes the cost.\n\nIt is rare: in 12 runs of a scattered network with 20 routers and light traffic it happened for 3 of 8307 ACKs.\n\nThe radio is meant to wait for its own ACK before it transmits: `wait_for_ack_end` does that since the review of zigpy/ziggurat#172, but it misses this case.\n\n### Evidence\n\nIt happens when the radio is about to transmit, usually as its backoff runs out, in the same microsecond in which a frame that asks it for an ACK ends:\n\n1. Usually both the radio's task and the medium's task have a timer for that instant. Timers for the same instant fire in the order they were set, so the radio's task can run first.\n2. [`wait_for_ack_end`](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-sim/src/radio.rs#L190-L201) finds no ACK to wait for, as the medium has not delivered the frame yet. The channel counts as clear, as the frame is over. The radio transmits.\n3. The medium delivers t",
+      "at": "2026-12-28T14:07:52Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a20f37dda871c9a3bbfb85e5b9e1f2481deea1ad14dc3456e352ff5b1ef5ffbc": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa5AM2Q",
+      "url": "https://github.com/zigpy/ziggurat/pull/236",
+      "text": "Don't let a simulated radio transmit over its own ACK",
+      "at": "2026-12-28T14:07:50Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "606a770c5a96c3e436e8896ac9aa0931688722e5910d3869d1c2d59b43ef545e": {
+      "itemId": "I_kwDOOG-yEs8AAAABtST7Jg",
+      "url": "https://github.com/zigpy/ziggurat/issues/235",
+      "text": "A simulated radio can transmit a frame and its own ACK at the same time",
+      "at": "2026-12-28T14:07:40Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABa5AM2Q:c91da279c9f726e970a16bfbb62c81ffafa17948034ed6b7bca5281940cf9e1e": {
+      "itemId": "PR_kwDOOG-yEs8AAAABa5AM2Q",
+      "url": "https://github.com/zigpy/ziggurat/pull/236",
+      "text": "Don't let a simulated radio transmit over its own ACK\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA simulated radio could transmit a frame and its own ACK at the same time, which a real radio cannot do. Each counted as interference for the other, so the peer got the frame with an LQI of 0 on the best of links, or lost it. It happened when the radio was about to transmit, usually as its backoff ran out, in the same microsecond in which a frame to it ended, and its task ran before the medium delivered that frame: no ACK was due yet, so the radio did not wait for it.\n\nThe radio now runs the medium's due events before it looks for an ACK to wait for.\n\n### Changes\n\n- `MediumDriver::run_due_events` holds what `MediumDriver::run` did at the start of each pass. `run` calls it, and so does `SimRadio::wait_for_ack_end`.\n- A given seed can now give another run than before: a transmit may wait for an ACK, and a radio's task can run the medium's due events earlier within an instant. Two runs with the same seed are still identical.\n\n### Testing\n\n- A new test, `half_duplex.rs`, times a transmit for the instant at which a frame to that radio ends. At b7a6a29ad9302656bb87799337292cdaabf49e76 the ACK starts while the radio's own frame is on air; with the fix the frame follows the ACK, and both radios get their ACKs.\n- In 12 runs of a scattered network with 20 routers, 3 of 8307 ACKs overlapped the radio's own frame before the fix, and none of 8014 after it. That check is not part of the PR.\n- `cargo test --workspace --all-features` and the clippy command of the pre-commit config pass.",
+      "at": "2026-12-28T14:07:54Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:PR_kwDOOG-yEs8AAAABaxidvg:a3605da4ac9f177714d9bed96765b5021d9fe64ec0b0e07458da453027eea0b5": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
+      "url": "https://github.com/zigpy/ziggurat/pull/232",
+      "text": "Take the radio off a network that stopped\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nAfter a `Shutdown`, a `Leave` or a `FactoryReset`, the radio kept the network's PAN ID and the node's addresses. It went on ACKing frames for a node that no longer runs, so their senders believed they arrived. When Home Assistant resets an old ziggurat radio in a migration, that is such a `Shutdown`: the old radio then keeps answering as 0x0000 next to the new coordinator. The sleepy children of a ziggurat router that left get their polls ACKed too, and cannot tell from them that their parent is gone.\n\nThe radio now gets the addresses of no device once the node is off its network.\n\n### Changes\n\n- `Ziggurat` programs the radio with PAN ID and short address 0xFFFF and IEEE address 0, and tunes it to channel 11, once its network stopped, and after a network that did not start or was not joined. This also clears the frame-pending table, as a stop did before.\n- It remembers whether the radio may still have a network's addresses. If programming it fails, the next stop tries again. If the radio has none, a stop only clears the frame-pending table, as it may be capturing packets for another client.\n- The embedded radio (`ziggurat-phy-otlink`) waits out a transmit or energy scan in flight before it sends, scans or restarts the receiver. A stopping stack can stop waiting for one, and OpenThread may refuse to configure the radio until it is done. Without this, the new configuration could make a `Shutdown` or `Configure` fail.\n- Over Spinel, a stop that takes the radio off its network now wa",
+      "at": "2026-12-28T13:06:41Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "8c613e87cd155193d1a7b5c10113fcb3f6f66d5ccfe3ffc968d9b1b580f85a97": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
+      "url": "https://github.com/zigpy/ziggurat/pull/232#issuecomment-8151106270",
+      "text": "Tested `b7a7a3a` on a ZBDongle-P with Koenkk/ot-ti#4. Polls acked after `Shutdown`: 25 of 25 before, 0 of 25 now. Zombie dead.\n\nPlease keep it for `Shutdown`. Seen for real after a stick swap: old stick still acks the polls of a sleepy sensor, without frame pending. Sensor goes back to sleep and misses the messages waiting at the new stick.\n",
+      "at": "2026-12-28T13:02:45Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "0d9a8a8b3664eeaef8df78d96733d60f9b0300e45e1b7d018d53309478643c3b": {
+      "itemId": "PR_kwDOOG-yEs8AAAABaxidvg",
+      "url": "https://github.com/zigpy/ziggurat/pull/232#issuecomment-8151209511",
+      "text": "Thanks for testing this on a real stick. Your 0 of 25 is the first hardware result for this fix.\n\nThe PR already does this for `Shutdown`, so nothing needs to change in the code. What you saw after the stick swap fits: a stop clears the old stick's frame-pending table, so it ACKs each poll with \"no message for you\".\n\nThe fix only helps if the old stick gets that `Shutdown`, which Home Assistant sends when it resets the old radio in a migration. If the server is just killed, the stick keeps ACKing while it has power. This PR does not cover that case.\n\nWhether `Shutdown` keeps this behavior is still a maintainer's call. I added your test result and your stick swap to the PR description. If a maintainer agrees with keeping it, nothing else I know of holds this draft back.\n",
+      "at": "2026-12-28T13:06:41Z",
+      "kind": "comment",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOCWxUHM8AAAABtXVqDw": {
+      "id": "I_kwDOCWxUHM8AAAABtXVqDw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6094,
+      "type": "issue",
+      "title": "Danfoss Ally: every setpoint change from HA is sent as \"user interaction\" (type 1), including schedules",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6094",
+      "status": "open",
+      "createdAt": "2026-12-28T18:14:37Z",
+      "updatedAt": "2026-12-28T18:44:36Z",
+      "labels": [],
+      "author": "myniva",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/1005"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABa9bTuw": {
+      "id": "PR_kwDOCWxUHM8AAAABa9bTuw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6095,
+      "type": "pr",
+      "title": "Add scroll wheel level event entity for IKEA BILRESA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6095",
+      "status": "open",
+      "createdAt": "2026-12-28T18:27:09Z",
+      "updatedAt": "2026-12-28T18:33:57Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4613",
+        "https://github.com/zigpy/backlog/issues/84",
+        "https://github.com/zigpy/zha-device-handlers/issues/5209",
+        "https://github.com/zigpy/zha-device-handlers/issues/4647"
+      ],
+      "head": "20ed5dea0111005ec82103d78dd0df60e7574dd0",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABNxR_GQ": {
+      "id": "PR_kwDOCWxUHM8AAAABNxR_GQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5682,
+      "type": "pr",
+      "title": "Fix GLEDOPTO GL-C-003P RGB mode showing color temperature controls",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5682",
+      "status": "open",
+      "createdAt": "2026-11-09T05:10:47Z",
+      "updatedAt": "2026-12-28T18:42:04Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5682",
+        "https://github.com/zigpy/zha-device-handlers/issues/3903",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24091"
+      ],
+      "head": "582ee6667dea8d2d1510d32b8fca5f913953c4af",
+      "draft": false
+    },
+    "I_kwDOCWxUHM6rf-0I": {
+      "id": "I_kwDOCWxUHM6rf-0I",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 3903,
+      "type": "issue",
+      "title": "[BUG] The mode of the GL-C-003P controller is incorrect",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/3903",
+      "status": "open",
+      "createdAt": "2025-02-25T06:55:44Z",
+      "updatedAt": "2026-12-28T18:42:07Z",
+      "labels": [
+        "bot: PR open",
+        "possible bug"
+      ],
+      "author": "Aogu181",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24091"
+      ]
+    },
+    "PR_kwDOCWxUHM7sPB46": {
+      "id": "PR_kwDOCWxUHM7sPB46",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5134,
+      "type": "pr",
+      "title": "Add Aqara Multi-State Sensor P100 (lumi.vibration.agl002)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5134",
+      "status": "open",
+      "createdAt": "2026-06-30T13:05:39Z",
+      "updatedAt": "2026-12-28T17:58:02Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "new quirk"
+      ],
+      "author": "thenoakes",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/11974"
+      ],
+      "head": "02843835552c712040d25750ff8c38eae850a059",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM6w0i0D": {
+      "id": "PR_kwDOCWxUHM6w0i0D",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4453,
+      "type": "pr",
+      "title": "Add Stelpro (Stello) Allia HT402 power and energy sensors",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4453",
+      "status": "closed",
+      "createdAt": "2025-10-31T12:12:56Z",
+      "updatedAt": "2026-12-28T16:03:46Z",
+      "labels": [
+        "bot: 2.0 migration needed",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "ouaibe",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/14651"
+      ],
+      "head": "e806a57584e0d68ae6ab0395ec3b8a501cdde653",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABQ_695w": {
+      "id": "PR_kwDOCWxUHM8AAAABQ_695w",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5778,
+      "type": "pr",
+      "title": "Fix the Danfoss Ally time zone sign and send DST",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5778",
+      "status": "open",
+      "createdAt": "2026-11-22T04:26:07Z",
+      "updatedAt": "2026-12-28T16:49:41Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/974",
+        "https://github.com/zigpy/zha-device-handlers/issues/5777"
+      ],
+      "head": "bbe9f286961bd57a770d0e5bb3fb19cf47c50110",
+      "draft": true
+    },
+    "PR_kwDOCWxUHM8AAAABJ72OdQ": {
+      "id": "PR_kwDOCWxUHM8AAAABJ72OdQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5509,
+      "type": "pr",
+      "title": "Add sensitivity select to Aqara vibration sensor (lumi.vibration.aq1)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5509",
+      "status": "open",
+      "createdAt": "2026-10-22T03:35:51Z",
+      "updatedAt": "2026-12-28T18:42:42Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "zivgin",
+      "bot": false,
+      "links": [],
+      "head": "a57dbfc82843a65333e17f7bb583e24b7fd666eb",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7hCNxF": {
+      "id": "PR_kwDOCWxUHM7hCNxF",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5048,
+      "type": "pr",
+      "title": "Add Tuya TS0601 soil sensor _TZE284_3urschql",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5048",
+      "status": "open",
+      "createdAt": "2026-05-31T02:57:41Z",
+      "updatedAt": "2026-12-28T18:27:59Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration needed",
+        "bot: nearly ready",
+        "bot: small PR",
+        "new quirk"
+      ],
+      "author": "Giexperience",
+      "bot": false,
+      "links": [],
+      "head": "9e340f5344b9071c606364835595c7e3b075c598",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM67KQ6j": {
+      "id": "PR_kwDOCWxUHM67KQ6j",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4613,
+      "type": "pr",
+      "title": "Add COMMAND_MOVE_TO_LEVEL constant",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613",
+      "status": "open",
+      "createdAt": "2025-12-31T22:30:33Z",
+      "updatedAt": "2026-12-28T18:27:37Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "code quality"
+      ],
+      "author": "MattWestb",
+      "bot": false,
+      "links": [],
+      "head": "682f34a28eca35096de91887d90bc0c1836346ae",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABtWJesw": {
+      "id": "I_kwDOOG-yEs8AAAABtWJesw",
+      "repo": "zigpy/ziggurat",
+      "number": 239,
+      "type": "issue",
+      "title": "Commands sent during an energy scan can be dropped when ziggurat runs on the device",
+      "url": "https://github.com/zigpy/ziggurat/issues/239",
+      "status": "open",
+      "createdAt": "2026-12-28T17:14:50Z",
+      "updatedAt": "2026-12-28T17:15:02Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-ziggurat/issues/23"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABa8OpAg": {
+      "id": "PR_kwDOOG-yEs8AAAABa8OpAg",
+      "repo": "zigpy/ziggurat",
+      "number": 240,
+      "type": "pr",
+      "title": "Make room for the client's requests during a scan on the embedded firmware",
+      "url": "https://github.com/zigpy/ziggurat/pull/240",
+      "status": "open",
+      "createdAt": "2026-12-28T17:15:00Z",
+      "updatedAt": "2026-12-28T17:15:04Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/239"
+      ],
+      "head": "3a7cfbfca54b1223a984de24f6ff496ec6568526",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABtUO7cw": {
+      "id": "I_kwDOOG-yEs8AAAABtUO7cw",
+      "repo": "zigpy/ziggurat",
+      "number": 237,
+      "type": "issue",
+      "title": "Each device behind a router that lost power costs a lost message with source routing",
+      "url": "https://github.com/zigpy/ziggurat/issues/237",
+      "status": "open",
+      "createdAt": "2026-12-28T15:41:07Z",
+      "updatedAt": "2026-12-28T15:41:19Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/220"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABa6njqQ": {
+      "id": "PR_kwDOOG-yEs8AAAABa6njqQ",
+      "repo": "zigpy/ziggurat",
+      "number": 238,
+      "type": "pr",
+      "title": "Drop every source route through a next hop that doesn't answer",
+      "url": "https://github.com/zigpy/ziggurat/pull/238",
+      "status": "open",
+      "createdAt": "2026-12-28T15:41:17Z",
+      "updatedAt": "2026-12-28T15:41:21Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/237"
+      ],
+      "head": "60c5218b62b393a9a83b88adf83e44fdd11c3906",
+      "draft": true
+    },
+    "I_kwDOOG-yEs8AAAABtST7Jg": {
+      "id": "I_kwDOOG-yEs8AAAABtST7Jg",
+      "repo": "zigpy/ziggurat",
+      "number": 235,
+      "type": "issue",
+      "title": "A simulated radio can transmit a frame and its own ACK at the same time",
+      "url": "https://github.com/zigpy/ziggurat/issues/235",
+      "status": "open",
+      "createdAt": "2026-12-28T14:07:40Z",
+      "updatedAt": "2026-12-28T14:07:52Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/172"
+      ]
+    },
+    "PR_kwDOOG-yEs8AAAABa5AM2Q": {
+      "id": "PR_kwDOOG-yEs8AAAABa5AM2Q",
+      "repo": "zigpy/ziggurat",
+      "number": 236,
+      "type": "pr",
+      "title": "Don't let a simulated radio transmit over its own ACK",
+      "url": "https://github.com/zigpy/ziggurat/pull/236",
+      "status": "open",
+      "createdAt": "2026-12-28T14:07:50Z",
+      "updatedAt": "2026-12-28T14:07:54Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/235"
+      ],
+      "head": "58a0d7bbf7ee58719f5db7fdb3f9f8dc057d9be2",
+      "draft": false
+    },
+    "PR_kwDOOG-yEs8AAAABaxidvg": {
+      "id": "PR_kwDOOG-yEs8AAAABaxidvg",
+      "repo": "zigpy/ziggurat",
+      "number": 232,
+      "type": "pr",
+      "title": "Take the radio off a network that stopped",
+      "url": "https://github.com/zigpy/ziggurat/pull/232",
+      "status": "open",
+      "createdAt": "2026-12-28T05:46:23Z",
+      "updatedAt": "2026-12-28T13:06:41Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/pull/232",
+        "https://github.com/Koenkk/ot-ti/issues/4",
+        "https://github.com/zigpy/ziggurat/issues/231"
+      ],
+      "head": "b7a7a3a5120a3295b310d52223accb5bd9152fe5",
+      "draft": true
+    }
+  }
+}
