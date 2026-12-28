@@ -29172,5 +29172,310 @@
     },
     "generatedAt": "2026-12-27T18:42:38.853Z",
     "throughSequence": 10018
+  },
+  "PR_kwDOOG-yEs8AAAABascM8Q": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABascM8Q",
+        "I_kwDOOG-yEs8AAAABtDQZRw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new Ziggurat report describes a join failure over weak links, where the coordinator can reject a link key it already verified.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtDQZRw:5482e4b76fc4d6dd8fc4c215992be5c611923c9f744abb1185727ef11063bfe5"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR lets the coordinator accept a retry for a previously verified device key while a replacement key is pending.",
+        "evidenceIds": [
+          "01f1e8287cfcfaf4ea7aaa57fe6052b9cf21b7085d53e25f54ce36388d88b218",
+          "98b6aa64dfc48d946219c9a4a7e30e0da41182b6fe0cb19c44ad5fce5fbd3ad2",
+          "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd"
+        ]
+      },
+      "why": {
+        "text": "The author reports a drop from two such failures to zero across 600 simulated joins and has yet to test the change on hardware.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOG-yEs8AAAABtDQZRw:5482e4b76fc4d6dd8fc4c215992be5c611923c9f744abb1185727ef11063bfe5": {
+        "itemId": "I_kwDOOG-yEs8AAAABtDQZRw",
+        "url": "https://github.com/zigpy/ziggurat/issues/227",
+        "text": "A join over weak links can fail because the coordinator refuses the link key it gave the device\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA device that joins over weak links can fail at the last step, although it did everything right. The coordinator logs `Verify key hash mismatch`, refuses the link key that it gave the device itself, and the device leaves the network again.",
+        "at": "2026-12-27T22:13:05Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "01f1e8287cfcfaf4ea7aaa57fe6052b9cf21b7085d53e25f54ce36388d88b218": {
+        "itemId": "PR_kwDOOG-yEs8AAAABascM8Q",
+        "url": "https://github.com/zigpy/ziggurat/pull/228",
+        "text": "Let a device verify its link key again while another is pending",
+        "at": "2026-12-27T22:13:04Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "98b6aa64dfc48d946219c9a4a7e30e0da41182b6fe0cb19c44ad5fce5fbd3ad2": {
+        "itemId": "I_kwDOOG-yEs8AAAABtDQZRw",
+        "url": "https://github.com/zigpy/ziggurat/issues/227",
+        "text": "A join over weak links can fail because the coordinator refuses the link key it gave the device",
+        "at": "2026-12-27T22:12:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd": {
+        "itemId": "PR_kwDOOG-yEs8AAAABascM8Q",
+        "url": "https://github.com/zigpy/ziggurat/pull/228",
+        "text": "Let a device verify its link key again while another is pending\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA device that joins over weak links can be refused at the last step, although it holds the right link key.\n\n…\n\nWith this PR, the coordinator also accepts the key that the device verified before.\n\n…\n\nI compared 600 simulated joins over two to six weak hops, with the same seeds before and after. The simulation is not part of this PR.\n\n| | Before | Now |\n| --- | --- | --- |\n| Joins in which the right key was refused | 5 | 0 |\n| Joins that failed because of it | 2 | 0 |\n| Joins that failed for other reasons (lost messages) | 23 | 23 |\n\nI have not tested this on hardware.",
+        "at": "2026-12-27T22:13:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T00:42:37.212Z",
+    "throughSequence": 10057
+  },
+  "I_kwDOOG-yEs8AAAABtDQZRw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOOG-yEs8AAAABascM8Q",
+        "I_kwDOOG-yEs8AAAABtDQZRw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new Ziggurat report describes a join failure over weak links, where the coordinator can reject a link key it already verified.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtDQZRw:5482e4b76fc4d6dd8fc4c215992be5c611923c9f744abb1185727ef11063bfe5"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR lets the coordinator accept a retry for a previously verified device key while a replacement key is pending.",
+        "evidenceIds": [
+          "01f1e8287cfcfaf4ea7aaa57fe6052b9cf21b7085d53e25f54ce36388d88b218",
+          "98b6aa64dfc48d946219c9a4a7e30e0da41182b6fe0cb19c44ad5fce5fbd3ad2",
+          "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd"
+        ]
+      },
+      "why": {
+        "text": "The author reports a drop from two such failures to zero across 600 simulated joins and has yet to test the change on hardware.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOOG-yEs8AAAABtDQZRw:5482e4b76fc4d6dd8fc4c215992be5c611923c9f744abb1185727ef11063bfe5": {
+        "itemId": "I_kwDOOG-yEs8AAAABtDQZRw",
+        "url": "https://github.com/zigpy/ziggurat/issues/227",
+        "text": "A join over weak links can fail because the coordinator refuses the link key it gave the device\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA device that joins over weak links can fail at the last step, although it did everything right. The coordinator logs `Verify key hash mismatch`, refuses the link key that it gave the device itself, and the device leaves the network again.",
+        "at": "2026-12-27T22:13:05Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "01f1e8287cfcfaf4ea7aaa57fe6052b9cf21b7085d53e25f54ce36388d88b218": {
+        "itemId": "PR_kwDOOG-yEs8AAAABascM8Q",
+        "url": "https://github.com/zigpy/ziggurat/pull/228",
+        "text": "Let a device verify its link key again while another is pending",
+        "at": "2026-12-27T22:13:04Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "98b6aa64dfc48d946219c9a4a7e30e0da41182b6fe0cb19c44ad5fce5fbd3ad2": {
+        "itemId": "I_kwDOOG-yEs8AAAABtDQZRw",
+        "url": "https://github.com/zigpy/ziggurat/issues/227",
+        "text": "A join over weak links can fail because the coordinator refuses the link key it gave the device",
+        "at": "2026-12-27T22:12:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOOG-yEs8AAAABascM8Q:e437c28e1ee842fe4ecbdae146d684352ce2483db439346deaa9c0f0918f44fd": {
+        "itemId": "PR_kwDOOG-yEs8AAAABascM8Q",
+        "url": "https://github.com/zigpy/ziggurat/pull/228",
+        "text": "Let a device verify its link key again while another is pending\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA device that joins over weak links can be refused at the last step, although it holds the right link key.\n\n…\n\nWith this PR, the coordinator also accepts the key that the device verified before.\n\n…\n\nI compared 600 simulated joins over two to six weak hops, with the same seeds before and after. The simulation is not part of this PR.\n\n| | Before | Now |\n| --- | --- | --- |\n| Joins in which the right key was refused | 5 | 0 |\n| Joins that failed because of it | 2 | 0 |\n| Joins that failed for other reasons (lost messages) | 23 | 23 |\n\nI have not tested this on hardware.",
+        "at": "2026-12-27T22:13:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T00:42:37.212Z",
+    "throughSequence": 10057
+  },
+  "PR_kwDOCWxUHM8AAAABBN9oXQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABBN9oXQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed ZHA quirk adds dimming for the Aqara Dimmer Switch H2 US (WS-K05E).",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABBN9oXQ:d5828c1a3e6b6657ab6db471361bfebab7c3a20ef1e8214463e9a6f3d762df31"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports working on/off and brightness controls with the quirk on Home Assistant 2026.12.3 using a TI CC2652P7 coordinator.",
+        "evidenceIds": [
+          "f78342f46458dafa47be248c93005b0ed4b8cc9ff61595a2ccf123a9db18dbb3"
+        ]
+      },
+      "why": {
+        "text": "The report confirms dimming on this hardware setup. The tester previously saw only on/off control.",
+        "evidenceIds": [
+          "f78342f46458dafa47be248c93005b0ed4b8cc9ff61595a2ccf123a9db18dbb3"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABBN9oXQ:d5828c1a3e6b6657ab6db471361bfebab7c3a20ef1e8214463e9a6f3d762df31": {
+        "itemId": "PR_kwDOCWxUHM8AAAABBN9oXQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5284",
+        "text": "Add quirk for Aqara Dimmer Switch H2 US (lumi.switch.agl007)\n## Proposed change\r\n\r\nAdds a quirks-v2 definition for the **Aqara Dimmer Switch H2 US** (WS-K05E,\r\n`lumi.switch.agl007`).\r\n\r\nWithout a quirk the device pairs as a bare on/off switch on endpoint 1: no brightness,\r\nno button events and no access to the Lumi configuration attributes. The merged\r\n`switch_agl011.py` is the H2 **EU** dimmer, a rotary with a single control and no button\r\nendpoints, so it does not apply.\r\n\r\nThe quirk:\r\n\r\n* replaces endpoint 1 with `DIMMABLE_LIGHT`, so the load becomes a real dimmable light;",
+        "at": "2026-12-27T18:44:24Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f78342f46458dafa47be248c93005b0ed4b8cc9ff61595a2ccf123a9db18dbb3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABBN9oXQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5284#issuecomment-8127734197",
+        "text": "Tested on an Aqara Dimmer Switch H2 US (WS-K05E, lumi.switch.agl007) with HA 2026.12.3 / ZHA and a TI CC2652P7 coordinator. Without the quirk it paired as an on/off switch only. With it, on/off and brightness work. Thanks for writing this!",
+        "at": "2026-12-27T18:44:24Z",
+        "kind": "comment",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T00:42:37.212Z",
+    "throughSequence": 10057
+  },
+  "PR_kwDOCWxUHM8AAAABQfYwOw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABQfYwOw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed Tuya TS0601 quirk adds ZHA climate controls and pilot-wire modes for electric radiators.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABQfYwOw:0d4dcc81b823af30010f0610b8a0913899fe0e4c94b8ab6c88e65f62737740e0"
+        ]
+      },
+      "changed": {
+        "text": "A TECH TCT-02 owner reports running the quirk successfully and supplied diagnostics and a Tuya export. The review reply says the datapoints match and suggests adding the model ID.",
+        "evidenceIds": [
+          "d828e0934b829620a4e91f7e816617787176e656b4c61975f29e3b95d0f06b52",
+          "37334216e4ae84158b9cb7bbfe2989f9f9c2aa46a70fab237a83dc0ba4d086a9",
+          "22fb768831b627a91ae9570ebeb028dad95a4322868818919667472804c5267b"
+        ]
+      },
+      "why": {
+        "text": "Adding the tested ID would let ZHA match the same quirk to the TECH TCT-02 automatically.",
+        "evidenceIds": [
+          "22fb768831b627a91ae9570ebeb028dad95a4322868818919667472804c5267b"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABQfYwOw:0d4dcc81b823af30010f0610b8a0913899fe0e4c94b8ab6c88e65f62737740e0": {
+        "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5757",
+        "text": "Add Tuya TS0601 pilot wire thermostat\n## Proposed change\n\nAdds a quirk for the Tuya TS0601 pilot wire thermostat for electric radiators: `_TZE204_6vwfjkcj`, sold as RKHK TH-P0Z. The other manufacturer IDs that Zigbee2MQTT groups with it are included: `_TZE204_3regm3h6`, `_TZE284_3regm3h6`, `_TZE204_0hcjew5p` and `_TZE204_ouy7vpm1`.\n\nThe thermostat exposes a climate entity and the following entities:",
+        "at": "2026-12-28T00:22:12Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d828e0934b829620a4e91f7e816617787176e656b4c61975f29e3b95d0f06b52": {
+        "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5757#issuecomment-8133372526",
+        "text": "Hi, thanks for this PR, for your information it can also be applied the exact same way to the ID `_TZE204_iu8zhy02` (sold as TECH TCT-02).",
+        "at": "2026-12-27T23:38:17Z",
+        "kind": "comment",
+        "excerpted": false
+      },
+      "37334216e4ae84158b9cb7bbfe2989f9f9c2aa46a70fab237a83dc0ba4d086a9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5757#issuecomment-8134127568",
+        "text": "@zigpy-review-bot I'm currently running this quirk with my TCT-02 and I can confirm that everything looks fine.",
+        "at": "2026-12-28T00:17:59Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "22fb768831b627a91ae9570ebeb028dad95a4322868818919667472804c5267b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5757#issuecomment-8134213308",
+        "text": "Thanks, that is the evidence that was missing. Your files show that `_TZE204_iu8zhy02` fits this quirk:\n\n- The diagnostics were taken with this PR's current version loaded, and all of its entities are there. The endpoints, clusters and firmware version (74) are the same as on the `_TZE204_6vwfjkcj` this PR was written for.\n- The Tuya export lists exactly the datapoints the quirk maps, with matching meanings, plus the weekly program (108 to 114) that this PR leaves out on purpose.\n\n…\n\nIf you'd rather leave this PR as it is, the line can also go in a follow-up.\n",
+        "at": "2026-12-28T00:22:12Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-28T00:42:37.212Z",
+    "throughSequence": 10057
+  },
+  "PR_kwDOCWxUHM7uE6HV": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM7uE6HV"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF ZBM5 proposal adds a control for the blue network LED.",
+        "evidenceIds": [
+          "8308e884b28bccc8a9b5a9dad89dea5ecb1161773bc18cfa73daa5843006a656"
+        ]
+      },
+      "changed": {
+        "text": "The updated PR links to the newer firmware feature request and carries commits for the LED attribute and its ZHA switch.",
+        "evidenceIds": [
+          "8308e884b28bccc8a9b5a9dad89dea5ecb1161773bc18cfa73daa5843006a656",
+          "cb096d8ab4daf603f174bfbe4879ea9934312fcb0622cb70b897dcfc82261a54",
+          "d1ca7239fe7c1fe4043136d489502e44118cfc0574bd1588f258a4b8e71c1ab7",
+          "1b399d6fa5e28c72c7502e06dcd1e1256cbe2f48c453971d473524c3e17ef65a"
+        ]
+      },
+      "why": {
+        "text": "The switch would let owners choose whether the connected indicator uses blue or orange.",
+        "evidenceIds": [
+          "8308e884b28bccc8a9b5a9dad89dea5ecb1161773bc18cfa73daa5843006a656"
+        ]
+      }
+    },
+    "evidence": {
+      "8308e884b28bccc8a9b5a9dad89dea5ecb1161773bc18cfa73daa5843006a656": {
+        "itemId": "PR_kwDOCWxUHM7uE6HV",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5149",
+        "text": "## Proposed change\r\n<!--\r\n  Explain your proposed change below.\r\n-->\r\nThis PR adds the ability to enable or disable the blue network LED for Sonoff ZBM5 switches.\r\n\r\n## Additional information\r\n<!--\r\n  Please include any additional information that is important to this PR.\r\n  For example, if this PR is a potentially breaking change, mention that here.\r\n  If this PR requires other PRs to be merged in HA Core or other projects, mention that.\r\n  Lastly, if this PR fixes a specific issue, please include \"Fixes #xxxx\".\r\n-->\r\nThe Sonoff ZBM5 switch exposes a boolean attribute that allows enabling or disabling the network LED. If set to true, the color of one of the LEDs will be set to blue instead of orange when the switch is connected to a Zigbee network.\r\n\r\n```\r\ncluster_type: in\r\nendpoint_id: 1\r\ncluster_id: 0xfc11  # SonoffCluster\r\nattribute: 0x0001   # Network LED\r\nvalue:              # true/false\r\n```\n\n…\n\nRelated: zigpy/zha-device-handlers#5915",
+        "at": "2026-12-27T20:50:11Z",
+        "kind": "body_changed",
+        "excerpted": true
+      },
+      "cb096d8ab4daf603f174bfbe4879ea9934312fcb0622cb70b897dcfc82261a54": {
+        "itemId": "PR_kwDOCWxUHM7uE6HV",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/971052836b549a8b221d5e1da1403872293c5809",
+        "text": "\"971052836b549a8b221d5e1da1403872293c5809\"",
+        "at": "2026-12-27T20:50:11Z",
+        "kind": "head_changed",
+        "excerpted": false
+      },
+      "d1ca7239fe7c1fe4043136d489502e44118cfc0574bd1588f258a4b8e71c1ab7": {
+        "itemId": "PR_kwDOCWxUHM7uE6HV",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/ee93391fb90a4bbc2060d99434aad338e2daa8ed",
+        "text": "Add network_led attribute to SonoffCluster",
+        "at": "2026-12-27T20:33:55Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "1b399d6fa5e28c72c7502e06dcd1e1256cbe2f48c453971d473524c3e17ef65a": {
+        "itemId": "PR_kwDOCWxUHM7uE6HV",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/5599b25fc93312fd4db7af50e5a70a94571744aa",
+        "text": "Add switch for network_led attribute to quirk",
+        "at": "2026-12-27T20:38:13Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-28T00:42:37.212Z",
+    "throughSequence": 10057
   }
 }
