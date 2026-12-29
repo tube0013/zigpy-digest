@@ -1,9 +1,9 @@
 {
-  "id": "2026-12-29T12-52-21-461Z",
-  "generatedAt": "2026-12-29T12:52:21.433Z",
-  "bundleHash": "515c451093b1f1458a2801f77931eef0672f53b46dfbf8f968b361169cd7ebfe",
-  "throughSequence": 11634,
-  "overview": "New proposals address a zigpy Green Power import failure and an unsupported ZHA startup light setting. Device reports and proposed quirks cover Tuya and NEO water metering, several Tuya motion and presence sensors, and the Third Reality KZ10 siren.",
+  "id": "2026-12-29T18-48-43-236Z",
+  "generatedAt": "2026-12-29T18:48:43.213Z",
+  "bundleHash": "e3893f7ae268ee9953395e548dc20acc2343a7c918c41d42331d1fb03567d7cd",
+  "throughSequence": 11794,
+  "overview": "Merged changes fix a zigpy Green Power import cycle, hide an unsupported ZHA startup light setting and correct the Tuya 214C water meter’s temperature scale. A ZHA draft proposes a router diagnostic for failed joins, and new reports cover stale firmware displays, stalled reconfiguration and inherited log levels.",
   "summaries": [
     {
       "itemIds": [
@@ -11,22 +11,22 @@
       ],
       "audience": "discover",
       "context": {
-        "text": "Importing the zigpy Green Power manager first can hit a circular import, according to the PR author.",
+        "text": "Importing the zigpy Green Power manager before the application module can trigger a circular import.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABbMt1cw:609094061ad97f744e9e199e5591e1b3a2f37581a5c90f2d15d12e5ca3b74de2"
+          "item:PR_kwDOByrqxs8AAAABbMt1cw:05615a6ad48e532d655a535ea06e3a7ac99fd752c257f07122ed7c43f011cd2d"
         ]
       },
       "changed": {
-        "text": "The PR moves the application import into the method that uses it and adds a fresh-process import test.",
+        "text": "The fix merged with a deferred application import and a fresh-process regression test.",
         "evidenceIds": [
-          "a88d6e20072e516a496908e4d002af8c9c6e01b22e833188fe72e4991d72d9e4",
-          "item:PR_kwDOByrqxs8AAAABbMt1cw:609094061ad97f744e9e199e5591e1b3a2f37581a5c90f2d15d12e5ca3b74de2"
+          "80106a79e2916a89252bfc22bcfaf178d8ff610dc58d2e31a9deb59852d842de",
+          "item:PR_kwDOByrqxs8AAAABbMt1cw:05615a6ad48e532d655a535ea06e3a7ac99fd752c257f07122ed7c43f011cd2d"
         ]
       },
       "why": {
-        "text": "The proposed change lets callers import the manager directly. The author reports that the new test fails on the current code.",
+        "text": "The review reports that the manager now imports directly and that all 73 module-first import checks passed.",
         "evidenceIds": [
-          "item:PR_kwDOByrqxs8AAAABbMt1cw:609094061ad97f744e9e199e5591e1b3a2f37581a5c90f2d15d12e5ca3b74de2"
+          "1491eb651bb12a80274a8be548caf88369d9e30cc14fab7d7d82cf94fa36370f"
         ]
       }
     },
@@ -36,882 +36,655 @@
       ],
       "audience": "discover",
       "context": {
-        "text": "Some RGB controllers and dimmers return a startup color temperature even though their capability bitmap lacks temperature support.",
+        "text": "Some dimmers and RGB controllers return a startup color temperature value even though their capability bitmap lacks temperature support.",
         "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABbIhk5w:c24385414713baf975052540494498a5e90fb4022a4a0fd09ff8a8499fc743d7"
+          "item:PR_kwDOLeEdzc8AAAABbIhk5w:37a20d87d916a4819eaa32e4a9f4f082c935728823f909bbca503dd7f7558af7"
         ]
       },
       "changed": {
-        "text": "A ZHA PR uses the bitmap to decide whether to create the startup temperature setting. It keeps the attribute-based check when the bitmap is unavailable.",
+        "text": "ZHA merged a capability check for the startup setting. It still uses the attribute-based check when the bitmap is unavailable.",
         "evidenceIds": [
-          "80fd41bfb9b920357f893c772e9d2c50b0317e2dc7aba411a89e1d5549b905a0",
-          "3b492d02a42fa1f872787b7a94f3cdc8b2602d53f81c8b33a80ce0ddaa6919d4"
+          "1da6104bb53541dc94058ddc1ba425ffa273e50ae94fd00c968a2bf44a1ca78b",
+          "item:PR_kwDOLeEdzc8AAAABbIhk5w:37a20d87d916a4819eaa32e4a9f4f082c935728823f909bbca503dd7f7558af7"
         ]
       },
       "why": {
-        "text": "The proposal would remove an unsupported setting from the affected devices. The author reports changes to five device snapshots.",
+        "text": "The author reports that the unsupported setting disappeared from five device snapshots.",
         "evidenceIds": [
-          "item:PR_kwDOLeEdzc8AAAABbIhk5w:c24385414713baf975052540494498a5e90fb4022a4a0fd09ff8a8499fc743d7"
+          "item:PR_kwDOLeEdzc8AAAABbIhk5w:37a20d87d916a4819eaa32e4a9f4f082c935728823f909bbca503dd7f7558af7"
         ]
       }
     },
     {
       "itemIds": [
-        "I_kwDOCWxUHM8AAAABtpJQEg",
-        "PR_kwDOCWxUHM8AAAABbMFIWg"
+        "PR_kwDOCWxUHM8AAAABbOvm4g"
       ],
       "audience": "discover",
       "context": {
-        "text": "A report traces a ZHA startup failure to stored flow readings from the Tuya 214C meter matched by the _TZE200_zlwr0raf quirk.",
+        "text": "The Tuya 214C quirk treated temperature reports in hundredths of a degree as whole degrees.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtpJQEg:4a9625629bc965a4339404a5b0a60e9d4e5dadf06a32135c4cd51de569125d35"
+          "item:PR_kwDOCWxUHM8AAAABbOvm4g:f188bd0c79e914357d1844c8f18cc4f41d9f6acfbd00daa5847f4fd4e76cf605"
         ]
       },
       "changed": {
-        "text": "The linked draft PR converts incoming flow values to litres per hour and also decodes raw bytes already in the database.",
+        "text": "A PR to correct the temperature scale opened and merged. The sensor keeps its existing unique ID.",
         "evidenceIds": [
-          "9c3bb8d407cb5aaa1c14db32dfca7402ea222ef0e96f09b5cd7fae26ae24f3dc",
-          "5a19e4d3f7b76fbca4f9cb9a1e53ead2e1ec9650c255917706757e87bd1f1a60",
-          "f5ba40225841d13118f529d73f78cc14b98473f215fb6169735fc47daad64d96"
+          "eec0358870f6ec7da14e4c74f0b672647a1fc44f553edb2d33949098a64a4333",
+          "b9bfc5851da55d0f629787349ca7138971ee92526b17cda4866d7abacec88e5f",
+          "item:PR_kwDOCWxUHM8AAAABbOvm4g:f188bd0c79e914357d1844c8f18cc4f41d9f6acfbd00daa5847f4fd4e76cf605"
         ]
       },
       "why": {
-        "text": "The author reports that the draft restores startup in a test with stored readings. Hardware testing remains open.",
+        "text": "The author reports that a simulated reading of 1,810 now displays as 18.1 °C. A stored reading updates when the meter next reports.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABbMFIWg:4c58d4b1eaed46338ad3675658ef1cbfc1e473b129ab976339bdcbcda3704de0"
+          "07f9f2c61c2aff977e00d30c28abf1ca4db384a144fe8ed8999eb22f04e2caf3",
+          "item:PR_kwDOCWxUHM8AAAABbOvm4g:f188bd0c79e914357d1844c8f18cc4f41d9f6acfbd00daa5847f4fd4e76cf605"
         ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABbSWjeg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A contributor reports that new devices silently failed to join through some otherwise working routers.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABbSWjeg:5bca70b2706db724e8e8801f978cdf19ef02defedca005c8324da02a3286f2f1"
+        ]
+      },
+      "changed": {
+        "text": "A draft proposes a read-only ZHA diagnostic for suspected router link-key mismatches. The author reports testing the approach on one ZNP network.",
+        "evidenceIds": [
+          "3216a4eeb797c477a80a50488b549faa019331890e9ac4d9df6ef5cd1d5de052",
+          "item:PR_kwDOLeEdzc8AAAABbSWjeg:5bca70b2706db724e8e8801f978cdf19ef02defedca005c8324da02a3286f2f1"
+        ]
+      },
+      "why": {
+        "text": "A maintainer points to Ziggurat’s receive-side warnings as another way to flag similar failures. The draft’s review identifies cases where its result may be inconclusive or misleading.",
+        "evidenceIds": [
+          "5c29db745163b1afef246ed3d4bc4750da56fe8003b1b50cf71940818fbed3fb",
+          "24c692b19cba682d5dbab1f0cb3d5dab89ae7ebac676ee3f6f2a129eac5aace7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtrcgoA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says ZHA and its radio libraries can stop following Home Assistant’s default log level after the Add device page opens.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrcgoA:02f1bab046a55cdf18af643a6ea26eb29457c7e6da6919fd40f2a365d9c55763"
+        ]
+      },
+      "changed": {
+        "text": "The audit attributes this to restoring each logger’s inherited level as an explicit setting when the page closes.",
+        "evidenceIds": [
+          "30f9c3def4cc5c850bd5b80b98c61b09cfb3dbebcdd0f88b10ce3688b9b00d9c",
+          "item:I_kwDOLeEdzc8AAAABtrcgoA:02f1bab046a55cdf18af643a6ea26eb29457c7e6da6919fd40f2a365d9c55763"
+        ]
+      },
+      "why": {
+        "text": "Later changes to the default level may leave those loggers at the old level. The report says direct logger settings still work.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrcgoA:02f1bab046a55cdf18af643a6ea26eb29457c7e6da6919fd40f2a365d9c55763"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtrcEqA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says Reconfigure can leave the ZHA device page showing stale firmware after a device was updated through another hub.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrcEqA:f69c6a04f94fcbedaaabb72bc800806ccd578c7986e1dd2371565957917ee0bf"
+        ]
+      },
+      "changed": {
+        "text": "The audit says the update entity sees the new version but the re-interview changes the cached version without emitting the event that refreshes the device page.",
+        "evidenceIds": [
+          "e870d59620b6094668243b9ca99c663cac249dd638dc09645fda558c1065adb4",
+          "item:I_kwDOLeEdzc8AAAABtrcEqA:f69c6a04f94fcbedaaabb72bc800806ccd578c7986e1dd2371565957917ee0bf"
+        ]
+      },
+      "why": {
+        "text": "The device page and update entity can disagree even after ZHA has read the new firmware version.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrcEqA:f69c6a04f94fcbedaaabb72bc800806ccd578c7986e1dd2371565957917ee0bf"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtrbpow"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report describes ZHA device reconfiguration when the new interview matches a different quirk.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrbpow:1b6cf22097ca352748638cf9aebf222e9042add7b53b48680cf11e9919c49b62"
+        ]
+      },
+      "changed": {
+        "text": "The audit says the Home Assistant dialog stays on its spinner because binding, reporting and completion events arrive on a replacement device object before Home Assistant subscribes.",
+        "evidenceIds": [
+          "6aa4b891692ac984aeb476f30f3dafcfb7c701669d95c205c486c404db796054",
+          "item:I_kwDOLeEdzc8AAAABtrbpow:1b6cf22097ca352748638cf9aebf222e9042add7b53b48680cf11e9919c49b62"
+        ]
+      },
+      "why": {
+        "text": "A failed reconfiguration can also leave Home Assistant listening to the old object, where it misses events such as remote button presses.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtrbpow:1b6cf22097ca352748638cf9aebf222e9042add7b53b48680cf11e9919c49b62"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtiikxA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The GLEDOPTO GL-C-003P report tracks several ways ZHA light controls can disagree with the device’s color capability bitmap.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABtiikxA:966451357497829dc5b3514a7b22638d6e859b8821842bd05a834a53117956fa"
+        ]
+      },
+      "changed": {
+        "text": "The issue now marks the startup-setting fix as merged and documents how the remaining color-mode gaps affect RGB-only operation.",
+        "evidenceIds": [
+          "c2ec78d08c220cdf7f18edfac7ed49b21e6c830ce5e2ac77b849d6b9232947e0"
+        ]
+      },
+      "why": {
+        "text": "The report’s simulation shows the related color-temperature draft can leave the GL-C-003P with brightness alone unless handling for hue and saturation without XY also changes.",
+        "evidenceIds": [
+          "c2ec78d08c220cdf7f18edfac7ed49b21e6c830ce5e2ac77b849d6b9232947e0"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABmoWupQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya 214C issue tracks inflated voltage and temperature readings for the _TZE200_zlwr0raf fingerprint.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABmoWupQ:2c5015da6035d0742d8d0ab933332eec2256a82cef0e21b705331b9143370008"
+        ]
+      },
+      "changed": {
+        "text": "The reporter added an owner’s Zigbee2MQTT readings supporting hundredths for both values. The issue records the temperature merge and keeps the separate voltage fix open.",
+        "evidenceIds": [
+          "297a9ffcb2f7b4d0c2886c8c0b77a9d302a1aec552a22a3b640de88d8d907396",
+          "d9c9f57e6536ad7b8fe1c2fd17295fe77892913c522ab0776a1d1513b59e5005"
+        ]
+      },
+      "why": {
+        "text": "The voltage draft would display a raw value of 368 as 3.68 V.",
+        "evidenceIds": [
+          "297a9ffcb2f7b4d0c2886c8c0b77a9d302a1aec552a22a3b640de88d8d907396",
+          "d9c9f57e6536ad7b8fe1c2fd17295fe77892913c522ab0776a1d1513b59e5005"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7QCGCg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The SONOFF proposal creates button event entities for external switches that send On/Off Toggle commands.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7QCGCg:225007ce60eed7851de960140aa6334c96bc5930bff4a039fd02e7ff759bc0d8"
+        ]
+      },
+      "changed": {
+        "text": "New diagnostics show that current MINI-ZBD and ZBMINIR2 firmware both expose the On/Off client cluster. The reviewer says both devices would get the Button entity.",
+        "evidenceIds": [
+          "74f37fabc86b23e064f76219cc9f7883fad0750175c0dcfd68efcb1dbd9b10c4"
+        ]
+      },
+      "why": {
+        "text": "The owner reports seeing no duplicate toggles on ZBMINIR2 or MINI-ZB2GS. They still plan to test button events on hardware.",
+        "evidenceIds": [
+          "e875ddca7a0ad70d56a6adc17d6f0dc2a59e2eedfea5d274690e141594735a49",
+          "c8c10b894b99805be966ad1b83348f1687b815d74666e3288b91bd79645098d3",
+          "74f37fabc86b23e064f76219cc9f7883fad0750175c0dcfd68efcb1dbd9b10c4"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7uhNZ7"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The open quirk adds power and energy readings and model-specific controls for the SONOFF MINI-ZB1GP and MINI-ZB1GSP.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7uhNZ7:f2c0fec8a1ba2f32bee583350e5aae5de548e0b113b572d7bffcacd02c84dbab"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer reports testing both models successfully and approved the PR.",
+        "evidenceIds": [
+          "e89852a93d5d540b7444339630231970485b94f1953ca07a94b78f83dde2e777"
+        ]
+      },
+      "why": {
+        "text": "The report adds hardware feedback for both the metering-only model and the model with a relay.",
+        "evidenceIds": [
+          "e89852a93d5d540b7444339630231970485b94f1953ca07a94b78f83dde2e777",
+          "item:PR_kwDOCWxUHM7uhNZ7:f2c0fec8a1ba2f32bee583350e5aae5de548e0b113b572d7bffcacd02c84dbab"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABC697Ow"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A SONOFF proposal combines inching, power-on delay and external switch actions in one quirk.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABC697Ow:62d05dc11e2c83c619242837dd1064159a68a7accb10cec4f1fa7595c622e0ea"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer favors splitting inching and events into separate PRs and flags the need to match the model as well as firmware for event support.",
+        "evidenceIds": [
+          "5b2e11d22e728c4d0e502ea5c9b7af5c26e804f88c5aaf578748066f0097087a",
+          "7563a17aeda0e1a6702dd28055e4756a06f5898d9f5bf9bedbda5bb147c3b208"
+        ]
+      },
+      "why": {
+        "text": "The reviewer says the covered MINI-ZBD also supports inching, while event availability depends on firmware.",
+        "evidenceIds": [
+          "5b2e11d22e728c4d0e502ea5c9b7af5c26e804f88c5aaf578748066f0097087a",
+          "7563a17aeda0e1a6702dd28055e4756a06f5898d9f5bf9bedbda5bb147c3b208"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABtpJQEg"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "The Tuya 214C flow issue links raw meter readings stored in the zigpy database to a ZHA startup failure.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABtpJQEg:f64f79c0e64b4d8ebf5940f59ad994d11f8f9ee1779ab9305ad4e8939ec382f9"
+        ]
+      },
+      "changed": {
+        "text": "The author reports that the draft quirk restored startup in a Home Assistant 2026.12.4 test using a database with an affected reading.",
+        "evidenceIds": [
+          "038b4644f02587de117e01c1979c5f9a411a5ba8275b0f9d5a99697664f6c9d4"
+        ]
+      },
+      "why": {
+        "text": "The only known flow reading from this fingerprint is zero, so the draft’s decoding and units still need a real nonzero reading.",
+        "evidenceIds": [
+          "038b4644f02587de117e01c1979c5f9a411a5ba8275b0f9d5a99697664f6c9d4"
+        ]
+      },
+      "request": {
+        "text": "The author asks _TZE200_zlwr0raf owners to compare the draft quirk’s flow reading with the meter display or Tuya app while water is running and report both numbers.",
+        "quote": "please test the file below, compare the flow sensor with the meter's own display or the Tuya app while water is running, and post both numbers here.",
+        "evidenceId": "038b4644f02587de117e01c1979c5f9a411a5ba8275b0f9d5a99697664f6c9d4"
       }
     },
     {
       "itemIds": [
         "I_kwDOCWxUHM8AAAABtpIxhg",
-        "PR_kwDOCWxUHM8AAAABbMEu5A"
+        "I_kwDOCWxUHM8AAAABORbdYg"
       ],
-      "audience": "discover",
+      "audience": "input",
       "context": {
-        "text": "The NEO NAS-WV03B report says the litre variant shows a water total 1,000 times too high and uses the wrong flow scale.",
+        "text": "Two linked NEO NAS-WV03B issues track the water-total scale and the display units for two valve fingerprints.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtpIxhg:f7200705073256be8284b482b7429c446d6aa546c09430edb622cb151f087e35"
+          "item:I_kwDOCWxUHM8AAAABtpIxhg:1f1d7f38dd4809f99c7438334b23845521509160582a3d74b8598fc027676c9d",
+          "item:I_kwDOCWxUHM8AAAABORbdYg:1f742ff2b4d9b1bab15cc762614de91f6870eb66d011e5dc55d5f43af02c846f"
         ]
       },
       "changed": {
-        "text": "The linked draft scales the total, keeps three decimal places and converts the flow to a per-hour reading.",
+        "text": "The reporter cites Tuya datapoint documentation and an owner’s reading for gallons on the two variants. The water-total scale and whether each variant uses US or imperial gallons still need measurement.",
         "evidenceIds": [
-          "1f0cdb359415f08fce3600dc79b5c7806e1d8059cd4d8b70a299ca2499d55ca0",
-          "ae44e233c8326f6c146012176780c17372720b13c286bcd34044183a6a116d03",
-          "231da1ea21b4ff46ae8592ace8d362dcb2441895991855c0be356b241d52459a",
-          "item:PR_kwDOCWxUHM8AAAABbMEu5A:0a6bbb42270729d3a4795202d21ddf80ec0391236bd7986d26d95d5bd3af4130"
+          "619c3a5ac0d43e7eb829c36360f55b172a59f60bbb0f33c88b5b76ff4d7e1f3a",
+          "5cd44c5208ce2cca1f5fd68b566de94955731eb29835f283faabf50b71addc44"
         ]
       },
       "why": {
-        "text": "The reviewer asks for a valve reading to confirm the total scale. Previously recorded consumption retains its old values in Home Assistant statistics.",
+        "text": "A before-and-after reading from a known volume could check both the scale and unit for affected valves.",
         "evidenceIds": [
-          "750dbb88b61265ad57784d4ee0c52f7f1ddd05ec818ae74c9c5c59e1a4b2d62c"
+          "619c3a5ac0d43e7eb829c36360f55b172a59f60bbb0f33c88b5b76ff4d7e1f3a",
+          "5cd44c5208ce2cca1f5fd68b566de94955731eb29835f283faabf50b71addc44"
         ]
       },
       "request": {
-        "text": "The reviewer asks a valve owner to run a known volume through the valve and compare it with the recorded total.",
-        "quote": "Still open, needs an owner of the valve:",
-        "evidenceId": "750dbb88b61265ad57784d4ee0c52f7f1ddd05ec818ae74c9c5c59e1a4b2d62c"
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtog84w"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "An owner reports that the Heiman HS1CA-E-PLUS CO detector returns INVALID_VALUE when ZHA configures temperature reporting.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtog84w:02420cab4a8ae16f94e3c6dc40801aaaee6237b2299b9b51439402c12df26d7a"
-        ]
-      },
-      "changed": {
-        "text": "The new issue records that rejection and an unsolicited temperature report after a temperature change.",
-        "evidenceIds": [
-          "2ca25dbaab47fa203d78e0ca34aa47be19b05f3fb966e5065f569184d6dc64f8",
-          "item:I_kwDOCWxUHM8AAAABtog84w:02420cab4a8ae16f94e3c6dc40801aaaee6237b2299b9b51439402c12df26d7a"
-        ]
-      },
-      "why": {
-        "text": "The owner observed spontaneous temperature updates. Which reporting parameter the detector rejects remains open.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtog84w:02420cab4a8ae16f94e3c6dc40801aaaee6237b2299b9b51439402c12df26d7a"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABbJFu4Q"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "Third Reality submitted a quirk for its KZ10 Smart Alarm Siren, model 3RAS1098Z.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABbJFu4Q:dc13ee9b17b5d60ed71cca18997f36b82d8742f785afa8215a879190b45a5c14"
-        ]
-      },
-      "changed": {
-        "text": "The PR adds writable controls for the siren delay and current song and includes device diagnostics.",
-        "evidenceIds": [
-          "4f42162e597dfdc4481e7e76e010e5a83d0cdf0b9865997d72795a00dbcd93e5",
-          "abbbb8697d71b628c4747960281197fbcb5181f82d579010758a890df3ede325",
-          "item:PR_kwDOCWxUHM8AAAABbJFu4Q:dc13ee9b17b5d60ed71cca18997f36b82d8742f785afa8215a879190b45a5c14"
-        ]
-      },
-      "why": {
-        "text": "The proposed controls cover a delay of up to 255 seconds and song selections numbered 1 through 100.",
-        "evidenceIds": [
-          "abbbb8697d71b628c4747960281197fbcb5181f82d579010758a890df3ede325"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtmELig",
-        "PR_kwDOCWxUHM8AAAABbJfr9w"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says the Tuya YXZBRB58 presence sensor uses a shared radar quirk that displays a scene preset as illuminance and leaves target distance unknown.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtmELig:80a1698a5073597650c0a7639e11e7cbf25ae5b3e2e2ece7425b81ab5706b43c"
-        ]
-      },
-      "changed": {
-        "text": "A linked draft proposes a dedicated mapping for illuminance, target distance, detection delay and fading time.",
-        "evidenceIds": [
-          "1c75f3dfaa765f8c1c2e569ed63a06bd0a7d76c41de024ec63d9a90a50d92419",
-          "f2d56ea7d57ecc7b6ceab55c73975fc804a6526911c74e322b0be823fdf0a184",
-          "item:PR_kwDOCWxUHM8AAAABbJfr9w:63d5f58759615c76d298dafd71fbd1cd980e3ca32d91760d77fab790d4aabbef"
-        ]
-      },
-      "why": {
-        "text": "A follow-up cites an owner log that supports part of the mapping and specifies two device checks to confirm the light response and timing datapoints.",
-        "evidenceIds": [
-          "b0c09b350b89617bf6e3a6cb7eb8051faed40ff72ff82461f0e0831d45ea6149"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtmEsjA",
-        "PR_kwDOCWxUHM8AAAABbJgFaQ"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says ZHA clears motion on the Tuya _TZE200_f1pvdgoh after 15 seconds, even when the PIR sensor still detects it.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtmEsjA:53b7deb0bbf9929133141db25fd4e826d12ae1b34af798bf50b264ef4c763262"
-        ]
-      },
-      "changed": {
-        "text": "The linked draft removes the software timer for this model and uses the sensor’s motion-end report to clear the state.",
-        "evidenceIds": [
-          "e1eba472bed40c7eaf2e51e2101495ea9bb9eb3d8a8338a8311b080336acc216",
-          "c9d12e479f288888fc72b79cb76004e6e1d6a6390999e21c556dd7bdf19cae10",
-          "b66e199fbeb12fb6e42ff4e6e2fa5d3fb974c942eed5dc8dc80f555554676b4b",
-          "item:PR_kwDOCWxUHM8AAAABbJgFaQ:eb03a7d62a015264b8e6353315eb7eb0fb4e1322380ca8d7e7085af04d175e10"
-        ]
-      },
-      "why": {
-        "text": "The proposed behavior avoids premature clears. If the end report is lost, the motion state stays active until another end report arrives.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABbJgFaQ:eb03a7d62a015264b8e6353315eb7eb0fb4e1322380ca8d7e7085af04d175e10"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtmFIMw",
-        "PR_kwDOCWxUHM8AAAABbJgchA"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says ZHA has the minimum and maximum range controls reversed on two Tuya presence sensors.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtmFIMw:981e6e772f73482eeb87a0895bfd5454c4035a033c90eb66968c5481ec7ff1db"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR swaps the range datapoints for _TZE204_uxllnywp and the breath-detection datapoints for _TZE204_ex3rcdha.",
-        "evidenceIds": [
-          "b2ec9b69382330731b0e243c718252242e93583e4f0f46b936f423264a8e9540",
-          "6fb99282a6406703eb6c99b54d509526e9eca2073afd36f8d7fa191dec8b83a5",
-          "e7dd4d23d4336161b98a8edd1a739f95459386ad7418c8057212f945ad30bfe6",
-          "item:PR_kwDOCWxUHM8AAAABbJgchA:5a0378b95afc887816868f02c5d6bb7c7b89c638fb80500fbbd3719cb12924ab"
-        ]
-      },
-      "why": {
-        "text": "The proposal keeps the existing entities so each control writes the limit it names. Automations that compensated for the reversal would need to change.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABbJgchA:5a0378b95afc887816868f02c5d6bb7c7b89c638fb80500fbbd3719cb12924ab"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtmFkLw",
-        "PR_kwDOCWxUHM8AAAABbJgzCA"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "The Tuya ZG-205Z/A motion state and _TZE204_dapwryy7 target distance are exposed as writable settings, according to the report.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtmFkLw:a0f1d768da4023650c2461883f5070fd2530186d6c3cbaec7f4a04e39d96a8ce"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR makes both values read-only sensors and renames two motion states to Far and Near.",
-        "evidenceIds": [
-          "0bdf9e4a509d8af2fc29c434d01c1b0e13c250879067bf7d3caa50a079bfd8a1",
-          "ee9492ad3a67530a7ada84236a9d8f76ee4c720f2ca7a26b709b0bd8618aa8a2",
-          "item:PR_kwDOCWxUHM8AAAABbJgzCA:c6f9ed3c8bf0c9dcd7e683ac5ae548b4d68c0112e6a49de845c9ff209ce5ee42"
-        ]
-      },
-      "why": {
-        "text": "The proposal would prevent writes to these measurements. Dashboards and automations using the old entities would need the replacement sensors.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABbJgzCA:c6f9ed3c8bf0c9dcd7e683ac5ae548b4d68c0112e6a49de845c9ff209ce5ee42"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtmGAIA",
-        "PR_kwDOCWxUHM8AAAABbJhNTg"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says ZHA exposes the Tuya ZY-M100 radar’s detection delay as an LED switch and fading time as a sensitivity setting.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtmGAIA:3913acac1551c144d92c65efecdd0ec03236fe9443f90443a78fb5337cd8d25e"
-        ]
-      },
-      "changed": {
-        "text": "A linked draft maps both values to timing controls in tenths of a second. It builds on the separate YXZBRB58 quirk proposal.",
-        "evidenceIds": [
-          "9468f156f628bd6e33f97cefa94b6024267082132a6631843f214b3af79b8431",
-          "4e6f43742c43d212a2b75b53498bf9ae554d7f355125a7e24f1a71c72afcd00d",
-          "d160a7139aa5ae037ab9a4b02dcaea7cf050a45276d58c8c5d244a5571b234f2",
-          "item:PR_kwDOCWxUHM8AAAABbJhNTg:24ee37d505ae297453202bfa073a9a09119601c0b83c18a6f130e7fc172b1dfe"
-        ]
-      },
-      "why": {
-        "text": "A cited Smart Life screenshot supports subsecond timing. A review asks for a device check that a 30-second fading time clears presence after about 30 seconds.",
-        "evidenceIds": [
-          "6c690c07336e4fe57eeaef89242bbf9002c01207096d4662b92069afee37b252",
-          "eeec3034b03d079a9ed3ddca8dd95a028b3f81b5de3be1ea9adde7d37dec0d9a"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABLiclhA"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Xiaomi GZCGQ01LM light-sensor PR derives battery percentage from voltage reports using a 2.1–3.0 V range.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABLiclhA:0f9af220e427341ae43782389e4217db04be0d8e360aed370a017229c7a079bd"
-        ]
-      },
-      "changed": {
-        "text": "The author kept the 2.1 V lower bound and revised its explanation after reviewing historical readings. The automated review approved the PR.",
-        "evidenceIds": [
-          "22454272de2a8aa4928984abe5f1980af24d347e0885b8010348976eb2b65ed9",
-          "ec63fee466c99e065e115e0165b76e7009fdccd106564343cf90568ed2efd664",
-          "3b213c315d2af28529af21706476476b88b2d2a0a8f0d5dffd21f24157a8d7fa"
-        ]
-      },
-      "why": {
-        "text": "The author reports that a sensor still sent illuminance readings at voltages near 2.1 V. Using 2.85 V as the lower bound would show 0% for those readings.",
-        "evidenceIds": [
-          "22454272de2a8aa4928984abe5f1980af24d347e0885b8010348976eb2b65ed9"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM67KQ6j"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Move to Level constant PR also became a discussion of IKEA BILRESA scroll-wheel support.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM67KQ6j:5fe4e7c952396228ff82888aad8807891bcca8ed4a855e45a419427ab2ddec11",
-          "ae019c7e31c85e05e62688fde49f9373ae76a3c48e1f45c836064ecefd7844ba"
-        ]
-      },
-      "changed": {
-        "text": "The author closed the PR and pointed to the separate BILRESA quirk proposal in PR #5209.",
-        "evidenceIds": [
-          "2051d8ede1500bd1706c7bce048588cfb7f5fee7a6d617893b68a6220dc48c4b",
-          "ae019c7e31c85e05e62688fde49f9373ae76a3c48e1f45c836064ecefd7844ba"
-        ]
-      },
-      "why": {
-        "text": "The earlier constant proposal was intended to make local testing easier for owners of the IKEA controller.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM67KQ6j:5fe4e7c952396228ff82888aad8807891bcca8ed4a855e45a419427ab2ddec11"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOLeEdzc8AAAABra94RA"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The ZHA report concerns device actions and missing entity actions while the integration is unloaded.",
-        "evidenceIds": [
-          "f597ca9888cac5ce00054e92c2e6bb480455bde31318d1255ac4405c7f64e62f"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed after the closing comment reported that Home Assistant Core PR #200244 merged.",
-        "evidenceIds": [
-          "0d26c2a3d944f6e2da2a62fe8c28aef9b5f7b272d91b316e356340fadf691c3c",
-          "f597ca9888cac5ce00054e92c2e6bb480455bde31318d1255ac4405c7f64e62f"
-        ]
-      },
-      "why": {
-        "text": "The closing comment says the change keeps entity actions listed and gives failed device actions a HomeAssistantError. The fix awaited release at the time of closure.",
-        "evidenceIds": [
-          "f597ca9888cac5ce00054e92c2e6bb480455bde31318d1255ac4405c7f64e62f"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOLeEdzc8AAAABra9Nfg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The ZHA report concerns missing device events in the logbook while the integration is unloaded.",
-        "evidenceIds": [
-          "104cbadb321c63a692a858472394ef76fdbfa2046cfd6a8446c91f4f42603dfb"
-        ]
-      },
-      "changed": {
-        "text": "The issue closed after the closing comment reported that Home Assistant Core PR #200243 merged.",
-        "evidenceIds": [
-          "016cde18b05bdab47d9333ff1960f6e2757007749094414adc67d5a4f6b60cb8",
-          "104cbadb321c63a692a858472394ef76fdbfa2046cfd6a8446c91f4f42603dfb"
-        ]
-      },
-      "why": {
-        "text": "The closing comment says the change restores logbook descriptions with the device name and command. The fix awaited release at the time of closure.",
-        "evidenceIds": [
-          "104cbadb321c63a692a858472394ef76fdbfa2046cfd6a8446c91f4f42603dfb"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABanEbnA"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Zemismart 213E quirk proposal adds support for the ultrasonic water meter. Its author reports a test on their own device.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABanEbnA:4b6b058084fa7665b1fef5ebea93a4bea8824b45ba85ba5407b7b39d3b9d7a6d"
-        ]
-      },
-      "changed": {
-        "text": "The contributor asked which changes the review bot’s “nearly ready” status refers to.",
-        "evidenceIds": [
-          "edab8d7580fa64d69861de83cbbf05805e57e499cfd8caf1424cc112e0b5ea0a"
-        ]
-      },
-      "why": {
-        "text": "The latest comment leaves the required revisions unspecified.",
-        "evidenceIds": [
-          "edab8d7580fa64d69861de83cbbf05805e57e499cfd8caf1424cc112e0b5ea0a"
-        ]
+        "text": "The reporter asks owners of _TZE204_uab532m0 and ideally _TZE204_rzrrjkz2 to report the change in the valve’s total after passing a known volume.",
+        "quote": "**Still needed:** a reading from an owner of a `_TZE204_uab532m0`, and ideally one of a `_TZE204_rzrrjkz2` too.",
+        "evidenceId": "5cd44c5208ce2cca1f5fd68b566de94955731eb29835f283faabf50b71addc44"
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOByrqxs8AAAABbMt1cw:609094061ad97f744e9e199e5591e1b3a2f37581a5c90f2d15d12e5ca3b74de2": {
+    "item:PR_kwDOByrqxs8AAAABbMt1cw:05615a6ad48e532d655a535ea06e3a7ac99fd752c257f07122ed7c43f011cd2d": {
       "itemId": "PR_kwDOByrqxs8AAAABbMt1cw",
       "url": "https://github.com/zigpy/zigpy/pull/2101",
-      "text": "Fix circular import in zigpy.zgp.manager\nImporting `zigpy.zgp.manager` before `zigpy.application` fails:\n\n```\n$ python -c \"import zigpy.zgp.manager\"\nImportError: cannot import name 'GreenPowerManager' from partially initialized module 'zigpy.zgp.manager' (most likely due to a circular import)\n```\n\n`manager.py` imports `zigpy.application`, which imports `GreenPowerManager` back from `manager.py`. It works when `zigpy.application` is loaded first, so normal use isn't affected.\n\nAt runtime, `manager.py` only needs `zigpy.application` in `_elect_temp_master()`, so I moved the import there. I also added a test that imports the module in a fresh process. It fails without the fix.\n\nI found this with [archetype-py](https://github.com/MossabArektout/archetype-py), an import checker I maintain.",
-      "at": "2026-12-29T12:45:58Z",
+      "text": "Fix circular import in zigpy.zgp.manager\n\n…\n\n`manager.py` imports `zigpy.application`, which imports `GreenPowerManager` back from `manager.py`. It works when `zigpy.application` is loaded first, so normal use isn't affected.\n\n…\n\nAt runtime, `manager.py` only needs `zigpy.application` in `_elect_temp_master()`, so I moved the import there. I also added a test that imports the module in a fresh process. It fails without the fix.",
+      "at": "2026-12-29T13:52:53Z",
       "kind": "snapshot",
-      "excerpted": false
+      "excerpted": true
     },
-    "a88d6e20072e516a496908e4d002af8c9c6e01b22e833188fe72e4991d72d9e4": {
+    "80106a79e2916a89252bfc22bcfaf178d8ff610dc58d2e31a9deb59852d842de": {
       "itemId": "PR_kwDOByrqxs8AAAABbMt1cw",
-      "url": "https://github.com/zigpy/zigpy/pull/2101",
-      "text": "Fix circular import in zigpy.zgp.manager",
-      "at": "2026-12-29T12:45:58Z",
-      "kind": "new",
+      "url": "https://github.com/zigpy/zigpy/pull/2101#event-41121004526",
+      "text": "{\"event\":\"merged\",\"commit_id\":\"917e33fa24094981629e6619fb8e1819e7441e70\"}",
+      "at": "2026-12-29T13:52:53Z",
+      "kind": "merged",
       "excerpted": false
     },
-    "item:PR_kwDOLeEdzc8AAAABbIhk5w:c24385414713baf975052540494498a5e90fb4022a4a0fd09ff8a8499fc743d7": {
-      "itemId": "PR_kwDOLeEdzc8AAAABbIhk5w",
-      "url": "https://github.com/zigpy/zha/pull/1221",
-      "text": "Skip start-up color temperature for lights without color temperature\n### Summary\n\nZHA creates the start-up color temperature number whenever the device returns a value for `start_up_color_temperature`, even if the device's `color_capabilities` say that it has no color temperature. Some dimmers and RGB controllers do this, so they get a setting that does nothing useful. With this change, the number is no longer created if `color_capabilities` has a value without the color temperature bit.\n\nRelated: zigpy/zha#1220 (this is its second item, the start-up color temperature number)\n\n### Changes\n\n- `StartUpColorTemperatureConfigurationEntity` is skipped when `color_capabilities` has a value without the color temperature bit. If the bitmap is missing or unsupported, the check of the attribute itself decides, as before.\n- The number is gone from the only five device snapshots that had it without the bit: `ericsity-gl-c-009p-0x25013001`, `gledopto-gl-c-009p-0x17013001`, `gledopto-gl-sd-301p-0x26013001`, `homr-hrmsn01` and `sonoff-dongle-e-r`. Nothing else in the snapshots changes. `tz3210-bfwvfyx1-ts0505b`, which doesn't support `color_capabilities`, keeps its number.",
-      "at": "2026-12-29T08:12:10Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "80fd41bfb9b920357f893c772e9d2c50b0317e2dc7aba411a89e1d5549b905a0": {
-      "itemId": "PR_kwDOLeEdzc8AAAABbIhk5w",
-      "url": "https://github.com/zigpy/zha/pull/1221",
-      "text": "Skip start-up color temperature for lights without color temperature",
-      "at": "2026-12-29T08:07:42Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "3b492d02a42fa1f872787b7a94f3cdc8b2602d53f81c8b33a80ce0ddaa6919d4": {
-      "itemId": "PR_kwDOLeEdzc8AAAABbIhk5w",
-      "url": "https://github.com/zigpy/zha/commit/49a37140dfd1bddbd7849662193d7f0a6ae72f74",
-      "text": "Skip start-up color temperature for lights without color temperature\n\nThe start-up color temperature number was created whenever its attribute\nhad a value. Some devices return a value although `color_capabilities`\nlacks the color temperature bit. Don't create the number for them.\n\nA device that doesn't report `color_capabilities` keeps the number.\n\nRelated: zigpy/zha#1220",
-      "at": "2026-12-29T08:00:34Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtpJQEg:4a9625629bc965a4339404a5b0a60e9d4e5dadf06a32135c4cd51de569125d35": {
-      "itemId": "I_kwDOCWxUHM8AAAABtpJQEg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6118",
-      "text": "ZHA doesn't start after the Tuya ultrasonic water meter _TZE200_zlwr0raf has reported its flow rate\n### Problem\n\nSeverity: high (the audit's estimate)\n\nOnce the Tuya ultrasonic water meter `_TZE200_zlwr0raf` (the quirk calls it 214C) has reported its flow rate, ZHA no longer starts after the next restart. A flow of 0 is enough. Until then, the flow rate sensor shows no value, and each flow report logs an error.\n\nThe meter sends datapoint 21 as four raw bytes. The quirk maps it to `instantaneous_demand` without a converter ([quirk at dev](https://github.com/zigpy/zha-device-handlers/blob/9f321e02adf4f573d39496877ed0c024b4cda718/zhaquirks/tuya/tuya_valve.py#L722-L726)), so the bytes become the attribute value and are saved in the zigpy database. The ZHA sensor fails when it divides them. At startup, ZHA reads the state of each entity from the saved values, and [nothing catches the error](https://github.com/zigpy/zha/blob/2.5.2/zha/application/gateway.py#L385).",
-      "at": "2026-12-29T12:47:18Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "9c3bb8d407cb5aaa1c14db32dfca7402ea222ef0e96f09b5cd7fae26ae24f3dc": {
-      "itemId": "I_kwDOCWxUHM8AAAABtpJQEg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6118",
-      "text": "ZHA doesn't start after the Tuya ultrasonic water meter _TZE200_zlwr0raf has reported its flow rate",
-      "at": "2026-12-29T12:05:21Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "5a19e4d3f7b76fbca4f9cb9a1e53ead2e1ec9650c255917706757e87bd1f1a60": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMFIWg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6119",
-      "text": "Decode the flow rate of the Tuya 214C water meter",
-      "at": "2026-12-29T12:05:31Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "f5ba40225841d13118f529d73f78cc14b98473f215fb6169735fc47daad64d96": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMFIWg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/7e8aa981d7d823bd7946802afd45705c10441292",
-      "text": "Decode the flow rate of the Tuya 214C water meter\n\nDP 21 is a raw datapoint with four big-endian bytes in litres per hour. The bytes\nwere stored as the attribute value, so the ZHA sensor raised a TypeError, and ZHA\nfailed to start after a restart. Bytes that are already in the database are decoded\nas well.",
-      "at": "2026-12-29T12:05:27Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbMFIWg:4c58d4b1eaed46338ad3675658ef1cbfc1e473b129ab976339bdcbcda3704de0": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMFIWg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6119",
-      "text": "Decode the flow rate of the Tuya 214C water meter\n### Summary\n\nSeverity: high (the audit's estimate)\n\nThe Tuya ultrasonic water meter `_TZE200_zlwr0raf` (the quirk calls it 214C) sends its flow rate (datapoint 21) as four raw bytes. The quirk stored the bytes as they came. The ZHA sensor raised an error on them, and once they were saved in the zigpy database, ZHA no longer started after a restart. A flow of 0 was enough for that.\n\nThe bytes are now read as a big-endian number in litres per hour, the unit ZHA shows.\n\n### Changes\n\n- Added a converter for datapoint 21.\n- The metering cluster decodes bytes that are already in the database, so ZHA starts again for affected users.\n\nThe screenshot of an owner's state in Koenkk/zigbee2mqtt#24016 shows the four raw bytes. The byte order and unit are from Tuya's description of the 214C (make-all/tuya-local#2412).\n\n### Testing\n\n- `test_ultrasonic_water_meter_flow` fails at 9f321e02adf4f573d39496877ed0c024b4cda718 without the fix and passes with it.\n- Started ZHA from a zigpy database with the stored bytes (not part of this PR): it fails without the fix and works with it.\n- The full test suite passes.\n- Not tested on a device.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6118\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: unrequested PR\nbugfix",
-      "at": "2026-12-29T12:13:13Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtpIxhg:f7200705073256be8284b482b7429c446d6aa546c09430edb622cb151f087e35": {
-      "itemId": "I_kwDOCWxUHM8AAAABtpIxhg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6116",
-      "text": "NEO NAS-WV03B valve shows its water total 1000 times too high and a wrong flow\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nZHA shows a wrong water flow and a 1000 times too high water total for the NEO NAS-WV03B valve (`_TZE204_rzrrjkz2`, `_TZE204_uab532m0`, `_TZE204_z7a2jmyy`). On the litre variant (`_TZE204_z7a2jmyy`), a flow of 2 L/min (120 L/h) shows as 2,000 L/h, and a total of 5 litres shows as 5,000 L.\n\nThe valve reports datapoint 9 (flow) and datapoint 15 (total) in thousandths, and the flow per minute. The quirk passes both on unscaled ([quirk at dev](https://github.com/zigpy/zha-device-handlers/blob/9f321e02adf4f573d39496877ed0c024b4cda718/zhaquirks/tuya/tuya_valve.py#L573-L578)), and ZHA shows them as L/h and L.",
-      "at": "2026-12-29T12:05:10Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "1f0cdb359415f08fce3600dc79b5c7806e1d8059cd4d8b70a299ca2499d55ca0": {
-      "itemId": "I_kwDOCWxUHM8AAAABtpIxhg",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6116",
-      "text": "NEO NAS-WV03B valve shows its water total 1000 times too high and a wrong flow",
-      "at": "2026-12-29T12:04:58Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "ae44e233c8326f6c146012176780c17372720b13c286bcd34044183a6a116d03": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMEu5A",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6117",
-      "text": "Fix the scale of the NEO NAS-WV03B water flow and total",
-      "at": "2026-12-29T12:05:09Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "231da1ea21b4ff46ae8592ace8d362dcb2441895991855c0be356b241d52459a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMEu5A",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/e4416fbe6751c57fdbc82d39e0baa2d866b6d784",
-      "text": "Keep three decimals of the NEO NAS-WV03B water total\n\nWithout a summation formatting, ZHA rounds the total to one decimal, which the new\ndivisor of 1000 would turn into a loss of two digits.",
-      "at": "2026-12-29T12:12:54Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbMEu5A:0a6bbb42270729d3a4795202d21ddf80ec0391236bd7986d26d95d5bd3af4130": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMEu5A",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6117",
-      "text": "Fix the scale of the NEO NAS-WV03B water flow and total\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe NEO NAS-WV03B valve reports its water flow (datapoint 9) and total (datapoint 15) in thousandths, and the flow per minute. The quirk passed both on unscaled, so ZHA would show a flow of 2 L/min as 2,000 L/h instead of 120 L/h, and a total of 5 litres as 5,000 L.\n\nThe scale is in Tuya's datapoint list of the gallon variants, posted by two owners ([first](https://github.com/Koenkk/zigbee2mqtt/issues/22813#issuecomment-2173651368), [second](https://github.com/Koenkk/zigbee2mqtt/issues/22813#issuecomment-2266628426)), and Zigbee2MQTT [divides both by 1000](https://github.com/Koenkk/zigbee-herdsman-converters/blob/197cce1391aff022a5bf38fc6706cd503c241744/src/devices/neo.ts#L286-L288).\n\n### Changes\n\n- The metering cluster of this valve has a divisor of 1000, and a summation formatting that keeps the three decimals of the total. Without it, ZHA would round the total to 0.1 L.\n- The flow is multiplied by 60, since ZHA shows it per hour.",
-      "at": "2026-12-29T12:18:04Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "750dbb88b61265ad57784d4ee0c52f7f1ddd05ec818ae74c9c5c59e1a4b2d62c": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbMEu5A",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6117#pullrequestreview-6544648240",
-      "text": "**The fix holds, and I pushed one small addition (e4416fbe6751c57fdbc82d39e0baa2d866b6d784). What is still missing is a reading from a device.**\n\n**Pushed:** with the new divisor, ZHA rounded the water total to 0.1 L, so the valve's last two digits were lost (a raw total of 49 showed as 0.0 L). The metering cluster now sets a summation formatting with three decimals, and 49 shows as 0.049 L.\n\n**Still open, needs an owner of the valve:**\n\n- The scale of the total (datapoint 15). It rests on Tuya's datapoint list and Zigbee2MQTT. Letting a known amount of water through, for example a 10 litre bucket, and comparing it with the total would settle it. On the two gallon variants the number is in gallons, still labelled as litres (zigpy/zha-device-handlers#5281).\n- The scale of datapoints 102, 105 and 108 (quantitative watering, surplus flow, single watering amount). This PR leaves them alone. Zigbee2MQTT passes them on unscaled, but zigpy/zha-device-handlers#5468 treats them as thousandths on the related Nous L14.\n\nI updated the PR description: the decimals, the two open scales, and what existing users see after the update. Consumption that was already recorded stays 1000 times too high in the statistics, and a stored flow shows too low until the next report.",
-      "at": "2026-12-29T12:16:00Z",
+    "1491eb651bb12a80274a8be548caf88369d9e30cc14fab7d7d82cf94fa36370f": {
+      "itemId": "PR_kwDOByrqxs8AAAABbMt1cw",
+      "url": "https://github.com/zigpy/zigpy/pull/2101#pullrequestreview-6545306578",
+      "text": "Looks good: `zigpy.zgp.manager` can now be imported on its own, and normal use doesn't change. No changes needed.\n\n…\n\n- **The bug and the test:** on the base commit c30d93c7b74dec9493116e368b55650fdc46e079, the new test fails with the `ImportError` from the description. It passes on this branch.\n\n…\n\n- **Other import orders:** I imported each of zigpy's 73 modules first, each in its own process. On the base commit only `zigpy.zgp.manager` fails; on this branch all of them import.",
+      "at": "2026-12-29T13:10:46Z",
       "kind": "review",
       "excerpted": true
     },
-    "item:I_kwDOCWxUHM8AAAABtog84w:02420cab4a8ae16f94e3c6dc40801aaaee6237b2299b9b51439402c12df26d7a": {
-      "itemId": "I_kwDOCWxUHM8AAAABtog84w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-      "text": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE\n### Bug description\n\nThe HEIMAN HS1CA-E-PLUS carbon monoxide detector rejects the temperature reporting configuration during pairing and device reconfiguration in ZHA.\n\nCluster: TemperatureMeasurement (0x0402)\nAttribute: measured_value (0x0000)\nMinimum reporting interval: 30 seconds\nMaximum reporting interval: 900 seconds\nReportable change: 50 (0.5°C)\n\nThe device returns INVALID_VALUE (135), although cluster binding succeeds.\n\nTemperature readings initially appeared to update only during device reconfiguration. However, the debug logs subsequently confirmed an automatic temperature report after a change from 21.43°C to 20.43°C.\n\nCarbon monoxide reporting configuration is accepted successfully. Two consecutive automatic CO reports were received approximately 15 minutes apart.\n\nIt is unclear which temperature reporting parameter is rejected and whether the ZHA quirk needs to be adjusted for this device.",
-      "at": "2026-12-29T11:30:53Z",
+    "item:PR_kwDOLeEdzc8AAAABbIhk5w:37a20d87d916a4819eaa32e4a9f4f082c935728823f909bbca503dd7f7558af7": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbIhk5w",
+      "url": "https://github.com/zigpy/zha/pull/1221",
+      "text": "ZHA creates the start-up color temperature number whenever the device returns a value for `start_up_color_temperature`, even if the device's `color_capabilities` say that it has no color temperature. Some dimmers and RGB controllers do this, so they get a setting that does nothing useful. With this change, the number is no longer created if `color_capabilities` has a value without the color temperature bit.\n\n…\n\n- The number is gone from the only five device snapshots that had it without the bit: `ericsity-gl-c-009p-0x25013001`, `gledopto-gl-c-009p-0x17013001`, `gledopto-gl-sd-301p-0x26013001`, `homr-hrmsn01` and `sonoff-dongle-e-r`. Nothing else in the snapshots changes. `tz3210-bfwvfyx1-ts0505b`, which doesn't support `color_capabilities`, keeps its number.",
+      "at": "2026-12-29T13:53:21Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "2ca25dbaab47fa203d78e0ca34aa47be19b05f3fb966e5065f569184d6dc64f8": {
-      "itemId": "I_kwDOCWxUHM8AAAABtog84w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-      "text": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE",
-      "at": "2026-12-29T11:30:53Z",
-      "kind": "new",
+    "1da6104bb53541dc94058ddc1ba425ffa273e50ae94fd00c968a2bf44a1ca78b": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbIhk5w",
+      "url": "https://github.com/zigpy/zha/pull/1221#event-41121055252",
+      "text": "{\"event\":\"merged\",\"commit_id\":\"be44cb5ed81484728567689bb1b33924dbadcfe7\"}",
+      "at": "2026-12-29T13:53:20Z",
+      "kind": "merged",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABbJFu4Q:dc13ee9b17b5d60ed71cca18997f36b82d8742f785afa8215a879190b45a5c14": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6103",
-      "text": "Add Third Reality Smart Alarm Siren KZ10 (3RAS1098Z) support\n## Proposed change\n\nAdd support for the Third Reality Smart Alarm Siren KZ10 (`3RAS1098Z`).\n\n- Add the `ThirdRealitySirenCluster` custom cluster on manufacturer-specific cluster 0xFF01 with the writable `siren_wait_seconds` attribute (0x0080, manufacturer code 0x1407).\n- Expose \"Siren wait seconds\" as a writable number entity (0-255 seconds).\n- Expose \"Current song\" as a writable number entity (1-100) using the `MultistateValue` `present_value` attribute.\n\nThis is a new KZ10 implementation for the `3RAS1098Z` model and supersedes the earlier closed submission #5362.\n\n## Device diagnostics\n\n[zha-siren.json](https://github.com/3reality-support/zha-device-handlers/releases/download/diag-3ras1098z-20261229/zha-siren.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration done\nbot: nearly ready\nnew quirk",
-      "at": "2026-12-29T11:17:08Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "4f42162e597dfdc4481e7e76e010e5a83d0cdf0b9865997d72795a00dbcd93e5": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6103",
-      "text": "Add Third Reality Smart Alarm Siren KZ10 (3RAS1098Z) support",
-      "at": "2026-12-29T08:47:38Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "abbbb8697d71b628c4747960281197fbcb5181f82d579010758a890df3ede325": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/f6843f5d3c7a474023b74d0bbddba924da465baa",
-      "text": "Add Third Reality Smart Alarm Siren KZ10 support\n\nAdd a quirk for the Third Reality 3RAS1098Z siren:\n\n- Add the ThirdRealitySirenCluster custom cluster on 0xFF01 with the\n  writable siren_wait_seconds attribute (0x0080, manufacturer code 0x1407).\n- Expose \"Siren wait seconds\" as a writable number entity (0-255 seconds).\n- Expose \"Current song\" as a writable number entity (1-100) using the\n  MultistateValue present_value attribute.",
-      "at": "2026-12-29T08:33:15Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtmELig:80a1698a5073597650c0a7639e11e7cbf25ae5b3e2e2ece7425b81ab5706b43c": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmELig",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6104",
-      "text": "Tuya presence sensor _TZE204_sooucan5: illuminance, target distance, detection delay and fading time are wrong or missing\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe Tuya 5.8 GHz presence sensor `_TZE204_sooucan5` (YXZBRB58) uses a quirk for radars with other datapoints, so most of its values are wrong:\n\n| Datapoint | Sensor | Shown in ZHA |\n| --- | --- | --- |\n| 101 | illuminance | \"LED indicator\" switch |\n| 102 | detection delay | \"Presence sensitivity\" |\n| 103 | fading time | nothing |\n| 104 | radar scene, a preset from 0 to 4 | illuminance |\n| 105 | target distance | nothing (the \"Target distance\" entity uses datapoint 9, which the sensor doesn't seem to send) |\n\nThe illuminance doesn't follow the light, the target distance stays unknown, and the fading time can't be set. Presence, motion sensitivity and range use the right datapoints.",
-      "at": "2026-12-29T11:01:34Z",
+    "item:PR_kwDOCWxUHM8AAAABbOvm4g:f188bd0c79e914357d1844c8f18cc4f41d9f6acfbd00daa5847f4fd4e76cf605": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbOvm4g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6120",
+      "text": "The temperature sensor of the Tuya 214C ultrasonic water meter (`_TZE200_zlwr0raf`) shows values 100 times too high. The meter reports datapoint 22 in hundredths of a degree, but the quirk reads it as whole degrees, so 18.1 °C shows as 1,810 °C.\n\n…\n\n- `zhaquirks/tuya/tuya_valve.py`: the 214C passes `scale=1` to `tuya_temperature`, because the temperature cluster also uses hundredths of a degree. The entity keeps its unique ID. A value stored before the update stays until the meter's next report.",
+      "at": "2026-12-29T14:56:17Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "1c75f3dfaa765f8c1c2e569ed63a06bd0a7d76c41de024ec63d9a90a50d92419": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmELig",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6104",
-      "text": "Tuya presence sensor _TZE204_sooucan5: illuminance, target distance, detection delay and fading time are wrong or missing",
-      "at": "2026-12-29T09:13:51Z",
+    "eec0358870f6ec7da14e4c74f0b672647a1fc44f553edb2d33949098a64a4333": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbOvm4g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6120",
+      "text": "Fix the temperature scale of the Tuya 214C water meter",
+      "at": "2026-12-29T14:45:23Z",
       "kind": "new",
       "excerpted": false
     },
-    "f2d56ea7d57ecc7b6ceab55c73975fc804a6526911c74e322b0be823fdf0a184": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJfr9w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6105",
-      "text": "Fix the datapoints of the Tuya presence sensor `_TZE204_sooucan5`",
-      "at": "2026-12-29T09:14:02Z",
-      "kind": "new",
+    "b9bfc5851da55d0f629787349ca7138971ee92526b17cda4866d7abacec88e5f": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbOvm4g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6120#event-41127918146",
+      "text": "{\"event\":\"merged\",\"commit_id\":\"a8e25da3061d6ee84e17df414fc9593b114256e5\"}",
+      "at": "2026-12-29T14:56:14Z",
+      "kind": "merged",
       "excerpted": false
     },
-    "item:PR_kwDOCWxUHM8AAAABbJfr9w:63d5f58759615c76d298dafd71fbd1cd980e3ca32d91760d77fab790d4aabbef": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJfr9w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6105",
-      "text": "Fix the datapoints of the Tuya presence sensor `_TZE204_sooucan5`\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Tuya presence sensor `_TZE204_sooucan5` (YXZBRB58) was in a quirk for radars with other datapoints. The illuminance entity showed the number of the radar scene, the real illuminance was an \"LED indicator\" switch, the detection delay was a \"Presence sensitivity\", the fading time was missing, and the target distance stayed unknown. The sensor now has a quirk of its own with [the datapoints of Zigbee2MQTT](https://github.com/Koenkk/zigbee-herdsman-converters/blob/197cce1391aff022a5bf38fc6706cd503c241744/src/devices/tuya.ts#L21410-L21430).\n\n### Changes\n\n- Add a quirk for the sensor with the illuminance (101), detection delay (102), fading time (103) and target distance (105). Presence, sensitivity and range keep their datapoints, but have the limits of Zigbee2MQTT.\n- The \"LED indicator\", \"Presence sensitivity\" and \"Self test result\" entities of this sensor are gone.\n- The radar scene (104) isn't exposed.",
-      "at": "2026-12-29T09:21:59Z",
+    "07f9f2c61c2aff977e00d30c28abf1ca4db384a144fe8ed8999eb22f04e2caf3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbOvm4g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6120#pullrequestreview-6546642750",
+      "text": "Not tested on a device with ZHA. The scale rests on an owner's posted reading for this manufacturer ID and on Tuya's own data model for the 214C.\n\n…\n\n- Simulated meter in a ZHA gateway, datapoint 22 reports of 1810, 2240 and 2600: 18.1, 22.4 and 26.0 °C with the fix, 1,810, 2,240 and 2,600 °C on `dev` at 9f321e02adf4f573d39496877ed0c024b4cda718. The sensor's unique ID is the same in both.",
+      "at": "2026-12-29T14:52:55Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:PR_kwDOLeEdzc8AAAABbSWjeg:5bca70b2706db724e8e8801f978cdf19ef02defedca005c8324da02a3286f2f1": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbSWjeg",
+      "url": "https://github.com/zigpy/zha/pull/1225",
+      "text": "Detect routers with a link key that differs from the coordinator's\n\n…\n\nOn my network, new devices could not join through some routers, and ZHA showed nothing. With a sniffer I saw this:\n\n…\n\nThe check only reads, never runs by itself, and its result contains no key. It is not exposed in Home Assistant yet.\n\n…\n\nSLZB-06 (CC2652P) with ZeroStack, Home Assistant 2026.12.3, zha 2.5.2. I ran the same logic from a custom service, not this exact branch inside Home Assistant.",
+      "at": "2026-12-29T18:30:50Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "b0c09b350b89617bf6e3a6cb7eb8051faed40ff72ff82461f0e0831d45ea6149": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmELig",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6104#issuecomment-8183282665",
-      "text": "The log doesn't show that 101 follows the light, since the values are only 0 and 1. It also doesn't tell which of 102 (10) and 103 (100) is the delay. Two checks with the sensor on the current version of ZHA would settle this:\n\n- Set \"Presence sensitivity\" (datapoint 102) to 10. If 102 is the detection delay, the sensor now takes about 10 seconds to detect you. If it is the fading time, it takes that long to clear. Check that the value is still 10 during the test: an owner in zigpy/zha-device-handlers#3472 wrote that [it went back to 0 after a while](https://github.com/zigpy/zha-device-handlers/issues/3472#issuecomment-3421658078), and the one with the log above also saw changed settings reset.\n- Enable debug logging in the ⋮ menu of the ZHA integration (Settings → Devices & services → Zigbee Home Automation), cover the sensor, shine a light on it, then disable debug logging and attach the downloaded log here. The value of datapoint 101 should follow the light.",
-      "at": "2026-12-29T11:01:33Z",
+    "3216a4eeb797c477a80a50488b549faa019331890e9ac4d9df6ef5cd1d5de052": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbSWjeg",
+      "url": "https://github.com/zigpy/zha/pull/1225",
+      "text": "Detect routers with a link key that differs from the coordinator's",
+      "at": "2026-12-29T18:09:06Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "5c29db745163b1afef246ed3d4bc4750da56fe8003b1b50cf71940818fbed3fb": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbSWjeg",
+      "url": "https://github.com/zigpy/zha/pull/1225#issuecomment-8195571209",
+      "text": "I think I have a general solution for this problem in Ziggurat, since I ran into a similar problem myself many months ago: https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack/aps.rs#L536.\n\nThe notification is propagated up to the radio library and logged as a warning upon RX of a bad APS-encrypted packet, which doesn't require active scanning to detect. I think this would have immediately flagged your bad device too.",
+      "at": "2026-12-29T18:25:48Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "24c692b19cba682d5dbab1f0cb3d5dab89ae7ebac676ee3f6f2a129eac5aace7": {
+      "itemId": "PR_kwDOLeEdzc8AAAABbSWjeg",
+      "url": "https://github.com/zigpy/zha/pull/1225#pullrequestreview-6549510586",
+      "text": "The approach looks sound to me, and in most unclear cases the check answers `unknown` rather than raising a false alarm. No blockers for a prototype, but three results can mislead and are worth handling before anything calls this. Where this should live is for the maintainers to decide, so this is a comment rather than an approval.\n\n### To fix\n\n1. **Checking only the suspected router can never report a mismatch** (inline, `gateway.py`).\n2. **`no_stored_key` is also the result when the key table was never loaded** (inline, `link_key.py`).\n3. **After an old coordinator backup is restored, a router with the right key may look like a mismatch** (inline, `link_key.py`).\n\nThe other inline comments are optional.",
+      "at": "2026-12-29T18:30:50Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABtrcgoA:02f1bab046a55cdf18af643a6ea26eb29457c7e6da6919fd40f2a365d9c55763": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrcgoA",
+      "url": "https://github.com/zigpy/zha/issues/1224",
+      "text": "After ZHA's \"Add device\" page was opened once, changing the default log level has no effect on ZHA's logs. That lasts until Home Assistant is restarted, or until debug logging for ZHA is turned on and off again on the integration page. For example, `logger.set_default_level` with `debug` then shows debug logs of everything except ZHA, zigpy and the radio libraries. The other way around, if the page was opened while the default level was `debug`, ZHA keeps logging at that level after the default is set back to `warning`.\n\n…\n\nThe page turns on ZHA's debug mode, which sets eight loggers (`zha`, `zigpy`, `bellows`, ...) to `DEBUG` and restores them when the page is closed. The level to restore is [captured with `getEffectiveLevel()`](https://github.com/home-assistant/core/blob/af7aee1c41273d21d964554f8ee9e7cec5c18e35/homeassistant/components/zha/helpers.py#L1440-L1460). For a logger without a level of its own, that is the level it inherits, and [restoring it](https://github.com/home-assistant/core/blob/af7aee1c41273d21d964554f8ee9e7cec5c18e35/homeassistant/components/zha/helpers.py#L1463-L1473) sets that level on the logger itself. From then on, it no longer follows the default level.",
+      "at": "2026-12-29T14:03:24Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "30f9c3def4cc5c850bd5b80b98c61b09cfb3dbebcdd0f88b10ce3688b9b00d9c": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrcgoA",
+      "url": "https://github.com/zigpy/zha/issues/1224",
+      "text": "ZHA's loggers ignore the default log level after the Add device page was opened once",
+      "at": "2026-12-29T14:03:24Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABtrcEqA:f69c6a04f94fcbedaaabb72bc800806ccd578c7986e1dd2371565957917ee0bf": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrcEqA",
+      "url": "https://github.com/zigpy/zha/issues/1223",
+      "text": "\"Reconfigure\" on a ZHA device interviews the device again, which also reads its firmware version. If that version is different from the one Home Assistant knows, for example because the device was updated with another hub, the device page keeps showing the old version. The update entity shows the new one. The device page usually keeps the old version until Home Assistant is restarted, ZHA is reloaded or the version changes again.\n\n…\n\nHome Assistant only changes the version on the device page [on a `DeviceFirmwareInfoUpdatedEvent`](https://github.com/home-assistant/core/blob/af7aee1c41273d21d964554f8ee9e7cec5c18e35/homeassistant/components/zha/helpers.py#L476-L487) and [when it first sees the device after a start](https://github.com/home-assistant/core/blob/af7aee1c41273d21d964554f8ee9e7cec5c18e35/homeassistant/components/zha/helpers.py#L1112-L1122). After a re-interview, the zha library [takes over the version without that event](https://github.com/zigpy/zha/blob/a6fa5279866f882dd06065b025f55841a5108816/zha/zigbee/device.py#L1091). When the same version is reported again later, nothing has changed for the library, so there is no event then either.",
+      "at": "2026-12-29T14:03:05Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "e870d59620b6094668243b9ca99c663cac249dd638dc09645fda558c1065adb4": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrcEqA",
+      "url": "https://github.com/zigpy/zha/issues/1223",
+      "text": "The ZHA device page keeps the old firmware version after Reconfigure",
+      "at": "2026-12-29T14:03:05Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABtrbpow:1b6cf22097ca352748638cf9aebf222e9042add7b53b48680cf11e9919c49b62": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrbpow",
+      "url": "https://github.com/zigpy/zha/issues/1222",
+      "text": "\"Reconfigure\" on a ZHA device interviews the device again. If another quirk matches after that, the dialog in Home Assistant stays at its \"in progress\" spinner until it is closed, although the device was reconfigured. It also never shows any binding or reporting results.\n\n…\n\nWhen the quirk changes, the zha library [replaces its device object](https://github.com/zigpy/zha/blob/a6fa5279866f882dd06065b025f55841a5108816/zha/application/gateway.py#L574-L585) and configures the new one right away. The binding, reporting and \"done\" events are emitted on that new object. Home Assistant only learns about it from the `DeviceFullInitEvent` after that, and [connects to it then](https://github.com/home-assistant/core/blob/af7aee1c41273d21d964554f8ee9e7cec5c18e35/homeassistant/components/zha/helpers.py#L933-L940), so nobody receives the events. If an error occurs, [no `DeviceFullInitEvent` is sent](https://github.com/zigpy/zha/blob/a6fa5279866f882dd06065b025f55841a5108816/zha/application/gateway.py#L604-L613).",
+      "at": "2026-12-29T14:02:46Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "6aa4b891692ac984aeb476f30f3dafcfb7c701669d95c205c486c404db796054": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrbpow",
+      "url": "https://github.com/zigpy/zha/issues/1222",
+      "text": "The ZHA reconfigure dialog never finishes when another quirk matches after the re-interview",
+      "at": "2026-12-29T14:02:46Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABtiikxA:966451357497829dc5b3514a7b22638d6e859b8821842bd05a834a53117956fa": {
+      "itemId": "I_kwDOLeEdzc8AAAABtiikxA",
+      "url": "https://github.com/zigpy/zha/issues/1220",
+      "text": "For some color lights, ZHA offers controls that contradict the `color_capabilities` bitmap the light reports, so quirks have to correct it. The latest case is the GLEDOPTO GL-C-003P quirk in zigpy/zha-device-handlers#5682. In RGB mode, that controller reports `color_capabilities` 7 (hue/saturation, enhanced hue, color loop), without the XY and color temperature bits, but still answers `color_temperature`. ZHA then creates a color temperature light without a color wheel, and the quirk needs three constants to fix it.\n\n…\n\nThere are three separate causes in ZHA. The second one is fixed on `dev`:",
+      "at": "2026-12-29T15:09:13Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c2ec78d08c220cdf7f18edfac7ed49b21e6c830ce5e2ac77b849d6b9232947e0": {
+      "itemId": "I_kwDOLeEdzc8AAAABtiikxA",
+      "url": "https://github.com/zigpy/zha/issues/1220",
+      "text": "| `dev`, with zigpy/zha#1221 | color temperature only | XY and color temperature |\n\n…\n\n| and with zigpy/zha#836 | **brightness only** | XY |\n\n…\n\nWith all three, this controller needs no quirk. With zigpy/zha#836 but without 3., a light like this without a quirk goes from color temperature only to brightness only.\n\n…\n\n- [x] Don't create the start-up color temperature number when the bitmap is readable and lacks the color temperature bit. A missing or unsupported bitmap keeps the previous behavior. Merged as zigpy/zha#1221.",
+      "at": "2026-12-29T15:09:13Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM8AAAABmoWupQ:2c5015da6035d0742d8d0ab933332eec2256a82cef0e21b705331b9143370008": {
+      "itemId": "I_kwDOCWxUHM8AAAABmoWupQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5952",
+      "text": "The voltage sensor of the Tuya 214C ultrasonic water meter with valve (`_TZE200_zlwr0raf`, `TS0601`) shows hundreds or thousands of volts. The quirk multiplies the Tuya datapoint 26 value by 100 and shows the result in volts (`converter=lambda x: x * 100` with `UnitOfElectricPotential.VOLT`, [quirk at dev](https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/tuya/tuya_valve.py#L726-L736)), so any reading of 1 or more shows as at least 100 V.\n\n…\n\nAn owner of a `_TZE200_zlwr0raf` posted its state in Zigbee2MQTT in Koenkk/zigbee2mqtt#24016: 3.68 V and 18.1 °C, with a definition that divides datapoints 26 and 22 by 100. The raw values are therefore 368 and 1810, which confirms the divisor of 100 for both. The owner calls the meter 213E, but the manufacturer ID is the one this quirk matches.\n\n…\n\nStatus: the datapoint 22 change is merged (zigpy/zha-device-handlers#6120). The datapoint 26 change is still open in zigpy/zha-device-handlers#5953 (draft).",
+      "at": "2026-12-29T15:10:30Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "297a9ffcb2f7b4d0c2886c8c0b77a9d302a1aec552a22a3b640de88d8d907396": {
+      "itemId": "I_kwDOCWxUHM8AAAABmoWupQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5952#issuecomment-8186934457",
+      "text": "A reading from a real `_TZE200_zlwr0raf` settles both scales: datapoint 26 (voltage) and datapoint 22 (temperature) are both in hundredths. So the voltage change in zigpy/zha-device-handlers#5953 is right, and the temperature sensor is wrong too: it shows 18.1 °C as 1,810 °C.\n\nThe reading is in Koenkk/zigbee2mqtt#24016. The owner's Zigbee2MQTT definition divides both datapoints by 100, and the posted state shows 3.68 V and 18.1 °C.\n\nThe temperature fix is `tuya_temperature(dp_id=22, scale=1)` in [`tuya_valve.py`](https://github.com/zigpy/zha-device-handlers/blob/9f321e02adf4f573d39496877ed0c024b4cda718/zhaquirks/tuya/tuya_valve.py#L727). zigpy/zha-device-handlers#5953 doesn't include it, but its description says it fixes this issue, so merging it closes this issue even if the temperature is still wrong.",
+      "at": "2026-12-29T13:23:00Z",
       "kind": "comment",
       "excerpted": true
     },
-    "item:I_kwDOCWxUHM8AAAABtmEsjA:53b7deb0bbf9929133141db25fd4e826d12ae1b34af798bf50b264ef4c763262": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmEsjA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6106",
-      "text": "Tuya PIR sensor _TZE200_f1pvdgoh: motion is cleared after 15 seconds although the sensor still detects it\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nZHA clears the motion of the Tuya PIR sensor `_TZE200_f1pvdgoh` 15 seconds after it was reported, even if the sensor still detects motion. An automation that turns the lights off without motion then does so with someone in the room.",
-      "at": "2026-12-29T10:57:30Z",
+    "d9c9f57e6536ad7b8fe1c2fd17295fe77892913c522ab0776a1d1513b59e5005": {
+      "itemId": "I_kwDOCWxUHM8AAAABmoWupQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5952",
+      "text": "The temperature sensor of the same meter showed values 100 times too high, which zigpy/zha-device-handlers#6120 fixed on `dev`. The quirk read datapoint 22 as whole degrees (`tuya_temperature(dp_id=22)`), but the meter reports hundredths of a degree, so 18.1 °C showed as 1,810 °C.\n\n…\n\nAn owner of a `_TZE200_zlwr0raf` posted its state in Zigbee2MQTT in Koenkk/zigbee2mqtt#24016: 3.68 V and 18.1 °C, with a definition that divides datapoints 26 and 22 by 100. The raw values are therefore 368 and 1810, which confirms the divisor of 100 for both. The owner calls the meter 213E, but the manufacturer ID is the one this quirk matches.\n\n…\n\nStatus: the datapoint 22 change is merged (zigpy/zha-device-handlers#6120). The datapoint 26 change is still open in zigpy/zha-device-handlers#5953 (draft).",
+      "at": "2026-12-29T15:10:30Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM7QCGCg:225007ce60eed7851de960140aa6334c96bc5930bff4a039fd02e7ff759bc0d8": {
+      "itemId": "PR_kwDOCWxUHM7QCGCg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
+      "text": "This PR adds a button event entity for each external switch input (one for the ZBMINIR2 / MINI-ZBD, one per channel for the MINI-ZB2GS / MINI-ZB2GS-L). It fires a `single_press` for each \"toggle\" the device sends, so it works with Home Assistant's button triggers. The Sonoff ZBM5 wall switches have the same entity (see https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/sonoff/zbm5.py). The \"opening\" sensor provided by the OnOff cluster is kept for now, but disabled by default.\n\n…\n\nThis PR adds a button event entity for each external switch input (one for the ZBMINIR2 / MINI-ZBD, one per channel for the MINI-ZB2GS / MINI-ZB2GS-L). It fires a `single_press` for each \"toggle\" the device sends, so it works with Home Assistant's button triggers. The Sonoff ZBM5 wall switches have the same entity (see https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/sonoff/zbm5.py). The \"opening\" sensor provided by the OnOff cluster is kept for now, but disabled by default.",
+      "at": "2026-12-29T15:39:35Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "e1eba472bed40c7eaf2e51e2101495ea9bb9eb3d8a8338a8311b080336acc216": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmEsjA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6106",
-      "text": "Tuya PIR sensor _TZE200_f1pvdgoh: motion is cleared after 15 seconds although the sensor still detects it",
-      "at": "2026-12-29T09:14:16Z",
-      "kind": "new",
+    "74f37fabc86b23e064f76219cc9f7883fad0750175c0dcfd68efcb1dbd9b10c4": {
+      "itemId": "PR_kwDOCWxUHM7QCGCg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8190824751",
+      "text": "Thanks, the diagnostics confirm it: on the latest firmware, both the MINI-ZBD (0x00001002) and the ZBMINIR2 (0x00001101) have the OnOff client cluster on endpoint 1, so both get the \"Button\" event entity. Nothing needs to change in the PR for that.\n\nYour merge of `dev` is fine too, it doesn't touch the Sonoff files, and CI passes. The only thing left from my side is your test on the real devices on Dec 31 or Jan 1: each `toggle` from the external switch should fire one `single_press`. That doesn't block the PR.\n",
+      "at": "2026-12-29T15:39:34Z",
+      "kind": "comment",
       "excerpted": false
     },
-    "c9d12e479f288888fc72b79cb76004e6e1d6a6390999e21c556dd7bdf19cae10": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgFaQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6107",
-      "text": "Don't reset the motion of Tuya `_TZE200_f1pvdgoh` after 15 seconds",
-      "at": "2026-12-29T09:14:26Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "b66e199fbeb12fb6e42ff4e6e2fa5d3fb974c942eed5dc8dc80f555554676b4b": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgFaQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/668e6c6fe0a7235b67bae65bca869e8ff43463a2",
-      "text": "Don't reset the motion of Tuya `_TZE200_f1pvdgoh` after 15 seconds\n\nThe sensor reports the end of motion itself.",
-      "at": "2026-12-29T09:14:23Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbJgFaQ:eb03a7d62a015264b8e6353315eb7eb0fb4e1322380ca8d7e7085af04d175e10": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgFaQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6107",
-      "text": "Don't reset the motion of Tuya `_TZE200_f1pvdgoh` after 15 seconds\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Tuya PIR sensor `_TZE200_f1pvdgoh` reports the start and the end of motion. The quirk also cleared the motion after 15 seconds, even if the sensor still detected it. In [an excerpt of a log](https://github.com/Koenkk/zigbee2mqtt/issues/12883), it reports motion at 10:13:47 and the end of it at 10:25:56. The same user writes that the motion status is updated every 2 minutes, which is also longer than the reset.\n\nzigpy/zha-device-handlers#5422 fixed the same problem for the `_TZ3040_bb6xaihh`.\n\n### Changes\n\n- The sensor uses a motion cluster without the software reset. The other two sensors that use this reset (`_TYST11_i5j6ifxj` and `_TYST11_7hfcudw5`) keep it.\n\nIf the report of the end of motion is lost, the motion now stays on until the next one.\n\n### Testing\n\n- The new test fails without the change.\n- The full test suite passes (5445 passed, 2 expected failures).\n- Not tested with a device.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6106\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
-      "at": "2026-12-29T09:20:57Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtmFIMw:981e6e772f73482eeb87a0895bfd5454c4035a033c90eb66968c5481ec7ff1db": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmFIMw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6108",
-      "text": "Minimum and maximum range are swapped for the Tuya presence sensors _TZE204_uxllnywp and _TZE204_ex3rcdha\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nTwo Tuya presence sensors have the minimum and maximum of a range setting swapped, so changing the maximum sets the minimum on the device and the reverse:\n\n- `_TZE204_uxllnywp`: \"Minimum range\" and \"Maximum range\"\n- `_TZE204_ex3rcdha` (ZY_HPS01): \"Breath detection min\" and \"Breath detection max\"\n\nFor example, setting the maximum range of the first one to 3 m sets its minimum range to 3 m.",
-      "at": "2026-12-29T10:53:53Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "b2ec9b69382330731b0e243c718252242e93583e4f0f46b936f423264a8e9540": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmFIMw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6108",
-      "text": "Minimum and maximum range are swapped for the Tuya presence sensors _TZE204_uxllnywp and _TZE204_ex3rcdha",
-      "at": "2026-12-29T09:14:38Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "6fb99282a6406703eb6c99b54d509526e9eca2073afd36f8d7fa191dec8b83a5": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgchA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6109",
-      "text": "Fix swapped range limits of two Tuya presence sensors",
-      "at": "2026-12-29T09:14:49Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "e7dd4d23d4336161b98a8edd1a739f95459386ad7418c8057212f945ad30bfe6": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgchA",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/d30530bd58aca77596b18fc27716715d6edb4902",
-      "text": "Fix swapped range limits of two Tuya presence sensors\n\nDatapoint 107 of `_TZE204_uxllnywp` and 111 of `_TZE204_ex3rcdha` are the\nmaximum, 108 and 112 the minimum.",
-      "at": "2026-12-29T09:14:45Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbJgchA:5a0378b95afc887816868f02c5d6bb7c7b89c638fb80500fbbd3719cb12924ab": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgchA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6109",
-      "text": "Fix swapped range limits of two Tuya presence sensors\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe minimum and maximum of a range setting were swapped for two Tuya presence sensors. Changing the maximum set the minimum on the device, and the reverse.\n\n- `_TZE204_uxllnywp`: 107 is the maximum range and 108 the minimum, according to the [names from the Tuya IoT platform](https://github.com/Koenkk/zigbee2mqtt/issues/22906#issuecomment-2194557546) and Zigbee2MQTT.\n- `_TZE204_ex3rcdha`: 111 is the maximum of the breath detection and 112 the minimum, according to the custom quirk in zigpy/zha-device-handlers#3309 and Zigbee2MQTT.\n\n### Changes\n\n- Swap the datapoints of both pairs. The entities stay the same. Automations that set the limits the wrong way around to make up for this need to be changed.\n- The \"Maximum range\" of `_TZE204_uxllnywp` starts at 0 instead of 0.75 cm, like in Zigbee2MQTT.\n\n### Testing\n\n- A check that reports both limits failed before the change and passes with it. It isn't part of this PR.\n- The full test suite passes (5444 passed, 2 expected failures).\n- Not tested with a device.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6108\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
-      "at": "2026-12-29T09:21:45Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtmFkLw:a0f1d768da4023650c2461883f5070fd2530186d6c3cbaec7f4a04e39d96a8ce": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmFkLw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6110",
-      "text": "Tuya presence sensors ZG-205Z/A and _TZE204_dapwryy7 show measured values (motion state, target distance) as settings\n### Problem\n\nSeverity: low (the audit's estimate)\n\nTwo values that Tuya presence sensors measure are shown as settings:\n\n- ZG-205Z/A (`_TZE200_2aaelwxk` / TS0225, and the CK-BL702-MWS-01(7016) of `_TZE200_crq3r3la` and HOBEIAN): the \"Motion state\" is a select.\n- `_TZE204_dapwryy7`: the \"Target distance\" is a number.\n\nThey are listed under the configuration of the device. Changing one sends a meaningless value to the sensor, and ZHA shows that value until the next report.\n\nThe states 4 and 5 of the motion state are also called \"Huge\" and \"Gigantic\", but mean \"far\" and \"near\".",
-      "at": "2026-12-29T10:50:38Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "0bdf9e4a509d8af2fc29c434d01c1b0e13c250879067bf7d3caa50a079bfd8a1": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmFkLw",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6110",
-      "text": "Tuya presence sensors ZG-205Z/A and _TZE204_dapwryy7 show measured values (motion state, target distance) as settings",
-      "at": "2026-12-29T09:15:01Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "ee9492ad3a67530a7ada84236a9d8f76ee4c720f2ca7a26b709b0bd8618aa8a2": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgzCA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6111",
-      "text": "Show measured values of two Tuya presence sensors as sensors",
-      "at": "2026-12-29T09:15:12Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbJgzCA:c6f9ed3c8bf0c9dcd7e683ac5ae548b4d68c0112e6a49de845c9ff209ce5ee42": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJgzCA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6111",
-      "text": "Show measured values of two Tuya presence sensors as sensors\n### Summary\n\nSeverity: low (the audit's estimate)\n\nThe motion state of the ZG-205Z/A and the target distance of the Tuya presence sensor `_TZE204_dapwryy7` were a select and a number, although both are measured by the sensor. Changing one sent a meaningless value to the device. In Zigbee2MQTT, both can only be read.\n\n### Changes\n\n- The motion state is a sensor. It uses the name \"Human motion state\" like the one of the ZG-204ZM, which Home Assistant already has a translation for.\n- Its states 4 and 5 are \"Far\" and \"Near\" instead of \"Huge\" and \"Gigantic\". Zigbee2MQTT made the same change in Koenkk/zigbee-herdsman-converters#9332.\n- The target distance is a sensor in meters.\n\nThe select and the number are gone. Automations and dashboards that use them need the new entities.\n\n### Testing\n\n- A check of the entity platforms failed before the change and passes with it. It isn't part of this PR.\n- The full test suite passes (5444 passed, 2 expected failures).\n- Not tested with a device.\n\nOpened by the scheduled code audit; not requested by a maintainer.\n\nFixes zigpy/zha-device-handlers#6110\n\nTuya\nbot-watch: fix\nbot: 2.0 migration done\nbot: code audit\nbot: ready\nbot: small PR\nbot: unrequested PR\nbugfix",
-      "at": "2026-12-29T09:26:16Z",
-      "kind": "snapshot",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtmGAIA:3913acac1551c144d92c65efecdd0ec03236fe9443f90443a78fb5337cd8d25e": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmGAIA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6112",
-      "text": "Tuya ZY-M100 radars show the fading time as \"Presence sensitivity\" and the detection delay as an \"LED indicator\" switch\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe Tuya ZY-M100 presence radars and related ones (`_TZE204_ztc6ggyl`, `_TZE200_jva8ink8`, `_TZE200_ikvncluo` and others in the same quirk) have two timing settings: how long they wait before they report presence (detection delay) and how long they keep it afterwards (fading time). ZHA shows both under wrong names:\n\n- The fading time is a \"Presence sensitivity\" from 0 to 10. A radar with a fading time of 60 s shows a sensitivity of 60. Lowering the value makes the radar report \"clear\" sooner, and more than 10 s can't be set.\n- The detection delay is an \"LED indicator\" switch, which writes on or off to a number.",
-      "at": "2026-12-29T10:47:17Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "9468f156f628bd6e33f97cefa94b6024267082132a6631843f214b3af79b8431": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmGAIA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6112",
-      "text": "Tuya ZY-M100 radars show the fading time as \"Presence sensitivity\" and the detection delay as an \"LED indicator\" switch",
-      "at": "2026-12-29T09:15:24Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "4e6f43742c43d212a2b75b53498bf9ae554d7f355125a7e24f1a71c72afcd00d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJhNTg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6113",
-      "text": "Map the fading time and detection delay of Tuya ZY-M100 radars",
-      "at": "2026-12-29T09:15:38Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "d160a7139aa5ae037ab9a4b02dcaea7cf050a45276d58c8c5d244a5571b234f2": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJhNTg",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/3c23f9536be1743970fcd70b29ce31e1cda69955",
-      "text": "Map the fading time and detection delay of Tuya ZY-M100 radars\n\nDatapoint 101 is the detection delay and 102 the fading time, both in\n0.1 s. They were exposed as an LED switch and a presence sensitivity.",
-      "at": "2026-12-29T09:15:35Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABbJhNTg:24ee37d505ae297453202bfa073a9a09119601c0b83c18a6f130e7fc172b1dfe": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJhNTg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6113",
-      "text": "Map the fading time and detection delay of Tuya ZY-M100 radars\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nThe Tuya ZY-M100 radars and related ones report their detection delay in datapoint 101 and their fading time in 102, both in 0.1 s. The quirk exposed them as an \"LED indicator\" switch and a \"Presence sensitivity\" from 0 to 10. A radar with a fading time of 60 s showed a sensitivity of 60, and lowering it made the radar report \"clear\" sooner.\n\nThe names were wrong since the conversion to a v2 quirk in zigpy/zha-device-handlers#3612. Zigbee2MQTT, the custom quirks in zigpy/zha-device-handlers#1645 and the device values in zigpy/zha-device-handlers#1863 (600 for datapoint 102) all fit the detection delay and the fading time.\n\n### Changes\n\n- Datapoint 101 is the number \"Detection delay\" (0 to 10 s) and 102 the number \"Fading time\" (0 to 1500 s), with the ranges of Zigbee2MQTT.\n- The \"LED indicator\" and \"Presence sensitivity\" entities of these radars are gone. Automations that use them need to be changed.\n\nThis is stacked on the fix for `_TZE204_sooucan5`, which was in the same quirk but has another layout. Without that one, its detection delay would be shown as the fading time.",
-      "at": "2026-12-29T09:31:59Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "6c690c07336e4fe57eeaef89242bbf9002c01207096d4662b92069afee37b252": {
-      "itemId": "I_kwDOCWxUHM8AAAABtmGAIA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6112#issuecomment-8182920867",
-      "text": "The 0.1 s unit of the fading time now also has evidence from the vendor's app. In zigpy/zha-device-handlers#1645, an owner of a `_TZE200_ikvncluo`, one of the radars in this quirk, posted [a screenshot of the Smart Life app](https://github.com/zigpy/zha-device-handlers/issues/1645#issuecomment-1194795462). It shows a \"Hold time\" of 0.5 s and a \"Detection latency\" of 0.1 s.\n\nThe datapoints are whole numbers, so a fading time in steps of 1 s, as in the table from zigpy/zha-device-handlers#1928, couldn't be 0.5 s. The screenshot doesn't show the datapoint numbers. That 101 is the delay and 102 the fading time still comes from the sources in the description.\n\nThe fix in zigpy/zha-device-handlers#6113 uses 0.1 s for both. It hasn't been tested with a device yet.",
-      "at": "2026-12-29T10:47:17Z",
+    "e875ddca7a0ad70d56a6adc17d6f0dc2a59e2eedfea5d274690e141594735a49": {
+      "itemId": "PR_kwDOCWxUHM7QCGCg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8188519024",
+      "text": "Hi,\r\ni am not at home at moment, so I can't check the new quirk. In general I like the change and the new button events.\r\nI will respond on Dec. 31 or Jan 1 with a test of the quirk in my system.\r\nThe change here is not risky and should work fine.",
+      "at": "2026-12-29T14:19:56Z",
       "kind": "comment",
       "excerpted": true
     },
-    "eeec3034b03d079a9ed3ddca8dd95a028b3f81b5de3be1ea9adde7d37dec0d9a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABbJhNTg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6113#issuecomment-8180969128",
-      "text": "I went through this PR again and pushed abfd4c4b4c3fc673625c7f680f6378da49454abc, which removes the new test. The quirk has no custom code, so the test only covered the entity definitions, and the instructions of this repo rule such tests out. The quirk itself is unchanged. zigpy/zha-device-handlers#6105 has a test of the same kind.\n\nThe Hubitat driver also has 0.1 s as the unit of both datapoints, with a default fading time of 60 s. That fits the 600 that the radars report. It also covers the three manufacturer IDs that Zigbee2MQTT doesn't have.\n\nStill open is a test with a device: set a fading time of 30 s and check that the sensor clears after about 30 s. A maintainer can also decide that the evidence is enough and mark the PR as ready.",
-      "at": "2026-12-29T09:29:22Z",
+    "c8c10b894b99805be966ad1b83348f1687b815d74666e3288b91bd79645098d3": {
+      "itemId": "PR_kwDOCWxUHM7QCGCg",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8188637856",
+      "text": "I don't see duplicate TOGGLEs on neither ZBMINIR2 nor MINI-ZB2GS! I think the confiusion in the other issues come from the fact that there are different trigger modes. You get double toggles if the trigger mode is \"edge\" when you press and release the button (one for press and release). People don't understand that the Opening sensor is not the real device's state, it is a boolean flipped inside ZHA on each TOGGLE event.",
+      "at": "2026-12-29T14:24:42Z",
       "kind": "comment",
       "excerpted": true
     },
-    "item:PR_kwDOCWxUHM8AAAABLiclhA:0f9af220e427341ae43782389e4217db04be0d8e360aed370a017229c7a079bd": {
-      "itemId": "PR_kwDOCWxUHM8AAAABLiclhA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5613",
-      "text": "Fix battery percentage for Xiaomi GZCGQ01LM light sensor\n## Proposed change\n\nAdds a power cluster for `lumi.sen_ill.mgl01` that also maps the ZCL `battery_voltage` report to a percentage, and uses it in `Illumination` only (`IlluminationT1` is unchanged). The range is 3.0 V to 2.1 V for its single CR2450. Zigbee2MQTT uses 3.0 V to 2.85 V for this sensor, but the voltage comes in 100 mV steps, so that would only leave 0, 33 and 100%, and the sensors keep working well below 2.85 V. Readings of 0 and 0xFF are ignored.\n\nThe test sends a real ZCL report for each voltage and checks the result. It fails without the fix and passes with it, and the full test suite passes.\n\n## Additional information\n\nFixes #5612\n\nThis is separate from #5609, which only changes the battery size.",
-      "at": "2026-12-29T12:27:26Z",
+    "item:PR_kwDOCWxUHM7uhNZ7:f2c0fec8a1ba2f32bee583350e5aae5de548e0b113b572d7bffcacd02c84dbab": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "text": "Add a v2 quirk for the SONOFF MINI-ZB1GP power monitoring sensor and the\n\n…\n\nrelay-bearing MINI-ZB1GSP switch.\n\n…\n\n- `MINI-ZB1GP`: suppresses the non-functional default relay entity because the\n\n…\n\n- `MINI-ZB1GSP`: retains the standard relay entity while suppressing its",
+      "at": "2026-12-29T17:51:08Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "22454272de2a8aa4928984abe5f1980af24d347e0885b8010348976eb2b65ed9": {
-      "itemId": "PR_kwDOCWxUHM8AAAABLiclhA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5613#discussion_r5085694091",
-      "text": "You're right, the Zigbee2MQTT claim was wrong. I kept 2100 and added the reason in a comment, and fixed the description.\n\nI checked the history of my own sensors since October. Four of them regularly report readings of 2.6 V or lower between the 2.7-2.9 V ones. The lowest one has gone down to 2.0-2.1 V since then and still sends around 1000 illuminance readings in a typical week. With 2.85 V as the minimum it would have been at 0% all this time.\n",
-      "at": "2026-12-29T12:22:30Z",
+    "e89852a93d5d540b7444339630231970485b94f1953ca07a94b78f83dde2e777": {
+      "itemId": "PR_kwDOCWxUHM7uhNZ7",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155#pullrequestreview-6549028895",
+      "text": "Tested with MINI-ZB1GP and MINI-ZB1GSP works well.\nReview state: APPROVED",
+      "at": "2026-12-29T17:51:08Z",
+      "kind": "review",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABC697Ow:62d05dc11e2c83c619242837dd1064159a68a7accb10cec4f1fa7595c622e0ea": {
+      "itemId": "PR_kwDOCWxUHM8AAAABC697Ow",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5317",
+      "text": "This PR adds a complete quirk for Sonoff ZBMINIR2 and SONOFF MINI-ZBD Zigbee switches. The quirk extends the standard ZHA integration with manufacturer‑specific functionality via a custom cluster (0xFC11), including:\n\n…\n\nInching (momentary) mode – configurable enable/disable, mode (Normally Open / Normally Closed), and timeout (0.5–3599.5 seconds).\n\n…\n\nExternal switch action triggers – detects single‑click, double‑click, and long‑press on the physical switch and fires ZHA events (Single_click, Double_click, Long_press) for Home Assistant automations.",
+      "at": "2026-12-29T14:12:05Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "5b2e11d22e728c4d0e502ea5c9b7af5c26e804f88c5aaf578748066f0097087a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABC697Ow",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5317#issuecomment-8188292822",
+      "text": "I prefer #5135 above this one as it works also with MINI-ZBD. Inching is available in all firmwares, only the evnts not. So Id like to split this in two separate PRs. ",
+      "at": "2026-12-29T14:12:05Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "7563a17aeda0e1a6702dd28055e4756a06f5898d9f5bf9bedbda5bb147c3b208": {
+      "itemId": "PR_kwDOCWxUHM8AAAABC697Ow",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5317#discussion_r5086769959",
+      "text": "the quirk also works for MINI-ZBD (see `applies_to` above), but firmware versions are different there, so it must also filter on device name.",
+      "at": "2026-12-29T14:10:12Z",
       "kind": "inline_review",
       "excerpted": false
     },
-    "ec63fee466c99e065e115e0165b76e7009fdccd106564343cf90568ed2efd664": {
-      "itemId": "PR_kwDOCWxUHM8AAAABLiclhA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5613#pullrequestreview-6544778043",
-      "text": "**Looks good to merge.** The new commit (2cd4236723fce5940210062a8638b3e2bfcb44d1) settles the open point from the last review: 2.1 V stays as the lower bound, the code comment now gives the real reason for it, and the description no longer says Zigbee2MQTT uses the same range.\n\nYour sensor history makes the case for 2.1 V: with 2.85 V as the minimum, a sensor that still sends regular illuminance readings at 2.0-2.1 V would have shown 0% for a long time.",
-      "at": "2026-12-29T12:27:13Z",
-      "kind": "review",
-      "excerpted": true
-    },
-    "3b213c315d2af28529af21706476476b88b2d2a0a8f0d5dffd21f24157a8d7fa": {
-      "itemId": "PR_kwDOCWxUHM8AAAABLiclhA",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/2cd4236723fce5940210062a8638b3e2bfcb44d1",
-      "text": "Explain the GZCGQ01LM battery voltage range\n\nExplica el rango de voltaje de la batería del GZCGQ01LM",
-      "at": "2026-12-29T12:22:26Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM67KQ6j:5fe4e7c952396228ff82888aad8807891bcca8ed4a855e45a419427ab2ddec11": {
-      "itemId": "PR_kwDOCWxUHM67KQ6j",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613",
-      "text": "Add COMMAND_MOVE_TO_LEVEL constant\nCOMMAND_MOVE_TO_LEVEL is not implemented and is needed for some strange (new IKEA controller). Then its in place we can letting users trying local quirk easier and if its like the limited functionality we do one PR for the controller.",
-      "at": "2026-12-29T10:17:36Z",
+    "item:I_kwDOCWxUHM8AAAABtpJQEg:f64f79c0e64b4d8ebf5940f59ad994d11f8f9ee1779ab9305ad4e8939ec382f9": {
+      "itemId": "I_kwDOCWxUHM8AAAABtpJQEg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6118",
+      "text": "Once the Tuya ultrasonic water meter `_TZE200_zlwr0raf` (the quirk calls it 214C) has reported its flow rate, ZHA no longer starts after the next restart. A flow of 0 is enough. Until then, the flow rate sensor shows no value, and each flow report logs an error.\n\n…\n\nStatus: both changes are in zigpy/zha-device-handlers#6119 (draft). The only flow reading known from this meter is 0, so the byte order and the unit still need a reading from a real `_TZE200_zlwr0raf` with water running. A file for that test, which also gets ZHA to start again, is in [this comment](https://github.com/zigpy/zha-device-handlers/issues/6118#issuecomment-8185966141).",
+      "at": "2026-12-29T13:25:48Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "ae019c7e31c85e05e62688fde49f9373ae76a3c48e1f45c836064ecefd7844ba": {
-      "itemId": "PR_kwDOCWxUHM67KQ6j",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613#issuecomment-8181902440",
-      "text": "As trying converting one light controller (in Zigbee mode and general switch in matter mode that we not handling here) to one rotary switch i fining . . . \r\nSo i closing this and also the support for adding one quirk for the device.\r\nBetter getting puddlys PR merges that is fixing all https://github.com/zigpy/zha-device-handlers/pull/5209",
-      "at": "2026-12-29T10:17:36Z",
+    "038b4644f02587de117e01c1979c5f9a411a5ba8275b0f9d5a99697664f6c9d4": {
+      "itemId": "I_kwDOCWxUHM8AAAABtpJQEg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6118#issuecomment-8185966141",
+      "text": "The fix is in zigpy/zha-device-handlers#6119 (draft). Its quirk file also works as a custom quirk on Home Assistant 2026.12.4, so anyone whose ZHA no longer starts because of this meter can use it now: in a test with that release's ZHA and quirks versions, ZHA started again from a database that already had the bad flow value.\n\nWhat is still missing is a flow reading from a real `_TZE200_zlwr0raf` with water running. The only reading known from this meter is a flow of 0, so the byte order and the unit (litres per hour) come from Tuya's description of a sibling meter. If you own one, please test the file below, compare the flow sensor with the meter's own display or the Tuya app while water is running, and post both numbers here. If they don't match, ZHA debug logs from that moment would help.",
+      "at": "2026-12-29T12:47:23Z",
       "kind": "comment",
-      "excerpted": false
+      "excerpted": true
     },
-    "2051d8ede1500bd1706c7bce048588cfb7f5fee7a6d617893b68a6220dc48c4b": {
-      "itemId": "PR_kwDOCWxUHM67KQ6j",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613",
-      "text": "\"closed\"",
-      "at": "2026-12-29T10:17:36Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "f597ca9888cac5ce00054e92c2e6bb480455bde31318d1255ac4405c7f64e62f": {
-      "itemId": "I_kwDOLeEdzc8AAAABra94RA",
-      "url": "https://github.com/zigpy/zha/issues/1174#issuecomment-8183828622",
-      "text": "Fixed by home-assistant/core#200244 (merged, not released yet): while ZHA is not loaded, the entity actions of its devices are still listed, and running a ZHA device action fails with a `HomeAssistantError` instead of an unexpected `ValueError`. Closing as completed.\n\nIf this still happens with a Home Assistant version that includes the fix, please open a new issue (or a PR) with details, or leave a comment here so a maintainer can reopen it.\n",
-      "at": "2026-12-29T11:23:07Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "0d26c2a3d944f6e2da2a62fe8c28aef9b5f7b272d91b316e356340fadf691c3c": {
-      "itemId": "I_kwDOLeEdzc8AAAABra94RA",
-      "url": "https://github.com/zigpy/zha/issues/1174",
-      "text": "\"closed\"",
-      "at": "2026-12-29T11:23:10Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "104cbadb321c63a692a858472394ef76fdbfa2046cfd6a8446c91f4f42603dfb": {
-      "itemId": "I_kwDOLeEdzc8AAAABra9Nfg",
-      "url": "https://github.com/zigpy/zha/issues/1172#issuecomment-8183820971",
-      "text": "Fixed by home-assistant/core#200243 (merged, not released yet): events of ZHA's devices are now described in the logbook while ZHA is not loaded, with the device name and the command. Closing as completed.\n\nIf this still happens with a Home Assistant version that includes the fix, please open a new issue (or a PR) with details, or leave a comment here so a maintainer can reopen it.\n",
-      "at": "2026-12-29T11:22:49Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "016cde18b05bdab47d9333ff1960f6e2757007749094414adc67d5a4f6b60cb8": {
-      "itemId": "I_kwDOLeEdzc8AAAABra9Nfg",
-      "url": "https://github.com/zigpy/zha/issues/1172",
-      "text": "\"closed\"",
-      "at": "2026-12-29T11:22:53Z",
-      "kind": "closed",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABanEbnA:4b6b058084fa7665b1fef5ebea93a4bea8824b45ba85ba5407b7b39d3b9d7a6d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABanEbnA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086",
-      "text": "Add Zemismart 213E ultrasonic water meter quirk\n## Proposed change\r\n\r\nAdding a quirk to support zemismart-213e-water-meter (this one: https://m.zemismart.com/products/213e)\r\n\r\n\r\n## Additional information\r\n\r\nThe device is for measuring water volume and flow. It also reports temperature and batter voltage.\r\nThe code has been written using AI, and verified manually by me by setting up this device and connecting it to my per-existing home assistant setup:\r\nHome assistant core:  2026.10.4 \r\nHome Assistant Operating System: 15.1\r\n\r\n\r\n\r\n## Device diagnostics\r\n\r\nAttached\r\n\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [x] The changes are tested and work correctly\r\n- [x] `pre-commit` checks pass / the code has been formatted using Black\r\n- [x] Tests have been added to verify that the new code works\r\n- [x] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: nearly ready\nbot: needs maintainer\nnew quirk",
-      "at": "2026-12-29T10:02:42Z",
+    "item:I_kwDOCWxUHM8AAAABtpIxhg:1f1d7f38dd4809f99c7438334b23845521509160582a3d74b8598fc027676c9d": {
+      "itemId": "I_kwDOCWxUHM8AAAABtpIxhg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6116",
+      "text": "ZHA shows a wrong water flow and a 1000 times too high water total for the NEO NAS-WV03B valve (`_TZE204_rzrrjkz2`, `_TZE204_uab532m0`, `_TZE204_z7a2jmyy`). On the litre variant (`_TZE204_z7a2jmyy`), a flow of 2 L/min (120 L/h) shows as 2,000 L/h, and a total of 5 litres shows as 5,000 L.\n\n…\n\n- No owner's reading confirms the scale of the total. All three of them always saw 0, and another owner saw 15055228 after large negative numbers ([comment](https://github.com/Koenkk/zigbee2mqtt/issues/22813#issuecomment-2187033895)). The scale comes from Tuya's list and Zigbee2MQTT.",
+      "at": "2026-12-29T13:24:26Z",
       "kind": "snapshot",
-      "excerpted": false
+      "excerpted": true
     },
-    "edab8d7580fa64d69861de83cbbf05805e57e499cfd8caf1424cc112e0b5ea0a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABanEbnA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086#issuecomment-8181796920",
-      "text": "The review bot set \"nearly ready\" but I don't see what are the required tweaks mentioned",
-      "at": "2026-12-29T10:02:42Z",
+    "item:I_kwDOCWxUHM8AAAABORbdYg:1f742ff2b4d9b1bab15cc762614de91f6870eb66d011e5dc55d5f43af02c846f": {
+      "itemId": "I_kwDOCWxUHM8AAAABORbdYg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5281",
+      "text": "The NEO NAS-WV03B quirk in `zhaquirks/tuya/tuya_valve.py` covers three fingerprints on one builder and hard-codes **litres** for every water volume it exposes:\n\n…\n\nZ2M doesn't convert between the units: the same raw datapoint is simply labelled differently, so the claim is that the firmware itself reports gallons on those variants. If that is right, two of the quirk's three fingerprints currently mislabel their volumes.",
+      "at": "2026-12-29T13:20:04Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "619c3a5ac0d43e7eb829c36360f55b172a59f60bbb0f33c88b5b76ff4d7e1f3a": {
+      "itemId": "I_kwDOCWxUHM8AAAABtpIxhg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6116#issuecomment-8186135178",
+      "text": "The fix is in zigpy/zha-device-handlers#6117 (draft). Owners of all three variants have confirmed the scale of the flow. What is still missing is a reading of the water total, and owners of the valve can check that on the current version of ZHA, without installing anything.\n\n**To check the total:**\n\n1. Note the values and units of the \"Summation delivered\" and \"Single watering amount\" sensors.\n2. Let a known amount of water through the valve, for example a 10 litre bucket, and close it.\n3. When the values have stopped changing, note them again and post both readings here, with the units and the manufacturer name on the valve's device page (`_TZE204_…`).",
+      "at": "2026-12-29T12:53:53Z",
       "kind": "comment",
-      "excerpted": false
+      "excerpted": true
+    },
+    "5cd44c5208ce2cca1f5fd68b566de94955731eb29835f283faabf50b71addc44": {
+      "itemId": "I_kwDOCWxUHM8AAAABORbdYg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5281#issuecomment-8186856611",
+      "text": "There is now evidence beyond Zigbee2MQTT's converter that `_TZE204_rzrrjkz2` and `_TZE204_uab532m0` count in gallons, but it isn't clear that both use the same gallon.\n\n…\n\n- **Gallons:** Tuya's datapoint list, posted by two owners ([first](https://github.com/Koenkk/zigbee2mqtt/issues/22813#issuecomment-2173651368), [second](https://github.com/Koenkk/zigbee2mqtt/issues/22813#issuecomment-2266628426)), gives `gal/min` for the flow and `gal` for the total. An owner of a `_TZE204_uab532m0` also [read the flow as gallons per minute](https://github.com/Koenkk/zigbee2mqtt/issues/24254#issuecomment-3091953706).\n\n…\n\n**Still needed:** a reading from an owner of a `_TZE204_uab532m0`, and ideally one of a `_TZE204_rzrrjkz2` too. The [10 litre check in zigpy/zha-device-handlers#6116](https://github.com/zigpy/zha-device-handlers/issues/6116#issuecomment-8186135178) tells the two gallons apart and works on the current version of ZHA.",
+      "at": "2026-12-29T13:20:04Z",
+      "kind": "comment",
+      "excerpted": true
     }
   },
   "items": {
@@ -922,10 +695,13 @@
       "type": "pr",
       "title": "Fix circular import in zigpy.zgp.manager",
       "url": "https://github.com/zigpy/zigpy/pull/2101",
-      "status": "open",
+      "status": "merged",
       "createdAt": "2026-12-29T12:45:58Z",
-      "updatedAt": "2026-12-29T12:45:58Z",
-      "labels": [],
+      "updatedAt": "2026-12-29T13:52:53Z",
+      "labels": [
+        "bot-watch: review",
+        "bugfix"
+      ],
       "author": "MossabArektout",
       "bot": false,
       "links": [],
@@ -939,9 +715,9 @@
       "type": "pr",
       "title": "Skip start-up color temperature for lights without color temperature",
       "url": "https://github.com/zigpy/zha/pull/1221",
-      "status": "open",
+      "status": "merged",
       "createdAt": "2026-12-29T08:07:42Z",
-      "updatedAt": "2026-12-29T08:12:10Z",
+      "updatedAt": "2026-12-29T13:53:21Z",
       "labels": [
         "bot-watch: fix",
         "bot: unrequested PR",
@@ -957,6 +733,240 @@
       "head": "49a37140dfd1bddbd7849662193d7f0a6ae72f74",
       "draft": false
     },
+    "PR_kwDOCWxUHM8AAAABbOvm4g": {
+      "id": "PR_kwDOCWxUHM8AAAABbOvm4g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6120,
+      "type": "pr",
+      "title": "Fix the temperature scale of the Tuya 214C water meter",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6120",
+      "status": "merged",
+      "createdAt": "2026-12-29T14:45:23Z",
+      "updatedAt": "2026-12-29T14:56:17Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24016",
+        "https://github.com/make-all/tuya-local/issues/2412",
+        "https://github.com/zigpy/zha-device-handlers/issues/5952",
+        "https://github.com/zigpy/zha-device-handlers/issues/5953"
+      ],
+      "head": "75a0bd6f826fea9effaffe0bada9a5fdd8cec61c",
+      "draft": false
+    },
+    "PR_kwDOLeEdzc8AAAABbSWjeg": {
+      "id": "PR_kwDOLeEdzc8AAAABbSWjeg",
+      "repo": "zigpy/zha",
+      "number": 1225,
+      "type": "pr",
+      "title": "Detect routers with a link key that differs from the coordinator's",
+      "url": "https://github.com/zigpy/zha/pull/1225",
+      "status": "open",
+      "createdAt": "2026-12-29T18:09:06Z",
+      "updatedAt": "2026-12-29T18:30:50Z",
+      "labels": [
+        "bot-watch: review"
+      ],
+      "author": "alepee",
+      "bot": false,
+      "links": [],
+      "head": "992b1a8fa8eef99de53462192b9f8d7d1f31c6dc",
+      "draft": true
+    },
+    "I_kwDOLeEdzc8AAAABtrcgoA": {
+      "id": "I_kwDOLeEdzc8AAAABtrcgoA",
+      "repo": "zigpy/zha",
+      "number": 1224,
+      "type": "issue",
+      "title": "ZHA's loggers ignore the default log level after the Add device page was opened once",
+      "url": "https://github.com/zigpy/zha/issues/1224",
+      "status": "open",
+      "createdAt": "2026-12-29T14:03:24Z",
+      "updatedAt": "2026-12-29T14:03:24Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/185602"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABtrcEqA": {
+      "id": "I_kwDOLeEdzc8AAAABtrcEqA",
+      "repo": "zigpy/zha",
+      "number": 1223,
+      "type": "issue",
+      "title": "The ZHA device page keeps the old firmware version after Reconfigure",
+      "url": "https://github.com/zigpy/zha/issues/1223",
+      "status": "open",
+      "createdAt": "2026-12-29T14:03:05Z",
+      "updatedAt": "2026-12-29T14:03:05Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABtrbpow": {
+      "id": "I_kwDOLeEdzc8AAAABtrbpow",
+      "repo": "zigpy/zha",
+      "number": 1222,
+      "type": "issue",
+      "title": "The ZHA reconfigure dialog never finishes when another quirk matches after the re-interview",
+      "url": "https://github.com/zigpy/zha/issues/1222",
+      "status": "open",
+      "createdAt": "2026-12-29T14:02:46Z",
+      "updatedAt": "2026-12-29T14:02:46Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABtiikxA": {
+      "id": "I_kwDOLeEdzc8AAAABtiikxA",
+      "repo": "zigpy/zha",
+      "number": 1220,
+      "type": "issue",
+      "title": "Use the color capabilities bitmap for color temperature entities and lights without the XY bit",
+      "url": "https://github.com/zigpy/zha/issues/1220",
+      "status": "open",
+      "createdAt": "2026-12-29T05:38:31Z",
+      "updatedAt": "2026-12-29T15:09:13Z",
+      "labels": [
+        "entities"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5682",
+        "https://github.com/zigpy/zha-device-handlers/issues/5682",
+        "https://github.com/zigpy/zha/issues/836",
+        "https://github.com/zigpy/zha/issues/572",
+        "https://github.com/zigpy/zha/issues/1221",
+        "https://github.com/zigpy/zha/issues/487",
+        "https://github.com/zigpy/zha/issues/39",
+        "https://github.com/zigpy/zha-device-handlers/issues/2365",
+        "https://github.com/zigpy/zha-device-handlers/issues/5680",
+        "https://github.com/zigpy/zha/issues/1082",
+        "https://github.com/zigpy/zha/issues/998"
+      ]
+    },
+    "I_kwDOCWxUHM8AAAABmoWupQ": {
+      "id": "I_kwDOCWxUHM8AAAABmoWupQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5952,
+      "type": "issue",
+      "title": "Tuya 214C water meter shows voltage and temperature far too high",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5952",
+      "status": "open",
+      "createdAt": "2026-12-09T04:25:48Z",
+      "updatedAt": "2026-12-29T15:10:30Z",
+      "labels": [
+        "Tuya",
+        "bot: PR open",
+        "bot: code audit",
+        "bot: needs maintainer"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/3888",
+        "https://github.com/zigpy/zha-device-handlers/issues/6120",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24016",
+        "https://github.com/zigpy/zha-device-handlers/issues/5953"
+      ]
+    },
+    "PR_kwDOCWxUHM7QCGCg": {
+      "id": "PR_kwDOCWxUHM7QCGCg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4903,
+      "type": "pr",
+      "title": "Add button event entities to Sonoff ZBMINIR2 and MINI-ZB2GS, disable \"Opening\" sensor by default",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
+      "status": "open",
+      "createdAt": "2026-04-05T10:06:56Z",
+      "updatedAt": "2026-12-29T15:39:35Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "breaking change",
+        "enhancement",
+        "needs reviewer answer"
+      ],
+      "author": "uschindler",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4364"
+      ],
+      "head": "ea825940ba98664f16c81eca8be7ad02d378c847",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM7uhNZ7": {
+      "id": "PR_kwDOCWxUHM7uhNZ7",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5155,
+      "type": "pr",
+      "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+      "status": "open",
+      "createdAt": "2026-07-06T19:48:24Z",
+      "updatedAt": "2026-12-29T17:51:08Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: huge PR",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "040medien",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/pull/5155",
+        "https://github.com/zigpy/zha-device-handlers/issues/5700",
+        "https://github.com/zigpy/zha-device-handlers/issues/5782"
+      ],
+      "head": "2b7cf9ba50eaf3ebd97541515484cc481eee268f",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABC697Ow": {
+      "id": "PR_kwDOCWxUHM8AAAABC697Ow",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5317,
+      "type": "pr",
+      "title": "Add inching, power-on delay and action events for Sonoff ZBMINIR2",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5317",
+      "status": "open",
+      "createdAt": "2026-09-10T01:38:29Z",
+      "updatedAt": "2026-12-29T14:12:05Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "enhancement"
+      ],
+      "author": "z-qj",
+      "bot": false,
+      "links": [],
+      "head": "fc81f0d73b2cc79b2b29f04355d175efd3e914e4",
+      "draft": false
+    },
     "I_kwDOCWxUHM8AAAABtpJQEg": {
       "id": "I_kwDOCWxUHM8AAAABtpJQEg",
       "repo": "zigpy/zha-device-handlers",
@@ -966,7 +976,7 @@
       "url": "https://github.com/zigpy/zha-device-handlers/issues/6118",
       "status": "open",
       "createdAt": "2026-12-29T12:05:21Z",
-      "updatedAt": "2026-12-29T12:47:18Z",
+      "updatedAt": "2026-12-29T13:25:48Z",
       "labels": [
         "Tuya",
         "bot: PR open",
@@ -975,40 +985,13 @@
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6118",
         "https://github.com/Koenkk/zigbee2mqtt/issues/24016",
         "https://github.com/make-all/tuya-local/issues/2412",
+        "https://github.com/zigpy/zha-device-handlers/issues/6119",
         "https://github.com/zigpy/zha-device-handlers/issues/5952",
         "https://github.com/zigpy/zha-device-handlers/issues/5953"
       ]
-    },
-    "PR_kwDOCWxUHM8AAAABbMFIWg": {
-      "id": "PR_kwDOCWxUHM8AAAABbMFIWg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6119,
-      "type": "pr",
-      "title": "Decode the flow rate of the Tuya 214C water meter",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6119",
-      "status": "open",
-      "createdAt": "2026-12-29T12:05:31Z",
-      "updatedAt": "2026-12-29T12:13:13Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee2mqtt/issues/24016",
-        "https://github.com/make-all/tuya-local/issues/2412",
-        "https://github.com/zigpy/zha-device-handlers/issues/6118"
-      ],
-      "head": "7e8aa981d7d823bd7946802afd45705c10441292",
-      "draft": true
     },
     "I_kwDOCWxUHM8AAAABtpIxhg": {
       "id": "I_kwDOCWxUHM8AAAABtpIxhg",
@@ -1019,8 +1002,10 @@
       "url": "https://github.com/zigpy/zha-device-handlers/issues/6116",
       "status": "open",
       "createdAt": "2026-12-29T12:04:58Z",
-      "updatedAt": "2026-12-29T12:05:10Z",
+      "updatedAt": "2026-12-29T13:24:26Z",
       "labels": [
+        "Tuya",
+        "bot: PR open",
         "bot: code audit"
       ],
       "author": "zigpy-review-bot",
@@ -1028,459 +1013,36 @@
       "links": [
         "https://github.com/Koenkk/zigbee2mqtt/issues/22813",
         "https://github.com/Koenkk/zigbee2mqtt/issues/24254",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/27703",
+        "https://github.com/zigpy/zha-device-handlers/issues/6116",
         "https://github.com/Koenkk/zigbee2mqtt/issues/26283",
         "https://github.com/zigpy/zha-device-handlers/issues/3731",
         "https://github.com/Koenkk/zigbee-herdsman-converters/issues/11802",
+        "https://github.com/zigpy/zha-device-handlers/issues/6117",
         "https://github.com/zigpy/zha-device-handlers/issues/5281"
       ]
     },
-    "PR_kwDOCWxUHM8AAAABbMEu5A": {
-      "id": "PR_kwDOCWxUHM8AAAABbMEu5A",
+    "I_kwDOCWxUHM8AAAABORbdYg": {
+      "id": "I_kwDOCWxUHM8AAAABORbdYg",
       "repo": "zigpy/zha-device-handlers",
-      "number": 6117,
-      "type": "pr",
-      "title": "Fix the scale of the NEO NAS-WV03B water flow and total",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6117",
+      "number": 5281,
+      "type": "issue",
+      "title": "NEO NAS-WV03B: water volumes are labelled litres for all fingerprints, but Z2M reports gallons for two of them",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5281",
       "status": "open",
-      "createdAt": "2026-12-29T12:05:09Z",
-      "updatedAt": "2026-12-29T12:18:04Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
+      "createdAt": "2026-08-26T02:46:06Z",
+      "updatedAt": "2026-12-29T13:20:04Z",
+      "labels": [],
       "author": "zigpy-review-bot",
       "bot": false,
       "links": [
         "https://github.com/Koenkk/zigbee2mqtt/issues/22813",
-        "https://github.com/zigpy/zha-device-handlers/issues/5281",
-        "https://github.com/zigpy/zha-device-handlers/issues/5468",
-        "https://github.com/zigpy/zha-device-handlers/issues/6116"
-      ],
-      "head": "e4416fbe6751c57fdbc82d39e0baa2d866b6d784",
-      "draft": true
-    },
-    "I_kwDOCWxUHM8AAAABtog84w": {
-      "id": "I_kwDOCWxUHM8AAAABtog84w",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6115,
-      "type": "issue",
-      "title": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-      "status": "open",
-      "createdAt": "2026-12-29T11:30:53Z",
-      "updatedAt": "2026-12-29T11:30:53Z",
-      "labels": [
-        "possible bug"
-      ],
-      "author": "zdenex",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOCWxUHM8AAAABbJFu4Q": {
-      "id": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6103,
-      "type": "pr",
-      "title": "Add Third Reality Smart Alarm Siren KZ10 (3RAS1098Z) support",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6103",
-      "status": "open",
-      "createdAt": "2026-12-29T08:47:38Z",
-      "updatedAt": "2026-12-29T11:17:08Z",
-      "labels": [
-        "bot: 2.0 migration done",
-        "bot: nearly ready",
-        "new quirk"
-      ],
-      "author": "3reality-support",
-      "bot": false,
-      "links": [],
-      "head": "f6843f5d3c7a474023b74d0bbddba924da465baa",
-      "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABtmELig": {
-      "id": "I_kwDOCWxUHM8AAAABtmELig",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6104,
-      "type": "issue",
-      "title": "Tuya presence sensor _TZE204_sooucan5: illuminance, target distance, detection delay and fading time are wrong or missing",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6104",
-      "status": "open",
-      "createdAt": "2026-12-29T09:13:51Z",
-      "updatedAt": "2026-12-29T11:01:34Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/sprut/Hub/issues/2462",
-        "https://github.com/zigpy/zha-device-handlers/issues/3472",
-        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/5985",
-        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/6131",
-        "https://github.com/zigpy/zha-device-handlers/issues/3363"
+        "https://github.com/Koenkk/zigbee2mqtt/issues/24254",
+        "https://github.com/zigpy/zha-device-handlers/issues/6116",
+        "https://github.com/zigpy/zha-device-handlers/issues/5257",
+        "https://github.com/zigpy/zha-device-handlers/issues/6117",
+        "https://github.com/zigpy/zha-device-handlers/issues/5468"
       ]
-    },
-    "PR_kwDOCWxUHM8AAAABbJfr9w": {
-      "id": "PR_kwDOCWxUHM8AAAABbJfr9w",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6105,
-      "type": "pr",
-      "title": "Fix the datapoints of the Tuya presence sensor `_TZE204_sooucan5`",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6105",
-      "status": "open",
-      "createdAt": "2026-12-29T09:14:02Z",
-      "updatedAt": "2026-12-29T09:21:59Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/sprut/Hub/issues/2462",
-        "https://github.com/zigpy/zha-device-handlers/issues/3472",
-        "https://github.com/zigpy/zha-device-handlers/issues/3363",
-        "https://github.com/zigpy/zha-device-handlers/issues/6104"
-      ],
-      "head": "3ac2a1748db6cebfd96950c78f5fd25552bb897d",
-      "draft": true
-    },
-    "I_kwDOCWxUHM8AAAABtmEsjA": {
-      "id": "I_kwDOCWxUHM8AAAABtmEsjA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6106,
-      "type": "issue",
-      "title": "Tuya PIR sensor _TZE200_f1pvdgoh: motion is cleared after 15 seconds although the sensor still detects it",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6106",
-      "status": "open",
-      "createdAt": "2026-12-29T09:14:16Z",
-      "updatedAt": "2026-12-29T10:57:30Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee2mqtt/issues/12883",
-        "https://github.com/zigpy/zha-device-handlers/issues/4050",
-        "https://github.com/zigpy/zha-device-handlers/issues/5422"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABbJgFaQ": {
-      "id": "PR_kwDOCWxUHM8AAAABbJgFaQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6107,
-      "type": "pr",
-      "title": "Don't reset the motion of Tuya `_TZE200_f1pvdgoh` after 15 seconds",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6107",
-      "status": "open",
-      "createdAt": "2026-12-29T09:14:26Z",
-      "updatedAt": "2026-12-29T09:20:57Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee2mqtt/issues/12883",
-        "https://github.com/zigpy/zha-device-handlers/issues/5422",
-        "https://github.com/zigpy/zha-device-handlers/issues/6106"
-      ],
-      "head": "668e6c6fe0a7235b67bae65bca869e8ff43463a2",
-      "draft": true
-    },
-    "I_kwDOCWxUHM8AAAABtmFIMw": {
-      "id": "I_kwDOCWxUHM8AAAABtmFIMw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6108,
-      "type": "issue",
-      "title": "Minimum and maximum range are swapped for the Tuya presence sensors _TZE204_uxllnywp and _TZE204_ex3rcdha",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6108",
-      "status": "open",
-      "createdAt": "2026-12-29T09:14:38Z",
-      "updatedAt": "2026-12-29T10:53:53Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee2mqtt/issues/22906",
-        "https://github.com/zigpy/zha-device-handlers/issues/3309",
-        "https://github.com/zigpy/zha-device-handlers/pull/3887"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABbJgchA": {
-      "id": "PR_kwDOCWxUHM8AAAABbJgchA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6109,
-      "type": "pr",
-      "title": "Fix swapped range limits of two Tuya presence sensors",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6109",
-      "status": "open",
-      "createdAt": "2026-12-29T09:14:49Z",
-      "updatedAt": "2026-12-29T09:21:45Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee2mqtt/issues/22906",
-        "https://github.com/zigpy/zha-device-handlers/issues/3309",
-        "https://github.com/zigpy/zha-device-handlers/issues/6108"
-      ],
-      "head": "d30530bd58aca77596b18fc27716715d6edb4902",
-      "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABtmFkLw": {
-      "id": "I_kwDOCWxUHM8AAAABtmFkLw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6110,
-      "type": "issue",
-      "title": "Tuya presence sensors ZG-205Z/A and _TZE204_dapwryy7 show measured values (motion state, target distance) as settings",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6110",
-      "status": "open",
-      "createdAt": "2026-12-29T09:15:01Z",
-      "updatedAt": "2026-12-29T10:50:38Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9332"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABbJgzCA": {
-      "id": "PR_kwDOCWxUHM8AAAABbJgzCA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6111,
-      "type": "pr",
-      "title": "Show measured values of two Tuya presence sensors as sensors",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6111",
-      "status": "open",
-      "createdAt": "2026-12-29T09:15:12Z",
-      "updatedAt": "2026-12-29T09:26:16Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/9332",
-        "https://github.com/zigpy/zha-device-handlers/issues/6110"
-      ],
-      "head": "27a04f9602a11a99f9b4977b0b449902635e271f",
-      "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABtmGAIA": {
-      "id": "I_kwDOCWxUHM8AAAABtmGAIA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6112,
-      "type": "issue",
-      "title": "Tuya ZY-M100 radars show the fading time as \"Presence sensitivity\" and the detection delay as an \"LED indicator\" switch",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6112",
-      "status": "open",
-      "createdAt": "2026-12-29T09:15:24Z",
-      "updatedAt": "2026-12-29T10:47:17Z",
-      "labels": [
-        "Tuya",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/pull/1928",
-        "https://github.com/zigpy/zha-device-handlers/issues/1645",
-        "https://github.com/zigpy/zha-device-handlers/issues/1928",
-        "https://github.com/zigpy/zha-device-handlers/issues/1863",
-        "https://github.com/zigpy/zha-device-handlers/issues/3612"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABbJhNTg": {
-      "id": "PR_kwDOCWxUHM8AAAABbJhNTg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6113,
-      "type": "pr",
-      "title": "Map the fading time and detection delay of Tuya ZY-M100 radars",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6113",
-      "status": "open",
-      "createdAt": "2026-12-29T09:15:38Z",
-      "updatedAt": "2026-12-29T09:31:59Z",
-      "labels": [
-        "Tuya",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/3612",
-        "https://github.com/zigpy/zha-device-handlers/issues/1645",
-        "https://github.com/zigpy/zha-device-handlers/issues/1863",
-        "https://github.com/zigpy/zha-device-handlers/issues/1928",
-        "https://github.com/zigpy/zha-device-handlers/issues/6112",
-        "https://github.com/zigpy/zha-device-handlers/issues/6105"
-      ],
-      "head": "abfd4c4b4c3fc673625c7f680f6378da49454abc",
-      "draft": true
-    },
-    "PR_kwDOCWxUHM8AAAABLiclhA": {
-      "id": "PR_kwDOCWxUHM8AAAABLiclhA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5613,
-      "type": "pr",
-      "title": "Fix battery percentage for Xiaomi GZCGQ01LM light sensor",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5613",
-      "status": "open",
-      "createdAt": "2026-10-29T13:53:36Z",
-      "updatedAt": "2026-12-29T12:27:26Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bugfix"
-      ],
-      "author": "Nebur692",
-      "bot": false,
-      "links": [],
-      "head": "2cd4236723fce5940210062a8638b3e2bfcb44d1",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM67KQ6j": {
-      "id": "PR_kwDOCWxUHM67KQ6j",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 4613,
-      "type": "pr",
-      "title": "Add COMMAND_MOVE_TO_LEVEL constant",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4613",
-      "status": "closed",
-      "createdAt": "2025-12-31T22:30:33Z",
-      "updatedAt": "2026-12-29T10:17:36Z",
-      "labels": [
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bot: small PR",
-        "code quality"
-      ],
-      "author": "MattWestb",
-      "bot": false,
-      "links": [],
-      "head": "682f34a28eca35096de91887d90bc0c1836346ae",
-      "draft": false
-    },
-    "I_kwDOLeEdzc8AAAABra94RA": {
-      "id": "I_kwDOLeEdzc8AAAABra94RA",
-      "repo": "zigpy/zha",
-      "number": 1174,
-      "type": "issue",
-      "title": "ZHA device actions fail with an unexpected error, and entity actions are hidden, while ZHA is not loaded",
-      "url": "https://github.com/zigpy/zha/issues/1174",
-      "status": "closed",
-      "createdAt": "2026-12-23T07:17:05Z",
-      "updatedAt": "2026-12-29T11:23:10Z",
-      "labels": [
-        "HA core",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/home-assistant/core/issues/197185",
-        "https://github.com/home-assistant/core/issues/200244"
-      ]
-    },
-    "I_kwDOLeEdzc8AAAABra9Nfg": {
-      "id": "I_kwDOLeEdzc8AAAABra9Nfg",
-      "repo": "zigpy/zha",
-      "number": 1172,
-      "type": "issue",
-      "title": "ZHA's events are missing from the logbook, with an error logged for each, while ZHA is not loaded",
-      "url": "https://github.com/zigpy/zha/issues/1172",
-      "status": "closed",
-      "createdAt": "2026-12-23T07:16:31Z",
-      "updatedAt": "2026-12-29T11:22:53Z",
-      "labels": [
-        "HA core",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/home-assistant/core/issues/112687",
-        "https://github.com/home-assistant/core/issues/200243"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABanEbnA": {
-      "id": "PR_kwDOCWxUHM8AAAABanEbnA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6086,
-      "type": "pr",
-      "title": "Add Zemismart 213E ultrasonic water meter quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6086",
-      "status": "open",
-      "createdAt": "2026-12-27T14:30:46Z",
-      "updatedAt": "2026-12-29T10:02:42Z",
-      "labels": [
-        "Tuya",
-        "bot: 2.0 migration done",
-        "bot: nearly ready",
-        "bot: needs maintainer",
-        "new quirk"
-      ],
-      "author": "tomklino",
-      "bot": false,
-      "links": [],
-      "head": "869e0f9a06ec5dbc9550de78c872008d5f509934",
-      "draft": false
     }
   }
 }
