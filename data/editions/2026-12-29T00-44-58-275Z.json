@@ -1,0 +1,719 @@
+{
+  "id": "2026-12-29T00-44-58-275Z",
+  "generatedAt": "2026-12-29T00:44:58.255Z",
+  "bundleHash": "c3710fd2bee988e895a8cf24643cd0155fcfdabf9ef7cbd15dc87039cc550d24",
+  "throughSequence": 10896,
+  "overview": "A NodOn pilot-wire heating quirk merged, and two linked pull requests propose changes to entity filters and shared NodOn definitions. A Ziggurat report and draft fix cover radio handoff to a Thread border router.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABNCTd7Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The NodOn FPS-4-1-00 heating module uses the same pilot-wire cluster as the SIN-4-FP-21.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNCTd7Q:d1dc622fda8c2758b11aad2f2322b661314e823b9661f8f35a0a5e6764b87c88"
+        ]
+      },
+      "changed": {
+        "text": "The merged quirk makes the pilot-wire mode selector primary and disables the separate On/Off switch by default.",
+        "evidenceIds": [
+          "69ba1c7e31c1225c5bd3ab296636d194a8fc98641ba8cdb3ece516b77ec8846c",
+          "item:PR_kwDOCWxUHM8AAAABNCTd7Q:d1dc622fda8c2758b11aad2f2322b661314e823b9661f8f35a0a5e6764b87c88"
+        ]
+      },
+      "why": {
+        "text": "The quirk also removes the invalid humidity reading and corrects the diagnostic device temperature scaling.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABNCTd7Q:d1dc622fda8c2758b11aad2f2322b661314e823b9661f8f35a0a5e6764b87c88"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABbCx5ZA",
+        "PR_kwDOCWxUHM8AAAABbCyIfw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Two stacked pull requests update how ZHA quirks select entities and how NodOn pilot-wire models share their definitions.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbCx5ZA:7a01c37e5fc3127c3409213caf80c5fda91b2010930ae4a154b46a5e6d9a112c",
+          "item:PR_kwDOCWxUHM8AAAABbCyIfw:728b817205a775350718428477a5d84c3edd1a373c668d1b14139a5b24dca346"
+        ]
+      },
+      "changed": {
+        "text": "One proposal adds EntityFilter support to change_entity_metadata. The NodOn cleanup uses it to target the On/Off switch and shares a base builder across the pilot-wire models.",
+        "evidenceIds": [
+          "856fb91b2b7bbf3c7fe2bcf641ebf591546ad566c3cadbbe72acc303e235839a",
+          "78b0148c5237cb39a24678cc8bd43d9d11536a82998701af0665fe38e3447f7a",
+          "item:PR_kwDOCWxUHM8AAAABbCx5ZA:7a01c37e5fc3127c3409213caf80c5fda91b2010930ae4a154b46a5e6d9a112c",
+          "item:PR_kwDOCWxUHM8AAAABbCyIfw:728b817205a775350718428477a5d84c3edd1a373c668d1b14139a5b24dca346"
+        ]
+      },
+      "why": {
+        "text": "A class filter replaces the string comparison used to select the switch. The cleanup author reports identical regenerated diagnostics for the checked NodOn and Adeo devices.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbCx5ZA:7a01c37e5fc3127c3409213caf80c5fda91b2010930ae4a154b46a5e6d9a112c",
+          "dafd10d89d3a4da04931691850246d73116e4009962723c151f76701122c22d4"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOOG-yEs8AAAABtdD66w",
+        "PR_kwDOOG-yEs8AAAABbCBisQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Ziggurat report describes the embedded Zigbee stack continuing to use the radio after a Thread border router takes over the adapter.",
+        "evidenceIds": [
+          "item:I_kwDOOG-yEs8AAAABtdD66w:7a49c144be10dd1b072033c7be021ec700a23d21ab6e8039bbe8d3557b1281f1"
+        ]
+      },
+      "changed": {
+        "text": "The linked draft gives the radio to the host on reset and completes any interrupted transmission or energy scan.",
+        "evidenceIds": [
+          "38af3e78446d80337112c245443f71e6f3bfb297986f8ed681744a9d4ff3b3ac",
+          "fca5061a3fb4d4e7e5a343dd43780a37e1214abc770ee3798b47b7572dd080ee",
+          "d51dc33be0b0e7db40924de70c40da9f864aee4e5947b4a0b25a88434f7d9f60"
+        ]
+      },
+      "why": {
+        "text": "The author reports that simulated handoffs stopped the stray Zigbee frames and that the embedded network could start again after an interrupted scan. Hardware testing remains pending.",
+        "evidenceIds": [
+          "item:PR_kwDOOG-yEs8AAAABbCBisQ:e04f287d92d885b0895b8cbe05b5feb2f222889fda4262f7daf9ed4c64eda1de"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqLhmwA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The thread concerns repeated temperature reports and the freshness check used by Versatile Thermostat.",
+        "evidenceIds": [
+          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
+          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+        ]
+      },
+      "changed": {
+        "text": "One user reports success with hourly uncached reads. Another shared a ZHA Toolkit example that updates a Last Seen helper from incoming temperature reports.",
+        "evidenceIds": [
+          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
+          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+        ]
+      },
+      "why": {
+        "text": "The listener can record arrival times for unchanged readings without adding periodic reads to the Zigbee network.",
+        "evidenceIds": [
+          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
+          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM7sPB46"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Aqara P100 proposal uses a Door Lock cluster attribute for motion and handling events.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM7sPB46:8847e92159f50c76bf832ddb930d8f5dfa08a17c3e77cd11c199805ab51b11e1"
+        ]
+      },
+      "changed": {
+        "text": "A new commit defines the action attribute as standard and adds a regression test that replays a frame captured from hardware.",
+        "evidenceIds": [
+          "8af032892a84c3a7984a8e96f1bb82f28f1214f144887dae4d5c3b539dc73ed9"
+        ]
+      },
+      "why": {
+        "text": "The device sends these reports without a manufacturer code. The commit says events already fired, but zigpy did not store the reported value as action_status.",
+        "evidenceIds": [
+          "8af032892a84c3a7984a8e96f1bb82f28f1214f144887dae4d5c3b539dc73ed9"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABQfYwOw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "An owner previously supplied diagnostics and confirmed the Tuya TS0601 pilot-wire thermostat quirk on a TECH TCT-02.",
+        "evidenceIds": [
+          "93262ddb3b8e53bf36fb7f5a87f14f7bd2e31b4f8f750dc8d59133f2983e0daa",
+          "item:PR_kwDOCWxUHM8AAAABQfYwOw:4d25bd42f5ca73fe8f2cd396403eda8346726eee3f3800d7f66c478fa98b4ff5"
+        ]
+      },
+      "changed": {
+        "text": "The pull request now includes the TECH TCT-02 manufacturer ID and records the hardware test.",
+        "evidenceIds": [
+          "93262ddb3b8e53bf36fb7f5a87f14f7bd2e31b4f8f750dc8d59133f2983e0daa",
+          "bbc25fdd3b08193fbc4ac65d023aa1cde153b4ffdf14252375e7e72e2ea44039"
+        ]
+      },
+      "why": {
+        "text": "The added ID lets that variant match the proposed pilot-wire thermostat quirk.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABQfYwOw:4d25bd42f5ca73fe8f2cd396403eda8346726eee3f3800d7f66c478fa98b4ff5",
+          "bbc25fdd3b08193fbc4ac65d023aa1cde153b4ffdf14252375e7e72e2ea44039"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABZ-QB0g"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The NodOn roller shutter proposal inherits standard WindowCovering definitions and drops four IDs the device uses for calibration.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABZ-QB0g:1b42059018a6da6960bd62f05674e6887ad76873a8f2bf801eec0ceabdfd7588",
+          "f11e147b5383fcf3230ee7114ec34bec6ac1ea2d60808be5333a1fa6b07aae65"
+        ]
+      },
+      "changed": {
+        "text": "The review identifies manufacturer code 0x128B for the calibration attributes. A commit documents why the four standard definitions are excluded.",
+        "evidenceIds": [
+          "3a9116d236bc0c4c4c49fd1ad29adff25170e5275ad8c0a26b31bce8814a78c8",
+          "f11e147b5383fcf3230ee7114ec34bec6ac1ea2d60808be5333a1fa6b07aae65"
+        ]
+      },
+      "why": {
+        "text": "The reviewer says keeping both definitions would hide the manufacturer-specific calibration attributes in Home Assistant’s cluster interface.",
+        "evidenceIds": [
+          "3a9116d236bc0c4c4c49fd1ad29adff25170e5275ad8c0a26b31bce8814a78c8",
+          "f11e147b5383fcf3230ee7114ec34bec6ac1ea2d60808be5333a1fa6b07aae65"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABRBvxJw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This pull request proposed adding the NodOn FPS-4-1-00 to the existing SIN-4-FP-21 quirk.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABRBvxJw:57f98f15d4628cdcb03e0ba6c550475aa59128e210f45454b359e41a536d0bad"
+        ]
+      },
+      "changed": {
+        "text": "It closed as a duplicate after PR #5661 merged support for the same module in its own quirk.",
+        "evidenceIds": [
+          "11c47f563db484c8795e3da8a142e22da4b4c2d97cce30e876e40c864b4d6eb3",
+          "0ec94446f415409f286c2e07bbc9e7c91b6d39949dea7a7d31c0c23a573d0f55"
+        ]
+      },
+      "why": {
+        "text": "The closing note says the merged quirk also addresses the duplicate proposal’s humidity and diagnostic temperature issues.",
+        "evidenceIds": [
+          "0ec94446f415409f286c2e07bbc9e7c91b6d39949dea7a7d31c0c23a573d0f55"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABTVHE2w"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Tuya TS0601 proposal adds quirks for two ultrasonic water meters, including a variant with a valve.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTVHE2w:5ec47d91ea5f8ad258a4137ba8935a9fda528d3d7b35c1cb66e0dadea8944052"
+        ]
+      },
+      "changed": {
+        "text": "A reviewer approved the pull request.",
+        "evidenceIds": [
+          "91703779ca0c10a24b1db9f5be24c9e51951912e57b983ac5cff8457e977994b"
+        ]
+      },
+      "why": {
+        "text": "The proposal would expose water consumption and flow for both variants, plus valve control for the equipped model.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABTVHE2w:5ec47d91ea5f8ad258a4137ba8935a9fda528d3d7b35c1cb66e0dadea8944052"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOCWxUHM8AAAABNCTd7Q:d1dc622fda8c2758b11aad2f2322b661314e823b9661f8f35a0a5e6764b87c88": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661",
+      "text": "Add NodOn FPS-4-1-00 pilot wire module\n## Proposed change\n\nAdd support for the NodOn FPS-4-1-00 pilot wire heating module. It uses the same manufacturer-specific pilot wire cluster (`0xFC00`, manufacturer code `0x128B`) as the SIN-4-FP-21, so the quirk reuses `NodOnPilotWireCluster` and exposes the same \"Pilot wire mode\" select (same `pilot_wire_mode` translation key).\n\nCompared with the SIN-4-FP-21, the FPS-4-1-00 needs two more changes:\n\n- **Humidity**: the `RelativeHumidity` cluster is declared, but the firmware always reports an invalid measured value (`0xFFFF`). NodOn does this on purpose because the sensor reading isn't considered reliable. The quirk removes the cluster.\n- **Device temperature**: `DeviceTemperature` is the internal temperature of the module, only meant for diagnostics. The device reports it in whole degrees Celsius (as the ZCL defines it), but ZHA's default sensor divides it by 100, so 28 °C showed as 0.28 °C. The quirk replaces that sensor with `WholeDegreeDeviceTemperature` from `zhaquirks/develco/power_plug.py`, the same fix used for the frient/Develco plugs. It stays a diagnostic entity and keeps its unique_id.\n\nLike the SIN-4-FP-21 since zigpy/zha-device-handlers#5511, the On/Off switch is disabled by default, because the heater is controlled through the pilot wire mode, and the pilot wire mode select is the primary entity. The start-up behavior select stays enabled.",
+      "at": "2026-12-29T00:11:33Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "69ba1c7e31c1225c5bd3ab296636d194a8fc98641ba8cdb3ece516b77ec8846c": {
+      "itemId": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661#event-41051866820",
+      "text": "{\"event\":\"merged\",\"commit_id\":\"fb5af43383af7cbe48fcca5269c8a2af5ce02912\"}",
+      "at": "2026-12-29T00:11:33Z",
+      "kind": "merged",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABbCx5ZA:7a01c37e5fc3127c3409213caf80c5fda91b2010930ae4a154b46a5e6d9a112c": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbCx5ZA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6096",
+      "text": "Accept an EntityFilter in change_entity_metadata\n### Summary\n\n`.change_entity_metadata()` now also takes `filter=EntityFilter(...)`, like `.replaces_entity()` does. A quirk can then pick an entity by its class, platform, translation key or device class. Until now the method only offered the endpoint, cluster, unique ID suffix and a `function`, so a quirk that wanted ZHA's default On/Off `Switch` compared class names in a lambda (`entity.__class__.__name__ == \"Switch\"`, in `zhaquirks/nodon/pilot_wire.py`).\n\n### Changes\n\n- `QuirkBuilder.change_entity_metadata()` takes an optional `filter`. It can't be combined with `endpoint_id`, `cluster_id`, `cluster_type`, `unique_id_suffix` or `function`, which keep working as before (including the server-cluster default for `cluster_type`). `ChangedEntityMetadata` already stored an `EntityFilter`, and the quirk device (`zhaquirks/builder/device.py`) already applies all of its fields, so the change stays in this method: it uses the given filter as it is, and otherwise builds one from the separate arguments as before. The builder's primary-entity check in `add_to_registry()` also takes every field already; it leaves the ones it can't evaluate when the quirk is built, such as `device_class`, to ZHA.\n- Tests for a class-based filter, a filter that matches nothing, and each rejected combination.\n- `.github/copilot-instructions.md` documents the new argument, with the On/Off switch as the example.\n\n### Testing\n\n- Full test suite: 5450 passed, 2 xfailed. pre-commit passes.\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nnew feature",
+      "at": "2026-12-29T00:33:04Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABbCyIfw:728b817205a775350718428477a5d84c3edd1a373c668d1b14139a5b24dca346": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbCyIfw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6097",
+      "text": "Clean up the NodOn quirks\n### Summary\n\nCleanups in the NodOn quirks, after zigpy/zha-device-handlers#5511 and zigpy/zha-device-handlers#5661. No change in behavior: the ZHA diagnostics of every NodOn and Adeo device regenerate byte for byte the same.\n\nStacked on zigpy/zha-device-handlers#6096, which adds the `filter=` argument the second commit uses.\n\n### Changes\n\n- **Pilot wire modules:** the SIN-4-FP-21, its Adeo variant and the FPS-4-1-00 now clone one model-less base builder (pilot wire cluster, On/Off switch disabled by default, primary pilot wire mode select) and register inline, like other quirks, instead of naming each builder and calling `add_to_registry()` at the end of the file. The FPS-4-1-00 no longer repeats the switch and select definitions.\n- **On/Off switch filter:** the switch is matched with `EntityFilter(entity_cls=Switch, ...)` instead of a lambda comparing the class name with `\"Switch\"`.\n- **Switch modules:** the string literals above the attribute definitions in `zhaquirks/nodon/switch.py` are now comments, and the SIN-4-2-20 entities reference its own `OnOffSIN4_2_20` cluster instead of `OnOffSIN4_1_20` (same attribute and cluster ID).\n- **Manufacturer name:** `NODON = \"NodOn\"` is defined once in `zhaquirks/nodon/__init__.py` instead of in each module.\n\n### Testing\n\n- ZHA diagnostics regenerated with zha dev for the SIN-4-FP-21, Adeo SIN-4-FP-21_EQU, FPS-4-1-00 (diagnostics from zigpy/zha-device-handlers#5661), SIN-4-2-20 and both SIN-4-RS-20 snapshots: identical to the output with the quirks on dev.\n- Full test suite: 5446 passed, 2 xfailed. pre-com",
+      "at": "2026-12-29T00:37:33Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "856fb91b2b7bbf3c7fe2bcf641ebf591546ad566c3cadbbe72acc303e235839a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbCx5ZA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6096",
+      "text": "Accept an EntityFilter in change_entity_metadata",
+      "at": "2026-12-29T00:23:41Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "78b0148c5237cb39a24678cc8bd43d9d11536a82998701af0665fe38e3447f7a": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbCyIfw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6097",
+      "text": "Clean up the NodOn quirks",
+      "at": "2026-12-29T00:23:59Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "dafd10d89d3a4da04931691850246d73116e4009962723c151f76701122c22d4": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbCyIfw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6097#pullrequestreview-6538302035",
+      "text": "Looks ready: the cleanup doesn't change behavior on any of the NodOn or Adeo devices I could check. It has to wait for zigpy/zha-device-handlers#6096, which it is stacked on.\n\nI pushed one small fix, 3a329785be6c918924270e18e249a006ae942cb8. The comment on the start-up behavior select moved into the base builder that the FPS-4-1-00 now shares, so it read as if that module also sets its pilot wire mode from `start_up_on_off` after a power loss. That is only known for the SIN-4-FP-21 (the question on zigpy/zha-device-handlers#5661 wasn't answered), so the comment now names that device. The code is unchanged and the description still fits.\n\n<details><summary>Verified (6 checks)</summary>\n\n- ZHA diagnostics regenerated with zha dev, once with this PR's quirks at ffd2be95cf44138dd04892aef93e955c7a85feb7 and once with the quirks on dev: byte for byte the same for the SIN-4-FP-21, SIN-4-FP-21_EQU, FPS-4-1-00, SIN-4-2-20 and both SIN-4-RS-20 snapshots. The SIN-4-1-20 has no snapshot; only its imports and comments changed.\n- On all three pilot wire modules the regenerated output has the `Switch` disabled by default, the start-up behavior select enabled, and the pilot wire mode select as the only primary entity.\n- `EntityFilter(entity_cls=Switch, ...)` compares the exact class, like the class name lambda did. It no longer limits the match to server clusters, which makes no difference in the regenerated output.\n- Nothing else in the repo imports the removed `nodon`, `adeo` and `fps` names.\n- It still merges cleanly with zigpy/zha-device-handlers#6066.\n- The full test suite passes, and",
+      "at": "2026-12-29T00:31:29Z",
+      "kind": "review",
+      "excerpted": true
+    },
+    "item:I_kwDOOG-yEs8AAAABtdD66w:7a49c144be10dd1b072033c7be021ec700a23d21ab6e8039bbe8d3557b1281f1": {
+      "itemId": "I_kwDOOG-yEs8AAAABtdD66w",
+      "url": "https://github.com/zigpy/ziggurat/issues/241",
+      "text": "Zigbee keeps transmitting after a border router takes over a stick that ran ziggurat on the device\n### Problem\n\nSeverity: low (the audit's estimate)\n\nThe firmware with ziggurat on the device (ZBT-2, ESP32-C6, nRF52840) can also serve as a normal RCP for a Thread border router or for ziggurat on the host. After ZHA has used ziggurat on the device, a switch to one of those only works properly once the stick was unplugged or rebooted. Until then the Zigbee network on the device keeps running, next to the new user of the radio:\n\n- It transmits on its old Zigbee channel about every 15 seconds. The radio then also stays on that channel until the new host sends something or sets the channel again, so a Thread border router should miss messages from its network.\n- With ziggurat on the host, two coordinators with the same address should end up on one radio. I read this in the code and did not run it.\n\nRarer: if the switch, or a program that only checks which firmware is on the stick, interrupts an energy scan, ziggurat on the device answers no request anymore. ZHA can't connect to it again until the stick is rebooted.\n\n### Evidence\n\n- Both kinds of host start with a Spinel stack reset by default: OpenThread's border router in [ResetCoprocessor](https://github.com/openthread/openthread/blob/fa9767c48286cbc10dd7560454ee86c4bc753ba7/src/lib/spinel/spinel_driver.cpp#L152), and ziggurat on the host when [it starts a network](https://github.com/zigpy/ziggurat/blob/b7a6a29ad9302656bb87799337292cdaabf49e76/crates/ziggurat-driver/src/zigbee_stack.rs#L1477).\n- This does not reboot the chip. [",
+      "at": "2026-12-28T23:24:42Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "38af3e78446d80337112c245443f71e6f3bfb297986f8ed681744a9d4ff3b3ac": {
+      "itemId": "I_kwDOOG-yEs8AAAABtdD66w",
+      "url": "https://github.com/zigpy/ziggurat/issues/241",
+      "text": "Zigbee keeps transmitting after a border router takes over a stick that ran ziggurat on the device",
+      "at": "2026-12-28T23:24:31Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "fca5061a3fb4d4e7e5a343dd43780a37e1214abc770ee3798b47b7572dd080ee": {
+      "itemId": "PR_kwDOOG-yEs8AAAABbCBisQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/242",
+      "text": "Take the radio from the embedded stack when a host resets the RCP",
+      "at": "2026-12-28T23:24:41Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "d51dc33be0b0e7db40924de70c40da9f864aee4e5947b4a0b25a88434f7d9f60": {
+      "itemId": "PR_kwDOOG-yEs8AAAABbCBisQ",
+      "url": "https://github.com/zigpy/ziggurat/commit/0901f924c6c270644ee6b545a15102dcbc1dc30e",
+      "text": "Take the radio from the embedded stack on a host's reset\n\nA host that uses the firmware as a plain RCP starts with a Spinel stack\nreset. OpenThread then drops its radio state, but the embedded Zigbee\nstack was not told and went on: it transmitted on its own channel as soon\nas the host had enabled the radio, and a scan the reset interrupted never\nfinished.\n\nNotice the reset in the glue, finish a running transmit or scan, and keep\nthe embedded stack off the radio until its own client writes again.",
+      "at": "2026-12-28T23:24:38Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOOG-yEs8AAAABbCBisQ:e04f287d92d885b0895b8cbe05b5feb2f222889fda4262f7daf9ed4c64eda1de": {
+      "itemId": "PR_kwDOOG-yEs8AAAABbCBisQ",
+      "url": "https://github.com/zigpy/ziggurat/pull/242",
+      "text": "Take the radio from the embedded stack when a host resets the RCP\n\n- A border router's reset and radio setup after ZHA's start sequence: before, 4 Zigbee frames in 40 seconds, and the host got 30 of 400 test frames on the border router's channel. Now no Zigbee frames, and all 400.\n\n- A reset during an energy scan: before, no answer to ZHA's next connection. Now its network starts.\n\nThe firmware was not built for or run on a device.",
+      "at": "2026-12-28T23:37:58Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8162520808",
+      "text": "@evgeniy767676 Thank you for sharing your findings!\n\nI have implemented a different workaround using ZHA Toolkit to perform an uncached temperature read every hour and update an `input_datetime` helper used as the Last Seen sensor in Versatile Thermostat.\n\nIt works reliably so far, but your passive approach is more elegant because it avoids additional Zigbee traffic and potential read timeouts.\n\nWould you be willing to share your implementation, perhaps as a code snippet or a GitHub repository?\n\nI am particularly interested in how you subscribe directly to incoming temperature attribute reports without modifying the ZHA library.\n\nI would like to test your approach with my SONOFF SNZB-02DR2 sensors and Versatile Thermostat.\n\nThank you!",
+      "at": "2026-12-28T19:57:04Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8162758948",
+      "text": "@slavol100 Thank you for your interest! Yes, happy to share the approach.\n\nThe key is to subscribe directly to the **incoming ZCL Report Attributes command (0x0A)** on the temperature measurement cluster (0x0402, endpoint 1), before relying on Home Assistant entity state updates. I attach an ordinary zigpy cluster listener via a ZHA Toolkit local user command. In the listener I accept attribute 0x0000 (MeasuredValue, int16), convert the hundredths of °C, and emit a HA event with UTC arrival time, TSN, temperature and a sequence number. Identical temperature values with different report frames therefore still update Last Seen. A short TSN+value deduplication window ignores likely retransmissions; it is deliberately not value-based deduplication.",
+      "at": "2026-12-28T20:06:16Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM7sPB46:8847e92159f50c76bf832ddb930d8f5dfa08a17c3e77cd11c199805ab51b11e1": {
+      "itemId": "PR_kwDOCWxUHM7sPB46",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5134",
+      "text": "Add Aqara Multi-State Sensor P100 (lumi.vibration.agl002)\nThe P100 (DWZTCGQ11LM) is a dual-mode door/window + object sensor. Without a quirk, ZHA mis-maps it to a door lock plus a generic on/off switch and exposes none of the Aqara configuration attributes.\n\nThis quirk:\n- removes the spurious lock, switch and analog-input default entities\n- emits the motion events (triple tap, movement, vibration, orientation, fall) from DoorLock attribute 0x0055 as zha_events / device automation triggers\n- exposes the contact (door/window) state as the primary binary sensor\n- exposes device mode, door/window type, sensitivity, report interval and the per-event detection toggles as configuration entities\n- exposes orientation and device posture as read-only diagnostics\n- reads battery from tags 23/24 inside the Aqara heartbeat attribute 0x00F7\n\nAttribute IDs, types and lookups match the upstream zigbee-herdsman-converters definition (Koenkk/zigbee-herdsman-converters#11974) and the device diagnostics. Includes tests for the action event handling, entity discovery and the battery forwarding.\n\nFixes #5009\n\n## Proposed change\n\nAdds a quirks v2 handler for the Aqara Multi-State Sensor P100\n(`lumi.vibration.agl002`, marketed as DWZTCGQ11LM). Out of the box ZHA\nmis-maps this sensor to a door-lock control plus a generic on/off switch and\nexposes none of its configuration. This quirk:\n\n- removes the spurious lock, switch and analog-input default entities\n- exposes the contact (door/window) state as the primary opening binary sensor\n- surfaces the motion events — triple tap, movement, vibration, ori",
+      "at": "2026-12-28T20:53:12Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "8af032892a84c3a7984a8e96f1bb82f28f1214f144887dae4d5c3b539dc73ed9": {
+      "itemId": "PR_kwDOCWxUHM7sPB46",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/26ef82cd9037790dd630509dc0c26beeb4a30404",
+      "text": "Treat the P100 action attribute as a standard attribute\n\nThe device reports DoorLock attribute 0x0055 without a manufacturer code,\nbut it was defined as manufacturer-specific. Events were still emitted, but\nzigpy handled the reports as an unknown attribute and did not store the\nvalue under action_status.\n\nAdd a test that replays a frame captured from a real device.\n\nCo-Authored-By: Claude Opus 5.6",
+      "at": "2026-12-28T19:07:21Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "93262ddb3b8e53bf36fb7f5a87f14f7bd2e31b4f8f750dc8d59133f2983e0daa": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5757#issuecomment-8163319521",
+      "text": "Thanks @AirOne70 for testing it on your TCT-02 and for the diagnostics and Tuya export. `_TZE204_iu8zhy02` is now in this PR, and the description says it was tested on your device.",
+      "at": "2026-12-28T20:27:50Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABQfYwOw:4d25bd42f5ca73fe8f2cd396403eda8346726eee3f3800d7f66c478fa98b4ff5": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5757",
+      "text": "Add Tuya TS0601 pilot wire thermostat\n## Proposed change\n\nAdds a quirk for the Tuya TS0601 pilot wire thermostat for electric radiators: `_TZE204_6vwfjkcj`, sold as RKHK TH-P0Z. The other manufacturer IDs that Zigbee2MQTT groups with it are included: `_TZE204_3regm3h6`, `_TZE284_3regm3h6`, `_TZE204_0hcjew5p` and `_TZE204_ouy7vpm1`. `_TZE204_iu8zhy02`, sold as TECH TCT-02, is also included: AirOne70 runs this quirk on one and posted its diagnostics and Tuya datapoint export in this PR.\n\nThe thermostat exposes a climate entity and the following entities:\n\n| DP | Entity | Notes |\n|---|---|---|\n| 1 | climate on / off | see below |\n| 2 | Pilot wire mode (select) | Comfort, Eco, FrostProtection, Off, ComfortMinus1, ComfortMinus2, Program, Manual |\n| 11 | Power | 0.1 W |\n| 16 / 50 | climate current temperature / setpoint | 0.1 °C, setpoint from 5 to 35 °C |\n| 17 | Window open | |\n| 19 | Local temperature calibration | -9 to 9 °C |\n| 20 | Fault alarm | bitmap, on when any bit is set |\n| 29 | Open window detection | |\n| 39 | Child lock | |\n| 101 / 102 | Voltage / current | 0.1 V / mA |\n| 103 | Temperature sensitivity | 0.5 to 5 °C |\n| 104 / 105 / 107 | Energy today / yesterday / total | 0.1 kWh |\n| 106 | Pilot wire type (diagnostic) | four modes, six modes or switch |\n| 115 | Radiator without integrated regulation | |\n| 116 | Frost protection | |\n| 117 / 118 / 119 | Eco / comfort / antifrost temperatures | 0.1 °C, 0.5 °C steps |\n\n## Additional information\n\n**How the datapoints were checked.** The traffic of a `_TZE204_6vwfjkcj` (MCU 1.3.2, `app_version` 74) was sniffed with a CC2531",
+      "at": "2026-12-28T20:29:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "bbc25fdd3b08193fbc4ac65d023aa1cde153b4ffdf14252375e7e72e2ea44039": {
+      "itemId": "PR_kwDOCWxUHM8AAAABQfYwOw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/691b948b4f0342760f0e91295df5683c5059f7b0",
+      "text": "Add _TZE204_iu8zhy02 (TECH TCT-02) to the pilot wire thermostat quirk\n\nCo-Authored-By: Claude Opus 5.5",
+      "at": "2026-12-28T20:27:25Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABZ-QB0g:1b42059018a6da6960bd62f05674e6887ad76873a8f2bf801eec0ceabdfd7588": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZ-QB0g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6066",
+      "text": "Inherit the WindowCovering attributes of the NodOn roller shutters\n### Summary\n\nThe NodOn roller shutters use the IDs of four standard `WindowCovering` attributes for their own ones. The quirk listed the other 16 attributes by hand to leave those four out. Setting the four to `None` does the same.\n\n### Changes\n\n- The cluster inherits the standard attributes and removes the four that the device doesn't have.\n\n### Testing\n\n- The attributes and entities of the quirks are the same as before, compared as a dump of the whole quirk registry.\n- Full test suite.\n\nbot-watch: fix\nbot: 2.0 migration done\nbot: ready\nbot: small PR\ncode quality\nsimplification",
+      "at": "2026-12-29T00:35:39Z",
+      "kind": "snapshot",
+      "excerpted": false
+    },
+    "f11e147b5383fcf3230ee7114ec34bec6ac1ea2d60808be5333a1fa6b07aae65": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZ-QB0g",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/fd77fac4963397a6783d66ddb3684d4761679a48",
+      "text": "Explain why the NodOn roller shutter drops four WindowCovering attributes\n\nThe device has no standard attributes at 0x0001-0x0004, and keeping both\ndefinitions would hide the calibration attributes in Home Assistant's cluster\nattribute UI (zigpy/zha#921).",
+      "at": "2026-12-29T00:30:10Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "3a9116d236bc0c4c4c49fd1ad29adff25170e5275ad8c0a26b31bce8814a78c8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABZ-QB0g",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6066#issuecomment-8168870640",
+      "text": "Yes, this works correctly, and I'd keep it as it is. NodOn does use a manufacturer code for these attributes though: 0x128B.\n\n### Does `None` work?\n\nYes, including for the legacy lookups. zigpy skips `None` when it [iterates `AttributeDefs`](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/zcl/foundation.py#L1380-L1390), and it [builds `attributes`, `attributes_by_name` and the ID lookup from that](https://github.com/zigpy/zigpy/blob/5796880721ae42847eba8c7942676d7dd37b4c85/zigpy/zcl/__init__.py#L475-L491) when the class is created. All three are equal to the ones on dev, order included, and the base `WindowCovering` cluster isn't changed.\n\n### Is there a proper way in zigpy?\n\nThis is it: removing an attribute with `None` has been supported and tested since zigpy/zigpy#1719. I don't think it needs a new API.\n\nThat PR also added what you were missing in the review of zigpy/zha-device-handlers#3901: both definitions can now exist on one cluster, told apart by the manufacturer code. So we could also inherit everything and remove nothing. I tried it, and reads and reports go to the right attribute. I'd still remove the four here:\n\n- The device doesn't seem to have the standard ones (see below).\n- With both defined, the legacy `attributes` dict only keeps the standard one for each ID. The calibration attributes would disappear from the cluster UI in Home Assistant (zigpy/zha#921).\n\n### Does NodOn use a manufacturer code?\n\nYes, 0x128B (4747). The quirk already sends it: `is_manufacturer_specific=True` takes the code from the node descriptor, whic",
+      "at": "2026-12-29T00:15:34Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABRBvxJw:57f98f15d4628cdcb03e0ba6c550475aa59128e210f45454b359e41a536d0bad": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRBvxJw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5779",
+      "text": "Add NodOn FPS-4-1-00 to the SIN-4-FP-21 pilot wire quirk\nAdded support for NODON FPS-4-1-00 in pilot_wire.py with noted issues. Some remaining issues : humidity, temperature , update via OTA, translations. By the way, entities to manage pilot wire are showing in ZHA\n\n## Proposed change\n<!--      .replaces(NodOnPilotWireCluster)\n  Explain your proposed change below.\n--> to support FPS-4-1-00 using ZHA",
+      "at": "2026-12-29T00:12:53Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "11c47f563db484c8795e3da8a142e22da4b4c2d97cce30e876e40c864b4d6eb3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRBvxJw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5779#event-41051972743",
+      "text": "{\"event\":\"closed\",\"commit_id\":null}",
+      "at": "2026-12-29T00:12:53Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "0ec94446f415409f286c2e07bbc9e7c91b6d39949dea7a7d31c0c23a573d0f55": {
+      "itemId": "PR_kwDOCWxUHM8AAAABRBvxJw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5779#issuecomment-8168806225",
+      "text": "Thanks for adding the FPS-4-1-00! zigpy/zha-device-handlers#5661 is now merged (fb5af43383af7cbe48fcca5269c8a2af5ce02912) and adds the same model as its own quirk, so I'm closing this PR as a duplicate, as agreed above.\n\nBesides the pilot wire mode select, zigpy/zha-device-handlers#5661 also takes care of the two open items from this PR's description:\n\n- The humidity sensor that never gets a value is no longer created.\n- The device temperature sensor shows 28 °C instead of 0.28 °C.\n\nAs on the SIN-4-FP-21, the On/Off switch is disabled by default, since the heater is controlled through the pilot wire mode. The change will be in the next zha-quirks release and then reach Home Assistant with a ZHA update. If something doesn't work on your module after that, please comment on zigpy/zha-device-handlers#5661 or open an issue.\n",
+      "at": "2026-12-29T00:12:47Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABTVHE2w:5ec47d91ea5f8ad258a4137ba8935a9fda528d3d7b35c1cb66e0dadea8944052": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTVHE2w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5873",
+      "text": "Add Tuya TS0601 ultrasonic water meter quirks (_TZE284_ajlu4cud, _TZE284_vuwtqx0t)\n## Devices\n\nTwo Tuya TS0601 ultrasonic water meters that no upstream quirk matches today, so both pair as bare `TS0601` endpoints with no entities:\n\n- `_TZE284_ajlu4cud` — water meter, no valve\n- `_TZE284_vuwtqx0t`, `_TZE200_vuwtqx0t` — the same meter with a valve and an auto clean switch\n\nBoth follow the `TS0601_water_meter` / `TS0601_water_valve` definitions in zigbee-herdsman-converters, which list the same manufacturer names, and both are exposed in cubic metres because that is how a water meter is read.\n\n## Datapoints\n\n| DP | Exposed as | Conversion |\n|---|---|---|\n| 1 | water consumed | litres / 1000, m³ |\n| 2, 3 | month / day consumption | litres in bytes 4..7 of an 8 byte buffer / 1000, m³ |\n| 4 | report period | enum, 1h..24h |\n| 5 | faults | bitmap, named like Z2M reports them |\n| 13 | valve | on/off (valve model only) |\n| 14 | auto clean | switch (valve model only) |\n| 16 | meter id | zero padded serial |\n| 18 | reverse water consumed | first 4 bytes / 1000, m³ |\n| 21 | flow rate | first 4 bytes / 1000, m³/h |\n| 22 | temperature | centi-degrees, `tuya_temperature(scale=1)` |\n| 26 | voltage | 10 mV, exposed in volts |\n\nTwo details worth calling out, both covered by tests:\n\n- **DP 5** arrives as a big endian bitmap, while zigpy's `TuyaData.payload` decodes bitmaps little endian, so the raw bit mask needs a byte swap before the flag names are applied. Without it every alarm is named wrong (a mask of `0x1800` reads as `0x0018`).\n- **DP 16** arrives as a plain number, not text, so decod",
+      "at": "2026-12-28T20:32:10Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "91703779ca0c10a24b1db9f5be24c9e51951912e57b983ac5cff8457e977994b": {
+      "itemId": "PR_kwDOCWxUHM8AAAABTVHE2w",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5873#pullrequestreview-6536117815",
+      "text": "\nReview state: APPROVED",
+      "at": "2026-12-28T20:32:10Z",
+      "kind": "review",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "PR_kwDOCWxUHM8AAAABNCTd7Q": {
+      "id": "PR_kwDOCWxUHM8AAAABNCTd7Q",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5661,
+      "type": "pr",
+      "title": "Add NodOn FPS-4-1-00 pilot wire module",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5661",
+      "status": "merged",
+      "createdAt": "2026-11-05T10:12:39Z",
+      "updatedAt": "2026-12-29T00:11:33Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "manufacturer",
+        "new quirk"
+      ],
+      "author": "nthiers",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5511"
+      ],
+      "head": "d0760bee2cf92af944a01bd3033c6bc56ed47762",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABbCx5ZA": {
+      "id": "PR_kwDOCWxUHM8AAAABbCx5ZA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6096,
+      "type": "pr",
+      "title": "Accept an EntityFilter in change_entity_metadata",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6096",
+      "status": "open",
+      "createdAt": "2026-12-29T00:23:41Z",
+      "updatedAt": "2026-12-29T00:33:04Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new feature"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [],
+      "head": "c6ce8c884cd51b0185d06a6de46eeeb87596032f",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABbCyIfw": {
+      "id": "PR_kwDOCWxUHM8AAAABbCyIfw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6097,
+      "type": "pr",
+      "title": "Clean up the NodOn quirks",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6097",
+      "status": "open",
+      "createdAt": "2026-12-29T00:23:59Z",
+      "updatedAt": "2026-12-29T00:37:33Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "code quality"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5511",
+        "https://github.com/zigpy/zha-device-handlers/issues/5661",
+        "https://github.com/zigpy/zha-device-handlers/issues/6096",
+        "https://github.com/zigpy/zha-device-handlers/issues/6066"
+      ],
+      "head": "b87886a747f9b5eeb15eb2456edecf8efc93a2c6",
+      "draft": false
+    },
+    "I_kwDOOG-yEs8AAAABtdD66w": {
+      "id": "I_kwDOOG-yEs8AAAABtdD66w",
+      "repo": "zigpy/ziggurat",
+      "number": 241,
+      "type": "issue",
+      "title": "Zigbee keeps transmitting after a border router takes over a stick that ran ziggurat on the device",
+      "url": "https://github.com/zigpy/ziggurat/issues/241",
+      "status": "open",
+      "createdAt": "2026-12-28T23:24:31Z",
+      "updatedAt": "2026-12-28T23:24:42Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOOG-yEs8AAAABbCBisQ": {
+      "id": "PR_kwDOOG-yEs8AAAABbCBisQ",
+      "repo": "zigpy/ziggurat",
+      "number": 242,
+      "type": "pr",
+      "title": "Take the radio from the embedded stack when a host resets the RCP",
+      "url": "https://github.com/zigpy/ziggurat/pull/242",
+      "status": "open",
+      "createdAt": "2026-12-28T23:24:41Z",
+      "updatedAt": "2026-12-28T23:37:58Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/ziggurat/issues/241"
+      ],
+      "head": "0901f924c6c270644ee6b545a15102dcbc1dc30e",
+      "draft": true
+    },
+    "I_kwDOLeEdzc8AAAABqLhmwA": {
+      "id": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "repo": "zigpy/zha",
+      "number": 1156,
+      "type": "issue",
+      "title": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "status": "open",
+      "createdAt": "2026-12-19T18:16:26Z",
+      "updatedAt": "2026-12-28T20:06:16Z",
+      "labels": [
+        "entities",
+        "regression"
+      ],
+      "author": "slavol100",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM7sPB46": {
+      "id": "PR_kwDOCWxUHM7sPB46",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5134,
+      "type": "pr",
+      "title": "Add Aqara Multi-State Sensor P100 (lumi.vibration.agl002)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5134",
+      "status": "open",
+      "createdAt": "2026-06-30T13:05:39Z",
+      "updatedAt": "2026-12-28T20:53:12Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "thenoakes",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee-herdsman-converters/issues/11974"
+      ],
+      "head": "02199a2a63694d28327bce1e85007d3031ac9a41",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABQfYwOw": {
+      "id": "PR_kwDOCWxUHM8AAAABQfYwOw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5757,
+      "type": "pr",
+      "title": "Add Tuya TS0601 pilot wire thermostat",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5757",
+      "status": "open",
+      "createdAt": "2026-11-19T19:34:19Z",
+      "updatedAt": "2026-12-28T20:29:55Z",
+      "labels": [
+        "Tuya",
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: needs maintainer",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "frederic34",
+      "bot": false,
+      "links": [],
+      "head": "691b948b4f0342760f0e91295df5683c5059f7b0",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABZ-QB0g": {
+      "id": "PR_kwDOCWxUHM8AAAABZ-QB0g",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6066,
+      "type": "pr",
+      "title": "Inherit the WindowCovering attributes of the NodOn roller shutters",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6066",
+      "status": "open",
+      "createdAt": "2026-12-25T00:08:49Z",
+      "updatedAt": "2026-12-29T00:35:39Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "bot: small PR",
+        "code quality",
+        "simplification"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [],
+      "head": "fd77fac4963397a6783d66ddb3684d4761679a48",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABRBvxJw": {
+      "id": "PR_kwDOCWxUHM8AAAABRBvxJw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5779,
+      "type": "pr",
+      "title": "Add NodOn FPS-4-1-00 to the SIN-4-FP-21 pilot wire quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5779",
+      "status": "closed",
+      "createdAt": "2026-11-22T09:24:39Z",
+      "updatedAt": "2026-12-29T00:12:53Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "bot: new variant",
+        "new quirk"
+      ],
+      "author": "alei69",
+      "bot": false,
+      "links": [],
+      "head": "d3402a7f085a41e0389a54769d888ff69742d8cd",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABTVHE2w": {
+      "id": "PR_kwDOCWxUHM8AAAABTVHE2w",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5873,
+      "type": "pr",
+      "title": "Add Tuya TS0601 ultrasonic water meter quirks (_TZE284_ajlu4cud, _TZE284_vuwtqx0t)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5873",
+      "status": "open",
+      "createdAt": "2026-12-01T18:42:39Z",
+      "updatedAt": "2026-12-28T20:32:10Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "Liionboy",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4280"
+      ],
+      "head": "f583bc572608da17ed9b976ceee2144612aaf8c8",
+      "draft": false
+    }
+  }
+}
