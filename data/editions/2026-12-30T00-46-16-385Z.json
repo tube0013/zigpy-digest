@@ -1,0 +1,606 @@
+{
+  "id": "2026-12-30T00-46-16-385Z",
+  "generatedAt": "2026-12-30T00:46:16.362Z",
+  "bundleHash": "d50950fd7681c50f7205e420106886177d73555a808d967e58c3224d007f1738",
+  "throughSequence": 11908,
+  "overview": "New ZHA reports cover adapter setup and migration failures, including stalled progress and stale backups. A linked Bosch shutter-control PR proposes readable motor-state values for Home Assistant.",
+  "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABt1w19Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit says automatic adapter migration can restore a stored backup while the old coordinator is still available.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1w19Q:8ebdccc87a80aff4193c7faffec02f69f670c2c6e94afcc0cbde3f233de16648"
+        ]
+      },
+      "changed": {
+        "text": "The new report describes a config-flow test that restored the old backup and proposes taking a fresh backup before the old adapter is reset.",
+        "evidenceIds": [
+          "26e45379024408feda1a1e582d5aca0c4bbebf970f1195ccb8625939f92111dc",
+          "item:I_kwDOLeEdzc8AAAABt1w19Q:8ebdccc87a80aff4193c7faffec02f69f670c2c6e94afcc0cbde3f233de16648"
+        ]
+      },
+      "why": {
+        "text": "The audit says devices may reject traffic from the replacement adapter after an apparently successful migration. That effect has yet to be checked on hardware.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1w19Q:8ebdccc87a80aff4193c7faffec02f69f670c2c6e94afcc0cbde3f233de16648"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABt1xKGg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit describes migrations that fail or are canceled after the integration unloads to reset the old adapter.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1xKGg:d78299f45b10ace97a38aa8a465397aacb355186405fb5ca62740c302541a4f6"
+        ]
+      },
+      "changed": {
+        "text": "The new report cites two failing config-flow tests and proposes reloading ZHA after the flow ends without saving new settings.",
+        "evidenceIds": [
+          "88551df5086f5703f77fec0c2661434f95f0b05b274269bd3f3b3b53c7988199",
+          "item:I_kwDOLeEdzc8AAAABt1xKGg:d78299f45b10ace97a38aa8a465397aacb355186405fb5ca62740c302541a4f6"
+        ]
+      },
+      "why": {
+        "text": "In the reported cases, Zigbee devices stay unavailable until ZHA is reloaded or Home Assistant restarts.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1xKGg:d78299f45b10ace97a38aa8a465397aacb355186405fb5ca62740c302541a4f6"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABt1xjUw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit says an unexpected radio error or timeout during adapter reset or backup restore can stall the migration dialog.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1xjUw:9b7242b2913efa0d5ebc76e5f6c4995a2b3d6e4aa772635036f032b3963464fc"
+        ]
+      },
+      "changed": {
+        "text": "The new report describes failing tests for both steps and proposes showing retry or failure options when the radio operation ends with an error.",
+        "evidenceIds": [
+          "456efcbd579837c363d814020596a0fdb351d3d64fbd45f8552c2cf353e7d904",
+          "item:I_kwDOLeEdzc8AAAABt1xjUw:9b7242b2913efa0d5ebc76e5f6c4995a2b3d6e4aa772635036f032b3963464fc"
+        ]
+      },
+      "why": {
+        "text": "A stalled progress screen can leave users without a next step after ZHA has already unloaded.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1xjUw:9b7242b2913efa0d5ebc76e5f6c4995a2b3d6e4aa772635036f032b3963464fc"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABt1x59g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit describes changing adapters through the options dialog while ZHA is still starting.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1x59g:307c73a22d386d897dcd62a3cc30be569b87673b654900b1ad4568f1ce5bde85"
+        ]
+      },
+      "changed": {
+        "text": "The new report says the dialog can save the new settings and then fail while applying them. It proposes reloading the existing entry at the final step.",
+        "evidenceIds": [
+          "c67fd448dab497938383087342374256c68d9043f536b571ec075034c6b7fb2a",
+          "item:I_kwDOLeEdzc8AAAABt1x59g:307c73a22d386d897dcd62a3cc30be569b87673b654900b1ad4568f1ce5bde85"
+        ]
+      },
+      "why": {
+        "text": "The audit says ZHA can keep running on the old adapter until a reload or restart.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1x59g:307c73a22d386d897dcd62a3cc30be569b87673b654900b1ad4568f1ce5bde85"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABt1yPHw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit says manual setup can save the entered serial speed even when the probe found the adapter at another speed.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1yPHw:2acaa27861512f174b253b7a5f8121e55a13a4461810ef32c195da0effcad1aa"
+        ]
+      },
+      "changed": {
+        "text": "The new report describes a test with an adapter responding at 460800 baud and proposes saving the settings that the probe returns.",
+        "evidenceIds": [
+          "628eee6a3d200e97052042da703975dbe9f79ff20bca337b1dbd13f1b905ae46",
+          "item:I_kwDOLeEdzc8AAAABt1yPHw:2acaa27861512f174b253b7a5f8121e55a13a4461810ef32c195da0effcad1aa"
+        ]
+      },
+      "why": {
+        "text": "The setup can accept the form and then fail to start the radio with the saved speed.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABt1yPHw:2acaa27861512f174b253b7a5f8121e55a13a4461810ef32c195da0effcad1aa"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABtzaHGg",
+        "PR_kwDOCWxUHM8AAAABbUsBVA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Bosch BMCT-SLZ shutter-control report says the motor-state sensor displays Python enum names and offers no state choices in the automation editor.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABtzaHGg:4727f2d63345cec92a7b2f9d10bad40467bffc2d9a3985e5a09e98b2b839e8d5"
+        ]
+      },
+      "changed": {
+        "text": "The linked report and PR opened. The PR proposes an enum sensor with readable motor states and two explicitly unknown values while keeping the entity’s unique ID.",
+        "evidenceIds": [
+          "127d34b03b93af1cce2dfe798e5a6cbd71c45f1d472ebafbe01b66abe095d594",
+          "0f9f19343b4d3bce87d02111f9afbd386f708798a258723c50752103429355a0",
+          "item:PR_kwDOCWxUHM8AAAABbUsBVA:08e17d0b33506bd98c868ca8afa33ae0d1807acc4cc626d4218b4785f610b4cc"
+        ]
+      },
+      "why": {
+        "text": "Existing automations that match the old state strings would need to use the new values. The PR reports software checks and lists hardware testing as outstanding.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbUsBVA:08e17d0b33506bd98c868ca8afa33ae0d1807acc4cc626d4218b4785f610b4cc"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABru7buA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The ZHA issue tracks ignored device discoveries interfering with removal of multiprotocol support.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABru7buA:a61187f81527fa3ae1e1db1be3ad8f83a6348aff978233047cd29ed96e75377d"
+        ]
+      },
+      "changed": {
+        "text": "The issue closed after a contributor reported that Home Assistant Core PR #200241 merged. The contributor says the fix skips ignored ZHA entries during migration and was awaiting release.",
+        "evidenceIds": [
+          "720a05a4cd270d6176c178f15fd3face2f0d296edf3ef2a04b81f649390ef346",
+          "7a3e9867eff6dcd80f3588b9300015c45900a46bade937d9d5126a2474028b4c"
+        ]
+      },
+      "why": {
+        "text": "The closure covers both ignored entries without a device path and older ignored entries that could be selected ahead of the active entry.",
+        "evidenceIds": [
+          "7a3e9867eff6dcd80f3588b9300015c45900a46bade937d9d5126a2474028b4c"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABWNU1nw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The ZLinky_TIC proposal filters temporary drops in cumulative energy readings that can appear as consumption spikes.",
+        "evidenceIds": [
+          "1fa13fbc9cf7f12c0de1f66ea9332598d349325571941600b7ab49cd0f75c569"
+        ]
+      },
+      "changed": {
+        "text": "The author expanded the report to document at least eight zero or truncated readings across firmware versions 13 and 17.",
+        "evidenceIds": [
+          "1fa13fbc9cf7f12c0de1f66ea9332598d349325571941600b7ab49cd0f75c569"
+        ]
+      },
+      "why": {
+        "text": "The proposal would keep the previous energy total through isolated bad readings and accept a sustained lower total after ten consecutive reports or reads.",
+        "evidenceIds": [
+          "1fa13fbc9cf7f12c0de1f66ea9332598d349325571941600b7ab49cd0f75c569"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABYIOmuA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This Avatto ZWT100 quirk proposal exposes the beeper through Tuya datapoint 105 on the _TZE204_lzriup1j module.",
+        "evidenceIds": [
+          "91b7fa4f60562e7c8d4a8a5c8e25f42a8e5020794c04e1dc0c5596d849930878"
+        ]
+      },
+      "changed": {
+        "text": "The updated branch includes decode test cases for both sound-switch values.",
+        "evidenceIds": [
+          "91ecbaa70526eedcd23a0ed8dcaad6eb35c0df9c29ecb86b97fa85b4a1e0a71e"
+        ]
+      },
+      "why": {
+        "text": "The tests exercise the same sound attribute used by the proposed switch.",
+        "evidenceIds": [
+          "91ecbaa70526eedcd23a0ed8dcaad6eb35c0df9c29ecb86b97fa85b4a1e0a71e"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:I_kwDOLeEdzc8AAAABt1w19Q:8ebdccc87a80aff4193c7faffec02f69f670c2c6e94afcc0cbde3f233de16648": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1w19Q",
+      "url": "https://github.com/zigpy/zha/issues/1226",
+      "text": "After \"Migrate automatically (recommended)\" to a new adapter that was discovered, added by hand or set up by the Connect ZBT / Yellow firmware wizard, Zigbee devices can ignore the new adapter, although the migration itself reports success.\n\n…\n\nA config flow test with a running ZHA, a stored backup from the day before with frame counter 100000 and a current counter of 150000 fails: the flow never asks the running ZHA for a backup and restores the old one. That devices then ignore the adapter follows from the specification; it was not tested with hardware.\n\n…\n\nBack up the running network at the start of the step that resets the old adapter, right before ZHA is unloaded, and restore that backup if it is a newer state of the network that the chosen backup is from (zigpy's `supersedes` check). This covers the manual migration path with a stored or uploaded backup as well. If the backup fails, for example because the old adapter is broken, or if ZHA isn't running, the chosen backup is restored as before.",
+      "at": "2026-12-29T22:40:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "26e45379024408feda1a1e582d5aca0c4bbebf970f1195ccb8625939f92111dc": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1w19Q",
+      "url": "https://github.com/zigpy/zha/issues/1226",
+      "text": "ZHA devices can ignore the new adapter after a recommended migration, because it restores a backup that is up to a day old",
+      "at": "2026-12-29T22:40:55Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABt1xKGg:d78299f45b10ace97a38aa8a465397aacb355186405fb5ca62740c302541a4f6": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1xKGg",
+      "url": "https://github.com/zigpy/zha/issues/1227",
+      "text": "If a migration to a new adapter fails or is cancelled after ZHA started to reset the old adapter, ZHA stays unloaded: all Zigbee devices are unavailable until ZHA is reloaded by hand or Home Assistant restarts.\n\n…\n\nTwo config flow tests fail. In one, the new adapter rejects the backup and ZHA stays not loaded. In the other, the flow is closed while ZHA is still unloading:\n\n…\n\nRemember in the config flow that it unloaded ZHA, and reload the entry when the flow is removed without having saved new settings. The unload itself must also finish if the flow is closed in the middle of it: today, that leaves the entry in a state that only a restart recovers from. If the old adapter was already reset, zigpy restores the most recent stored backup to it on startup (https://github.com/zigpy/zigpy/blob/2.5.2/zigpy/application.py#L245-L261), so the old network comes back. Without any stored backup, for example if the user uploaded one, ZHA would form a new network on it, as after a restart today.",
+      "at": "2026-12-29T22:41:13Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "88551df5086f5703f77fec0c2661434f95f0b05b274269bd3f3b3b53c7988199": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1xKGg",
+      "url": "https://github.com/zigpy/zha/issues/1227",
+      "text": "ZHA stays unloaded after a migration to a new adapter fails or is cancelled",
+      "at": "2026-12-29T22:41:13Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABt1xjUw:9b7242b2913efa0d5ebc76e5f6c4995a2b3d6e4aa772635036f032b3963464fc": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1xjUw",
+      "url": "https://github.com/zigpy/zha/issues/1228",
+      "text": "If an adapter reports an error or stops responding while a migration resets the old adapter or restores the backup, the dialog keeps showing the progress message, such as \"Restoring network settings to new adapter\", forever. The log only has \"Task exception was never retrieved\". By then ZHA is unloaded, and the old adapter may already be reset.\n\n…\n\nConfig flow tests with a timeout and a radio library error in each of the two steps fail. The flow never leaves the progress step:\n\n…\n\n- Resetting the old adapter: treat every error like an adapter that can't be reached, and show the existing \"Retry\" / \"Skip reset\" menu.\n\n…\n\n- Restoring the backup: treat a timeout or connection error like an unplugged new adapter, which allows a retry. For everything else, end the flow with the existing \"cannot restore backup\" message, which includes the error text.",
+      "at": "2026-12-29T22:41:35Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "456efcbd579837c363d814020596a0fdb351d3d64fbd45f8552c2cf353e7d904": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1xjUw",
+      "url": "https://github.com/zigpy/zha/issues/1228",
+      "text": "The ZHA migration dialog hangs forever when the adapter reports an error or stops responding",
+      "at": "2026-12-29T22:41:35Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABt1x59g:307c73a22d386d897dcd62a3cc30be569b87673b654900b1ad4568f1ce5bde85": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1x59g",
+      "url": "https://github.com/zigpy/zha/issues/1229",
+      "text": "If ZHA is still starting when its options are opened and the first step is confirmed, changing the adapter can fail at the very last step: the dialog closes with an error message without text. The new settings are saved, but if ZHA finished starting in the meantime, it keeps running with the old adapter until it is reloaded or Home Assistant restarts.\n\n…\n\nAn options flow test that is started during the setup of ZHA fails:\n\n…\n\nReload the entry in the last step instead of only setting it up. A reload waits for a setup that is still running, unloads ZHA if needed and sets it up with the new settings; for an unloaded entry it does the same as before.",
+      "at": "2026-12-29T22:41:55Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "c67fd448dab497938383087342374256c68d9043f536b571ec075034c6b7fb2a": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1x59g",
+      "url": "https://github.com/zigpy/zha/issues/1229",
+      "text": "ZHA keeps running with the old adapter when its options were opened while it was still starting",
+      "at": "2026-12-29T22:41:55Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOLeEdzc8AAAABt1yPHw:2acaa27861512f174b253b7a5f8121e55a13a4461810ef32c195da0effcad1aa": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1yPHw",
+      "url": "https://github.com/zigpy/zha/issues/1230",
+      "text": "When the radio type and port settings are entered by hand, ZHA can accept a wrong port speed and keep it. Setup then fails right after the settings were accepted, for example with \"Could not form a new Zigbee network\", and entering the same settings again gives the same result.\n\n…\n\nA config flow test with an adapter that only responds at 460800 baud, set up by hand with the suggested 115200, saves 115200:\n\n…\n\nStore the settings returned by the check in the manual step too. The fix is a change to [home-assistant/core](https://github.com/home-assistant/core), for a maintainer to carry there.",
+      "at": "2026-12-29T22:42:14Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "628eee6a3d200e97052042da703975dbe9f79ff20bca337b1dbd13f1b905ae46": {
+      "itemId": "I_kwDOLeEdzc8AAAABt1yPHw",
+      "url": "https://github.com/zigpy/zha/issues/1230",
+      "text": "ZHA's manual setup accepts a wrong port speed and saves it, so the setup fails afterwards",
+      "at": "2026-12-29T22:42:14Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:I_kwDOCWxUHM8AAAABtzaHGg:4727f2d63345cec92a7b2f9d10bad40467bffc2d9a3985e5a09e98b2b839e8d5": {
+      "itemId": "I_kwDOCWxUHM8AAAABtzaHGg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6121",
+      "text": "The \"Motor state\" sensor of the Bosch light/shutter control unit II (BMCT-SLZ, `RBSH-MMS-ZB-EU`) shows `BoschMotorState.Opening` in Home Assistant instead of `Opening`. The same goes for the other states. The sensor also has no list of possible states, so the automation editor can't offer them.",
+      "at": "2026-12-29T21:42:38Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "127d34b03b93af1cce2dfe798e5a6cbd71c45f1d472ebafbe01b66abe095d594": {
+      "itemId": "I_kwDOCWxUHM8AAAABtzaHGg",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6121",
+      "text": "Motor state of the Bosch BMCT-SLZ shutter control shows as \"BoschMotorState.Opening\"",
+      "at": "2026-12-29T20:31:38Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "0f9f19343b4d3bce87d02111f9afbd386f708798a258723c50752103429355a0": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbUsBVA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6122",
+      "text": "Show the motor state of the Bosch BMCT-SLZ by name",
+      "at": "2026-12-29T20:31:48Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABbUsBVA:08e17d0b33506bd98c868ca8afa33ae0d1807acc4cc626d4218b4785f610b4cc": {
+      "itemId": "PR_kwDOCWxUHM8AAAABbUsBVA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6122",
+      "text": "The \"Motor state\" sensor of the Bosch light/shutter control unit II (BMCT-SLZ, `RBSH-MMS-ZB-EU`) showed `BoschMotorState.Opening` in Home Assistant instead of `Opening`, because it was a plain sensor on an enum attribute.\n\n…\n\n- Make \"Motor state\" an enum sensor. It now shows `Stopped`, `Opening` or `Closing`, and the automation editor offers these states. The entity keeps its unique ID and stays a normal sensor (not diagnostic).\n\n…\n\n- Add the states 3 and 4, which [Zigbee2MQTT](https://github.com/Koenkk/zigbee-herdsman-converters/blob/221f24f7ded52dd52bfb49485c5f1de4917e288c/src/lib/bosch.ts#L1209-L1215) lists as unknown. Without them, Home Assistant would raise an error if the device reports one, as it only accepts listed states for enum sensors.\n\n…\n\nAutomations that use the old text, such as `BoschMotorState.Opening`, need to be changed.\n\n…\n\n- The full test suite passes (5444 passed, 2 expected failures).\n\n…\n\n- Not tested with a device.",
+      "at": "2026-12-29T20:37:51Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABru7buA:a61187f81527fa3ae1e1db1be3ad8f83a6348aff978233047cd29ed96e75377d": {
+      "itemId": "I_kwDOLeEdzc8AAAABru7buA",
+      "url": "https://github.com/zigpy/zha/issues/1181",
+      "text": "An ignored ZHA discovery can block removing multiprotocol support or leave ZHA behind\n### Problem\n\nSeverity: low (the audit's estimate)\n\nIf a ZHA discovery was ever ignored in Home Assistant, removing multiprotocol support from a Home Assistant Yellow or Connect ZBT-1 / SkyConnect can fail with \"The ZHA migration did not succeed.\" before anything is changed. The repair and the hardware options in [home-assistant/core](https://github.com/home-assistant/core) then can't be completed while that entry has no data, and nothing points the user at it. This also happens without ZHA being set up at all, for example when Zigbee2MQTT or only Thread uses the adapter.\n\nOnce the ignored adapter has been discovered again, its entry can have a device path. The removal then goes through, but if the ignored entry is older than the real ZHA entry, ZHA isn't migrated and keeps pointing at the removed multiprotocol app.\n\n### Evidence\n\nAn ignored discovery is stored as a ZHA config entry [without any data](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/config_entries.py#L3875-L3876). The hardware flow [takes the first ZHA entry](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/homeassistant_hardware/silabs_multiprotocol_addon.py#L317-L323), ignored ones included, and [`async_initiate_migration`](https://github.com/home-assistant/core/blob/21d22a63d3193b03a325297a79d5786f585c84c2/homeassistant/components/zha/radio_manager.py#L416) then fails to read its device path. A later discovery [",
+      "at": "2026-12-30T00:41:49Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "720a05a4cd270d6176c178f15fd3face2f0d296edf3ef2a04b81f649390ef346": {
+      "itemId": "I_kwDOLeEdzc8AAAABru7buA",
+      "url": "https://github.com/zigpy/zha/issues/1181",
+      "text": "\"closed\"",
+      "at": "2026-12-30T00:41:49Z",
+      "kind": "closed",
+      "excerpted": false
+    },
+    "7a3e9867eff6dcd80f3588b9300015c45900a46bade937d9d5126a2474028b4c": {
+      "itemId": "I_kwDOLeEdzc8AAAABru7buA",
+      "url": "https://github.com/zigpy/zha/issues/1181#issuecomment-8205084177",
+      "text": "Fixed by home-assistant/core#200241 (merged, not released yet; its milestone is 2027.1.0b0). Removing multiprotocol support now leaves ignored ZHA discoveries out when it looks up the ZHA entry to migrate, which covers both cases described here: an ignored entry without data, and one with a device path that is older than the real ZHA entry. Closing as completed.\n\nIf this still happens with a version that contains the fix, please open a new issue (or a PR) with details, or leave a comment here so a maintainer can reopen it.\n",
+      "at": "2026-12-30T00:41:44Z",
+      "kind": "comment",
+      "excerpted": false
+    },
+    "1fa13fbc9cf7f12c0de1f66ea9332598d349325571941600b7ab49cd0f75c569": {
+      "itemId": "PR_kwDOCWxUHM8AAAABWNU1nw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5983",
+      "text": "`ZLinkyTICMetering` now ignores any energy index (`current_summ_delivered`/`received` and the tier summations) lower than 90 % of the cached value, for attribute reports and reads alike. The entity keeps its last good value. A lower value is only accepted once it has been received 10 times in a row, which covers a meter replacement.\n\n…\n\nThis has been going on for years on my installation. My long-term statistics go back to December 2023, and over these three years I have recorded the index going to 0 or to a truncated value at least eight times, on both firmware v13 and v17, not counting the spikes I had already fixed by hand. A few examples:",
+      "at": "2026-12-30T00:37:11Z",
+      "kind": "body_changed",
+      "excerpted": true
+    },
+    "91b7fa4f60562e7c8d4a8a5c8e25f42a8e5020794c04e1dc0c5596d849930878": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYIOmuA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/42475164368558be2d37e2634b86ea88dc8dba9f",
+      "text": "Expose the ZWT100 sound switch on _TZE204_lzriup1j (DP105)\n\n…\n\nhas a beeper on DP105, like the \"_TZE28C1000000_\" module in the previous",
+      "at": "2026-12-29T19:14:18Z",
+      "kind": "commit",
+      "excerpted": true
+    },
+    "91ecbaa70526eedcd23a0ed8dcaad6eb35c0df9c29ecb86b97fa85b4a1e0a71e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABYIOmuA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/79001384225f9d4fefe12b01795ae8f27625e5c8",
+      "text": "Cover the _TZE204_lzriup1j sound datapoint in tests\n\nAdd DP105 decode cases to test_handle_get_data_tmcu, one per direction, so\nthe new sound_enabled attribute is exercised the way the other datapoints of\nthis family already are.",
+      "at": "2026-12-29T19:14:18Z",
+      "kind": "commit",
+      "excerpted": false
+    }
+  },
+  "items": {
+    "I_kwDOLeEdzc8AAAABt1w19Q": {
+      "id": "I_kwDOLeEdzc8AAAABt1w19Q",
+      "repo": "zigpy/zha",
+      "number": 1226,
+      "type": "issue",
+      "title": "ZHA devices can ignore the new adapter after a recommended migration, because it restores a backup that is up to a day old",
+      "url": "https://github.com/zigpy/zha/issues/1226",
+      "status": "open",
+      "createdAt": "2026-12-29T22:40:55Z",
+      "updatedAt": "2026-12-29T22:40:55Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/200242",
+        "https://github.com/zigpy/zha/issues/1151"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABt1xKGg": {
+      "id": "I_kwDOLeEdzc8AAAABt1xKGg",
+      "repo": "zigpy/zha",
+      "number": 1227,
+      "type": "issue",
+      "title": "ZHA stays unloaded after a migration to a new adapter fails or is cancelled",
+      "url": "https://github.com/zigpy/zha/issues/1227",
+      "status": "open",
+      "createdAt": "2026-12-29T22:41:13Z",
+      "updatedAt": "2026-12-29T22:41:13Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABt1xjUw": {
+      "id": "I_kwDOLeEdzc8AAAABt1xjUw",
+      "repo": "zigpy/zha",
+      "number": 1228,
+      "type": "issue",
+      "title": "The ZHA migration dialog hangs forever when the adapter reports an error or stops responding",
+      "url": "https://github.com/zigpy/zha/issues/1228",
+      "status": "open",
+      "createdAt": "2026-12-29T22:41:35Z",
+      "updatedAt": "2026-12-29T22:41:35Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/176927",
+        "https://github.com/zigpy/zha/issues/1152"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABt1x59g": {
+      "id": "I_kwDOLeEdzc8AAAABt1x59g",
+      "repo": "zigpy/zha",
+      "number": 1229,
+      "type": "issue",
+      "title": "ZHA keeps running with the old adapter when its options were opened while it was still starting",
+      "url": "https://github.com/zigpy/zha/issues/1229",
+      "status": "open",
+      "createdAt": "2026-12-29T22:41:55Z",
+      "updatedAt": "2026-12-29T22:41:55Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABt1yPHw": {
+      "id": "I_kwDOLeEdzc8AAAABt1yPHw",
+      "repo": "zigpy/zha",
+      "number": 1230,
+      "type": "issue",
+      "title": "ZHA's manual setup accepts a wrong port speed and saves it, so the setup fails afterwards",
+      "url": "https://github.com/zigpy/zha/issues/1230",
+      "status": "open",
+      "createdAt": "2026-12-29T22:42:14Z",
+      "updatedAt": "2026-12-29T22:42:14Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOCWxUHM8AAAABtzaHGg": {
+      "id": "I_kwDOCWxUHM8AAAABtzaHGg",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6121,
+      "type": "issue",
+      "title": "Motor state of the Bosch BMCT-SLZ shutter control shows as \"BoschMotorState.Opening\"",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6121",
+      "status": "open",
+      "createdAt": "2026-12-29T20:31:38Z",
+      "updatedAt": "2026-12-29T21:42:38Z",
+      "labels": [
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABbUsBVA": {
+      "id": "PR_kwDOCWxUHM8AAAABbUsBVA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6122,
+      "type": "pr",
+      "title": "Show the motor state of the Bosch BMCT-SLZ by name",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6122",
+      "status": "open",
+      "createdAt": "2026-12-29T20:31:48Z",
+      "updatedAt": "2026-12-29T20:37:51Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6121"
+      ],
+      "head": "9405d6d4a41423678d343f2e19082248487779c5",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABru7buA": {
+      "id": "I_kwDOLeEdzc8AAAABru7buA",
+      "repo": "zigpy/zha",
+      "number": 1181,
+      "type": "issue",
+      "title": "An ignored ZHA discovery can block removing multiprotocol support or leave ZHA behind",
+      "url": "https://github.com/zigpy/zha/issues/1181",
+      "status": "closed",
+      "createdAt": "2026-12-23T22:23:45Z",
+      "updatedAt": "2026-12-30T00:41:49Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/200241"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABWNU1nw": {
+      "id": "PR_kwDOCWxUHM8AAAABWNU1nw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5983,
+      "type": "pr",
+      "title": "Ignore ZLinky_TIC energy indexes going backwards",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5983",
+      "status": "open",
+      "createdAt": "2026-12-12T00:08:38Z",
+      "updatedAt": "2026-12-30T00:37:11Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: nearly ready",
+        "bugfix"
+      ],
+      "author": "alepee",
+      "bot": false,
+      "links": [
+        "https://github.com/fairecasoimeme/Zlinky_TIC/issues/353",
+        "https://github.com/fairecasoimeme/Zlinky_TIC/issues/400",
+        "https://github.com/fairecasoimeme/Zlinky_TIC/issues/343"
+      ],
+      "head": "63eca4a1294bfe0768148c8220d1240406c17bae",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABYIOmuA": {
+      "id": "PR_kwDOCWxUHM8AAAABYIOmuA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6022,
+      "type": "pr",
+      "title": "Expose the ZWT100 sound switch on _TZE204_lzriup1j (DP105)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6022",
+      "status": "open",
+      "createdAt": "2026-12-18T20:09:47Z",
+      "updatedAt": "2026-12-29T19:16:25Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "enhancement"
+      ],
+      "author": "romapi",
+      "bot": false,
+      "links": [],
+      "head": "79001384225f9d4fefe12b01795ae8f27625e5c8",
+      "draft": false
+    }
+  }
+}
