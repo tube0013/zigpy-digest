@@ -4222,45 +4222,54 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The LiXee ZLinky_TIC quirk proposal filters unexpected drops in cumulative energy indexes.",
+        "text": "The ZLinky_TIC proposal filters backward energy readings while allowing for a replacement meter.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWNU1nw:34a0f8c7dfb63859a7c586812e84b3160d4f51523e5cc545985c6efcecb2711f"
+          "item:PR_kwDOCWxUHM8AAAABWNU1nw:a00991615c6146bc4486864ce245ac3ab88c1b42d62035e1c048bd3382da5e97"
         ]
       },
       "changed": {
-        "text": "The firmware maintainer confirmed that the device can produce truncated readings and zeros after restart. They suggested excluding zero from the repeated-reading counter.",
+        "text": "The author revised it to ignore zero once a nonzero index is known and exclude zero from the ten-reading replacement threshold. They added tests for zeros and meter replacement.",
         "evidenceIds": [
-          "5ec2421a13b6b8f84d9083ca580bde9cb5fbc3977748b1b436f9fadbfc822ea3"
+          "b592e89919d1f24d0262c6a56aae8cd33ba5e3252ddee40389d06861d1d28192",
+          "28f5c2241c9de774c630b31717b620578c1f5134ef18f0d0cfb620b608bb5b00"
         ]
       },
       "why": {
-        "text": "A long run of zeros while the meter output is disconnected could otherwise be accepted and produce a spike when the real index returns.",
+        "text": "This keeps a meter disconnected from TIC input from being mistaken for a replacement that starts at a lower index.",
         "evidenceIds": [
-          "5ec2421a13b6b8f84d9083ca580bde9cb5fbc3977748b1b436f9fadbfc822ea3",
-          "item:PR_kwDOCWxUHM8AAAABWNU1nw:34a0f8c7dfb63859a7c586812e84b3160d4f51523e5cc545985c6efcecb2711f"
+          "b592e89919d1f24d0262c6a56aae8cd33ba5e3252ddee40389d06861d1d28192",
+          "28f5c2241c9de774c630b31717b620578c1f5134ef18f0d0cfb620b608bb5b00"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABWNU1nw:34a0f8c7dfb63859a7c586812e84b3160d4f51523e5cc545985c6efcecb2711f": {
+      "item:PR_kwDOCWxUHM8AAAABWNU1nw:a00991615c6146bc4486864ce245ac3ab88c1b42d62035e1c048bd3382da5e97": {
         "itemId": "PR_kwDOCWxUHM8AAAABWNU1nw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5983",
-        "text": "Ignore ZLinky_TIC energy indexes going backwards\n## Proposed change\n`ZLinkyTICMetering` now ignores any energy index (`current_summ_delivered`/`received` and the tier summations) lower than 90 % of the cached value, for attribute reports and reads alike. The entity keeps its last good value. A lower value is only accepted once it has been received 10 times in a row, which covers a meter replacement.\n…\n- **The firmware fix is out of reach for most users.** Even if the root cause is fixed upstream, plenty of devices will stay on their current firmware, and the ZLinky OTA path is not without risk (fairecasoimeme/Zlinky_TIC#343).",
-        "at": "2026-12-30T11:08:27Z",
+        "text": "Ignore ZLinky_TIC energy indexes going backwards\n## Proposed change\n`ZLinkyTICMetering` now ignores any energy index (`current_summ_delivered`/`received` and the tier summations) lower than 90 % of the cached value, for attribute reports and reads alike. The entity keeps its last good value. A lower value is only accepted once it has been received 10 times in a row, which covers a meter replacement. A `0` never counts towards these 10.\n…\n- an index dropping to `0` for one report, then back to the real value: a spike equal to the full index, around 70 MWh one day, 82 MWh another;\n…\n**Why in the quirk.**\n…\n## Additional information",
+        "at": "2026-12-31T00:34:03Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "5ec2421a13b6b8f84d9083ca580bde9cb5fbc3977748b1b436f9fadbfc822ea3": {
+      "b592e89919d1f24d0262c6a56aae8cd33ba5e3252ddee40389d06861d1d28192": {
         "itemId": "PR_kwDOCWxUHM8AAAABWNU1nw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5983#issuecomment-8218901596",
-        "text": "Hi, I'm the maintainer of the ZLinky_TIC firmware at LiXee.\nI confirm that these values can come from the firmware, not from ZHA:\n- **Truncated values:** the TIC checksum is only 6 bits wide, so a frame that lost a few bytes can still pass it. The shortened index is then stored and sent.\n- **Zeros:** the indexes are not saved across restarts. They read 0 until the first valid frame from the meter.\nThe total index of a Linky meter only goes up, except when the meter is replaced. Ignoring these drops in the quirk makes sense to me. A firmware fix for the truncated values is under review (fairecasoimeme/Zlinky_TIC#420), but many devices will stay on older versions, so this filter will remain useful.",
-        "at": "2026-12-30T11:08:27Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5983#issuecomment-8239364508",
+        "text": "Thanks for confirming where these values come from, and for the suggestion :pray:\n\nYou are right: with the meter output disconnected, ten zeros in a row would have been accepted, and the real index would then have come back as a spike.\n\nFixed in the last commit: once a non-zero index is known, a `0` is always ignored and never counts towards the 10. A meter replacement is still handled, since the new index quickly rises above 0. I added tests for both cases.\n",
+        "at": "2026-12-31T00:30:08Z",
         "kind": "comment",
-        "excerpted": true
+        "excerpted": false
+      },
+      "28f5c2241c9de774c630b31717b620578c1f5134ef18f0d0cfb620b608bb5b00": {
+        "itemId": "PR_kwDOCWxUHM8AAAABWNU1nw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/3e0dc0ad42aef56fd5e4c14daf0cc886ec83a91b",
+        "text": "fix(lixee): never accept a 0 index from the ZLinky_TIC\n\nA device restarted without TIC input keeps reporting 0, so 10 in a row does not mean the meter was replaced.",
+        "at": "2026-12-31T00:28:27Z",
+        "kind": "commit",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-30T12:49:44.339Z",
-    "throughSequence": 15310
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
   },
   "I_kwDOBLhC9c8AAAABnqMDWg": {
     "summary": {
@@ -10578,47 +10587,64 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The thread concerns repeated temperature reports and the freshness check used by Versatile Thermostat.",
+        "text": "The original report concerns unchanged Zigbee temperature readings and thermostat freshness. The same installation also surfaced separate write-response timeouts on the SONOFF TRVZB.",
         "evidenceIds": [
-          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
-          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+          "item:I_kwDOLeEdzc8AAAABqLhmwA:f670d74812deabe4499c9d55dddf0e87f00f5833c54ffe0e8ee15b4259a8b622",
+          "b2db48d336da8cb3f9195f6527cf9ee731bfbde1397fc80b765c315bc031fd81"
         ]
       },
       "changed": {
-        "text": "One user reports success with hourly uncached reads. Another shared a ZHA Toolkit example that updates a Last Seen helper from incoming temperature reports.",
+        "text": "The reporter found ten archived write timeouts with matching uncached readback and no decoded matching response. The discussion moved that finding to the existing TRVZB command-response issue.",
         "evidenceIds": [
-          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
-          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+          "0fc58811f3cd3389aff6b3c66b05bd42f4992c2e4645dc26aaa3b1e5c328b9d5",
+          "e299c94050d3c2fcb8ca0ce8ea1034ae5edd1a443ceaf08bd713fc2cd2cf0e42"
         ]
       },
       "why": {
-        "text": "The listener can record arrival times for unchanged readings without adding periodic reads to the Zigbee network.",
+        "text": "The temperature freshness report remains open. The separate write observations help narrow where the valve response may be lost.",
         "evidenceIds": [
-          "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad",
-          "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5"
+          "b2db48d336da8cb3f9195f6527cf9ee731bfbde1397fc80b765c315bc031fd81",
+          "0fc58811f3cd3389aff6b3c66b05bd42f4992c2e4645dc26aaa3b1e5c328b9d5",
+          "e299c94050d3c2fcb8ca0ce8ea1034ae5edd1a443ceaf08bd713fc2cd2cf0e42"
         ]
       }
     },
     "evidence": {
-      "198d69d270d926f5e5415390ffeb20828c86009856b10a40fd5fc2b108be62ad": {
+      "item:I_kwDOLeEdzc8AAAABqLhmwA:f670d74812deabe4499c9d55dddf0e87f00f5833c54ffe0e8ee15b4259a8b622": {
         "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
-        "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8162520808",
-        "text": "@evgeniy767676 Thank you for sharing your findings!\n\nI have implemented a different workaround using ZHA Toolkit to perform an uncached temperature read every hour and update an `input_datetime` helper used as the Last Seen sensor in Versatile Thermostat.\n\nIt works reliably so far, but your passive approach is more elegant because it avoids additional Zigbee traffic and potential read timeouts.\n\nWould you be willing to share your implementation, perhaps as a code snippet or a GitHub repository?\n\nI am particularly interested in how you subscribe directly to incoming temperature attribute reports without modifying the ZHA library.\n\nI would like to test your approach with my SONOFF SNZB-02DR2 sensors and Versatile Thermostat.\n\nThank you!",
-        "at": "2026-12-28T19:57:04Z",
-        "kind": "comment",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha/issues/1156",
+        "text": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts\n### Environment\n- Home Assistant Core: 2026.12.2\n- Hardware: Raspberry Pi 4, aarch64\n- Integration: ZHA\n- Device: SONOFF SNZB-02DR2\n- Device firmware: 0x00001005\n- zigpy: 2.5.2\n- zigpy-rf: 1.3.0\n- ZHA Toolkit: 2.1.1\n- Versatile Thermostat: 12.1.1\n### Problem\nRepeated Zigbee temperature reports containing an unchanged temperature value appear not to update the Home Assistant sensor's `last_reported` or `last_updated` timestamps.\nThis causes false safety timeouts in thermostat integrations that monitor temperature sensor freshness.",
+        "at": "2026-12-30T23:09:39Z",
+        "kind": "snapshot",
+        "excerpted": true
       },
-      "1cb605accfc2bd7f57ee96a03ef83bc3aef326c35c87303c532dbc427b7cbad5": {
+      "b2db48d336da8cb3f9195f6527cf9ee731bfbde1397fc80b765c315bc031fd81": {
         "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
-        "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8162758948",
-        "text": "@slavol100 Thank you for your interest! Yes, happy to share the approach.\n\nThe key is to subscribe directly to the **incoming ZCL Report Attributes command (0x0A)** on the temperature measurement cluster (0x0402, endpoint 1), before relying on Home Assistant entity state updates. I attach an ordinary zigpy cluster listener via a ZHA Toolkit local user command. In the listener I accept attribute 0x0000 (MeasuredValue, int16), convert the hundredths of °C, and emit a HA event with UTC arrival time, TSN, temperature and a sequence number. Identical temperature values with different report frames therefore still update Last Seen. A short TSN+value deduplication window ignores likely retransmissions; it is deliberately not value-based deduplication.",
-        "at": "2026-12-28T20:06:16Z",
+        "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8233250307",
+        "text": "Thank you again for the discussion. I have a further update from the real SNZB-02D/TRVZB installation.\nThe passive listener I shared on December 28 continues to capture real incoming temperature reports (including identical values), independently of the HA entity's state timestamp. I have now investigated a separate issue on the outgoing path: writing the received room temperature to a SONOFF TRVZB.\n…\nThese are preliminary observations in my own installation, not a randomized controlled A/B test. The tests span configuration changes, and Recorder does not independently capture actual APS ACK reception or RF retries. I am continuing the longer observation period.",
+        "at": "2026-12-30T20:10:31Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "0fc58811f3cd3389aff6b3c66b05bd42f4992c2e4645dc26aaa3b1e5c328b9d5": {
+        "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+        "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8234580751",
+        "text": "Thank you for the detailed explanation. I checked the archived real variant A DEBUG logs, without switching the live system back to A.\nTwo non-overlapping archived periods on December 29 contain 38 writes (31 strictly confirmed, 7 timeouts) and 9 writes (6 strictly confirmed, 3 timeouts). All 10 timed-out writes show messageSentHandler OK, APS options 256 (no APS ACK requested), no observed matching Write Attributes Response, and a matching subsequent readback. A changed-value example follows.",
+        "at": "2026-12-30T21:02:47Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "e299c94050d3c2fcb8ca0ce8ea1034ae5edd1a443ceaf08bd713fc2cd2cf0e42": {
+        "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+        "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8237571598",
+        "text": "Thanks for checking the archived logs. They rule out zigpy/zigpy#1952 for these ten timeouts: that bug needs a response that arrives and is thrown away, and here none arrived. So a new zigpy issue isn't the best place after all. zigpy/zha#610 is already open for the same symptom on the same valve: it carries out a command and reports the new state, but the response never shows up. That report is about on/off commands. Your logs show it for attribute writes too, and that an APS ACK request makes a difference, so they would be most useful there, together with the valve's firmware version.\n…\n- **No number missing:** the valve never sent the response, which points to its firmware.",
+        "at": "2026-12-30T23:09:39Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-29T00:44:58.255Z",
-    "throughSequence": 10896
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
   },
   "I_kwDOLeEdzc8AAAABqFdr6g": {
     "summary": {
@@ -43263,47 +43289,66 @@
       "itemIds": [
         "PR_kwDODojvD88AAAABbkr9Bg"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "A TI coordinator can keep taking the same dead route when retrying a request that timed out after the first hop accepted it.",
+        "text": "The pull request adds best-effort route discovery before a flagged unicast retry.",
         "evidenceIds": [
-          "item:PR_kwDODojvD88AAAABbkr9Bg:f7877f7f5dd699d3f76d4ff0616d2c64fa1bc05268a57d01a9f119a70c0576b6"
+          "item:PR_kwDODojvD88AAAABbkr9Bg:52ebfcc4cec3323bd22b542b716857feeda3033794a50f943103f84c80198ec9"
         ]
       },
       "changed": {
-        "text": "PR #329 adds a fresh route discovery before a flagged unicast retry. The author reports fewer timeouts on one network, with other conditions changing during the test period.",
+        "text": "The update leaves packets that request an APS acknowledgment on the existing discovery path. Review noted that a route-discovery timeout may still stop a send and that simultaneous retries may launch many discoveries.",
         "evidenceIds": [
-          "e63ec1dc98b7655ba648821c89db6db61272575e9341d6612c5e0d464b018a17",
-          "item:PR_kwDODojvD88AAAABbkr9Bg:f7877f7f5dd699d3f76d4ff0616d2c64fa1bc05268a57d01a9f119a70c0576b6"
+          "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c",
+          "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211",
+          "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98"
         ]
       },
       "why": {
-        "text": "Recomputing the route could recover a request at the cost of another discovery. The author asks whether to avoid doubling discoveries when APS acknowledgments are requested.",
+        "text": "Avoiding a second lookup saves work on acknowledged sends. The review findings describe cases where routing recovery can still interfere with a retry.",
         "evidenceIds": [
-          "item:PR_kwDODojvD88AAAABbkr9Bg:f7877f7f5dd699d3f76d4ff0616d2c64fa1bc05268a57d01a9f119a70c0576b6"
+          "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c",
+          "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211",
+          "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDODojvD88AAAABbkr9Bg:f7877f7f5dd699d3f76d4ff0616d2c64fa1bc05268a57d01a9f119a70c0576b6": {
+      "item:PR_kwDODojvD88AAAABbkr9Bg:52ebfcc4cec3323bd22b542b716857feeda3033794a50f943103f84c80198ec9": {
         "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
         "url": "https://github.com/zigpy/zigpy-znp/pull/329",
-        "text": "Rediscover the route when zigpy forces route discovery\n…\nAn ordinary command expects a reply, so it goes out without an APS ACK request. If the first hop accepts the frame but it gets lost further on, `AF.DataConfirm` still reports success and the request just times out. zigpy then retries twice with the flag set, but all three attempts take the same dead route.\nWith this change, `send_packet` runs `_discover_route` before it sends a unicast packet that carries the flag. It's best effort: if the discovery fails, the packet is still sent. It is skipped while disconnected, so the send still fails with the usual `DeliveryError`.",
-        "at": "2026-12-30T18:16:33Z",
+        "text": "Rediscover the route when zigpy forces route discovery\n#289 mentions that zigpy sets `FORCE_ROUTE_DISCOVERY` on its retries and that zigpy-znp ignores it. This acts on the flag.\n…\nWith this change, `send_packet` runs `_discover_route` before it sends a unicast packet that carries the flag. It's best effort: if the discovery fails, the packet is still sent. It is skipped while disconnected, so the send still fails with the usual `DeliveryError`.\n…\nPackets that ask for an APS ACK are left out: since #289 they already get a discovery when the ACK is missing, and this would only add a second one.\nbot-watch: review\nbugfix",
+        "at": "2026-12-31T00:27:59Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "e63ec1dc98b7655ba648821c89db6db61272575e9341d6612c5e0d464b018a17": {
+      "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c": {
         "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/329",
-        "text": "Rediscover the route when zigpy forces route discovery",
-        "at": "2026-12-30T15:26:36Z",
-        "kind": "new",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/329#discussion_r5104512539",
+        "text": "If `ExtRouteDisc` receives no synchronous response, `ZNP.request` raises `TimeoutError`, which this handler does not catch. The forced-discovery path then exits before sending the packet, contrary to its best-effort behavior. Include `TimeoutError` here so a discovery timeout still allows the data request to be sent, and add a regression test for that case.",
+        "at": "2026-12-31T00:23:11Z",
+        "kind": "inline_review",
+        "excerpted": false
+      },
+      "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211": {
+        "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/329#discussion_r5104540490",
+        "text": "Optional: because this runs before `_limit_concurrency`, nothing limits how many discoveries run at once. With 50 devices timing out together, I counted 50 at the same time, while the adapter's limit is 16 requests. Each one is a route request broadcast through the mesh, so a group of unreachable lights could cause a burst of them.\n\nNot holding an adapter slot during the 1.3 s wait makes sense to me. A small semaphore just for the forced discoveries would keep that and still limit the burst. Your network of 150 devices evidently copes without one, so I'd leave this to you and the maintainers.",
+        "at": "2026-12-31T00:27:59Z",
+        "kind": "inline_review",
+        "excerpted": false
+      },
+      "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98": {
+        "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/b0d82183b97b29eb4acf51770dd32aaa3a2a07cb",
+        "text": "Leave packets with an APS ACK request to the `APS_NO_ACK` discovery\n\nSince #289, a packet that asks for an APS ACK gets a route discovery and a\nsecond send when the ACK is missing. With the forced discovery before each\nzigpy retry on top, one unacknowledged default response to a router cost 5\ndiscoveries instead of 3. Only force the discovery for packets without an APS\nACK request, whose loss is not reported by the stack.",
+        "at": "2026-12-30T20:31:50Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
   },
   "I_kwDOCWxUHM7SmDDL": {
     "summary": {
@@ -43342,5 +43387,785 @@
     },
     "generatedAt": "2026-12-30T18:47:29.747Z",
     "throughSequence": 15871
+  },
+  "PR_kwDOCWxUHM8AAAABbsN5uw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABbsN5uw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The PR author found that firmware 1.1.1 adds a switch-action setting on all four SONOFF SNZB-01M button endpoints.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbsN5uw:41f65b39c20e47ac01e079830f25afd68796eec4c66801f94804fec75973c1f8"
+        ]
+      },
+      "changed": {
+        "text": "PR #6149 proposes a configuration select for each button on firmware 1.1.1 and newer. The author verified that setting Toggle changes what a bound press sends.",
+        "evidenceIds": [
+          "031c6378caa753a82ff81082f790b66cd83b5a511caebf9661c41b86a0e52d2d",
+          "item:PR_kwDOCWxUHM8AAAABbsN5uw:41f65b39c20e47ac01e079830f25afd68796eec4c66801f94804fec75973c1f8"
+        ]
+      },
+      "why": {
+        "text": "Toggle lets a bound button change the light after another control has switched it.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbsN5uw:41f65b39c20e47ac01e079830f25afd68796eec4c66801f94804fec75973c1f8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABbsN5uw:41f65b39c20e47ac01e079830f25afd68796eec4c66801f94804fec75973c1f8": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbsN5uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6149",
+        "text": "Expose switch actions on SONOFF SNZB-01M firmware 1.1.1\n…\nSONOFF released firmware 1.1.1 (0x00001101) for the SNZB-01M (Orb) in December 2026. It adds Zigbee binding support and the On/Off Switch Configuration cluster (0x0007) on each button's endpoint (1 to 4). Its `switch_actions` attribute (0x0010) sets what a bound press sends: 0 = On then Off (the default), 1 = Off then On, 2 = Toggle.\n…\nThis PR exposes `switch_actions` as a config select on each button endpoint, but only on firmware 1.1.1 and newer:\n…\n- 1.1.1 and newer get the base quirk plus the four selects.\n…\n- Uses the existing `switch_actions` translation key, as `heiman/hs1rm_e.py` does for its endpoints.",
+        "at": "2026-12-31T00:04:01Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "031c6378caa753a82ff81082f790b66cd83b5a511caebf9661c41b86a0e52d2d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbsN5uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6149",
+        "text": "Expose switch actions on SONOFF SNZB-01M firmware 1.1.1",
+        "at": "2026-12-30T23:41:36Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOCWxUHM8AAAABbsN-qg": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABbsN-qg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Repenic RS-R03AZG rocker has a mode that keeps the wired load powered while the rocker sends Zigbee On/Off commands.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbsN-qg:1128b1ae08bb6cbadd7d120c4d2fd938464642731e0d169922f09fa1285f1298"
+        ]
+      },
+      "changed": {
+        "text": "PR #6150 proposes exposing Load and Remote mode in ZHA. The author reports successful reads, writes and group-bound control on firmware 1.0.5.",
+        "evidenceIds": [
+          "ba484a2f4001049448dffaf8bf7b2a51c4d18d8df0bd1dd78be139037cdbc480",
+          "item:PR_kwDOCWxUHM8AAAABbsN-qg:1128b1ae08bb6cbadd7d120c4d2fd938464642731e0d169922f09fa1285f1298"
+        ]
+      },
+      "why": {
+        "text": "Remote mode can control smart bulbs without cutting their power. The author reports that endpoint 2 sends to group bindings on the tested firmware.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbsN-qg:1128b1ae08bb6cbadd7d120c4d2fd938464642731e0d169922f09fa1285f1298"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABbsN-qg:1128b1ae08bb6cbadd7d120c4d2fd938464642731e0d169922f09fa1285f1298": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbsN-qg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6150",
+        "text": "Adds a quirk for the Repenic RS-R03AZG rocker switch, exposing its **Remote mode** as a config select.\n…\nWithout this, the mode can only be changed by a long sequence of rocker presses, which also clears the rocker's group bindings. Zigbee2MQTT exposes the same attribute (Koenkk/zigbee-herdsman-converters#13728).\n…\n- Tested on my own RS-R03AZG, firmware 1.0.5: reading and writing the mode works without a manufacturer code, and switching to Remote makes endpoint 2 control bound devices. On this firmware, endpoint 2 only sends to group bindings, not to device (unicast) bindings. That's firmware behaviour, confirmed by Repenic, not something the quirk can change.",
+        "at": "2026-12-31T00:03:25Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "ba484a2f4001049448dffaf8bf7b2a51c4d18d8df0bd1dd78be139037cdbc480": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbsN-qg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6150",
+        "text": "Add Repenic RS-R03AZG remote mode",
+        "at": "2026-12-30T23:41:41Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOCWxUHM8AAAABbqv3Kw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABbqv3Kw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Older Tuya TS0601 on/off commands can retry after newer commands, and late reports can restore an earlier state in Home Assistant.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbqv3Kw:385ba03f9354181d1babbdc42fd129cba0ef8b0824cb19d0358486b12fa3ead5"
+        ]
+      },
+      "changed": {
+        "text": "PR #6148 proposes canceling an older send for the same gang and holding back its report while a newer response is due. The author reports that hardware command bursts ended in the last commanded state.",
+        "evidenceIds": [
+          "13048018001f63c0f776960a6f86f4bed0c2979c2348fc2fe8ece515bde57e04",
+          "item:PR_kwDOCWxUHM8AAAABbqv3Kw:385ba03f9354181d1babbdc42fd129cba0ef8b0824cb19d0358486b12fa3ead5"
+        ]
+      },
+      "why": {
+        "text": "The change aims to keep the final relay state and Home Assistant state aligned during rapid commands.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbqv3Kw:385ba03f9354181d1babbdc42fd129cba0ef8b0824cb19d0358486b12fa3ead5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABbqv3Kw:385ba03f9354181d1babbdc42fd129cba0ef8b0824cb19d0358486b12fa3ead5": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqv3Kw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6148",
+        "text": "Keep Tuya on/off commands and their reports in order\n## Proposed change\nTwo changes to `TuyaOnOffManufCluster`, so the last on/off command wins:\n1. A new on/off command cancels the older one for the same gang that is still being sent, retries included. Being cancelled is expected, so it isn't logged as an error. Other gangs and other data points are not affected.\n…\n## Additional information\nDepends on #6033. Both this PR and #6032 change `TuyaOnOffManufCluster` in `zhaquirks/tuya/mcu/__init__.py`.\n…\nFixes #6147\n## Device diagnostics\nThe diagnostics are in the linked issue.\n## Checklist\n- [x] The changes are tested and work correctly",
+        "at": "2026-12-30T23:24:07Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "13048018001f63c0f776960a6f86f4bed0c2979c2348fc2fe8ece515bde57e04": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqv3Kw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6148",
+        "text": "Keep Tuya on/off commands and their reports in order",
+        "at": "2026-12-30T21:52:50Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "I_kwDOCWxUHM8AAAABuNyOwg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuNyOwg"
+      ],
+      "audience": "input",
+      "context": {
+        "text": "A simulation found that reversed state reports can still leave the display on the wrong state after a quick on/off sequence.",
+        "evidenceIds": [
+          "880fbf8bb50ffc5fe967a1d67811da1ac153f919f85f3cd1647d55bc6b006adf"
+        ]
+      },
+      "changed": {
+        "text": "The reviewer asked for a new debug trace with quick bursts on hardware.",
+        "evidenceIds": [
+          "880fbf8bb50ffc5fe967a1d67811da1ac153f919f85f3cd1647d55bc6b006adf"
+        ]
+      },
+      "why": {
+        "text": "The trace would show whether two on/off replies arrive out of order on the affected switches.",
+        "evidenceIds": [
+          "880fbf8bb50ffc5fe967a1d67811da1ac153f919f85f3cd1647d55bc6b006adf"
+        ]
+      },
+      "request": {
+        "text": "Capture a debug log of several quick on/off bursts on an affected TS0601 switch.",
+        "quote": "You offered to capture a new debug log: one with a few quick on/off bursts would show whether the answers to two commands ever arrive in the wrong order on real switches. Could you add that here?",
+        "evidenceId": "880fbf8bb50ffc5fe967a1d67811da1ac153f919f85f3cd1647d55bc6b006adf"
+      }
+    },
+    "evidence": {
+      "880fbf8bb50ffc5fe967a1d67811da1ac153f919f85f3cd1647d55bc6b006adf": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNyOwg",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6147#issuecomment-8237115045",
+        "text": "- **A press on the wall switch can be delayed.** If a command from the last 15 s hasn't been answered yet and the press sets the opposite state, Home Assistant shows the press up to 11 s later instead of straight away.\n- **Reports in the wrong order still flip the state.** After a quick on and off, if the \"off\" report arrives before the \"on\" report, the \"on\" report is applied and Home Assistant stays on.\nYou offered to capture a new debug log: one with a few quick on/off bursts would show whether the answers to two commands ever arrive in the wrong order on real switches. Could you add that here?",
+        "at": "2026-12-30T22:49:39Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "I_kwDOCWxUHM8AAAABuNjlhQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "PR_kwDOCWxUHM8AAAABbqj0pw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit reports that the Tuya TS0601 _TZE200_whpb9yts quirk uses datapoint 2 for brightness while the device uses datapoint 3.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNjlhQ:54fd65af9b4a360568a50cb2e33661ef4c7521fcc288f073795b3b6ee2935fe6"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6144 proposes a dedicated quirk that reads and writes brightness on datapoint 3. The author reports passing tests with a simulated device signature.",
+        "evidenceIds": [
+          "b6ed52bf7255a21c0f5d58c112abb14a88f9fecc06658148fd2a508a1ed44811",
+          "f0529bb4a41cc27b116372221b1cb3399b6e3719c6ae2c7997329f2bea38e5dd",
+          "473bbe97d0a70ed23accf39a0f4927877d42d1f9c009bf1068cba4a78d6363a9",
+          "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126"
+        ]
+      },
+      "why": {
+        "text": "The mapping is intended to restore brightness control and manual brightness updates while retaining the light entity ID. Hardware confirmation is pending.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuNjlhQ:54fd65af9b4a360568a50cb2e33661ef4c7521fcc288f073795b3b6ee2935fe6": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6143",
+        "text": "The dimmer has its brightness on datapoint 3, but its quirk, [`TuyaSingleSwitchDimmer`](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/ts0601_dimmer.py#L61-L80), [expects it on datapoint 2 and reads datapoint 3 as the minimum brightness](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/mcu/__init__.py#L806-L817).\n- An owner reported the same problem in Koenkk/zigbee2mqtt#23059, after Zigbee2MQTT had moved the brightness from datapoint 3 to 2. New brightness values did nothing, and the dimmer reported its own brightness as the minimum brightness. Moving it back to datapoint 3 fixed it.",
+        "at": "2026-12-30T22:56:04Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "b6ed52bf7255a21c0f5d58c112abb14a88f9fecc06658148fd2a508a1ed44811": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6143",
+        "text": "Brightness of the Tuya dimmer _TZE200_whpb9yts doesn't work",
+        "at": "2026-12-30T21:39:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f0529bb4a41cc27b116372221b1cb3399b6e3719c6ae2c7997329f2bea38e5dd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6144",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts",
+        "at": "2026-12-30T21:39:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "473bbe97d0a70ed23accf39a0f4927877d42d1f9c009bf1068cba4a78d6363a9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/85ad5215639ed384c93dc7ac64922feb8dbf5b1e",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts\n\nThis dimmer has its brightness on DP 3. The quirk used DP 2, so setting a\nbrightness didn't dim the light, and the reported brightness was taken for the\nminimum brightness.",
+        "at": "2026-12-30T21:39:25Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6144",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts\n### Summary\nSeverity: medium (the audit's estimate)\nThe brightness of the Tuya TS0601 dimmer `_TZE200_whpb9yts` didn't work in ZHA: setting one turned the light on but didn't dim it, and changes made on the dimmer didn't show up. This dimmer has its brightness on datapoint 3, but the quirk used datapoint 2.\n…\n- `_TZE200_whpb9yts` moves from `TuyaSingleSwitchDimmer` to its own quirk, with on/off on datapoint 1 and the brightness on datapoint 3.\n- The light entity keeps its unique ID.\n…\n- The new test covers a brightness report and setting a brightness.\n…\n- Not tested on a device. This is a draft until an owner of this dimmer confirms it.",
+        "at": "2026-12-30T21:47:21Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOCWxUHM8AAAABbqj0pw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "PR_kwDOCWxUHM8AAAABbqj0pw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit reports that the Tuya TS0601 _TZE200_whpb9yts quirk uses datapoint 2 for brightness while the device uses datapoint 3.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNjlhQ:54fd65af9b4a360568a50cb2e33661ef4c7521fcc288f073795b3b6ee2935fe6"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6144 proposes a dedicated quirk that reads and writes brightness on datapoint 3. The author reports passing tests with a simulated device signature.",
+        "evidenceIds": [
+          "b6ed52bf7255a21c0f5d58c112abb14a88f9fecc06658148fd2a508a1ed44811",
+          "f0529bb4a41cc27b116372221b1cb3399b6e3719c6ae2c7997329f2bea38e5dd",
+          "473bbe97d0a70ed23accf39a0f4927877d42d1f9c009bf1068cba4a78d6363a9",
+          "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126"
+        ]
+      },
+      "why": {
+        "text": "The mapping is intended to restore brightness control and manual brightness updates while retaining the light entity ID. Hardware confirmation is pending.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuNjlhQ:54fd65af9b4a360568a50cb2e33661ef4c7521fcc288f073795b3b6ee2935fe6": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6143",
+        "text": "The dimmer has its brightness on datapoint 3, but its quirk, [`TuyaSingleSwitchDimmer`](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/ts0601_dimmer.py#L61-L80), [expects it on datapoint 2 and reads datapoint 3 as the minimum brightness](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/mcu/__init__.py#L806-L817).\n- An owner reported the same problem in Koenkk/zigbee2mqtt#23059, after Zigbee2MQTT had moved the brightness from datapoint 3 to 2. New brightness values did nothing, and the dimmer reported its own brightness as the minimum brightness. Moving it back to datapoint 3 fixed it.",
+        "at": "2026-12-30T22:56:04Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "b6ed52bf7255a21c0f5d58c112abb14a88f9fecc06658148fd2a508a1ed44811": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNjlhQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6143",
+        "text": "Brightness of the Tuya dimmer _TZE200_whpb9yts doesn't work",
+        "at": "2026-12-30T21:39:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "f0529bb4a41cc27b116372221b1cb3399b6e3719c6ae2c7997329f2bea38e5dd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6144",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts",
+        "at": "2026-12-30T21:39:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "473bbe97d0a70ed23accf39a0f4927877d42d1f9c009bf1068cba4a78d6363a9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/85ad5215639ed384c93dc7ac64922feb8dbf5b1e",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts\n\nThis dimmer has its brightness on DP 3. The quirk used DP 2, so setting a\nbrightness didn't dim the light, and the reported brightness was taken for the\nminimum brightness.",
+        "at": "2026-12-30T21:39:25Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbqj0pw:388a099c5d16c83dc4b1bae0b5f2b019ff7a6342d7811901618d4aaa1f5fb126": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqj0pw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6144",
+        "text": "Fix the brightness of the Tuya dimmer _TZE200_whpb9yts\n### Summary\nSeverity: medium (the audit's estimate)\nThe brightness of the Tuya TS0601 dimmer `_TZE200_whpb9yts` didn't work in ZHA: setting one turned the light on but didn't dim it, and changes made on the dimmer didn't show up. This dimmer has its brightness on datapoint 3, but the quirk used datapoint 2.\n…\n- `_TZE200_whpb9yts` moves from `TuyaSingleSwitchDimmer` to its own quirk, with on/off on datapoint 1 and the brightness on datapoint 3.\n- The light entity keeps its unique ID.\n…\n- The new test covers a brightness report and setting a brightness.\n…\n- Not tested on a device. This is a draft until an owner of this dimmer confirms it.",
+        "at": "2026-12-30T21:47:21Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "I_kwDOCWxUHM8AAAABuNj-bw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuNj-bw",
+        "PR_kwDOCWxUHM8AAAABbqkJGA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit found that rounding down on both send and report often makes a Tuya TS0601 dimmer show a brightness one step below the setting.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6146 proposes rounding incoming brightness to the nearest level and keeping outgoing values unchanged. The author reports a passing round-trip test for all levels from 1 to 254.",
+        "evidenceIds": [
+          "8ab74f58a2d6d908d8a0f27e6f0b7e88288fc2b613d03f599c621ff65402e2df",
+          "b7a4e6ee4d8e291712c84b7218f463de78229b068633c4f8654b4e3c9ad570bf",
+          "69babe904afba126e7b7b08e2baa9e382656dc850527805004ff35fdda7c55c3",
+          "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2"
+        ]
+      },
+      "why": {
+        "text": "A scene that reads and restores a display level could keep its brightness across repeated restores.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3",
+          "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNj-bw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6145",
+        "text": "Tuya TS0601 dimmers show a brightness one step lower than the one set\n### Problem\nSeverity: low (the audit's estimate)\nTuya TS0601 dimmers show a brightness one step lower than the one that was set. For example, a light set to 100% shows 99%, and one set to brightness 128 shows 127.\nIt adds up when the shown brightness is set again. An automation that saves the current state of a light in a scene, changes the light and then restores it usually dims the light by one step every time it runs.\n### Evidence\n…\nThis is what ZHA's light entity shows with the quirks at 2aac296847aa24ae295039995ee283be4a3d4e71, when the shown brightness is set again each time:",
+        "at": "2026-12-30T22:52:58Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8ab74f58a2d6d908d8a0f27e6f0b7e88288fc2b613d03f599c621ff65402e2df": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNj-bw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6145",
+        "text": "Tuya TS0601 dimmers show a brightness one step lower than the one set",
+        "at": "2026-12-30T21:39:40Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b7a4e6ee4d8e291712c84b7218f463de78229b068633c4f8654b4e3c9ad570bf": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6146",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low",
+        "at": "2026-12-30T21:39:50Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "69babe904afba126e7b7b08e2baa9e382656dc850527805004ff35fdda7c55c3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/40d086072d83548e3efea3c77a29bb5e2fc11386",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low\n\nThe level was rounded down when it was sent to the dimmer and again when the\ndimmer reported it, so nearly every level came back one step lower. Round the\nreported value to the nearest level instead.",
+        "at": "2026-12-30T21:39:47Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6146",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low\n### Summary\nSeverity: low (the audit's estimate)\n…\nThe level was rounded down when it was sent, and again when the dimmer reported the value back.\n…\n- A reported brightness is rounded to the nearest level instead of down, for all dimmers on `TuyaLevelControlManufCluster` and for the MOES ZS-D1. On `TuyaLevelControlManufCluster`, the reported minimum brightness is rounded the same way.\n…\n- The new test converts every level from 1 to 254 to the value sent to the dimmer, feeds that back as a report, and checks that the level is the same. Before the fix, it failed at level 1.",
+        "at": "2026-12-30T21:47:12Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOCWxUHM8AAAABbqkJGA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuNj-bw",
+        "PR_kwDOCWxUHM8AAAABbqkJGA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit found that rounding down on both send and report often makes a Tuya TS0601 dimmer show a brightness one step below the setting.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6146 proposes rounding incoming brightness to the nearest level and keeping outgoing values unchanged. The author reports a passing round-trip test for all levels from 1 to 254.",
+        "evidenceIds": [
+          "8ab74f58a2d6d908d8a0f27e6f0b7e88288fc2b613d03f599c621ff65402e2df",
+          "b7a4e6ee4d8e291712c84b7218f463de78229b068633c4f8654b4e3c9ad570bf",
+          "69babe904afba126e7b7b08e2baa9e382656dc850527805004ff35fdda7c55c3",
+          "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2"
+        ]
+      },
+      "why": {
+        "text": "A scene that reads and restores a display level could keep its brightness across repeated restores.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3",
+          "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuNj-bw:682c8bd0cac80c17a01f21d7506491e46dfc454b52ada4e0318b037b36598ca3": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNj-bw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6145",
+        "text": "Tuya TS0601 dimmers show a brightness one step lower than the one set\n### Problem\nSeverity: low (the audit's estimate)\nTuya TS0601 dimmers show a brightness one step lower than the one that was set. For example, a light set to 100% shows 99%, and one set to brightness 128 shows 127.\nIt adds up when the shown brightness is set again. An automation that saves the current state of a light in a scene, changes the light and then restores it usually dims the light by one step every time it runs.\n### Evidence\n…\nThis is what ZHA's light entity shows with the quirks at 2aac296847aa24ae295039995ee283be4a3d4e71, when the shown brightness is set again each time:",
+        "at": "2026-12-30T22:52:58Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8ab74f58a2d6d908d8a0f27e6f0b7e88288fc2b613d03f599c621ff65402e2df": {
+        "itemId": "I_kwDOCWxUHM8AAAABuNj-bw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6145",
+        "text": "Tuya TS0601 dimmers show a brightness one step lower than the one set",
+        "at": "2026-12-30T21:39:40Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b7a4e6ee4d8e291712c84b7218f463de78229b068633c4f8654b4e3c9ad570bf": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6146",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low",
+        "at": "2026-12-30T21:39:50Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "69babe904afba126e7b7b08e2baa9e382656dc850527805004ff35fdda7c55c3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/40d086072d83548e3efea3c77a29bb5e2fc11386",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low\n\nThe level was rounded down when it was sent to the dimmer and again when the\ndimmer reported it, so nearly every level came back one step lower. Round the\nreported value to the nearest level instead.",
+        "at": "2026-12-30T21:39:47Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbqkJGA:d1ee89b77aa10799a2749f1b81bcb7f085dcb73d3817c965d04554d313e10fd2": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbqkJGA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6146",
+        "text": "Stop Tuya dimmers from showing a brightness one step too low\n### Summary\nSeverity: low (the audit's estimate)\n…\nThe level was rounded down when it was sent, and again when the dimmer reported the value back.\n…\n- A reported brightness is rounded to the nearest level instead of down, for all dimmers on `TuyaLevelControlManufCluster` and for the MOES ZS-D1. On `TuyaLevelControlManufCluster`, the reported minimum brightness is rounded the same way.\n…\n- The new test converts every level from 1 to 254 to the value sent to the dimmer, feeds that back as a report, and checks that the level is the same. Before the fix, it failed at level 1.",
+        "at": "2026-12-30T21:47:12Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "I_kwDOCWxUHM8AAAABuL5QFQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "PR_kwDOCWxUHM8AAAABbpLDeA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit reports that ZHA omits child lock and power-on behavior for the _TZ3000_r6buo8ba TS011F plug variant matched by Plug_v6.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6142 adds the quirk flag that exposes these settings. The author reports seeing both entities in a simulation using the reported device values.",
+        "evidenceIds": [
+          "2d27e3e9d689eb38fa886feb414720ffb79d021cafd844a2ed68f63d826dd003",
+          "555b9abecca8533b4d507eea62a0189267ad6b6feee40648e47399cb3687922e",
+          "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29"
+        ]
+      },
+      "why": {
+        "text": "The proposal would let users lock the button and set what the plug does after a power cut.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc",
+          "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc": {
+        "itemId": "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6141",
+        "text": "Tuya plug _TZ3000_r6buo8ba has no child lock and power-on state in ZHA\n### Problem\nSeverity: low (the audit's estimate)\nThe Tuya plug `_TZ3000_r6buo8ba` (TS011F) has no child lock and no power-on state in Home Assistant, although it supports both. So you can't choose there whether the plug comes back on after a power cut, and you can't lock its button.\nThis is about the plug with firmware `20B-TZSKT11BS3.4`, which matches the `Plug_v6` quirk. The same plug with firmware `20B+TZSKT41BS101` has a different cluster layout and doesn't match `Plug_v6`.\n…\nSet `quirk_id = TUYA_PLUG_ONOFF` on `Plug_v6`, as on the other plug classes in the file.",
+        "at": "2026-12-30T20:43:20Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2d27e3e9d689eb38fa886feb414720ffb79d021cafd844a2ed68f63d826dd003": {
+        "itemId": "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6141",
+        "text": "Tuya plug _TZ3000_r6buo8ba has no child lock and power-on state in ZHA",
+        "at": "2026-12-30T20:07:25Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "555b9abecca8533b4d507eea62a0189267ad6b6feee40648e47399cb3687922e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbpLDeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6142",
+        "text": "Expose the child lock and power-on state of the Tuya plug _TZ3000_r6buo8ba",
+        "at": "2026-12-30T20:07:35Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbpLDeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6142",
+        "text": "Expose the child lock and power-on state of the Tuya plug _TZ3000_r6buo8ba\n### Summary\nSeverity: low (the audit's estimate)\n…\n### Changes\n- `Plug_v6` sets `quirk_id = TUYA_PLUG_ONOFF`, like the other plug classes in the file.\nThe flag also covers the backlight mode, which this plug doesn't support (Koenkk/zigbee2mqtt#16158). ZHA doesn't create that entity then.\n…\n- Joined the plug to ZHA in a test with the values from [an owner's Zigbee2MQTT database entry](https://pastebin.com/KPwq2UsP): it gets the child lock switch and the power-on state select, but no backlight mode. Without the fix it gets none of them. This check isn't part of the PR, since the change is only a definition.",
+        "at": "2026-12-30T20:14:48Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOCWxUHM8AAAABbpLDeA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "PR_kwDOCWxUHM8AAAABbpLDeA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A code audit reports that ZHA omits child lock and power-on behavior for the _TZ3000_r6buo8ba TS011F plug variant matched by Plug_v6.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR #6142 adds the quirk flag that exposes these settings. The author reports seeing both entities in a simulation using the reported device values.",
+        "evidenceIds": [
+          "2d27e3e9d689eb38fa886feb414720ffb79d021cafd844a2ed68f63d826dd003",
+          "555b9abecca8533b4d507eea62a0189267ad6b6feee40648e47399cb3687922e",
+          "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29"
+        ]
+      },
+      "why": {
+        "text": "The proposal would let users lock the button and set what the plug does after a power cut.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc",
+          "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuL5QFQ:6332a2c77ab7fe786c96df35bcf2cbdfedb410709e9c25470dd1985f77674fdc": {
+        "itemId": "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6141",
+        "text": "Tuya plug _TZ3000_r6buo8ba has no child lock and power-on state in ZHA\n### Problem\nSeverity: low (the audit's estimate)\nThe Tuya plug `_TZ3000_r6buo8ba` (TS011F) has no child lock and no power-on state in Home Assistant, although it supports both. So you can't choose there whether the plug comes back on after a power cut, and you can't lock its button.\nThis is about the plug with firmware `20B-TZSKT11BS3.4`, which matches the `Plug_v6` quirk. The same plug with firmware `20B+TZSKT41BS101` has a different cluster layout and doesn't match `Plug_v6`.\n…\nSet `quirk_id = TUYA_PLUG_ONOFF` on `Plug_v6`, as on the other plug classes in the file.",
+        "at": "2026-12-30T20:43:20Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2d27e3e9d689eb38fa886feb414720ffb79d021cafd844a2ed68f63d826dd003": {
+        "itemId": "I_kwDOCWxUHM8AAAABuL5QFQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6141",
+        "text": "Tuya plug _TZ3000_r6buo8ba has no child lock and power-on state in ZHA",
+        "at": "2026-12-30T20:07:25Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "555b9abecca8533b4d507eea62a0189267ad6b6feee40648e47399cb3687922e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbpLDeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6142",
+        "text": "Expose the child lock and power-on state of the Tuya plug _TZ3000_r6buo8ba",
+        "at": "2026-12-30T20:07:35Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABbpLDeA:74ce6873e993cd0b0d30fe1d9a6689a92003c9d4c25985948c997671a5996b29": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbpLDeA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6142",
+        "text": "Expose the child lock and power-on state of the Tuya plug _TZ3000_r6buo8ba\n### Summary\nSeverity: low (the audit's estimate)\n…\n### Changes\n- `Plug_v6` sets `quirk_id = TUYA_PLUG_ONOFF`, like the other plug classes in the file.\nThe flag also covers the backlight mode, which this plug doesn't support (Koenkk/zigbee2mqtt#16158). ZHA doesn't create that entity then.\n…\n- Joined the plug to ZHA in a test with the values from [an owner's Zigbee2MQTT database entry](https://pastebin.com/KPwq2UsP): it gets the child lock switch and the power-on state select, but no backlight mode. Without the fix it gets none of them. This check isn't part of the PR, since the change is only a definition.",
+        "at": "2026-12-30T20:14:48Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOLeEdzc8AAAABPpH0YQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABPpH0YQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The draft explores using values from the per-device store for number, switch, select and binary sensor entities.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABPpH0YQ:f289667335032a26d38ce47fb3e423f513b9391fdeda4da76190c409eab421d0"
+        ]
+      },
+      "changed": {
+        "text": "The branch incorporated the updated base and added handling for unknown enum values, unnamed flags and unexpected conversion errors.",
+        "evidenceIds": [
+          "f2851fee053a6cc9b488b185ef0926d8630cfe655c13464b14e19a8062b36c60",
+          "ca0a211e3b100bee91fcb723ff15cf80a2e61a89dc91acb6a961d88443677ed7",
+          "b040de9d54dbe9f31bb45aa6cd4cedb37322b83948b946657307a8d61bdcb145"
+        ]
+      },
+      "why": {
+        "text": "The changes keep unexpected device values from producing invalid select options or propagating conversion errors.",
+        "evidenceIds": [
+          "ca0a211e3b100bee91fcb723ff15cf80a2e61a89dc91acb6a961d88443677ed7",
+          "b040de9d54dbe9f31bb45aa6cd4cedb37322b83948b946657307a8d61bdcb145"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABPpH0YQ:f289667335032a26d38ce47fb3e423f513b9391fdeda4da76190c409eab421d0": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPpH0YQ",
+        "url": "https://github.com/zigpy/zha/pull/1030",
+        "text": "[Experiment] Number, switch, select and binary sensor entities on device values\n### Summary\nzigpy/zha#1027 added device values and a read-only `DeviceValueSensor`. Quirks expose most device settings as numbers, switches and selects, so those still need attributes invented on a cluster. This PR adds the entities for them, and a write path: a quirk gives a writable entity an async writer that sends the value to the device, or no writer for a setting only the host keeps.\nStacked on zigpy/zha#1027 (merged in at 768494af). The store is released in zigpy 2.5.0, which zha requires. The first user is zigpy/zha-device-handlers#5731, which writes Tuya datapoints through it.",
+        "at": "2026-12-30T23:24:59Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f2851fee053a6cc9b488b185ef0926d8630cfe655c13464b14e19a8062b36c60": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPpH0YQ",
+        "url": "https://github.com/zigpy/zha/pull/1030#pullrequestreview-6567763631",
+        "text": "Merged the updated base zigpy/zha#1027 into this branch, which resolves the conflict, and reviewed the whole PR. The defects that came up are fixed in e08a6f2c and e65f412f. No findings are open. It stays a draft, as the whole series is an experiment.\n- **Select, unknown values:** for a value that is not a member of the enum, `current_option` was a name like `undefined 0x05`, which is not in `options`, when the enum is one of zigpy's (those Tuya quirks use), which make up a member for it. It is now `None`. Home Assistant already shows both as unknown. `ZCLEnumSelectEntity` still returns such a name.\n…\nI updated the PR description to match. zigpy/zha#1031 now conflicts with this branch, in `zha/zigbee/device.py`.",
+        "at": "2026-12-30T23:21:34Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "ca0a211e3b100bee91fcb723ff15cf80a2e61a89dc91acb6a961d88443677ed7": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPpH0YQ",
+        "url": "https://github.com/zigpy/zha/commit/e08a6f2cb6935259b1e4a1b45f26698156e80819",
+        "text": "Show unknown enum values and non-zero off values of device values correctly\n\nA zigpy enum makes up an `undefined_0x..` member for an unknown value, so a\nselect showed an option it does not have. It now reads as unknown.\n\nA switch with an on value of 1 compared by truth whatever its off value, so\none with an off value of 2 never read as off. It now compares by truth only\nwith the default values.",
+        "at": "2026-12-30T23:06:07Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "b040de9d54dbe9f31bb45aa6cd4cedb37322b83948b946657307a8d61bdcb145": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPpH0YQ",
+        "url": "https://github.com/zigpy/zha/commit/e65f412f817b2575fe7f32f0674d91953824f85d",
+        "text": "Harden device value entities against more unexpected values\n\nA select over flags raised for 0, which has no name, and a value converter\nraising an `AttributeError` (a string method on a number) reached the caller.\nBoth now read as unknown or off, like other values that cannot be shown.\n\nA subclass of `DeviceValueSwitch` can set `_force_inverted`, as for\n`ConfigurableAttributeSwitch`. Test that the switch, select and binary sensor\nreport changes of the stored value.",
+        "at": "2026-12-30T23:19:45Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "PR_kwDOLeEdzc8AAAABPm7vsw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABPm7vsw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The experimental ZHA draft adds sensors backed by the per-device store.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABPm7vsw:75d245169c9c73c53fea95bf5841e2baa7726f293375bb01f799c722df4c23bc"
+        ]
+      },
+      "changed": {
+        "text": "A conflict fix removed the endpoint requirement for these sensors and made store-type imports type-checking only.",
+        "evidenceIds": [
+          "6b95292c4ecdf916b7cc2da218e2b96cd77480a240c2b5907d916ad9a4dc3c32",
+          "5937a94e91c78583543548328c2b6aca1f7be2a7a18899cd8e7ff0f61f48e198"
+        ]
+      },
+      "why": {
+        "text": "The revised sensors fit the current Home Assistant groupable-device lookup, which reads endpoints from ZCL entities.",
+        "evidenceIds": [
+          "5937a94e91c78583543548328c2b6aca1f7be2a7a18899cd8e7ff0f61f48e198"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOLeEdzc8AAAABPm7vsw:75d245169c9c73c53fea95bf5841e2baa7726f293375bb01f799c722df4c23bc": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPm7vsw",
+        "url": "https://github.com/zigpy/zha/pull/1027",
+        "text": "[Experiment] Add sensors for device values kept in the device's store\n### Summary\nQuirks invent attributes on real or made-up clusters (Tuya datapoints without a standard attribute become attribute `0xEF00 | dp` on the Tuya cluster) because the attribute cache is the only persisted per-device state a quirk can write and a ZCL entity can read. With zigpy's per-device store (zigpy/zigpy#1974), such state can be kept as a device value instead, and shown by an entity that needs no cluster.\nStacked on the restore PR of this series, zigpy/zha#1026. The store is released in zigpy 2.5.0, and `dev` requires that version or a newer one since zigpy/zha#1078 (merged into this branch through the base).",
+        "at": "2026-12-30T22:43:14Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "6b95292c4ecdf916b7cc2da218e2b96cd77480a240c2b5907d916ad9a4dc3c32": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPm7vsw",
+        "url": "https://github.com/zigpy/zha/pull/1027#issuecomment-8236898392",
+        "text": "This PR conflicted with `dev` again, although its base zigpy/zha#1026 does not. Pushed a commit that resolves it here, without merging `dev` into this branch, which would have put all of its changes into the diff.\n- The conflict was the import of the store types next to the `zigpy.zcl` import that zigpy/zha#1196 shortened. The store types are only used in annotations, so they are now imported for type checking only.\n…\n- New tests cover device values with an encoder, a device without a store, and stored values in the diagnostics of Green Power devices, which Codecov reported as not covered.\n…\nI updated the Testing, Home Assistant and Series sections of the PR description to match.",
+        "at": "2026-12-30T22:40:09Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "5937a94e91c78583543548328c2b6aca1f7be2a7a18899cd8e7ff0f61f48e198": {
+        "itemId": "PR_kwDOLeEdzc8AAAABPm7vsw",
+        "url": "https://github.com/zigpy/zha/commit/768494afeb8cd132174e13d3ce060b489911ebbf",
+        "text": "Drop the endpoint of device value sensors\n\nHome Assistant's list of groupable devices only reads the endpoint of ZCL\nentities since home-assistant/core#193527, so device value sensors no\nlonger need one.\n\nImport the store types only for type checking, where they are used. This\nalso resolves the import conflict with dev.\n\nTest device values with an encoder, devices without a store and the\ndiagnostics of Green Power devices with stored values.",
+        "at": "2026-12-30T22:39:49Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
+  },
+  "I_kwDOLeEdzc7hJVFP": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc7hJVFP"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "This issue tracks SONOFF TRVZB commands that time out despite the valve applying them.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc7hJVFP:d696d7bba72073125e3a734271dcf9f205190ce2dcb8334eee5651ce382e9bd7"
+        ]
+      },
+      "changed": {
+        "text": "A reporter added external-temperature writes to the evidence. Each of ten archived timeouts had matching uncached readback and a gap in the valve’s observed APS frame sequence.",
+        "evidenceIds": [
+          "119817a761443ee0cb368bd8e0f11ca2171ef43cfb1dd38e31b82f9c0eaf93bd"
+        ]
+      },
+      "why": {
+        "text": "The gaps are consistent with a missing frame. The trace leaves its type and the reason it was absent unresolved.",
+        "evidenceIds": [
+          "119817a761443ee0cb368bd8e0f11ca2171ef43cfb1dd38e31b82f9c0eaf93bd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc7hJVFP:d696d7bba72073125e3a734271dcf9f205190ce2dcb8334eee5651ce382e9bd7": {
+        "itemId": "I_kwDOLeEdzc7hJVFP",
+        "url": "https://github.com/zigpy/zha/issues/610",
+        "text": "Sonoff TRVZB: OnOff cluster commands timeout despite successful execution\n## Device Information\n- **Manufacturer**: SONOFF | **Model**: TRVZB | **Firmware**: 0x00001401\n- **Integration**: ZHA\n## Problem\nOnOff cluster commands (`switch.turn_on`/`turn_off`) timeout with error:\n**Yet the device works:**\n- ✅ Command executes (state changes correctly)\n- ✅ Device sends attribute reports confirming state\n- ✅ Subsequent commands work normally\n- ❌ API returns 500 error\n**Impact**: Only affects switch entity. Climate entity (`climate.set_hvac_mode`) works perfectly.\n## Root Cause\nDevice violates ZCL spec on OnOff cluster (0x0006):",
+        "at": "2026-12-30T23:33:37Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "119817a761443ee0cb368bd8e0f11ca2171ef43cfb1dd38e31b82f9c0eaf93bd": {
+        "itemId": "I_kwDOLeEdzc7hJVFP",
+        "url": "https://github.com/zigpy/zha/issues/610#issuecomment-8238112731",
+        "text": "- A (no APS ACK requested): 47 writes, 37 successful and 10 timed out. All ten had a matching subsequent readback.\n- All 10 timed-out windows contained exactly one missing APS counter value before the first attribute report. All 36 successful windows with a preceding frame available were contiguous. One further successful write lacked a preceding frame in the archive and was excluded from the continuity comparison. All 37 successful Write Attributes Responses had APS options 256 (no APS_OPTION_RETRY).\n- The individual failed windows (CET; last observed counter -> next observed counter, missing number):\n00:18:47  85 -> 87  (86)",
+        "at": "2026-12-30T23:33:37Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T00:48:06.467Z",
+    "throughSequence": 16060
   }
 }
