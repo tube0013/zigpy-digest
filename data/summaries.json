@@ -2604,46 +2604,55 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Third Reality night-light PR adds a local-routine switch and documents reconfiguration for existing devices.",
+        "text": "The Third Reality 3RSNL02043Z night light proposal adds controls for its local routine.",
         "evidenceIds": [
-          "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4",
-          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+          "item:PR_kwDOCWxUHM8AAAABNIOklg:eb659f2c359b31fa06086f46c6771d0d3df2515d0144d4d642558aa94305b4ce"
         ]
       },
       "changed": {
-        "text": "A reviewer says the firmware and reconfiguration questions were resolved and reports a passing test suite after merging current dev locally.",
+        "text": "A reviewer approved the refreshed PR after checking the test-import conflict resolution and regenerating both ZHA device snapshots.",
         "evidenceIds": [
-          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+          "a3db7d25384fedea60a2c481642b2f484e44e63b42afa8169113c227976723dc",
+          "404758cbc90e1a2ae0704b7def77f016ddf866780c4adaa50a0bddec578fd0d4"
         ]
       },
       "why": {
-        "text": "The proposed values were checked against firmware 0x00000056. Other firmware remains outside the author’s reported testing.",
+        "text": "The reviewer reports that the snapshots gained the three proposed controls and kept the existing entity IDs.",
         "evidenceIds": [
-          "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4",
-          "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139"
+          "item:PR_kwDOCWxUHM8AAAABNIOklg:eb659f2c359b31fa06086f46c6771d0d3df2515d0144d4d642558aa94305b4ce",
+          "a3db7d25384fedea60a2c481642b2f484e44e63b42afa8169113c227976723dc",
+          "404758cbc90e1a2ae0704b7def77f016ddf866780c4adaa50a0bddec578fd0d4"
         ]
       }
     },
     "evidence": {
-      "9dd05f9e7a36ce1251ddf75b4838f59509511bed368cf5a9a34d9ce6e2262af4": {
+      "item:PR_kwDOCWxUHM8AAAABNIOklg:eb659f2c359b31fa06086f46c6771d0d3df2515d0144d4d642558aa94305b4ce": {
         "itemId": "PR_kwDOCWxUHM8AAAABNIOklg",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5663#issuecomment-7608617291",
-        "text": "Both review points are handled: the description now has the one-time Reconfigure note for existing users, and the firmware question is answered in the thread (all my lights are on 0x00000056; I'll follow up with a `firmware_version_filter` registration if another firmware turns out to use different values). Is there anything else needed before this can be approved?",
-        "at": "2026-12-11T03:20:59Z",
-        "kind": "comment",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5663",
+        "text": "Add local routine switch for Third Reality night light\nConverts the Third Reality multi-function night light (3RSNL02043Z) quirk to v2 and adds config entities for its local routine, the built-in \"turn on when it's dark and there's motion\" behaviour:\n- **Local routine** switch on MultistateInput `present_value` (86 = enabled, 87 = disabled). This is the same state the pinhole button toggles. Reporting is configured so a button press shows up in HA straight away.\n…",
+        "at": "2026-12-31T11:43:32Z",
+        "kind": "snapshot",
+        "excerpted": true
       },
-      "75b4160ec6b3d6be69877d80e8e2f3858875abfbfcdfe8d0549ee626bfc5c139": {
+      "a3db7d25384fedea60a2c481642b2f484e44e63b42afa8169113c227976723dc": {
         "itemId": "PR_kwDOCWxUHM8AAAABNIOklg",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5663#issuecomment-7608722861",
-        "text": "Nothing else is needed from my side. Both points from my review are done: the description has the Reconfigure note for existing users, and keeping the 86/87 values for firmware 0x00000056 until another firmware shows up is fine. Both threads are resolved.\n\nI also merged current `dev` into this branch locally (62 commits, including the child-device and button-event changes to the quirk builder). It merges cleanly and the full test suite passes on the result, so the branch doesn't need an update before merging.\n\nThe approval and merge are up to a maintainer (@TheJulianJES). The PR is in the \"Ready for final review\" column.\n\n<details><summary>Verified (3 checks)</summary>\n\n- Head 5e6e910cc1872f83751e7a2ae585d03c7caa231e unchanged since my review; CI green on it.\n- PR description contains the one-time Reconfigure note; both review threads resolved.\n- Local merge of `origin/dev` (0365b800) into the head: no conflicts, `pytest tests/` 5436 passed, 2 xfailed.\n\n</details>\n",
-        "at": "2026-12-11T03:26:48Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5663#pullrequestreview-6573701111",
+        "text": "Looks good, ready to merge. Both points from my earlier review are settled: the description tells existing users to press Reconfigure once, and keeping 86/87 as tested on firmware 0x00000056 is fine until another firmware turns up with different values.\nThe only thing new since that review is the merge of `dev` in 56d237a9e11d078845cd2ff5ca7a06ee7fe200c0. Its one conflict, the imports in `tests/test_thirdreality.py`, is resolved correctly.\n…",
+        "at": "2026-12-31T11:43:32Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "404758cbc90e1a2ae0704b7def77f016ddf866780c4adaa50a0bddec578fd0d4": {
+        "itemId": "PR_kwDOCWxUHM8AAAABNIOklg",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/56d237a9e11d078845cd2ff5ca7a06ee7fe200c0",
+        "text": "Merge upstream dev and resolve Third Reality test imports",
+        "at": "2026-12-31T11:38:00Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-11T14:09:56.960Z",
-    "throughSequence": 3431
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOCWxUHM8AAAABahSeAg": {
     "summary": {
@@ -2728,53 +2737,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Moes ZHT-S03 needs its own datapoint mapping to expose thermostat entities in ZHA.",
+        "text": "This quirk proposal also covers the Moes ZHT-S03 wall thermostat.",
         "evidenceIds": [
-          "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f"
+          "item:PR_kwDOCWxUHM8AAAABT2J37Q:edd828f3e253b187c3fdf47b77280432a390168957e40adbd8e878dd255296cf"
         ]
       },
       "changed": {
-        "text": "The quirk PR reopened, and a commenter reports that all entities work.",
+        "text": "A hardware tester reported that it worked and pointed to PR #4626 for schedule support.",
         "evidenceIds": [
-          "f57aad3f193b39c12eab90574255c0afc9f422dd6e5ca381bcac3e90d224da04",
-          "8f9e711461e35afad4e49ffbc69181de2480f8beb6cb57f174ffe13a9795ca90"
+          "b0b5c8712b0b9b4afd0b5b309f40ae1d6e656f3e8435eb0c7b6567cb6d72c1e7"
         ]
       },
       "why": {
-        "text": "The proposed mapping would add heating controls and settings to a device that otherwise pairs without entities.",
+        "text": "The follow-up identifies scheduling as a difference to verify when comparing the two proposals.",
         "evidenceIds": [
-          "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f"
+          "item:PR_kwDOCWxUHM8AAAABT2J37Q:edd828f3e253b187c3fdf47b77280432a390168957e40adbd8e878dd255296cf",
+          "b0b5c8712b0b9b4afd0b5b309f40ae1d6e656f3e8435eb0c7b6567cb6d72c1e7"
         ]
       }
     },
     "evidence": {
-      "fab5983013794f6cb5d2f43d0fdc6c5ee47c43f86636e8f67b752eba3bb0c25f": {
+      "item:PR_kwDOCWxUHM8AAAABT2J37Q:edd828f3e253b187c3fdf47b77280432a390168957e40adbd8e878dd255296cf": {
         "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5895",
-        "text": "## Device\n\nMoes ZHT-S03 wall thermostat, manufacturer `_TZE204_zxkwaztm`. No upstream quirk matches it, so it pairs as a bare `TS0601` endpoint with no entities.\n\nThe Avatto ZWT198 family already in `tuya_thermostat.py` looks similar but uses a different datapoint map (setpoint on 2 vs 16, local temperature on 3 vs 24, calibration on 19 vs 109), so this needs its own definition rather than an `applies_to` entry.\n\n## Datapoints\n\n| DP | Exposed as | Conversion |\n|---|---|---|\n| 1 | system mode | bool → off / heat |\n| 2 | preset mode | enum, schedule / manual |\n| 10 | frost protection | switch |\n| 16 | heating setpoint | tenths of a degree, ×10 for the cluster |\n| 24 | local temperature | tenths of a degree, ×10 |\n| 31 | working day | enum, mon_fri / mon_sat / mon_sun |\n| 36 | running state | 0 idle, 1 heat |\n| 40 | child lock | switch |\n| 67 | schedule | eight periods of hour, minute, temperature ×10, decoded into `Mon-Fri: 06:10/40.0°C … \\| Sat-Sun: 08:05/20.0°C` |\n| 109 | temperature calibration | tenths of a degree |\n| 112 | temperature delta | tenths of a degree |\n\nDP 67 carries the weekday and weekend schedules in one payload, which Z2M exposes as two entities. The ZHA builder maps one datapoint to one attribute and refuses duplicates, so it is exposed as a single readable string containing both.\n\n## Testing\n\n```\nuv run pytest tests/test_tuya_thermostat.py -q    # 20 passed\nuv run pytest tests/ -q                           # 5471 passed, 2 xfailed\nuv run ruff check zhaquirks/tuya/tuya_thermostat.py tests/test_tuya_thermostat.py\nuv run mypy zhaquirks/tuya/tuya_thermostat.",
-        "at": "2026-12-11T00:02:02Z",
-        "kind": "body_changed",
+        "text": "Add Moes ZHT-S03 wall thermostat quirk (_TZE204_zxkwaztm)\nMoes ZHT-S03 wall thermostat, manufacturer `_TZE204_zxkwaztm`. No upstream quirk matches it, so it pairs as a bare `TS0601` endpoint with no entities.\nThe Avatto ZWT198 family already in `tuya_thermostat.py` looks similar but uses a different datapoint map (setpoint on 2 vs 16, local temperature on 3 vs 24, calibration on 19 vs 109), so this needs its own definition rather than an `applies_to` entry.\n…",
+        "at": "2026-12-31T10:02:06Z",
+        "kind": "snapshot",
         "excerpted": true
       },
-      "f57aad3f193b39c12eab90574255c0afc9f422dd6e5ca381bcac3e90d224da04": {
+      "b0b5c8712b0b9b4afd0b5b309f40ae1d6e656f3e8435eb0c7b6567cb6d72c1e7": {
         "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5895#event-38952454374",
-        "text": "{\"event\":\"reopened\",\"commit_id\":null}",
-        "at": "2026-12-10T22:44:54Z",
-        "kind": "reopened",
-        "excerpted": false
-      },
-      "8f9e711461e35afad4e49ffbc69181de2480f8beb6cb57f174ffe13a9795ca90": {
-        "itemId": "PR_kwDOCWxUHM8AAAABT2J37Q",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5895#issuecomment-7603027112",
-        "text": "All entity is work",
-        "at": "2026-12-10T22:45:56Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5895#issuecomment-8250822740",
+        "text": "I've just tested this and it works, but it has no schedule support.\r\nAnother existing PR implements support for the same device and has also schedule support:\r\nhttps://github.com/zigpy/zha-device-handlers/pull/4626",
+        "at": "2026-12-31T10:02:06Z",
         "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-11T14:09:56.960Z",
-    "throughSequence": 3431
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM79pV_-": {
     "summary": {
@@ -3911,45 +3912,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The Aqara C1 proposal aligns its daily counter reset with the local clock.",
+        "text": "The Aqara C1 feeder PR proposes running the daily schedule in local time.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABWW7bdQ:bf2ff2543db4faf8c5185618ef7185d39d3a08f651bffb20b7a9c370b8b2e0d3"
+          "item:PR_kwDOCWxUHM8AAAABWW7bdQ:107b003417537d0647b5be639cde12047e546def0009b22982aab13fa618420d"
         ]
       },
       "changed": {
-        "text": "A maintainer asked to hold the change because it might break existing behavior.",
+        "text": "The author added that the first clock sync after the proposed change could skip or repeat a meal.",
         "evidenceIds": [
-          "e6dfdf3f11c9167e7e7f67063e3efb0e37dfb6bfd242f3a0f324406c77dce272"
+          "9f34f4f2b5cf4bc59e4f5f7c47d5b9ce7d516234ccc3031421656eb8f22d69d8"
         ]
       },
       "why": {
-        "text": "The proposed reset-time change is still pending a compatibility decision.",
+        "text": "The risk comes from moving the device clock while keeping the stored meal times.",
         "evidenceIds": [
-          "e6dfdf3f11c9167e7e7f67063e3efb0e37dfb6bfd242f3a0f324406c77dce272",
-          "item:PR_kwDOCWxUHM8AAAABWW7bdQ:bf2ff2543db4faf8c5185618ef7185d39d3a08f651bffb20b7a9c370b8b2e0d3"
+          "item:PR_kwDOCWxUHM8AAAABWW7bdQ:107b003417537d0647b5be639cde12047e546def0009b22982aab13fa618420d",
+          "9f34f4f2b5cf4bc59e4f5f7c47d5b9ce7d516234ccc3031421656eb8f22d69d8"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABWW7bdQ:bf2ff2543db4faf8c5185618ef7185d39d3a08f651bffb20b7a9c370b8b2e0d3": {
+      "item:PR_kwDOCWxUHM8AAAABWW7bdQ:107b003417537d0647b5be639cde12047e546def0009b22982aab13fa618420d": {
         "itemId": "PR_kwDOCWxUHM8AAAABWW7bdQ",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/5991",
-        "text": "Reset the Aqara C1 daily counters at local midnight\n## Proposed change\nI noticed the “dispensed today” counters on my Aqara C1 were going back to zero at 7 pm. I'm in Toronto, so in the winter that's midnight UTC.\nI captured the Zigbee traffic across a power cycle on firmware 0x00002521 (9505). It asks the coordinator for the time at startup and again about once an hour. It only reads `time` (0x0000) and uses that as its local time. It never asks for the time zone or DST offset.\nThis changes what we send back to the C1 for that one read. We use `TimeSnapshot.local_time` so zigpy handles the time zone and DST, and return it as the `UTCTime` type the feeder expects.",
-        "at": "2026-12-30T09:12:34Z",
+        "text": "Reset the Aqara C1 daily counters at local midnight\nI noticed the “dispensed today” counters on my Aqara C1 were going back to zero at 7 pm. I'm in Toronto, so in the winter that's midnight UTC.\nI captured the Zigbee traffic across a power cycle on firmware 0x00002521 (9505). It asks the coordinator for the time at startup and again about once an hour. It only reads `time` (0x0000) and uses that as its local time. It never asks for the time zone or DST offset.\n…",
+        "at": "2026-12-31T11:36:27Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "e6dfdf3f11c9167e7e7f67063e3efb0e37dfb6bfd242f3a0f324406c77dce272": {
+      "9f34f4f2b5cf4bc59e4f5f7c47d5b9ce7d516234ccc3031421656eb8f22d69d8": {
         "itemId": "PR_kwDOCWxUHM8AAAABWW7bdQ",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5991#issuecomment-8215896129",
-        "text": "Actually, we'll need to hold off a bit because this may be a breaking change. ",
-        "at": "2026-12-30T09:06:08Z",
-        "kind": "comment",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5991",
+        "text": "I noticed the “dispensed today” counters on my Aqara C1 were going back to zero at 7 pm. I'm in Toronto, so in the winter that's midnight UTC.\nI captured the Zigbee traffic across a power cycle on firmware 0x00002521 (9505). It asks the coordinator for the time at startup and again about once an hour. It only reads `time` (0x0000) and uses that as its local time. It never asks for the time zone or DST offset.\n…",
+        "at": "2026-12-31T11:36:27Z",
+        "kind": "body_changed",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T12:49:44.339Z",
-    "throughSequence": 15310
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABWW7qpA": {
     "summary": {
@@ -4343,47 +4344,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "A thread about queued default responses now has a report from two mains-powered Shelly 2PM Gen4 routers on a TI coordinator.",
+        "text": "The issue tracks reply queues that build up behind failing transmissions to sleepy devices.",
         "evidenceIds": [
-          "c77bee495e24176723d86f7d3a0ac16c56fd132dc7d89528dbba9e7a2d562a7e",
-          "1aa23be7da5deda5bec8f95fdc07196ac7f5f52d8b9f39dec16baca162cc5604"
+          "item:I_kwDOByrqxs8AAAABXwvBEA:5d30ce6f7196f14cd2e2065bcc4a11780c1caa20be94a577ab9898952fe050fb"
         ]
       },
       "changed": {
-        "text": "A contributor reported 220 queued responses for one router. Two tests with repeated missing acknowledgments counted six sends and three route discoveries for one response on zigpy-znp 1.2.0.",
+        "text": "A contributor reported that a 57-hour capture on zigpy-znp 1.1.2 showed no sustained queue growth with application retries disabled. The observed peak was 27 pending replies after an address change.",
         "evidenceIds": [
-          "c77bee495e24176723d86f7d3a0ac16c56fd132dc7d89528dbba9e7a2d562a7e",
-          "1aa23be7da5deda5bec8f95fdc07196ac7f5f52d8b9f39dec16baca162cc5604"
+          "5dbdaa9b05ef68af42f7b7c19bfddb830b5d8a769e9a0aef22e66d16caef7179"
         ]
       },
       "why": {
-        "text": "The adapter slot stays occupied during route discovery. The thread asks whether the reported queue predates disabling zigpy retries for those responses.",
+        "text": "The result provides a comparison point for the retry behavior in the newer adapter version.",
         "evidenceIds": [
-          "c77bee495e24176723d86f7d3a0ac16c56fd132dc7d89528dbba9e7a2d562a7e",
-          "1aa23be7da5deda5bec8f95fdc07196ac7f5f52d8b9f39dec16baca162cc5604"
+          "item:I_kwDOByrqxs8AAAABXwvBEA:5d30ce6f7196f14cd2e2065bcc4a11780c1caa20be94a577ab9898952fe050fb",
+          "5dbdaa9b05ef68af42f7b7c19bfddb830b5d8a769e9a0aef22e66d16caef7179"
         ]
       }
     },
     "evidence": {
-      "c77bee495e24176723d86f7d3a0ac16c56fd132dc7d89528dbba9e7a2d562a7e": {
+      "item:I_kwDOByrqxs8AAAABXwvBEA:5d30ce6f7196f14cd2e2065bcc4a11780c1caa20be94a577ab9898952fe050fb": {
         "itemId": "I_kwDOByrqxs8AAAABXwvBEA",
-        "url": "https://github.com/zigpy/zigpy/issues/1917#issuecomment-8225666217",
-        "text": "Another router case, also on a ZNP coordinator: two Shelly 2PM Gen4 (mains-powered). They send 5 to 8 reports a minute that want a default response, and often don't send the APS ACK for it. After 7 hours one of them had 220 default responses waiting, and every other low priority request to it was 12 minutes late.\nSince the end of October I send all default responses only once, for routers too (`retries=0` in `send_default_rsp`).\n…\n#1992 would keep the queue short, but each response that does go out would still cost that much. Would you consider `retries=0` for routers as well?",
-        "at": "2026-12-30T15:26:38Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zigpy/issues/1917",
+        "text": "Replies to sleepy end devices queue without limit and block the adapter\nzigpy queues replies to a sleepy end device in the per-device `RequestLimiter`. When the reply\nfails, zigpy retries it. The queue has no size limit and no expiry. A device that sends reports\nfaster than its replies drain makes the queue grow without end. In my network, queued replies wait\n…",
+        "at": "2026-12-31T08:35:30Z",
+        "kind": "snapshot",
         "excerpted": true
       },
-      "1aa23be7da5deda5bec8f95fdc07196ac7f5f52d8b9f39dec16baca162cc5604": {
+      "5dbdaa9b05ef68af42f7b7c19bfddb830b5d8a769e9a0aef22e66d16caef7179": {
         "itemId": "I_kwDOByrqxs8AAAABXwvBEA",
-        "url": "https://github.com/zigpy/zigpy/issues/1917#issuecomment-8229426121",
-        "text": "Your count is right. I get the same numbers with zigpy 2.5.3 and zigpy-znp 1.2.0 when every confirm is `APS_NO_ACK`: a default response to a router is sent 6 times with 3 route discoveries, and one to a sleepy end device twice with 1 discovery. With zigpy-znp 1.1.2 it was 3 sends and 1 send, without any discovery. zigpy-znp waits 1.3 s after each discovery and [holds an adapter slot for it](https://github.com/zigpy/zigpy-znp/blob/2657eed6d9efeec5552852b11063f681c24d8239/zigpy_znp/zigbee/application.py#L962-L1060), so the three discoveries alone add about 4 s per failed response, plus the three extra sends. Home Assistant 2026.12.4 still has zigpy-znp 1.1.2, but Home Assistant's `dev` branch (2027.1) already has 1.2.0.",
-        "at": "2026-12-30T17:43:54Z",
+        "url": "https://github.com/zigpy/zigpy/issues/1917#issuecomment-8248434124",
+        "text": "Before. That was with the default three attempts, on October 29, and I changed it to `retries=0` the same day.\nNow the queue stays short. I went through 57 hours of sniffer captures of one of the two Shellys. It sent about 2,000 reports an hour in that time, more than I counted in October, all asking for a default response. The time from a report to the first send of its response was 27 ms in the median, 3 s at …\n…",
+        "at": "2026-12-31T08:08:58Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOByrqxs8AAAABhMIjfA": {
     "summary": {
@@ -9296,44 +9295,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The proposed quirk supports Tuya TS0601 wall thermostats with manufacturer ID `_TZE204_zxkwaztm`.",
+        "text": "The proposal adds a quirk for the Moes ZHT-S03 wall thermostat.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM674XPr:dae561336673cb0309e7037281853bbcf33aee0898d0abe596b0a814389ca372"
+          "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930"
         ]
       },
       "changed": {
-        "text": "A contributor clarified that the temperature delta is encoded in tenths of a degree and ranges from 0.0 to 10.0 degrees.",
+        "text": "A tester reported that time synchronization preserved local hours and minutes but advanced the weekday when the timestamp crossed midnight in UTC+8. They shared a workaround.",
         "evidenceIds": [
-          "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b"
+          "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf"
         ]
       },
       "why": {
-        "text": "The delta controls how far the temperature can vary around the target while heating stays in its current on or off state, according to the comment.",
+        "text": "The tester’s observations suggest that the thermostat may calculate weekday and local time from different timestamp fields.",
         "evidenceIds": [
-          "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b"
+          "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930",
+          "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM674XPr:dae561336673cb0309e7037281853bbcf33aee0898d0abe596b0a814389ca372": {
+      "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930": {
         "itemId": "PR_kwDOCWxUHM674XPr",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
-        "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\n## Proposed change\r\n\r\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\r\n  * Moes ZHT-S03\r\n  * TZ5 Battery-Powered Smart Thermostat 251031T5Z\r\n\r\n## Additional information\r\n\r\nFixes #4397.  Original source of quirk modification taken from that issue.\r\n\r\n## Device diagnostics\r\n[zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm TS0601-f752c3d709881082aa0534772bea23a8.json](https://github.com/user-attachments/files/24469756/zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm.TS0601-f752c3d709881082aa0534772bea23a8.json)\r\n\r\n## Checklist\r\n<!--\r\n  Put an 'x' in all boxes that apply.\r\n  Note: You do not need to tick all boxes before creating a PR.\r\n-->\r\n\r\n- [X] The changes are tested and work correctly\r\n- [X] `pre-commit` checks pass / the code has been formatted using Black\r\n- [X] Tests have been added to verify that the new code works\r\n- [X] Device diagnostics data has been attached\r\n\nTuya\nbot: 2.0 migration done\nbot: needs changes\nbot: needs maintainer\nnew quirk",
-        "at": "2026-12-17T12:58:03Z",
+        "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\n* Moes ZHT-S03\n* TZ5 Battery-Powered Smart Thermostat 251031T5Z\n…",
+        "at": "2026-12-31T10:39:19Z",
         "kind": "snapshot",
-        "excerpted": false
+        "excerpted": true
       },
-      "3ba37a66d896bf23e40f10ffdbd1db033659fad086ec05dbe75622e45c1a4b1b": {
+      "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf": {
         "itemId": "PR_kwDOCWxUHM674XPr",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-7806675081",
-        "text": "Latest update: one of the settings was mapped as \"Regulator setpoint\", when in fact it should have been \"Temperature delta\" and is a value in 10ths of a degree, so goes from 0.0 to 10.0.\n\nThis is the variance around the target temperature that the heating will stay \"on\" or \"off\".",
-        "at": "2026-12-17T12:58:03Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-8251513828",
+        "text": "I've been testing this quirk with my MOES ZHT-S03 thermostat TS0601 (_TZE204_zxkwaztm).\nFirmware is version 0x0000004a and my local local timezone is Europe/Rome\nThe thermostat correctly displays the local hours and minutes, but the weekday becomes incorrect after Zigbee time synchronization. Initially, I suspected an off-by-one error or an incorrect epoch. However, after manually sending different timestamps through the Tuya set_time command (0x24, cluster …\n…",
+        "at": "2026-12-31T10:39:19Z",
         "kind": "comment",
-        "excerpted": false
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-17T18:45:02.238Z",
-    "throughSequence": 5012
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABPMFW-g": {
     "summary": {
@@ -14503,50 +14503,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The thread tracks repeated address conflicts and devices that stop being recognized after changing their Zigbee short address.",
+        "text": "The issue tracks devices that become unreachable after changing Zigbee network address without announcing it.",
         "evidenceIds": [
-          "15620d92454a39e6a79fbeb278b7792fb2a89fa341c6d4eead76fbb0ec08c33a",
-          "item:I_kwDOByrqxs8AAAABf2W-Cg:ee6fe1d331634002fb070de6ff9cdd15221d932f69f4b07a6e80cbbde51f413a"
+          "item:I_kwDOByrqxs8AAAABf2W-Cg:01e1625a19d904cbfe650116c868bab9033340bf1c0090e139664cb9ba231272"
         ]
       },
       "changed": {
-        "text": "A contributor found the capture counts more consistent with false conflict reports than genuine address collisions, and noted broadcast-table drops during the storm. The cause of the false reports is still unconfirmed.",
+        "text": "A contributor observed 12 unannounced address changes on two Shelly devices. In four cases the devices sent no traffic from the new address, so zigpy did not start an address lookup.",
         "evidenceIds": [
-          "15620d92454a39e6a79fbeb278b7792fb2a89fa341c6d4eead76fbb0ec08c33a"
+          "ea87f1590a5692fd956d023a464578c3e4e544bd7c2490b65c7bcb1a5b8814ac"
         ]
       },
       "why": {
-        "text": "The capture gives the reporter a way to check whether a few routers account for a disproportionate share of the reports.",
+        "text": "The report asks whether zigpy could look up a silent mains-powered device to recover its new address.",
         "evidenceIds": [
-          "15620d92454a39e6a79fbeb278b7792fb2a89fa341c6d4eead76fbb0ec08c33a"
+          "item:I_kwDOByrqxs8AAAABf2W-Cg:01e1625a19d904cbfe650116c868bab9033340bf1c0090e139664cb9ba231272",
+          "ea87f1590a5692fd956d023a464578c3e4e544bd7c2490b65c7bcb1a5b8814ac"
         ]
-      },
-      "request": {
-        "text": "The contributor asks for per-sender conflict counts with model and firmware versions.",
-        "quote": "yes please, with the model and firmware version of each sender.",
-        "evidenceId": "15620d92454a39e6a79fbeb278b7792fb2a89fa341c6d4eead76fbb0ec08c33a"
       }
     },
     "evidence": {
-      "15620d92454a39e6a79fbeb278b7792fb2a89fa341c6d4eead76fbb0ec08c33a": {
-        "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8023999523",
-        "text": "ps clearly, switch them back on one at a time. If any of the three were among the 9 dimmers you powered down on December 22, the log from that half hour may already show it.\n2. **Per-sender counts:** yes please, with the model and firmware version of each sender.\n3. **Look for wrong IEEE addresses in the captures you have.** Take an address that the stick reported and list the IEEE addresses that were sent with it before the first report:\n\n   ```\n   tshark -r storm.pcapng -Y \"zbee_nwk.src == 0x1234 && zbee_nwk.src64\" -T fields -e frame.time_relative -e wpan.src16 -e zbee_nwk.seqno -e zbee_nwk.src64\n   ```\n\n   Two different IEEE addresses in the last column mean that wrong frames are on the air, and `wpan.src16` is the router that transmitted that copy. For the 177 requests: do other copies of the same request (same `zbee_nwk.src` and `zbee_nwk.seqno`) have the correct address, and is `wpan.src16` always the same for the wrong ones?\n\n<details><summary>Verified (6 checks)</summary>\n\n- Zigbee R23.2 §3.6.1.10.2: a conflict elsewhere in the network is detected when a received IEEE address doesn't match the one stored for that NWK address.\n- Silicon Labs' prebuilt EmberZNet 7.4.4 library (one patch release newer than your 7.4.3, which I did not inspect): the stick makes the same comparison on every received frame that carries an IEEE address in its network header, before it filters out duplicate broadcasts. It then sends a report itself.\n- Wireshark's Zigbee dissector: decryption fails when the integrity code doesn't match. The field names in the command are taken from its source",
-        "at": "2026-12-24T06:48:37Z",
-        "kind": "comment",
-        "excerpted": true
-      },
-      "item:I_kwDOByrqxs8AAAABf2W-Cg:ee6fe1d331634002fb070de6ff9cdd15221d932f69f4b07a6e80cbbde51f413a": {
+      "item:I_kwDOByrqxs8AAAABf2W-Cg:01e1625a19d904cbfe650116c868bab9033340bf1c0090e139664cb9ba231272": {
         "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
         "url": "https://github.com/zigpy/zigpy/issues/1978",
-        "text": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair\n## Summary\n\nAfter the NCP reported an NWK (short address) conflict, a router device was silently re-addressed (0xB666 -> 0x5976). The coordinator knows the new mapping from the moment it assigns it — on every frame it emits `incomingSenderEui64Handler` with the device's EUI64 (the frames carry the `APS_OPTION_SOURCE_EUI64` flag and the raw ASH frame contains the EUI64 bytes) — but zigpy resolves incoming frames by source NWK only, drops every frame as `Unknown device`, and never updates its database. The stale NWK persisted across a full HA restart, so all downlink traffic to the device failed (`Failed to send request: device did not respond`) for 5 days until the device was manually re-paired. Because the device was a router with 19 children, the whole subtree became unreachable.\n\nThis state arises in the wild without any deliberate action — e.g. after power outages or coordinator migrations when devices return on different NWKs (see home-assistant/core#115202 and #85881 in \"Related issues\" below).\n\n## Environment\n\n- Home Assistant core 2026.10.4 (ZHA integration, config entry v5.2)\n- zha 2.3.1, **zigpy 2.3.0**, **bellows 1.1.0** (as pinned for HA 2026.10.4)\n- Coordinator: SONOFF Zigbee 3.0 USB Dongle Plus V2 (Silicon Labs EFR32, EZSP via bellows)\n- Affected device: Shelly 1PM plug (mains-powered router), IEEE `cc:ba:97:ff:fe:ec:28:e8`\n\n## Evidence (timestamps UTC)\n\n### 1. The conflict and the re-addr",
-        "at": "2026-12-24T06:48:37Z",
+        "text": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair\nAfter the NCP reported an NWK (short address) conflict, a router device was silently re-addressed (0xB666 -> 0x5976). The coordinator knows the new mapping from the moment it assigns it — on every frame it emits `incomingSenderEui64Handler` with the device's EUI64 (the frames carry the …\n…",
+        "at": "2026-12-31T11:38:41Z",
         "kind": "snapshot",
+        "excerpted": true
+      },
+      "ea87f1590a5692fd956d023a464578c3e4e544bd7c2490b65c7bcb1a5b8814ac": {
+        "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
+        "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8252907864",
+        "text": "1. **Only zeros.** In 8 days I heard about 427,000 route replies. 143,688 of them name the originator, 285 with all zeros and the rest with the right address. So this doesn't explain my other 31 reports.\n2. **Yes, if it is asked.** The two Shellys changed their address 12 times without an announcement. In 8 cases zigpy still got a message from the new address and asked for the IEEE address once, 2 to 15 s after the change. I heard the answer from the new address in 7 of them. In the other 4 cases …\n…",
+        "at": "2026-12-31T11:38:41Z",
+        "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-24T12:45:28.074Z",
-    "throughSequence": 8124
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOCWxUHM8AAAABrCPi5A": {
     "summary": {
@@ -25891,46 +25886,57 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABaFC6_A"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "The Third Reality 3RDS17BZ door sensor has a manufacturer-specific cluster.",
+        "text": "The Third Reality 3RDS17BZ proposal adds a siren zone ID control on firmware v70 and later.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7"
+          "item:PR_kwDOCWxUHM8AAAABaFC6_A:a3e17b77d5a93dd7ed1148271fc48c394e8ffa15822e021056bf255fcbfea223"
         ]
       },
       "changed": {
-        "text": "A new PR proposes a writable siren zone ID from 0 to 255.",
+        "text": "A reviewer reports that the updated diagnostics show version 72 in the OTA query as expected, resolving an earlier version mismatch. Their registry test selected the new control for versions 70 through 72.",
         "evidenceIds": [
-          "f40e3c43fd062b135da035f38cabd1071fb41424f4aed463bed8dba173a5e461"
+          "cfde53ade01dda3a93709684672e52c633fe0c905dfab1a437e55bd5b20f77b7",
+          "61edb5e718473a9cfbe0fe26c05c89d9e582fb80ee344683058bd6b41587122b"
         ]
       },
       "why": {
-        "text": "The setting would let users assign the door sensor to a siren zone from ZHA.",
+        "text": "For compatible sensors already paired, the reviewer says the control can start unknown until the awake sensor is reconfigured or a value is set.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7"
+          "item:PR_kwDOCWxUHM8AAAABaFC6_A:a3e17b77d5a93dd7ed1148271fc48c394e8ffa15822e021056bf255fcbfea223",
+          "cfde53ade01dda3a93709684672e52c633fe0c905dfab1a437e55bd5b20f77b7",
+          "61edb5e718473a9cfbe0fe26c05c89d9e582fb80ee344683058bd6b41587122b"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABaFC6_A:fc963d98d7ef8eaa45afe8b7c17f5cf7bf64cb3270a4f48a2b2e362ee93f37d7": {
+      "item:PR_kwDOCWxUHM8AAAABaFC6_A:a3e17b77d5a93dd7ed1148271fc48c394e8ffa15822e021056bf255fcbfea223": {
         "itemId": "PR_kwDOCWxUHM8AAAABaFC6_A",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6077",
-        "text": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)\n## Proposed change\n\nAdd a siren zone ID setting to the Third Reality 3RDS17BZ door sensor.\n\n- Add the `siren_zone_id` attribute (0x0004) to the existing manufacturer-specific door sensor cluster 0xFF01.\n- Expose it as a writable \"Siren zone ID\" number entity (0-255) so the siren zone can be configured from ZHA.\n\n## Device diagnostics\n\n[zha-door.json](https://github.com/user-attachments/files/36838201/zha-door.json)\n\n## Checklist\n\n- [x] Device diagnostics data has been attached\n\nbot: 2.0 migration needed\nbot: nearly ready\nenhancement",
-        "at": "2026-12-25T10:22:48Z",
+        "text": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)\nAdd a siren zone ID setting to the Third Reality 3RDS17BZ door sensor for newer firmware.\n- Add the writable `siren_zone_id` attribute (0x0004, manufacturer code 0x1233) to the existing manufacturer-specific door sensor cluster 0xFF01.\n- Expose it as a writable \"Siren zone ID\" number entity (0-255, box mode) on firmware v70 and newer (`file_version >= 0x46`).\n…",
+        "at": "2026-12-31T09:45:00Z",
         "kind": "snapshot",
-        "excerpted": false
+        "excerpted": true
       },
-      "f40e3c43fd062b135da035f38cabd1071fb41424f4aed463bed8dba173a5e461": {
+      "cfde53ade01dda3a93709684672e52c633fe0c905dfab1a437e55bd5b20f77b7": {
         "itemId": "PR_kwDOCWxUHM8AAAABaFC6_A",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6077",
-        "text": "Add siren zone ID setting to Third Reality door sensor (3RDS17BZ)",
-        "at": "2026-12-25T09:12:47Z",
-        "kind": "new",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6077#pullrequestreview-6572693068",
+        "text": "Looks good. The file is back to the `dev` version plus the new setting, and \"Siren zone ID\" is only created on firmware v70 and newer. That covers everything from the last review.\nThe new diagnostics also settle the version question: the sensor now sends 72 in its OTA query too, so it keeps the definition with the siren zone ID.\nFor sensors on v70 and newer that are already paired, \"Siren zone ID\" will show as unknown at first. It gets its value once the user selects Reconfigure on the device page with th\n…",
+        "at": "2026-12-31T09:44:08Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "61edb5e718473a9cfbe0fe26c05c89d9e582fb80ee344683058bd6b41587122b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABaFC6_A",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/0ded183e95f5e608f8548e19d5acbdd1afd405d8",
+        "text": "Restore door sensor base and add version-gated siren zone ID\n\n- Keep the current dev implementation of the existing Open delay time\n  entity, including the builder imports, explicit manufacturer code and\n  duration device class.\n- Add siren_zone_id (0x0004, manufacturer code 0x1233, writable) and its\n  box-mode number entity for firmware v70 and newer\n  (file_version >= 0x46).\n- Keep the existing open delay time entity for older firmware and for\n  devices without a reported version (< 0x46).",
+        "at": "2026-12-31T09:33:02Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-25T12:40:20.443Z",
-    "throughSequence": 9522
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABaFJ7ng": {
     "summary": {
@@ -34856,103 +34862,104 @@
       "itemIds": [
         "I_kwDOCWxUHM8AAAABtog84w"
       ],
-      "audience": "input",
+      "audience": "following",
       "context": {
-        "text": "The HEIMAN HS1CA-E-PLUS temperature reporting issue remains open.",
+        "text": "The HEIMAN HS1CA-E-PLUS detector had rejected ZHA’s temperature reporting settings.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtog84w:f1cea9b1478498cd791e743bf3d2b3177ef6ae7da5e9aac478961f7700061dde"
+          "item:I_kwDOCWxUHM8AAAABtog84w:ffe3a5ef35f63499c2ab326ae3605861586dc6ac7a30fdb3313f510ebbf661a6"
         ]
       },
       "changed": {
-        "text": "The reviewer asked the reporter to try alternate reporting settings through Reconfigure and share the lines showing which the device accepts.",
+        "text": "The reporter tried three combinations and confirmed by readback that the device retained a 10-second minimum, a 3,600-second maximum and a 1 °C change threshold.",
         "evidenceIds": [
-          "f80c759852ace1c5b06ad022273de130871eba00ed8d8c396f5ec77ab4cf44ff"
+          "f357b07b706743444ededb49cf57c247e36df5920a198ca4e61c54a99a02ec2b"
         ]
       },
       "why": {
-        "text": "The requested evidence would help identify a temperature reporting configuration the device accepts.",
+        "text": "Two other combinations were rejected. The reporter is monitoring whether the accepted settings produce automatic reports.",
         "evidenceIds": [
-          "f80c759852ace1c5b06ad022273de130871eba00ed8d8c396f5ec77ab4cf44ff"
+          "item:I_kwDOCWxUHM8AAAABtog84w:ffe3a5ef35f63499c2ab326ae3605861586dc6ac7a30fdb3313f510ebbf661a6",
+          "f357b07b706743444ededb49cf57c247e36df5920a198ca4e61c54a99a02ec2b"
         ]
-      },
-      "request": {
-        "text": "Run the proposed temperature reporting comparison on the HS1CA-E-PLUS and share the results marked HS1CA test.",
-        "quote": "Could you run a test?",
-        "evidenceId": "f80c759852ace1c5b06ad022273de130871eba00ed8d8c396f5ec77ab4cf44ff"
       }
     },
     "evidence": {
-      "item:I_kwDOCWxUHM8AAAABtog84w:f1cea9b1478498cd791e743bf3d2b3177ef6ae7da5e9aac478961f7700061dde": {
+      "item:I_kwDOCWxUHM8AAAABtog84w:ffe3a5ef35f63499c2ab326ae3605861586dc6ac7a30fdb3313f510ebbf661a6": {
         "itemId": "I_kwDOCWxUHM8AAAABtog84w",
         "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-        "text": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE\n### Bug description\nThe HEIMAN HS1CA-E-PLUS carbon monoxide detector rejects the temperature reporting configuration during pairing and device reconfiguration in ZHA.\nCluster: TemperatureMeasurement (0x0402)\nAttribute: measured_value (0x0000)\nMinimum reporting interval: 30 seconds\nMaximum reporting interval: 900 seconds\nReportable change: 50 (0.5°C)\nThe device returns INVALID_VALUE (135), although cluster binding succeeds.\n…\nCarbon monoxide reporting configuration is accepted successfully. Two consecutive automatic CO reports were received approximately 15 minutes apart.",
-        "at": "2026-12-31T03:22:44Z",
+        "text": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE\nThe HEIMAN HS1CA-E-PLUS carbon monoxide detector rejects the temperature reporting configuration during pairing and device reconfiguration in ZHA.\nCluster: TemperatureMeasurement (0x0402)\nAttribute: measured_value (0x0000)\n…",
+        "at": "2026-12-31T11:13:48Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "f80c759852ace1c5b06ad022273de130871eba00ed8d8c396f5ec77ab4cf44ff": {
+      "f357b07b706743444ededb49cf57c247e36df5920a198ca4e61c54a99a02ec2b": {
         "itemId": "I_kwDOCWxUHM8AAAABtog84w",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/6115#issuecomment-8242909936",
-        "text": "Thanks for the detailed report. ZHA's request is well-formed, but the device turns down at least one of its three values: at least 30 seconds between reports, at most 900 seconds, or a change of 0.5 °C. Its answer doesn't say which.\n…\nThe custom quirk below keeps all entities the device has now. When you click \"Reconfigure\", it tries four other combinations one after the other, and stops at the first one the device accepts. The results are written to the log.\n…\n7. Go to Settings → System → Logs, select \"Show raw logs\" in the menu at the top right, and post all lines that contain `HS1CA test` here. Best do this right after step 6. If you don't see the lines, scroll up to load older ones.\nCould you run a test?",
-        "at": "2026-12-31T03:22:35Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6115#issuecomment-8252382200",
+        "text": "Thank you for your analysis and suggested tests.\nI performed the tests directly using ZHA Toolkit v2.1.5, without installing the custom test quirk or restarting Home Assistant.\nThe initial reporting configuration was (10, 3607, 100).\nTest results:\n…",
+        "at": "2026-12-31T11:13:48Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-31T06:51:29.385Z",
-    "throughSequence": 16403
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABbJFu4Q": {
     "summary": {
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABbJFu4Q"
       ],
-      "audience": "input",
+      "audience": "following",
       "context": {
-        "text": "Review clarified that the KZ10 setting controls the delay before the siren sounds for a sensor in zones 0–99.",
+        "text": "The Third Reality KZ10 proposal adds siren delay and song controls.",
         "evidenceIds": [
-          "b499e0a8a9bdd5856ab638ad35914f79e1302c27efaa0d504e9513581743a943"
+          "item:PR_kwDOCWxUHM8AAAABbJFu4Q:cec4f10b6201a51069887e3dde482867f8c96c908480244344efe254665720bc"
         ]
       },
       "changed": {
-        "text": "The reviewer requested a rename and later confirmed it was the remaining PR change.",
+        "text": "The PR adopted the requested Siren delay name and added a cluster filter. A reviewer reports both controls appeared when importing firmware 8 diagnostics.",
         "evidenceIds": [
-          "b499e0a8a9bdd5856ab638ad35914f79e1302c27efaa0d504e9513581743a943",
-          "79e8ccb73c72e5009f7b364656443d034462e18fefdf905e95dd449e881f2fce"
+          "9762bf9a103768639a3c2a9b09a3a2b06ef9530669c5e128fd149b638d8cf9cb",
+          "db142cfb0fc566af4490ab2f8338f80c7c9796a41cfb255fb063b8a306c817df"
         ]
       },
       "why": {
-        "text": "The requested name describes the delay’s role in the siren controls.",
+        "text": "Firmware 4 retained its existing device snapshot in the reviewer’s test.",
         "evidenceIds": [
-          "b499e0a8a9bdd5856ab638ad35914f79e1302c27efaa0d504e9513581743a943"
+          "item:PR_kwDOCWxUHM8AAAABbJFu4Q:cec4f10b6201a51069887e3dde482867f8c96c908480244344efe254665720bc",
+          "9762bf9a103768639a3c2a9b09a3a2b06ef9530669c5e128fd149b638d8cf9cb",
+          "db142cfb0fc566af4490ab2f8338f80c7c9796a41cfb255fb063b8a306c817df"
         ]
-      },
-      "request": {
-        "text": "Rename the KZ10 wait-time setting to Siren delay in the PR.",
-        "quote": "please change `translation_key` to `\"siren_delay\"` and `fallback_name` to `\"Siren delay\"`.",
-        "evidenceId": "b499e0a8a9bdd5856ab638ad35914f79e1302c27efaa0d504e9513581743a943"
       }
     },
     "evidence": {
-      "b499e0a8a9bdd5856ab638ad35914f79e1302c27efaa0d504e9513581743a943": {
+      "item:PR_kwDOCWxUHM8AAAABbJFu4Q:cec4f10b6201a51069887e3dde482867f8c96c908480244344efe254665720bc": {
         "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6103#discussion_r5106665321",
-        "text": "please change `translation_key` to `\"siren_delay\"` and `fallback_name` to `\"Siren delay\"`.",
-        "at": "2026-12-31T06:21:51Z",
-        "kind": "inline_review",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6103",
+        "text": "Add Third Reality Smart Alarm Siren KZ10 (3RAS1098Z) support\nAdd support for the Third Reality Smart Alarm Siren KZ10 (`3RAS1098Z`).\n- Add the `ThirdRealitySirenCluster` custom cluster on manufacturer-specific cluster 0xFF01 with the writable `siren_wait_seconds` attribute (0x0080, manufacturer code 0x1407).\n- Expose \"Siren delay\" (`siren_delay`) as a writable number entity (0-255 seconds) with the duration device class.\n…",
+        "at": "2026-12-31T09:08:01Z",
+        "kind": "snapshot",
         "excerpted": true
       },
-      "79e8ccb73c72e5009f7b364656443d034462e18fefdf905e95dd449e881f2fce": {
+      "9762bf9a103768639a3c2a9b09a3a2b06ef9530669c5e128fd149b638d8cf9cb": {
         "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6103#discussion_r5106698210",
-        "text": "Thanks, that answers it. If no sirens have been sold yet, no user has one with the older firmware, so the filter isn't needed and you can leave this part as it is. Please just make sure the sirens are sold with firmware that has both clusters, like version 8 in your diagnostics.\n\nThe only change left is the \"Siren delay\" name in the other thread.\n",
-        "at": "2026-12-31T06:27:11Z",
-        "kind": "inline_review",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6103#pullrequestreview-6572387644",
+        "text": "**Verdict: ready.** Everything from the earlier review is addressed: the wait time is now called \"Siren delay\" and has the duration device class. You also added the cluster filter with a test. It wasn't strictly needed anymore, but it's good to keep, since the quirk now leaves firmware without the …\nNote for the maintainers: ZHA only has a firmware 4 snapshot of this siren, which the quirk doesn't match. The attached firmware 8 diagnostics import cleanly and should be added as a second snapshot, so that t\n…",
+        "at": "2026-12-31T09:07:51Z",
+        "kind": "review",
+        "excerpted": true
+      },
+      "db142cfb0fc566af4490ab2f8338f80c7c9796a41cfb255fb063b8a306c817df": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbJFu4Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/209ba3942d4a06266edfaf5a1338b21789fc073f",
+        "text": "Refine siren entities and only match devices with siren cluster\n\n- Rename the siren wait setting to \"Siren delay\" (`siren_delay`) and add\n  `NumberDeviceClass.DURATION`.\n- Use box mode for the Current song number entity.\n- Add the `_has_siren_cluster` quirk filter so firmware without the\n  private 0xFF01 cluster (for example firmware 4) is not matched and does\n  not get unsupported entities. Add a parametrized test for the filter.",
+        "at": "2026-12-31T09:02:19Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-31T06:51:29.385Z",
-    "throughSequence": 16403
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOCWxUHM8AAAABtmELig": {
     "summary": {
@@ -42303,36 +42310,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 presence-mode proposal switches between PIR, mmWave and both.",
+        "text": "The Aqara FP300 proposal exposes the choice of PIR, mmWave or combined presence detection.",
         "evidenceIds": [
-          "75db8ee084aa4b58dc9996b96e31f8f4e2d86fcd41292bac04ce1b31985795a1"
+          "item:PR_kwDOCWxUHM8AAAABUztwtQ:345c99c606d1b6ce5798877ee02fc62ee156abe353012f5a8b711ab7f7e8577a"
         ]
       },
       "changed": {
-        "text": "On firmware 0x0000412a the sensor acknowledged and reported all three settings. With mmWave only, occupancy updated while motion stayed unchanged.",
+        "text": "The updated hardware notes say Occupancy cleared during stillness in PIR-only mode and stayed on in combined mode.",
         "evidenceIds": [
-          "75db8ee084aa4b58dc9996b96e31f8f4e2d86fcd41292bac04ce1b31985795a1"
+          "594ff89ef293c18824cc41abf575f5fea5006b99950c0bb0cae33eaeb169fe6c"
         ]
       },
       "why": {
-        "text": "On that unit, the combined mode kept occupancy on during a minute of standing still.",
+        "text": "The mode selection can affect whether the sensor continues reporting a stationary occupant.",
         "evidenceIds": [
-          "75db8ee084aa4b58dc9996b96e31f8f4e2d86fcd41292bac04ce1b31985795a1"
+          "item:PR_kwDOCWxUHM8AAAABUztwtQ:345c99c606d1b6ce5798877ee02fc62ee156abe353012f5a8b711ab7f7e8577a",
+          "594ff89ef293c18824cc41abf575f5fea5006b99950c0bb0cae33eaeb169fe6c"
         ]
       }
     },
     "evidence": {
-      "75db8ee084aa4b58dc9996b96e31f8f4e2d86fcd41292bac04ce1b31985795a1": {
+      "item:PR_kwDOCWxUHM8AAAABUztwtQ:345c99c606d1b6ce5798877ee02fc62ee156abe353012f5a8b711ab7f7e8577a": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztwtQ",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5923#issuecomment-8223425099",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- The select shows a value after Reconfigure (\"Only mmWave\" on this sensor).\n- Set \"Only PIR\", \"Both\" and \"Only mmWave\" in turn. Each got `SUCCESS` and the sensor reported 0x0199 back as 2, 0 and 1. A select can't be refreshed on demand, so I used the sensor's own report instead of a second Reconfigure.",
-        "at": "2026-12-30T14:06:58Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5923",
+        "text": "Add FP300 presence detection options\nExpose FP300 presence detection options on the Aqara manufacturer cluster:\n- `presence_detection_options` (`0x0199`), uint8: both 0, mmWave only 1, PIR only 2\nThe member names `Only_mmWave` and `Only_PIR` are the #5259 names. The select is named \"Presence detection mode\" (translation key `presence_detection_mode`); the attribute keeps the #5259 name, so the unique_id is unchanged.\n…",
+        "at": "2026-12-31T12:22:58Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "594ff89ef293c18824cc41abf575f5fea5006b99950c0bb0cae33eaeb169fe6c": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztwtQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5923",
+        "text": "Expose FP300 presence detection options on the Aqara manufacturer cluster:\n- `presence_detection_options` (`0x0199`), uint8: both 0, mmWave only 1, PIR only 2\nThe member names `Only_mmWave` and `Only_PIR` are the #5259 names. The select is named \"Presence detection mode\" (translation key `presence_detection_mode`); the attribute keeps the #5259 name, so the unique_id is unchanged.\nAttribute names and ids match the closed full quirk in #5259. The entity unique_id is `<ieee>-1-presence_detection_options`. T\n…",
+        "at": "2026-12-31T12:22:58Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABUztt4w": {
     "summary": {
@@ -42341,36 +42357,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 light reporting proposal adds interval, threshold and trigger mode.",
+        "text": "The Aqara FP300 proposal exposes illuminance reporting controls in Custom light sampling mode.",
         "evidenceIds": [
-          "9a34e15b5b9a99d815904bf3ceec7f4e7b91898c6e9334739e66a5666e934f68"
+          "item:PR_kwDOCWxUHM8AAAABUztt4w:9d85e76d0c64d8cd114e511f26ca67dab5cf6faa4487fba3537d8e34dd338dd4"
         ]
       },
       "changed": {
-        "text": "A tester confirmed that the sensor accepted and reported all three values. Uncached reads confirmed the interval and threshold.",
+        "text": "In an unchanged room the author observed reports 58.5 seconds apart at the 60-second setting and 585 seconds apart at the 600-second setting.",
         "evidenceIds": [
-          "9a34e15b5b9a99d815904bf3ceec7f4e7b91898c6e9334739e66a5666e934f68"
+          "fecc9578c2c15923e80987bc49a3a55d7aae91b6fe233b5dc00e3a13cd6772ba"
         ]
       },
       "why": {
-        "text": "The effect on how often illuminance arrives still needs measurement.",
+        "text": "The author confirmed the threshold by readback. Its effect on reporting still needs measurement.",
         "evidenceIds": [
-          "9a34e15b5b9a99d815904bf3ceec7f4e7b91898c6e9334739e66a5666e934f68"
+          "item:PR_kwDOCWxUHM8AAAABUztt4w:9d85e76d0c64d8cd114e511f26ca67dab5cf6faa4487fba3537d8e34dd338dd4",
+          "fecc9578c2c15923e80987bc49a3a55d7aae91b6fe233b5dc00e3a13cd6772ba"
         ]
       }
     },
     "evidence": {
-      "9a34e15b5b9a99d815904bf3ceec7f4e7b91898c6e9334739e66a5666e934f68": {
+      "item:PR_kwDOCWxUHM8AAAABUztt4w:9d85e76d0c64d8cd114e511f26ca67dab5cf6faa4487fba3537d8e34dd338dd4": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztt4w",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5922#issuecomment-8223424154",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- All three entities show a value after Reconfigure: \"Threshold and interval\", 3600 s, 15 %.\n- Set \"Threshold\", 3580 s, 14.5 %. Sent as 1, 3580000 and 1450. Each got `SUCCESS` and the sensor reported the new value back. Uncached reads of interval and threshold returned 3580000 and 1450; for the mode I have the sensor's own report (0x0196 = 1). Everything set back afterwards.",
-        "at": "2026-12-30T14:06:56Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5922",
+        "text": "Add FP300 light reporting\nExpose FP300 illuminance reporting on the Aqara manufacturer cluster. These apply when light sampling is custom. The select for that is added in #5919, so that one should be merged first:\n- `light_reporting_mode` (`0x0196`), uint8: threshold 1, interval 2, threshold and interval 3\n- `light_reporting_interval` (`0x0194`), uint32 milliseconds, shown in seconds (20–3600, step 20, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:55Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "fecc9578c2c15923e80987bc49a3a55d7aae91b6fe233b5dc00e3a13cd6772ba": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztt4w",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5922",
+        "text": "Expose FP300 illuminance reporting on the Aqara manufacturer cluster. These apply when light sampling is custom. The select for that is added in #5919, so that one should be merged first:\n- `light_reporting_mode` (`0x0196`), uint8: threshold 1, interval 2, threshold and interval 3\n- `light_reporting_interval` (`0x0194`), uint32 milliseconds, shown in seconds (20–3600, step 20, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:55Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABUztouw": {
     "summary": {
@@ -42379,36 +42404,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 temperature reporting proposal adds interval, threshold and trigger mode.",
+        "text": "The Aqara FP300 proposal exposes the temperature reporting interval and thresholds in Custom sampling mode.",
         "evidenceIds": [
-          "7f43dc5d42bf3e7fd86b2e461e6f2a9c6def5bbd612114e0668ae346b79d4e83"
+          "item:PR_kwDOCWxUHM8AAAABUztouw:33367cee6502f7b8fc52648ef12fc8de55046a1023610ff469a3b3e2bb23bf3a"
         ]
       },
       "changed": {
-        "text": "Hardware testing confirmed accepted writes for all three settings and uncached reads of the interval and threshold.",
+        "text": "The author measured temperature report intervals of 586 and 1,758 seconds with the controls set to 600 and 1,800 seconds, respectively.",
         "evidenceIds": [
-          "7f43dc5d42bf3e7fd86b2e461e6f2a9c6def5bbd612114e0668ae346b79d4e83"
+          "7e32bdf9884e9acb3e9a7bb4f27c3e030132164ef84128a840803679ca9222c0"
         ]
       },
       "why": {
-        "text": "How the settings change the delivery rate in custom sampling mode remains open.",
+        "text": "The PR reports that ZHA also gets its own reports every 900 seconds. The threshold’s effect remains unmeasured.",
         "evidenceIds": [
-          "7f43dc5d42bf3e7fd86b2e461e6f2a9c6def5bbd612114e0668ae346b79d4e83"
+          "item:PR_kwDOCWxUHM8AAAABUztouw:33367cee6502f7b8fc52648ef12fc8de55046a1023610ff469a3b3e2bb23bf3a",
+          "7e32bdf9884e9acb3e9a7bb4f27c3e030132164ef84128a840803679ca9222c0"
         ]
       }
     },
     "evidence": {
-      "7f43dc5d42bf3e7fd86b2e461e6f2a9c6def5bbd612114e0668ae346b79d4e83": {
+      "item:PR_kwDOCWxUHM8AAAABUztouw:33367cee6502f7b8fc52648ef12fc8de55046a1023610ff469a3b3e2bb23bf3a": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztouw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5920#issuecomment-8223421711",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- All three entities show a value after Reconfigure: \"Threshold and interval\", 3600 s, 1.0 °C.\n…\n- Not tested yet: whether these change how often temperature arrives in ZHA. That needs the sampling mode on Custom and a day of history.",
-        "at": "2026-12-30T14:06:50Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5920",
+        "text": "Add FP300 temperature reporting\nExpose FP300 temperature reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `temp_reporting_mode` (`0x0165`), uint8: threshold 1, interval 2, threshold and interval 3\n- `temp_reporting_interval` (`0x0163`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:51Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "7e32bdf9884e9acb3e9a7bb4f27c3e030132164ef84128a840803679ca9222c0": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztouw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5920",
+        "text": "Expose FP300 temperature reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `temp_reporting_mode` (`0x0165`), uint8: threshold 1, interval 2, threshold and interval 3\n- `temp_reporting_interval` (`0x0163`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:51Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABUztrWQ": {
     "summary": {
@@ -42417,36 +42451,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 humidity reporting proposal adds interval, threshold and trigger mode.",
+        "text": "The Aqara FP300 proposal exposes the humidity reporting interval and thresholds in Custom sampling mode.",
         "evidenceIds": [
-          "c608eeef8448439b9eca51bb7734099608843089e645d20e8e4824384f339052"
+          "item:PR_kwDOCWxUHM8AAAABUztrWQ:8fbb63433bb81479d067c38a5d0ace4cc4ebe20b4e862706d715b2e108cee4c5"
         ]
       },
       "changed": {
-        "text": "A tester confirmed that the sensor accepted and reported all three settings, and reread the interval and threshold without using the cache.",
+        "text": "The PR reports humidity readings 586 seconds apart at the 600-second setting and 1,758 seconds apart at the 1,800-second setting.",
         "evidenceIds": [
-          "c608eeef8448439b9eca51bb7734099608843089e645d20e8e4824384f339052"
+          "abce8c32913c49306effe6fc0f2718af230195fcc73af2dc8e69c2cd82a215d3"
         ]
       },
       "why": {
-        "text": "The effect on the rate of humidity reports still needs measurement.",
+        "text": "The separate ZHA reporting interval was 900 seconds in the test. The author did not measure the threshold’s effect.",
         "evidenceIds": [
-          "c608eeef8448439b9eca51bb7734099608843089e645d20e8e4824384f339052"
+          "item:PR_kwDOCWxUHM8AAAABUztrWQ:8fbb63433bb81479d067c38a5d0ace4cc4ebe20b4e862706d715b2e108cee4c5",
+          "abce8c32913c49306effe6fc0f2718af230195fcc73af2dc8e69c2cd82a215d3"
         ]
       }
     },
     "evidence": {
-      "c608eeef8448439b9eca51bb7734099608843089e645d20e8e4824384f339052": {
+      "item:PR_kwDOCWxUHM8AAAABUztrWQ:8fbb63433bb81479d067c38a5d0ace4cc4ebe20b4e862706d715b2e108cee4c5": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztrWQ",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5921#issuecomment-8223422987",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- All three entities show a value after Reconfigure: \"Threshold and interval\", 3600 s, 15 %.\n- Set \"Interval\", 3000 s, 14.5 %. Sent as 2, 3000000 and 1450. Each got `SUCCESS` and the sensor reported the new value back. Uncached reads of interval and threshold returned 3000000 and 1450; for the mode I have the sensor's own report (0x016C = 2). Everything set back afterwards.",
-        "at": "2026-12-30T14:06:53Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5921",
+        "text": "Add FP300 humidity reporting\nExpose FP300 humidity reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `humidity_reporting_mode` (`0x016C`), uint8: threshold 1, interval 2, threshold and interval 3\n- `humidity_reporting_interval` (`0x016A`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:53Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "abce8c32913c49306effe6fc0f2718af230195fcc73af2dc8e69c2cd82a215d3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztrWQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5921",
+        "text": "Expose FP300 humidity reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `humidity_reporting_mode` (`0x016C`), uint8: threshold 1, interval 2, threshold and interval 3\n- `humidity_reporting_interval` (`0x016A`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
+        "at": "2026-12-31T12:22:53Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABUztlUA": {
     "summary": {
@@ -42455,36 +42498,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 light sampling proposal adds a sampling mode and period.",
+        "text": "The Aqara FP300 proposal adds light sampling controls.",
         "evidenceIds": [
-          "58618f48455aa11d8c821ef72232e37824a781c7a5e78e2b078f1b9de2be450a"
+          "item:PR_kwDOCWxUHM8AAAABUztlUA:918c43c9a1a9bdf1d6e920eb80bba8fac70561310306f614f45a3b77b0383bbe"
         ]
       },
       "changed": {
-        "text": "A tester verified a changed light sampling period on hardware after Reconfigure.",
+        "text": "In a combined hardware test, the author saw a large brightness change reported within about ten seconds in each of Low and High mode.",
         "evidenceIds": [
-          "58618f48455aa11d8c821ef72232e37824a781c7a5e78e2b078f1b9de2be450a"
+          "350d303806ebb8c4adcaf58c0c7314a3a30afeccfe0a9fdd10f9ffa68a115ddf"
         ]
       },
       "why": {
-        "text": "Re-pair persistence and the effect of sampling mode on the light reporting rate still need evidence.",
+        "text": "Both modes showed similar response times in this test.",
         "evidenceIds": [
-          "58618f48455aa11d8c821ef72232e37824a781c7a5e78e2b078f1b9de2be450a"
+          "item:PR_kwDOCWxUHM8AAAABUztlUA:918c43c9a1a9bdf1d6e920eb80bba8fac70561310306f614f45a3b77b0383bbe",
+          "350d303806ebb8c4adcaf58c0c7314a3a30afeccfe0a9fdd10f9ffa68a115ddf"
         ]
       }
     },
     "evidence": {
-      "58618f48455aa11d8c821ef72232e37824a781c7a5e78e2b078f1b9de2be450a": {
+      "item:PR_kwDOCWxUHM8AAAABUztlUA:918c43c9a1a9bdf1d6e920eb80bba8fac70561310306f614f45a3b77b0383bbe": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztlUA",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5919#issuecomment-8223420492",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n\n- After Reconfigure both entities show a value: sampling \"High\", period 10 s.\n- Period: set 10.5 s. Sent as 10500, `SUCCESS`, the sensor reported 0x0193 = 10500, uncached read 10500. Set back to 10 s.\n- Sampling mode: shows a value, not changed yet. Whether it changes how often illuminance arrives is not tested yet; I'll report it with #5922.\n",
-        "at": "2026-12-30T14:06:47Z",
-        "kind": "comment",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5919",
+        "text": "Add FP300 light sampling\nExpose FP300 illuminance sampling on the Aqara manufacturer cluster:\n- `light_sampling` (`0x0192`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `light_sampling_period` (`0x0193`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\n…",
+        "at": "2026-12-31T12:22:48Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "350d303806ebb8c4adcaf58c0c7314a3a30afeccfe0a9fdd10f9ffa68a115ddf": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztlUA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5919",
+        "text": "Expose FP300 illuminance sampling on the Aqara manufacturer cluster:\n- `light_sampling` (`0x0192`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `light_sampling_period` (`0x0193`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\nAttribute names and ids match the closed full quirk in #5259. The entity unique_ids are `<ieee>-1-light_sampling` and `<ieee>-1-light_sampling_period`. The quirk in #5259 uses the same attr\n…",
+        "at": "2026-12-31T12:22:48Z",
+        "kind": "body_changed",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABUztimg": {
     "summary": {
@@ -42493,36 +42545,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 temperature and humidity sampling proposal exposes mode and period.",
+        "text": "The Aqara FP300 proposal adds temperature and humidity sampling controls.",
         "evidenceIds": [
-          "e11f861422fe9d981508d5fa527527632b43bfc23049ff794e2759e7cb797014"
+          "item:PR_kwDOCWxUHM8AAAABUztimg:d3c4228f6ac7dee48f635b8a2382242339cedd5beab1c3fec0b40e7c82539e4a"
         ]
       },
       "changed": {
-        "text": "A tester saw both values after Reconfigure and verified a period write with an uncached read.",
+        "text": "The author updated the PR with hardware results from a combined custom quirk. The sensor accepted and reported changes to the sampling mode and period.",
         "evidenceIds": [
-          "e11f861422fe9d981508d5fa527527632b43bfc23049ff794e2759e7cb797014"
+          "5f37ba873c4ecec671a9f39763eae05321a53176ecfb9d48845235a4a237431e"
         ]
       },
       "why": {
-        "text": "Changing sampling mode and testing persistence after a fresh pairing still remain open.",
+        "text": "The author used Custom mode for the linked temperature and humidity reporting tests.",
         "evidenceIds": [
-          "e11f861422fe9d981508d5fa527527632b43bfc23049ff794e2759e7cb797014"
+          "item:PR_kwDOCWxUHM8AAAABUztimg:d3c4228f6ac7dee48f635b8a2382242339cedd5beab1c3fec0b40e7c82539e4a",
+          "5f37ba873c4ecec671a9f39763eae05321a53176ecfb9d48845235a4a237431e"
         ]
       }
     },
     "evidence": {
-      "e11f861422fe9d981508d5fa527527632b43bfc23049ff794e2759e7cb797014": {
+      "item:PR_kwDOCWxUHM8AAAABUztimg:d3c4228f6ac7dee48f635b8a2382242339cedd5beab1c3fec0b40e7c82539e4a": {
         "itemId": "PR_kwDOCWxUHM8AAAABUztimg",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5918#issuecomment-8223419534",
-        "text": "- After Reconfigure both entities show a value: sampling \"Low\", period 600 s.\n- Period: set 600.5 s. Sent as 600500, `Write_Attributes_rsp SUCCESS`, the sensor reported 0x0162 = 600500 by itself, and an uncached read returned 600500. Set back to 600 s the same way.\n- Sampling mode: shows a value. I have not changed it yet, because switching to Custom belongs to the reporting test with #5920 and #5921. I'll report that separately.",
-        "at": "2026-12-30T14:06:45Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5918",
+        "text": "Add FP300 temperature and humidity sampling\nExpose FP300 temperature and humidity sampling on the Aqara manufacturer cluster:\n- `temp_humidity_sampling` (`0x0170`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `temp_humidity_sampling_period` (`0x0162`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\n…",
+        "at": "2026-12-31T12:22:45Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "5f37ba873c4ecec671a9f39763eae05321a53176ecfb9d48845235a4a237431e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUztimg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5918",
+        "text": "Expose FP300 temperature and humidity sampling on the Aqara manufacturer cluster:\n- `temp_humidity_sampling` (`0x0170`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `temp_humidity_sampling_period` (`0x0162`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\nAttribute names and ids match the closed full quirk in #5259. The entity unique_ids are `<ieee>-1-temp_humidity_sampling` and `<ieee>-1-temp_humidity_sampling_p\n…",
+        "at": "2026-12-31T12:22:45Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOLeEdzc8AAAABaiS7KA": {
     "summary": {
@@ -43111,50 +43172,54 @@
   "PR_kwDOCWxUHM8AAAABLlTasw": {
     "summary": {
       "itemIds": [
-        "PR_kwDOLeEdzc8AAAABLlULyA",
         "PR_kwDOCWxUHM8AAAABLlTasw"
       ],
-      "audience": "following",
+      "audience": "input",
       "context": {
-        "text": "The Moes and ZONNSMART v2 thermostat migration is paired with a ZHA draft that removes duplicate thermostat entities.",
+        "text": "A reviewer investigated missing entities reported during testing of the v2 valve quirks.",
         "evidenceIds": [
-          "f633335f713e312945b6813b35f6bcd615daa1a74bdf5b1e41a9f3be305971c2",
-          "013dda097a7c7cc1940c1ea5b47eacf235f0fedb4bff8dcadea779e1b8bb27c6"
+          "item:PR_kwDOCWxUHM8AAAABLlTasw:53f3dfe9378d82575152bc402a54cfb5e22fe5bd46d01059b30d605a42ed7a27"
         ]
       },
       "changed": {
-        "text": "The quirks branch now exercises the merged ZONNSMART calibration fix through its v2 device definition, and the contributor reports the suite passed.",
+        "text": "In the reviewer’s comparison, the same entities appeared after the valve sent its values and Home Assistant restarted.",
         "evidenceIds": [
-          "013dda097a7c7cc1940c1ea5b47eacf235f0fedb4bff8dcadea779e1b8bb27c6"
+          "5f4fe35d7bedf953774b854fc0f09145f983db336eca57b734ee31db16f50884"
         ]
       },
       "why": {
-        "text": "The thread says the migration needs to ship with the ZHA update because ZHA tests still import the v1 classes.",
+        "text": "A diagnostics export would help investigate a device that still differs after that check.",
         "evidenceIds": [
-          "013dda097a7c7cc1940c1ea5b47eacf235f0fedb4bff8dcadea779e1b8bb27c6"
+          "item:PR_kwDOCWxUHM8AAAABLlTasw:53f3dfe9378d82575152bc402a54cfb5e22fe5bd46d01059b30d605a42ed7a27",
+          "5f4fe35d7bedf953774b854fc0f09145f983db336eca57b734ee31db16f50884"
         ]
+      },
+      "request": {
+        "text": "Share device diagnostics if the valve settings remain missing after a device report and Home Assistant restart.",
+        "quote": "please attach the device diagnostics",
+        "evidenceId": "5f4fe35d7bedf953774b854fc0f09145f983db336eca57b734ee31db16f50884"
       }
     },
     "evidence": {
-      "f633335f713e312945b6813b35f6bcd615daa1a74bdf5b1e41a9f3be305971c2": {
-        "itemId": "PR_kwDOLeEdzc8AAAABLlULyA",
-        "url": "https://github.com/zigpy/zha/pull/996",
-        "text": "### Summary\nRemoves the manufacturer-specific thermostat entity classes that moved into zha-quirks with its new entity API, plus two that were identical to the base `Thermostat`.\n- zigpy/zha-device-handlers#5623 ports the Moes HY368 and ZONNSMART TV01-ZG quirks to v2.\n- zigpy/zha-device-handlers#5624 gives them their own climate entities with the presets of `MoesThermostat` and `ZONNSMARTThermostat`.\n- zigpy/zha-device-handlers#5625 adds Stelpro SORB and Zehnder quirks with their own climate entities, ported from `StelproFanHeater` and `ZehnderThermostat`.\n…\n### Changes\n…\n- Regenerate the affected snapshots.\n### Testing",
-        "at": "2026-12-30T16:27:05Z",
-        "kind": "body_changed",
+      "item:PR_kwDOCWxUHM8AAAABLlTasw:53f3dfe9378d82575152bc402a54cfb5e22fe5bd46d01059b30d605a42ed7a27": {
+        "itemId": "PR_kwDOCWxUHM8AAAABLlTasw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5623",
+        "text": "Migrate Moes HY368 and ZONNSMART TV01-ZG TRVs to quirks v2\nPorts the Moes HY368 (`MoesHY368_Type1`, `MoesHY368_Type2`) and ZONNSMART TV01-ZG (`ZonnsmartTV01_ZG`) TRV quirks from v1 to `QuirkBuilder`. This is a mechanical port: the custom clusters and the extra ZONNSMART endpoints stay the same, so ZHA creates the same entities with the same unique IDs. The …\n- `MoesHY368_Type1` and `MoesHY368_Type2` become one v2 quirk with the same 16 manufacturer/model pairs, `ZonnsmartTV01_ZG` a second one with its 12.\n…",
+        "at": "2026-12-31T11:06:14Z",
+        "kind": "snapshot",
         "excerpted": true
       },
-      "013dda097a7c7cc1940c1ea5b47eacf235f0fedb4bff8dcadea779e1b8bb27c6": {
+      "5f4fe35d7bedf953774b854fc0f09145f983db336eca57b734ee31db16f50884": {
         "itemId": "PR_kwDOCWxUHM8AAAABLlTasw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5623#issuecomment-8221973164",
-        "text": "Merged `dev` (up to 2aac296847aa24ae295039995ee283be4a3d4e71) into this branch in 4f411a60df8b6d561e53dcd67cd5fca16d33c61a to resolve the merge conflict. Only `tests/test_tuya.py` needed changes:\n- zigpy/zha-device-handlers#5599 added its Haozee calibration tests directly above `test_zonnsmart_quirk_values_survive_cache_clear`, whose signature this branch had changed for the v2 quirk. Both are kept.\n…\nFull quirks suite on the merged tree: 5520 passed, 2 xfailed; pre-commit clean on the changed files.\n…\nThe PR body was updated to the new head (test count and the ported test).",
-        "at": "2026-12-30T13:11:32Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5623#issuecomment-8252217562",
+        "text": "please attach the device diagnostics",
+        "at": "2026-12-31T11:06:14Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABLefSBQ": {
     "summary": {
@@ -43277,64 +43342,45 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The pull request adds best-effort route discovery before a flagged unicast retry.",
+        "text": "The open zigpy-znp PR would rediscover a route when zigpy requests it on a retry.",
         "evidenceIds": [
-          "item:PR_kwDODojvD88AAAABbkr9Bg:52ebfcc4cec3323bd22b542b716857feeda3033794a50f943103f84c80198ec9"
+          "item:PR_kwDODojvD88AAAABbkr9Bg:0a2a563d2a61542aa3e133edcfdff17808be51ed85211739ab86d2ea34de2d6e"
         ]
       },
       "changed": {
-        "text": "The update leaves packets that request an APS acknowledgment on the existing discovery path. Review noted that a route-discovery timeout may still stop a send and that simultaneous retries may launch many discoveries.",
+        "text": "The author says a new commit fixes the route-discovery timeout case and adds a test. Concurrent discoveries are still uncapped in the proposal.",
         "evidenceIds": [
-          "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c",
-          "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211",
-          "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98"
+          "867265d46351ea9853eac8ea0ca3c0dc3d159cd6a1c24ee0645e0a264e880992"
         ]
       },
       "why": {
-        "text": "Avoiding a second lookup saves work on acknowledged sends. The review findings describe cases where routing recovery can still interfere with a retry.",
+        "text": "The update addresses the review concern that a discovery timeout could prevent the pending packet from being sent.",
         "evidenceIds": [
-          "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c",
-          "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211",
-          "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98"
+          "item:PR_kwDODojvD88AAAABbkr9Bg:0a2a563d2a61542aa3e133edcfdff17808be51ed85211739ab86d2ea34de2d6e",
+          "867265d46351ea9853eac8ea0ca3c0dc3d159cd6a1c24ee0645e0a264e880992"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDODojvD88AAAABbkr9Bg:52ebfcc4cec3323bd22b542b716857feeda3033794a50f943103f84c80198ec9": {
+      "item:PR_kwDODojvD88AAAABbkr9Bg:0a2a563d2a61542aa3e133edcfdff17808be51ed85211739ab86d2ea34de2d6e": {
         "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
         "url": "https://github.com/zigpy/zigpy-znp/pull/329",
-        "text": "Rediscover the route when zigpy forces route discovery\n#289 mentions that zigpy sets `FORCE_ROUTE_DISCOVERY` on its retries and that zigpy-znp ignores it. This acts on the flag.\n…\nWith this change, `send_packet` runs `_discover_route` before it sends a unicast packet that carries the flag. It's best effort: if the discovery fails, the packet is still sent. It is skipped while disconnected, so the send still fails with the usual `DeliveryError`.\n…\nPackets that ask for an APS ACK are left out: since #289 they already get a discovery when the ACK is missing, and this would only add a second one.\nbot-watch: review\nbugfix",
-        "at": "2026-12-31T00:27:59Z",
+        "text": "Rediscover the route when zigpy forces route discovery\n#289 mentions that zigpy sets `FORCE_ROUTE_DISCOVERY` on its retries and that zigpy-znp ignores it. This acts on the flag.\nAn ordinary command expects a reply, so it goes out without an APS ACK request. If the first hop accepts the frame but it gets lost further on, `AF.DataConfirm` still reports success and the request just times out. zigpy then retries twice with the flag set, but all three attempts take the same dead route.\n…",
+        "at": "2026-12-31T08:08:56Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "5639339025f441a82c60eefa34c91616aa44333449e7373b28b468c7f98a956c": {
+      "867265d46351ea9853eac8ea0ca3c0dc3d159cd6a1c24ee0645e0a264e880992": {
         "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/329#discussion_r5104512539",
-        "text": "If `ExtRouteDisc` receives no synchronous response, `ZNP.request` raises `TimeoutError`, which this handler does not catch. The forced-discovery path then exits before sending the packet, contrary to its best-effort behavior. Include `TimeoutError` here so a discovery timeout still allows the data request to be sent, and add a regression test for that case.",
-        "at": "2026-12-31T00:23:11Z",
-        "kind": "inline_review",
-        "excerpted": false
-      },
-      "8f93a03ed71907550ac915eb1069cb9c00bbba1e1b86372165e0b0bc7040a211": {
-        "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/329#discussion_r5104540490",
-        "text": "Optional: because this runs before `_limit_concurrency`, nothing limits how many discoveries run at once. With 50 devices timing out together, I counted 50 at the same time, while the adapter's limit is 16 requests. Each one is a route request broadcast through the mesh, so a group of unreachable lights could cause a burst of them.\n\nNot holding an adapter slot during the 1.3 s wait makes sense to me. A small semaphore just for the forced discoveries would keep that and still limit the burst. Your network of 150 devices evidently copes without one, so I'd leave this to you and the maintainers.",
-        "at": "2026-12-31T00:27:59Z",
-        "kind": "inline_review",
-        "excerpted": false
-      },
-      "fa10d6e6a71158f121ef64ded66410876a5fc345a48410d19a3b82165761ee98": {
-        "itemId": "PR_kwDODojvD88AAAABbkr9Bg",
-        "url": "https://github.com/zigpy/zigpy-znp/commit/b0d82183b97b29eb4acf51770dd32aaa3a2a07cb",
-        "text": "Leave packets with an APS ACK request to the `APS_NO_ACK` discovery\n\nSince #289, a packet that asks for an APS ACK gets a route discovery and a\nsecond send when the ACK is missing. With the forced discovery before each\nzigpy retry on top, one unacknowledged default response to a router cost 5\ndiscoveries instead of 3. Only force the discovery for packets without an APS\nACK request, whose loss is not reported by the stack.",
-        "at": "2026-12-30T20:31:50Z",
-        "kind": "commit",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/329#issuecomment-8248433638",
+        "text": "Fixed the discovery timeout in 652752e, with a test. I left packets addressed by IEEE, `MAC_NO_ACK` and a limit for many discoveries at once alone. I can add a limit if the maintainers want one.\n",
+        "at": "2026-12-31T08:08:56Z",
+        "kind": "comment",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-31T00:48:06.467Z",
-    "throughSequence": 16060
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "I_kwDOCWxUHM7SmDDL": {
     "summary": {
@@ -45261,47 +45307,47 @@
       "itemIds": [
         "I_kwDOCWxUHM8AAAABuVN1Sg"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "ZHA exposes minimum and maximum heat setpoint numbers for Zonnsmart radiator valves even though the quirk has no datapoint for writing either.",
+        "text": "The Zonnsmart TV01 and TV02 issue tracks write failures on fixed heat setpoint limits.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABuVN1Sg:0ad109d86f96fa4e3ae913e0c3d247a12dc1feb9a5c665429aa8d76c67541433"
+          "item:I_kwDOCWxUHM8AAAABuVN1Sg:bdc41bd0f77ad5206d450c9832b60d7e47df0019b3c21f3fe7469dea58b1bc5d"
         ]
       },
       "changed": {
-        "text": "The new audit report reproduces a write error on both settings and proposes exposing the fixed 5–30 °C range without writable controls for newly paired valves.",
+        "text": "The follow-up links PR #6167 and reports that the proposed change hides both controls even when an earlier quirk saved the values in the database.",
         "evidenceIds": [
-          "bf61633b722d6f30bf45399f53894dc2442478334efe5d895c0c3885df0322f3",
-          "item:I_kwDOCWxUHM8AAAABuVN1Sg:0ad109d86f96fa4e3ae913e0c3d247a12dc1feb9a5c665429aa8d76c67541433"
+          "1de6b66ac41b5afea6c7519c8f425295f0d353b99b949dcd32b754d29baaf072"
         ]
       },
       "why": {
-        "text": "Already paired valves can retain the old limits in their attribute cache, so those devices need separate handling.",
+        "text": "The climate entity would keep its 5–30 °C range, and Home Assistant would mark existing controls unavailable.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABuVN1Sg:0ad109d86f96fa4e3ae913e0c3d247a12dc1feb9a5c665429aa8d76c67541433"
+          "item:I_kwDOCWxUHM8AAAABuVN1Sg:bdc41bd0f77ad5206d450c9832b60d7e47df0019b3c21f3fe7469dea58b1bc5d",
+          "1de6b66ac41b5afea6c7519c8f425295f0d353b99b949dcd32b754d29baaf072"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOCWxUHM8AAAABuVN1Sg:0ad109d86f96fa4e3ae913e0c3d247a12dc1feb9a5c665429aa8d76c67541433": {
+      "item:I_kwDOCWxUHM8AAAABuVN1Sg:bdc41bd0f77ad5206d450c9832b60d7e47df0019b3c21f3fe7469dea58b1bc5d": {
         "itemId": "I_kwDOCWxUHM8AAAABuVN1Sg",
         "url": "https://github.com/zigpy/zha-device-handlers/issues/6166",
-        "text": "Setting the min or max heat setpoint limit of Zonnsmart radiator valves always fails\n### Problem\nSeverity: low (the audit's estimate)\n…\n### Evidence\n…\n- Zigbee2MQTT has no datapoint for such limits on these valves either.\n- zigpy/zha-device-handlers#5628 mentions the error, but didn't change it.\nA test that writes each limit, run at 2aac296847aa24ae295039995ee283be4a3d4e71:\n…\nThere are two parts, and the first alone isn't enough:\n…\n- **For existing valves**, either also hide the cached limits in the quirk, so the entities go away there too, or return `{}` from `map_attribute()` for unknown attributes. The entities then stay, but changing them fails with a clear error.",
-        "at": "2026-12-31T06:24:35Z",
+        "text": "Setting the min or max heat setpoint limit of Zonnsmart radiator valves always fails\nSeverity: low (the audit's estimate)\nZonnsmart radiator valves (TV01, TV02 and their variants, 12 manufacturer names in the quirk) have two settings in Home Assistant that can't work: \"Min heat setpoint limit\" and \"Max heat setpoint limit\". Changing either one always fails with `TypeError: 'NoneType' object is not iterable`.\n…",
+        "at": "2026-12-31T08:08:15Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "bf61633b722d6f30bf45399f53894dc2442478334efe5d895c0c3885df0322f3": {
+      "1de6b66ac41b5afea6c7519c8f425295f0d353b99b949dcd32b754d29baaf072": {
         "itemId": "I_kwDOCWxUHM8AAAABuVN1Sg",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/6166",
-        "text": "Setting the min or max heat setpoint limit of Zonnsmart radiator valves always fails",
-        "at": "2026-12-31T06:24:35Z",
-        "kind": "new",
-        "excerpted": false
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6166#issuecomment-8248419281",
+        "text": "zigpy/zha-device-handlers#6167 fixes this by removing the two settings, also for valves that are already paired. The temperature range stays at 5 to 30 °C. Home Assistant keeps the two old entities of these valves as unavailable until they are deleted.\nOf the two options for existing valves in the issue, the PR hides the limits, because changing them never worked. zigpy/zha-device-handlers#3877 did the same for the v2 Tuya radiator valves. The PR also includes the other option, so writing one of the limit\n…",
+        "at": "2026-12-31T08:08:15Z",
+        "kind": "comment",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-31T06:51:29.385Z",
-    "throughSequence": 16403
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   },
   "PR_kwDOCWxUHM8AAAABbup-cw": {
     "summary": {
@@ -45497,5 +45543,733 @@
     },
     "generatedAt": "2026-12-31T06:51:29.385Z",
     "throughSequence": 16403
+  },
+  "I_kwDOLeEdzc8AAAABuaslZg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABuaslZg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The ZHA topology view marks the parent of several devices as unknown.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABuaslZg:d100608537589aacbc85b2e594a59c0ecce719a53afb30601c3738722789978a"
+        ]
+      },
+      "changed": {
+        "text": "A new report says the labels persisted for weeks while the devices continued to work.",
+        "evidenceIds": [
+          "85e8fee753d0e27d69890d64d9428389985158c21404daf551c4d08d9e1d9229"
+        ]
+      },
+      "why": {
+        "text": "The topology display can leave the current mesh path unclear even when the devices respond.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABuaslZg:d100608537589aacbc85b2e594a59c0ecce719a53afb30601c3738722789978a",
+          "85e8fee753d0e27d69890d64d9428389985158c21404daf551c4d08d9e1d9229"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABuaslZg:d100608537589aacbc85b2e594a59c0ecce719a53afb30601c3738722789978a": {
+        "itemId": "I_kwDOLeEdzc8AAAABuaslZg",
+        "url": "https://github.com/zigpy/zha/issues/1257",
+        "text": "Functional devices stuck with \"unknown parent\" for weeks\nThese have been stuck this way for several weeks, despite all the connected devices working fine.  How are they even connecting with an \"unknown parent\"?\nExpected result:  Devices show connected to whatever they are actually talking to to get on onto the mesh\n…",
+        "at": "2026-12-31T12:34:11Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "85e8fee753d0e27d69890d64d9428389985158c21404daf551c4d08d9e1d9229": {
+        "itemId": "I_kwDOLeEdzc8AAAABuaslZg",
+        "url": "https://github.com/zigpy/zha/issues/1257",
+        "text": "Functional devices stuck with \"unknown parent\" for weeks",
+        "at": "2026-12-31T12:34:11Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "PR_kwDOCWxUHM8AAAABbyI55A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABbyI55A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The Zonnsmart TV01 and TV02 quirk exposes writable heat setpoint limits even though the valves lack datapoints for them.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbyI55A:d6b74860f853db794eea8456b2de71b092d1dfdc39d767d2641e69e13136852d"
+        ]
+      },
+      "changed": {
+        "text": "The proposed fix would remove both controls for new and existing pairings, including when old values remain cached. It would retain the 5–30 °C climate range.",
+        "evidenceIds": [
+          "cfdbe46c1ad0b8b1fb1b785f557d525a2273ff2152c31cd1cb4e7066c50aa545",
+          "52a6901d114e6a78dfcea1513c1e4b0386edca35830dfdbc9b00809782c19a3d"
+        ]
+      },
+      "why": {
+        "text": "A direct write to an unsupported limit would return a failure status in place of the reported TypeError.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABbyI55A:d6b74860f853db794eea8456b2de71b092d1dfdc39d767d2641e69e13136852d",
+          "cfdbe46c1ad0b8b1fb1b785f557d525a2273ff2152c31cd1cb4e7066c50aa545",
+          "52a6901d114e6a78dfcea1513c1e4b0386edca35830dfdbc9b00809782c19a3d"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABbyI55A:d6b74860f853db794eea8456b2de71b092d1dfdc39d767d2641e69e13136852d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbyI55A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6167",
+        "text": "Remove the heat setpoint limit settings of Zonnsmart radiator valves\nZonnsmart radiator valves (TV01, TV02 and their variants) have the settings \"Min heat setpoint limit\" and \"Max heat setpoint limit\" in Home Assistant, but changing either one always fails with `TypeError: 'NoneType' object is not iterable`. The valves have no datapoint for these limits. The quirk only …\nThis removes both settings, also for valves that are already paired. The temperature range stays the same. Home Assistant keeps the two\n…",
+        "at": "2026-12-31T08:14:42Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "cfdbe46c1ad0b8b1fb1b785f557d525a2273ff2152c31cd1cb4e7066c50aa545": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbyI55A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6167",
+        "text": "Remove the heat setpoint limit settings of Zonnsmart radiator valves",
+        "at": "2026-12-31T08:07:52Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "52a6901d114e6a78dfcea1513c1e4b0386edca35830dfdbc9b00809782c19a3d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABbyI55A",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/811343f66fd8c567a75cde359ee512e27f8d4e35",
+        "text": "Remove the heat setpoint limit settings of Zonnsmart valves\n\nThe valves have no datapoint for min_heat_setpoint_limit and\nmax_heat_setpoint_limit, so changing them failed with a TypeError. Provide\nthe absolute limits instead, which only set the range of the climate entity,\nand report the writable ones as unsupported, also when an earlier version of\nthe quirk left them in the database.\n\nWriting an attribute the quirk doesn't map now fails with a status instead\nof a TypeError.",
+        "at": "2026-12-31T07:42:53Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "I_kwDOCWxUHM8AAAABuXrpfw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuXrpfw",
+        "PR_kwDOCWxUHM8AAAABby_JxA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says zigpy’s duplicate filter can drop genuine XBee pin changes and repeated serial messages within ten seconds.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04",
+          "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would bypass the filter for XBee I/O samples and serial data while keeping it for ZDO and AT command responses.",
+        "evidenceIds": [
+          "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555",
+          "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15",
+          "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5"
+        ]
+      },
+      "why": {
+        "text": "A pin returning to an earlier state or a repeated serial message would reach ZHA. The author notes that actual duplicates of these frames could also get through.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04",
+          "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13",
+          "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555",
+          "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15",
+          "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04": {
+        "itemId": "I_kwDOCWxUHM8AAAABuXrpfw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6168",
+        "text": "XBee pin changes and serial messages that repeat within 10 seconds are dropped\nSeverity: medium (the audit's estimate)\nThe switch of an XBee input pin can show the wrong state after the pin changes quickly. When a pin goes high, low and high again within 10 seconds, the last change is dropped and the switch stays off while the pin is high, unless another value in the sample changed too. It stays wrong until a sample …\n…",
+        "at": "2026-12-31T10:43:15Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6169",
+        "text": "Keep repeated XBee IO samples and serial messages\nSeverity: medium (the audit's estimate)\nThe switch of an XBee pin could show the wrong state after the pin changed quickly: when it went high, low and high again within 10 seconds, the last change was dropped, unless another value in the sample changed too. A serial message sent twice within 10 seconds only gave one event.\nzigpy drops a packet that is identical to one it accepted from the same device in the last 10 seconds (added in zigpy/zigpy#1338). Norm\n…",
+        "at": "2026-12-31T09:22:58Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555": {
+        "itemId": "I_kwDOCWxUHM8AAAABuXrpfw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6168",
+        "text": "XBee pin changes and serial messages that repeat within 10 seconds are dropped",
+        "at": "2026-12-31T09:16:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6169",
+        "text": "Keep repeated XBee IO samples and serial messages",
+        "at": "2026-12-31T09:16:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/d6215e3ec7ef184cc5b53aae07db027ba4f6f499",
+        "text": "Keep repeated XBee IO samples and serial messages\n\nzigpy drops a packet that is identical to one it accepted from the same\ndevice in the last 10 seconds. XBee IO samples and serial messages carry\nno sequence number, so a pin returning to an earlier level or a repeated\nserial message was dropped as a duplicate.",
+        "at": "2026-12-31T09:16:50Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "PR_kwDOCWxUHM8AAAABby_JxA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuXrpfw",
+        "PR_kwDOCWxUHM8AAAABby_JxA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says zigpy’s duplicate filter can drop genuine XBee pin changes and repeated serial messages within ten seconds.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04",
+          "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would bypass the filter for XBee I/O samples and serial data while keeping it for ZDO and AT command responses.",
+        "evidenceIds": [
+          "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555",
+          "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15",
+          "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5"
+        ]
+      },
+      "why": {
+        "text": "A pin returning to an earlier state or a repeated serial message would reach ZHA. The author notes that actual duplicates of these frames could also get through.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04",
+          "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13",
+          "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555",
+          "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15",
+          "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuXrpfw:b43d68e48d3fef13d20a58f8d477b95f210a0e00e68b9843f2752d466693af04": {
+        "itemId": "I_kwDOCWxUHM8AAAABuXrpfw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6168",
+        "text": "XBee pin changes and serial messages that repeat within 10 seconds are dropped\nSeverity: medium (the audit's estimate)\nThe switch of an XBee input pin can show the wrong state after the pin changes quickly. When a pin goes high, low and high again within 10 seconds, the last change is dropped and the switch stays off while the pin is high, unless another value in the sample changed too. It stays wrong until a sample …\n…",
+        "at": "2026-12-31T10:43:15Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABby_JxA:d6eef95cf3c86429bb959ba88dd7d17418cebb9b179d03e69e77973d76eebb13": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6169",
+        "text": "Keep repeated XBee IO samples and serial messages\nSeverity: medium (the audit's estimate)\nThe switch of an XBee pin could show the wrong state after the pin changed quickly: when it went high, low and high again within 10 seconds, the last change was dropped, unless another value in the sample changed too. A serial message sent twice within 10 seconds only gave one event.\nzigpy drops a packet that is identical to one it accepted from the same device in the last 10 seconds (added in zigpy/zigpy#1338). Norm\n…",
+        "at": "2026-12-31T09:22:58Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "9d0a8df788952bf84a736a636fea7ad8ac2ed3169abe282b4bdda8c34d928555": {
+        "itemId": "I_kwDOCWxUHM8AAAABuXrpfw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6168",
+        "text": "XBee pin changes and serial messages that repeat within 10 seconds are dropped",
+        "at": "2026-12-31T09:16:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4524991e92179e30d9b498400d6ec2cb670ecdb0ea84320e3dcd5b9abb67db15": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6169",
+        "text": "Keep repeated XBee IO samples and serial messages",
+        "at": "2026-12-31T09:16:54Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "794a982b37bd595563eb1b58553c3d7b50b061135aaca6bf040d7f0cff304db5": {
+        "itemId": "PR_kwDOCWxUHM8AAAABby_JxA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/d6215e3ec7ef184cc5b53aae07db027ba4f6f499",
+        "text": "Keep repeated XBee IO samples and serial messages\n\nzigpy drops a packet that is identical to one it accepted from the same\ndevice in the last 10 seconds. XBee IO samples and serial messages carry\nno sequence number, so a pin returning to an earlier level or a repeated\nserial message was dropped as a duplicate.",
+        "at": "2026-12-31T09:16:50Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "I_kwDOCWxUHM8AAAABuY83Uw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuY83Uw",
+        "PR_kwDOCWxUHM8AAAABb0PzXg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Tuya TS0601 presence sensor owner reported that ZHA clamps detection delay to one second even though the device uses tenths of a second.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6",
+          "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR lowers the minimum to 0.1 seconds for the _TZE204_qasjif9e and _TZE204_ztqnh5cg variants.",
+        "evidenceIds": [
+          "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4",
+          "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d",
+          "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15"
+        ]
+      },
+      "why": {
+        "text": "The author of the report tested the same limit change on the _TZE204_qasjif9e variant.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6",
+          "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b",
+          "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4",
+          "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d",
+          "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170",
+        "text": "[Bug] TS0601 _TZE204_qasjif9e: detection_delay number entity minimum is 1.0 s instead of 0.1 s\nOn the Tuya TS0601 mmWave presence sensor `_TZE204_qasjif9e` (and `_TZE204_ztqnh5cg`, same `.clone()` block), the `detection_delay` number entity (DP 101) is exposed with `min_value=1`, so 0.1 s cannot be selected from the ZHA UI.\nThe device actually stores this value in **tenths of a second**: the cluster attribute `0xef65 (detection_delay)` holds `1` for a 0.1 s delay (see diagnostics excerpt below). The 1.0 s\n…",
+        "at": "2026-12-31T10:54:51Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb0PzXg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6171",
+        "text": "Allow detection delays below 1 s for Tuya `_TZE204_qasjif9e`\nThe \"Detection delay\" of the Tuya presence sensor `_TZE204_qasjif9e` couldn't be set below 1 s in ZHA. The device uses steps of 0.1 s for this delay, and shorter ones are in use: the diagnostics in the issue have a value of 1, so 0.1 s, and the owner of another one had it at 0.5 s in …\nFixes zigpy/zha-device-handlers#6170\n- `min_value` of the detection delay (datapoint 101) goes from 1 to 0.1. The scaling, step and maximum stay the same.\n…",
+        "at": "2026-12-31T11:00:46Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170",
+        "text": "[Bug] TS0601 _TZE204_qasjif9e: detection_delay number entity minimum is 1.0 s instead of 0.1 s",
+        "at": "2026-12-31T10:39:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb0PzXg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6171",
+        "text": "Allow detection delays below 1 s for Tuya `_TZE204_qasjif9e`",
+        "at": "2026-12-31T10:54:32Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170#issuecomment-8251969144",
+        "text": "You're right, the 1 s minimum comes from [the quirk](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/tuya_motion.py#L370-L382), not from the device. The device uses steps of 0.1 s for this delay, and your diagnostics have a value of 1, so 0.1 s.\nhttps://github.com/zigpy/zha-device-handlers/pull/6171 makes the same change you tested, so the detection delay starts at 0.1 s. It applies to `_TZE204_ztqnh5cg` too, which is in the same quirk.\n…",
+        "at": "2026-12-31T10:54:51Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "PR_kwDOCWxUHM8AAAABb0PzXg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuY83Uw",
+        "PR_kwDOCWxUHM8AAAABb0PzXg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Tuya TS0601 presence sensor owner reported that ZHA clamps detection delay to one second even though the device uses tenths of a second.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6",
+          "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR lowers the minimum to 0.1 seconds for the _TZE204_qasjif9e and _TZE204_ztqnh5cg variants.",
+        "evidenceIds": [
+          "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4",
+          "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d",
+          "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15"
+        ]
+      },
+      "why": {
+        "text": "The author of the report tested the same limit change on the _TZE204_qasjif9e variant.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6",
+          "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b",
+          "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4",
+          "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d",
+          "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuY83Uw:dfccdce725367471277bc38c9a0a5211b7229f6e496724a0809501304ac991b6": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170",
+        "text": "[Bug] TS0601 _TZE204_qasjif9e: detection_delay number entity minimum is 1.0 s instead of 0.1 s\nOn the Tuya TS0601 mmWave presence sensor `_TZE204_qasjif9e` (and `_TZE204_ztqnh5cg`, same `.clone()` block), the `detection_delay` number entity (DP 101) is exposed with `min_value=1`, so 0.1 s cannot be selected from the ZHA UI.\nThe device actually stores this value in **tenths of a second**: the cluster attribute `0xef65 (detection_delay)` holds `1` for a 0.1 s delay (see diagnostics excerpt below). The 1.0 s\n…",
+        "at": "2026-12-31T10:54:51Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb0PzXg:e814fe2c62141b74b6840982f2a8213c86b1aa14e7b289ae1beb4e836f39c00b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb0PzXg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6171",
+        "text": "Allow detection delays below 1 s for Tuya `_TZE204_qasjif9e`\nThe \"Detection delay\" of the Tuya presence sensor `_TZE204_qasjif9e` couldn't be set below 1 s in ZHA. The device uses steps of 0.1 s for this delay, and shorter ones are in use: the diagnostics in the issue have a value of 1, so 0.1 s, and the owner of another one had it at 0.5 s in …\nFixes zigpy/zha-device-handlers#6170\n- `min_value` of the detection delay (datapoint 101) goes from 1 to 0.1. The scaling, step and maximum stay the same.\n…",
+        "at": "2026-12-31T11:00:46Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "117d73df26795e3c5fbc398f934c009ee2969904ab8ca1918c1135842c76b6e4": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170",
+        "text": "[Bug] TS0601 _TZE204_qasjif9e: detection_delay number entity minimum is 1.0 s instead of 0.1 s",
+        "at": "2026-12-31T10:39:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7350d916e98099eda25f893646edd7482300fa0fc4dcf300a37d85df7c6f7f3d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb0PzXg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6171",
+        "text": "Allow detection delays below 1 s for Tuya `_TZE204_qasjif9e`",
+        "at": "2026-12-31T10:54:32Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8d34afcafba32bf0389947b84af684f47533fca58e1f33c50ae052978b159f15": {
+        "itemId": "I_kwDOCWxUHM8AAAABuY83Uw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6170#issuecomment-8251969144",
+        "text": "You're right, the 1 s minimum comes from [the quirk](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaquirks/tuya/tuya_motion.py#L370-L382), not from the device. The device uses steps of 0.1 s for this delay, and your diagnostics have a value of 1, so 0.1 s.\nhttps://github.com/zigpy/zha-device-handlers/pull/6171 makes the same change you tested, so the detection delay starts at 0.1 s. It applies to `_TZE204_ztqnh5cg` too, which is in the same quirk.\n…",
+        "at": "2026-12-31T10:54:51Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "I_kwDOCWxUHM8AAAABuaI-9A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuaI-9A",
+        "PR_kwDOCWxUHM8AAAABb1CppA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says the Neo NAS-AB02B0 siren’s High and Low volume settings have reversed effects.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9",
+          "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would give that model its own mapping, with raw value 0 for High and 2 for Low.",
+        "evidenceIds": [
+          "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf",
+          "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4",
+          "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e"
+        ]
+      },
+      "why": {
+        "text": "Existing automations that select Low for the loudest sound would need to select High if the proposal ships.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9",
+          "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303",
+          "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf",
+          "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4",
+          "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaI-9A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6172",
+        "text": "Neo NAS-AB02B0 siren: \"High\" alarm volume is the quietest and \"Low\" the loudest\nSeverity: medium (the audit's estimate)\nOn the Neo NAS-AB02B0 siren with temperature and humidity sensor (`_TZE200_d0yu2xgi`), the \"Alarm volume\" setting works the wrong way round: \"High\" selects the quietest volume and \"Low\" the loudest. The volume shown is reversed too.\nThe siren counts its volume (datapoint 116) down: 0 is the loudest and 2 the quietest. The quirk [uses the volume list](https://github.com/zigpy/zha-device-h\n…",
+        "at": "2026-12-31T11:58:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6173",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren\nSeverity: medium (the audit's estimate)\nOn the Neo NAS-AB02B0 siren (`_TZE200_d0yu2xgi`), \"High\" selected the quietest volume and \"Low\" the loudest. This siren counts its volume down (0 is the loudest, 2 the quietest), but the quirk used the volume list of the NAS-AB02B2, which counts up.\nAn owner who set the raw values wrote [\"0 is louder than 2\"](https://github.com/dresden-elektronik/deconz-rest-plugin/issues/4499#issuecomment-858702034), and [Zigbee2\n…",
+        "at": "2026-12-31T12:05:36Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaI-9A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6172",
+        "text": "Neo NAS-AB02B0 siren: \"High\" alarm volume is the quietest and \"Low\" the loudest",
+        "at": "2026-12-31T11:57:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6173",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren",
+        "at": "2026-12-31T11:58:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/275936a4ed7b3b319cfcb4d5c3ecd09029e2faab",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren\n\nThe siren _TZE200_d0yu2xgi counts its volume down: 0 is the loudest, 2 the\nquietest. The quirk used the enum of the NAS-AB02B2, which counts up, so \"High\"\nselected the lowest volume and \"Low\" the highest.",
+        "at": "2026-12-31T11:58:03Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "PR_kwDOCWxUHM8AAAABb1CppA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuaI-9A",
+        "PR_kwDOCWxUHM8AAAABb1CppA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says the Neo NAS-AB02B0 siren’s High and Low volume settings have reversed effects.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9",
+          "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would give that model its own mapping, with raw value 0 for High and 2 for Low.",
+        "evidenceIds": [
+          "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf",
+          "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4",
+          "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e"
+        ]
+      },
+      "why": {
+        "text": "Existing automations that select Low for the loudest sound would need to select High if the proposal ships.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9",
+          "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303",
+          "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf",
+          "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4",
+          "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuaI-9A:f10b112b50aeb0877ab6ca8209ba2b499e39c55c50d0f4c8e27adb36303a07b9": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaI-9A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6172",
+        "text": "Neo NAS-AB02B0 siren: \"High\" alarm volume is the quietest and \"Low\" the loudest\nSeverity: medium (the audit's estimate)\nOn the Neo NAS-AB02B0 siren with temperature and humidity sensor (`_TZE200_d0yu2xgi`), the \"Alarm volume\" setting works the wrong way round: \"High\" selects the quietest volume and \"Low\" the loudest. The volume shown is reversed too.\nThe siren counts its volume (datapoint 116) down: 0 is the loudest and 2 the quietest. The quirk [uses the volume list](https://github.com/zigpy/zha-device-h\n…",
+        "at": "2026-12-31T11:58:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb1CppA:4f7c89f1c1173fe99a6883b70617debf2d0cd8ee923cc5cb11f556504c6e6303": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6173",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren\nSeverity: medium (the audit's estimate)\nOn the Neo NAS-AB02B0 siren (`_TZE200_d0yu2xgi`), \"High\" selected the quietest volume and \"Low\" the loudest. This siren counts its volume down (0 is the loudest, 2 the quietest), but the quirk used the volume list of the NAS-AB02B2, which counts up.\nAn owner who set the raw values wrote [\"0 is louder than 2\"](https://github.com/dresden-elektronik/deconz-rest-plugin/issues/4499#issuecomment-858702034), and [Zigbee2\n…",
+        "at": "2026-12-31T12:05:36Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "12d9b8ff6cc9c6ab1bf1f8e8f60b5144a1524a44e447a50d312bf2a672bb25bf": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaI-9A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6172",
+        "text": "Neo NAS-AB02B0 siren: \"High\" alarm volume is the quietest and \"Low\" the loudest",
+        "at": "2026-12-31T11:57:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "273f4a5d404eb092647da64bef76e05018c0aa6194a235b60e27dbf70021a7b4": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6173",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren",
+        "at": "2026-12-31T11:58:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "9b767da30e92bd661874d9e849e5a901a028e3bf0ed6620324e64acdca2bc75e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1CppA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/275936a4ed7b3b319cfcb4d5c3ecd09029e2faab",
+        "text": "Correct the volume order of the Neo NAS-AB02B0 siren\n\nThe siren _TZE200_d0yu2xgi counts its volume down: 0 is the loudest, 2 the\nquietest. The quirk used the enum of the NAS-AB02B2, which counts up, so \"High\"\nselected the lowest volume and \"Low\" the highest.",
+        "at": "2026-12-31T11:58:03Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "I_kwDOCWxUHM8AAAABuaJWyQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "PR_kwDOCWxUHM8AAAABb1C9Bg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says two Tuya YXZBSL siren variants show Charging when running on battery.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63",
+          "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would invert the ZHA entity while preserving the raw device attribute.",
+        "evidenceIds": [
+          "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283",
+          "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33",
+          "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a"
+        ]
+      },
+      "why": {
+        "text": "The datapoint indicates cable power. It cannot tell whether the battery is full.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63",
+          "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7",
+          "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283",
+          "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33",
+          "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6174",
+        "text": "Tuya YXZBSL siren shows \"Charging\" on battery and \"Not charging\" on USB power\nSeverity: low (the audit's estimate)\nThe \"Charging\" sensor of the Tuya YXZBSL siren (`_TZE204_k7mfgaen`, `_TZE204_fncxk3ob`) is inverted. It says \"Not charging\" with the USB cable plugged in and \"Charging\" after the cable is pulled.\nThe siren reports datapoint 6 as true while it runs on battery. The quirk [shows that value as it is](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaqui\n…",
+        "at": "2026-12-31T11:58:30Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6175",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens\nSeverity: low (the audit's estimate)\nThe \"Charging\" sensor of the Tuya YXZBSL siren (`_TZE204_k7mfgaen`, `_TZE204_fncxk3ob`) was inverted: it was off with the USB cable plugged in and on without it. An owner of a `_TZE204_fncxk3ob` reported this in zigpy/zha-device-handlers#4085, which was closed as stale without a fix.\nThe siren reports datapoint 6 as true while it runs on battery. [Zigbee2MQTT](https://github.com/Koenkk/zigbee-herdsman-converters/blob/a0\n…",
+        "at": "2026-12-31T12:05:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6174",
+        "text": "Tuya YXZBSL siren shows \"Charging\" on battery and \"Not charging\" on USB power",
+        "at": "2026-12-31T11:58:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6175",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens",
+        "at": "2026-12-31T11:58:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/a834c6177f8e09f18f137cd179e34634b5ae90ea",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens\n\nThe sirens _TZE204_k7mfgaen and _TZE204_fncxk3ob report DP 6 as True while they\nrun on battery and as False with the USB cable plugged in. The value was shown\nas is, so the charging sensor was on without the cable and off with it.\n\nThe attribute keeps the device's own value, only the entity inverts it.",
+        "at": "2026-12-31T11:58:25Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
+  },
+  "PR_kwDOCWxUHM8AAAABb1C9Bg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "PR_kwDOCWxUHM8AAAABb1C9Bg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says two Tuya YXZBSL siren variants show Charging when running on battery.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63",
+          "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would invert the ZHA entity while preserving the raw device attribute.",
+        "evidenceIds": [
+          "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283",
+          "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33",
+          "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a"
+        ]
+      },
+      "why": {
+        "text": "The datapoint indicates cable power. It cannot tell whether the battery is full.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63",
+          "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7",
+          "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283",
+          "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33",
+          "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuaJWyQ:3bb988a9f0e9c1d077fb191949179b1448ef5e1c4fb506b87e10437b96881e63": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6174",
+        "text": "Tuya YXZBSL siren shows \"Charging\" on battery and \"Not charging\" on USB power\nSeverity: low (the audit's estimate)\nThe \"Charging\" sensor of the Tuya YXZBSL siren (`_TZE204_k7mfgaen`, `_TZE204_fncxk3ob`) is inverted. It says \"Not charging\" with the USB cable plugged in and \"Charging\" after the cable is pulled.\nThe siren reports datapoint 6 as true while it runs on battery. The quirk [shows that value as it is](https://github.com/zigpy/zha-device-handlers/blob/2aac296847aa24ae295039995ee283be4a3d4e71/zhaqui\n…",
+        "at": "2026-12-31T11:58:30Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "item:PR_kwDOCWxUHM8AAAABb1C9Bg:9749e4f1232aceddd27adce1b6e8c6c4db83d49c02571fafe46d6d3e13a670f7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6175",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens\nSeverity: low (the audit's estimate)\nThe \"Charging\" sensor of the Tuya YXZBSL siren (`_TZE204_k7mfgaen`, `_TZE204_fncxk3ob`) was inverted: it was off with the USB cable plugged in and on without it. An owner of a `_TZE204_fncxk3ob` reported this in zigpy/zha-device-handlers#4085, which was closed as stale without a fix.\nThe siren reports datapoint 6 as true while it runs on battery. [Zigbee2MQTT](https://github.com/Koenkk/zigbee-herdsman-converters/blob/a0\n…",
+        "at": "2026-12-31T12:05:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3199ae395afeb879f4aa00ad8a48e2f34d9412d808c8a6b130bec6b81931e283": {
+        "itemId": "I_kwDOCWxUHM8AAAABuaJWyQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6174",
+        "text": "Tuya YXZBSL siren shows \"Charging\" on battery and \"Not charging\" on USB power",
+        "at": "2026-12-31T11:58:18Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "bc5d91bb8139b1e8f460b6836340ba631a63fc70049b49f288dbdbecc216bb33": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6175",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens",
+        "at": "2026-12-31T11:58:28Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2eed0d78b2fe4b17065235cee6bff56460e7418ab0cbda59e6f58d05ec586c1a": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb1C9Bg",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/a834c6177f8e09f18f137cd179e34634b5ae90ea",
+        "text": "Fix inverted charging state of Tuya YXZBSL sirens\n\nThe sirens _TZE204_k7mfgaen and _TZE204_fncxk3ob report DP 6 as True while they\nrun on battery and as False with the USB cable plugged in. The value was shown\nas is, so the charging sensor was on without the cable and off with it.\n\nThe attribute keeps the device's own value, only the entity inverts it.",
+        "at": "2026-12-31T11:58:25Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2026-12-31T12:48:22.548Z",
+    "throughSequence": 16655
   }
 }
