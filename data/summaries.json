@@ -9293,47 +9293,52 @@
       "itemIds": [
         "PR_kwDOCWxUHM674XPr"
       ],
-      "audience": "following",
+      "audience": "input",
       "context": {
-        "text": "The proposal adds a quirk for the Moes ZHT-S03 wall thermostat.",
+        "text": "Testing of the proposed Moes ZHT-S03 thermostat quirk has surfaced a report that time sync can advance the displayed weekday.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930"
+          "item:PR_kwDOCWxUHM674XPr:f412dced61b7a9d4d82e5c0cf95f789cc479690653e0cf780bb6646d1c4c89f4",
+          "9bd37a2e3e6f5fd51aec510807679a067fdb9a41ec215b44259754cba5bf8d0a"
         ]
       },
       "changed": {
-        "text": "A tester reported that time synchronization preserved local hours and minutes but advanced the weekday when the timestamp crossed midnight in UTC+8. They shared a workaround.",
+        "text": "The PR author could not reproduce the shift in their checks with 5/2-day or 7-day schedules and asked testers for exact reproduction steps.",
         "evidenceIds": [
-          "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf"
+          "9bd37a2e3e6f5fd51aec510807679a067fdb9a41ec215b44259754cba5bf8d0a"
         ]
       },
       "why": {
-        "text": "The tester’s observations suggest that the thermostat may calculate weekday and local time from different timestamp fields.",
+        "text": "Comparing schedule modes, time zones and sync triggers would help determine when the displayed weekday and active schedule change.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930",
-          "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf"
+          "9bd37a2e3e6f5fd51aec510807679a067fdb9a41ec215b44259754cba5bf8d0a"
         ]
+      },
+      "request": {
+        "text": "Share the schedule and time zone, the sync trigger or payload, and the weekday and active schedule before and after sync.",
+        "quote": "Please can you let me know the exact procedure I can follow:",
+        "evidenceId": "9bd37a2e3e6f5fd51aec510807679a067fdb9a41ec215b44259754cba5bf8d0a"
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM674XPr:c3571781fdd402126d0984d8f3cb6f6a613be4978ce01c04253a6c761e482930": {
+      "item:PR_kwDOCWxUHM674XPr:f412dced61b7a9d4d82e5c0cf95f789cc479690653e0cf780bb6646d1c4c89f4": {
         "itemId": "PR_kwDOCWxUHM674XPr",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
-        "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\n* Moes ZHT-S03\n* TZ5 Battery-Powered Smart Thermostat 251031T5Z\n…",
-        "at": "2026-12-31T10:39:19Z",
+        "text": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm\n## Proposed change\r\n\r\nQuirk adding support for Tuya _TZE204_zxkwaztm Wall Thermostat.\r\n  * Moes ZHT-S03\r\n  * TZ5 Battery-Powered Smart Thermostat 251031T5Z\r\n\r\n## Additional information\r\n\r\nFixes #4397.  Original source of quirk modification taken from that issue.\r\n\r\n## Device diagnostics\r\n[zha-15b5904ea8818651fdefe8e185e90651-_TZE204_zxkwaztm TS0601-f752c3d709881082aa0534772bea23a8.json](https://github.com/\n…",
+        "at": "2027-01-01T03:32:01Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "9fcd6f6037ff40e592441e8ceffcbb712ddd4858b83c976da4ae2ed47f1041bf": {
+      "9bd37a2e3e6f5fd51aec510807679a067fdb9a41ec215b44259754cba5bf8d0a": {
         "itemId": "PR_kwDOCWxUHM674XPr",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-8251513828",
-        "text": "I've been testing this quirk with my MOES ZHT-S03 thermostat TS0601 (_TZE204_zxkwaztm).\nFirmware is version 0x0000004a and my local local timezone is Europe/Rome\nThe thermostat correctly displays the local hours and minutes, but the weekday becomes incorrect after Zigbee time synchronization. Initially, I suspected an off-by-one error or an incorrect epoch. However, after manually sending different timestamps through the Tuya set_time command (0x24, cluster …\n…",
-        "at": "2026-12-31T10:39:19Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-8272079005",
+        "text": " time and did not see it change; I also tried Fri 15:58 and 17:59 and Sun 16:58 for the 5/2-day.\r\n\r\nI would prefer to include this change only after confirming I can reproduce it with my thermostats. Please can you let me know the exact procedure I can follow:\r\n\r\n1. State the starting setup: `working_day` mode, preset, schedule, and device/Home Assistant timezone.\r\n2. Give the exact time-sync trigger and Home Assistant action, including the `set_time` payload or steps to trigger automatic sync.\r\n3. Give the date/time to use and what the thermos\n…",
+        "at": "2027-01-01T03:28:14Z",
         "kind": "comment",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-31T12:48:22.548Z",
-    "throughSequence": 16655
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
   },
   "PR_kwDOCWxUHM8AAAABPMFW-g": {
     "summary": {
@@ -47080,76 +47085,48 @@
   "I_kwDODojvD88AAAABukkOHg": {
     "summary": {
       "itemIds": [
-        "I_kwDODojvD88AAAABukkOHg",
-        "PR_kwDODojvD88AAAABb9udEQ"
+        "I_kwDODojvD88AAAABukkOHg"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "An audit found that commands can fail with an internal AttributeError after a Z-Stack coordinator disconnects.",
+        "text": "The Z-Stack issue tracks errors when ZHA sends a request after the coordinator disconnects.",
         "evidenceIds": [
-          "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324"
+          "item:I_kwDODojvD88AAAABukkOHg:0e4888b83475c60b33d0c8c62411ebe855791cbe5d369d221d29dfe161ce467c"
         ]
       },
       "changed": {
-        "text": "A linked pull request would check the connection before and after waiting for the request lock, and raise DeliveryError when the coordinator is disconnected.",
+        "text": "The report now documents an OSError when a lost serial port is still closing. Its proposed connection check now accounts for that period.",
         "evidenceIds": [
-          "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060",
-          "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78",
-          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+          "52cf0252c5d823deee7e73a653058d3c4d5b824ae30c4b27e5ac7d51eafc0af0"
         ]
       },
       "why": {
-        "text": "Home Assistant can handle DeliveryError as a delivery failure. The author reports that some Windows requests may still time out while the port closes.",
+        "text": "The added case explains why checking for a transport object alone can still leave some requests with an unhandled error.",
         "evidenceIds": [
-          "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101",
-          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+          "52cf0252c5d823deee7e73a653058d3c4d5b824ae30c4b27e5ac7d51eafc0af0"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324": {
+      "item:I_kwDODojvD88AAAABukkOHg:0e4888b83475c60b33d0c8c62411ebe855791cbe5d369d221d29dfe161ce467c": {
         "itemId": "I_kwDODojvD88AAAABukkOHg",
         "url": "https://github.com/zigpy/zigpy-znp/issues/330",
-        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost\n### Problem\n\nSeverity: low (the audit's estimate)\n…",
-        "at": "2026-12-31T23:29:08Z",
+        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen the connection to the coordinator is lost (a USB stick is unplugged, a network coordinator drops its TCP connection), requests sent until ZHA has finished disconnecting fail with an internal `AttributeError` instead of an error that says the coordinator is disconnected. In Home Assistant, only zigpy's and ZHA's own exceptions and timeouts are turned into a readable error, so an action on a light in that wi\n…",
+        "at": "2027-01-01T00:49:54Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060": {
-        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/331",
-        "text": "Raise `DeliveryError` for requests sent after the connection is lost",
-        "at": "2026-12-31T23:29:06Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78": {
+      "52cf0252c5d823deee7e73a653058d3c4d5b824ae30c4b27e5ac7d51eafc0af0": {
         "itemId": "I_kwDODojvD88AAAABukkOHg",
         "url": "https://github.com/zigpy/zigpy-znp/issues/330",
-        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost",
-        "at": "2026-12-31T23:28:56Z",
-        "kind": "new",
-        "excerpted": false
-      },
-      "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a": {
-        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
-        "url": "https://github.com/zigpy/zigpy-znp/commit/885bf1ed3cd1747100ae4990e2705439be81e1fe",
-        "text": "Raise `DeliveryError` for requests sent after the connection is lost\n\n`ZNP.request` only checked for `_uart is None`, and only before waiting for the\nrequest lock. After the port is lost, `_uart` is still set but its transport is\nnot, so requests failed with an `AttributeError` until the application\ndisconnected. Requests that waited for the lock during `disconnect` and ZDO\npackets sent after it failed the same way, as did restoring a child's\nassociation, which hid the original error.\n…",
-        "at": "2026-12-31T23:29:03Z",
-        "kind": "commit",
-        "excerpted": true
-      },
-      "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101": {
-        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
-        "url": "https://github.com/zigpy/zigpy-znp/pull/331#issuecomment-8268246822",
-        "text": "…",
-        "at": "2026-12-31T23:42:54Z",
-        "kind": "comment",
+        "text": "…\n- A serial port was lost, but serialx is still closing it in the background and calls `connection_lost` only after that. The transport is still set then, and writing to it raises an `OSError` (`device disconnected or in use by another process`) instead of an `AttributeError`, which is not turned into a readable error either. Found while checking the fix in zigpy/zigpy-znp#331.\n…",
+        "at": "2027-01-01T00:49:54Z",
+        "kind": "body_changed",
         "excerpted": true
       }
     },
-    "generatedAt": "2027-01-01T00:49:14.819Z",
-    "throughSequence": 16930
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
   },
   "PR_kwDODojvD88AAAABb9udEQ": {
     "summary": {
@@ -47224,5 +47201,642 @@
     },
     "generatedAt": "2027-01-01T00:49:14.819Z",
     "throughSequence": 16930
+  },
+  "I_kwDOLeEdzc8AAAABunI4wg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABunI4wg",
+        "PR_kwDOLeEdzc8AAAABb_2RAA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit found that a failed poll can restore an old lock state if the device’s report after a lock or unlock command never arrives.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remove the fallback to the cached lock state after polling. Successful reads would still update the entity through its existing attribute event.",
+        "evidenceIds": [
+          "d1cf857bdbf5e22ffbe2664eef79f661129902d8d4ea817a895feea23dbe44bd",
+          "4cee9a80f08bb5cf3ae3897ee87cf0c38271e2e8b45623d05864467914963416",
+          "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f"
+        ]
+      },
+      "why": {
+        "text": "This would keep the entity from undoing its last commanded state when an automation polls an unresponsive lock.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921",
+          "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921": {
+        "itemId": "I_kwDOLeEdzc8AAAABunI4wg",
+        "url": "https://github.com/zigpy/zha/issues/1262",
+        "text": "A lock shows its state from before the last command when polling it fails\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA lock that was just locked from Home Assistant can go back to \"unlocked\" when the next poll of the lock fails, and the other way round. This needs two things:\n\n- The lock doesn't report its new state after the command, or the report got lost. In home-assistant/core#111160, for example, a lock that had been reset didn't report until it was reconfigured.\n- Something polls the lock, such as an automation calling `homeassist\n…",
+        "at": "2027-01-01T03:11:29Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d1cf857bdbf5e22ffbe2664eef79f661129902d8d4ea817a895feea23dbe44bd": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb_2RAA",
+        "url": "https://github.com/zigpy/zha/pull/1263",
+        "text": "Keep the lock state when polling the lock fails",
+        "at": "2027-01-01T03:11:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4cee9a80f08bb5cf3ae3897ee87cf0c38271e2e8b45623d05864467914963416": {
+        "itemId": "I_kwDOLeEdzc8AAAABunI4wg",
+        "url": "https://github.com/zigpy/zha/issues/1262",
+        "text": "A lock shows its state from before the last command when polling it fails",
+        "at": "2027-01-01T03:11:16Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb_2RAA",
+        "url": "https://github.com/zigpy/zha/commit/5a3c54837fc3255d1990ec8d4e6d49ff559a54bd",
+        "text": "Keep the lock state when polling the lock fails\n\nDoorLock.async_update read lock_state and then took the value from the\nattribute cache, also when the read had failed. The cache can predate the\nlast lock or unlock command, so a failed poll brought the old state back.\nA successful read already updates the state through its attribute event, so\nthe cache lookup is not needed.",
+        "at": "2027-01-01T03:11:23Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "PR_kwDOLeEdzc8AAAABb_2RAA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABunI4wg",
+        "PR_kwDOLeEdzc8AAAABb_2RAA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit found that a failed poll can restore an old lock state if the device’s report after a lock or unlock command never arrives.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remove the fallback to the cached lock state after polling. Successful reads would still update the entity through its existing attribute event.",
+        "evidenceIds": [
+          "d1cf857bdbf5e22ffbe2664eef79f661129902d8d4ea817a895feea23dbe44bd",
+          "4cee9a80f08bb5cf3ae3897ee87cf0c38271e2e8b45623d05864467914963416",
+          "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f"
+        ]
+      },
+      "why": {
+        "text": "This would keep the entity from undoing its last commanded state when an automation polls an unresponsive lock.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921",
+          "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABunI4wg:68b8ee6e028818d02ca92a8f702ded8c9a8f598a1bd4a1255fa66291dbddb921": {
+        "itemId": "I_kwDOLeEdzc8AAAABunI4wg",
+        "url": "https://github.com/zigpy/zha/issues/1262",
+        "text": "A lock shows its state from before the last command when polling it fails\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA lock that was just locked from Home Assistant can go back to \"unlocked\" when the next poll of the lock fails, and the other way round. This needs two things:\n\n- The lock doesn't report its new state after the command, or the report got lost. In home-assistant/core#111160, for example, a lock that had been reset didn't report until it was reconfigured.\n- Something polls the lock, such as an automation calling `homeassist\n…",
+        "at": "2027-01-01T03:11:29Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "d1cf857bdbf5e22ffbe2664eef79f661129902d8d4ea817a895feea23dbe44bd": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb_2RAA",
+        "url": "https://github.com/zigpy/zha/pull/1263",
+        "text": "Keep the lock state when polling the lock fails",
+        "at": "2027-01-01T03:11:27Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "4cee9a80f08bb5cf3ae3897ee87cf0c38271e2e8b45623d05864467914963416": {
+        "itemId": "I_kwDOLeEdzc8AAAABunI4wg",
+        "url": "https://github.com/zigpy/zha/issues/1262",
+        "text": "A lock shows its state from before the last command when polling it fails",
+        "at": "2027-01-01T03:11:16Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8946147ee2c3251fb8b2915a8fe5f109240c03bad03c9e83ad7a909a9c8c829f": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb_2RAA",
+        "url": "https://github.com/zigpy/zha/commit/5a3c54837fc3255d1990ec8d4e6d49ff559a54bd",
+        "text": "Keep the lock state when polling the lock fails\n\nDoorLock.async_update read lock_state and then took the value from the\nattribute cache, also when the read had failed. The cache can predate the\nlast lock or unlock command, so a failed poll brought the old state back.\nA successful read already updates the state through its attribute event, so\nthe cache lookup is not needed.",
+        "at": "2027-01-01T03:11:23Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "I_kwDOLeEdzc8AAAABul4OhA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABul4OhA",
+        "PR_kwDOLeEdzc8AAAABb-0PbQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "ZHA’s audit found that a dimmable light can show its old state after a command if a poll was already in flight.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABul4OhA:10e8a44b459241f451b178941c21ac0409f98fd3c78220a932d0443e4f8ac2e0"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would discard stale on/off, brightness and color read events during the transition while a poll is still running.",
+        "evidenceIds": [
+          "29e17e5131b9eebdc3e065efc1cd97712cf239930c4b315ce4a87dd2549097a5",
+          "1f346c03a28cdd9068d3235d3fc816852861e3206659aa6b324e5374213830f1",
+          "be7e4fb462dbe99045c25ff474c7461f06426f343cd7f498e3329e4c8498126e",
+          "116be07e70d262e42f66d735fbfd33d93127110a563f573e10cf3afe52a9d9c4",
+          "item:PR_kwDOLeEdzc8AAAABb-0PbQ:f035c24fc4d30be529e6e99718bb9795e885463bdf5e54a275e40affee893644"
+        ]
+      },
+      "why": {
+        "text": "That would keep an old poll result from overwriting the new state at the end of the transition. Replies that arrive after the transition remain outside the proposed fix.",
+        "evidenceIds": [
+          "be7e4fb462dbe99045c25ff474c7461f06426f343cd7f498e3329e4c8498126e",
+          "item:PR_kwDOLeEdzc8AAAABb-0PbQ:f035c24fc4d30be529e6e99718bb9795e885463bdf5e54a275e40affee893644"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABul4OhA:10e8a44b459241f451b178941c21ac0409f98fd3c78220a932d0443e4f8ac2e0": {
+        "itemId": "I_kwDOLeEdzc8AAAABul4OhA",
+        "url": "https://github.com/zigpy/zha/issues/1260",
+        "text": "A ZHA light can go back to its old state after a command when it was being polled\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA dimmable ZHA light can go back to its old state in Home Assistant shortly after a command: switched off, it shows as on again, or a new brightness jumps back to the old one. The light itself did what it was told. If the light doesn't report its state, the wrong state stays until the next poll, which can take up to 75 minutes.\n\nIt happens when ZHA is polling the light at the moment the command is sent, and the li\n…",
+        "at": "2027-01-01T01:16:18Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "29e17e5131b9eebdc3e065efc1cd97712cf239930c4b315ce4a87dd2549097a5": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/pull/1261",
+        "text": "Ignore poll results from before a light command",
+        "at": "2027-01-01T01:16:16Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "1f346c03a28cdd9068d3235d3fc816852861e3206659aa6b324e5374213830f1": {
+        "itemId": "I_kwDOLeEdzc8AAAABul4OhA",
+        "url": "https://github.com/zigpy/zha/issues/1260",
+        "text": "A ZHA light can go back to its old state after a command when it was being polled",
+        "at": "2027-01-01T01:16:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "be7e4fb462dbe99045c25ff474c7461f06426f343cd7f498e3329e4c8498126e": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/commit/6bb351d173f68fe9b60fb99d7a2483c3967b67eb",
+        "text": "Ignore poll results from before a light command\n\nA poll that was still running when a command was sent could answer with the\nstate from before it. `async_update` drops its result then, but the same answer\nalso arrives as an attribute event, which was buffered and applied at the end of\nthe transition. Ignore these events as well.",
+        "at": "2027-01-01T01:16:13Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "116be07e70d262e42f66d735fbfd33d93127110a563f573e10cf3afe52a9d9c4": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/commit/84b58c750a0ea7a2109d7af68ed3a506654c6fe0",
+        "text": "Test that a color poll from before a command is ignored",
+        "at": "2027-01-01T01:24:37Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABb-0PbQ:f035c24fc4d30be529e6e99718bb9795e885463bdf5e54a275e40affee893644": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/pull/1261",
+        "text": "Ignore poll results from before a light command\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA dimmable light could go back to its old state in Home Assistant shortly after a command, for example show as on again after it was switched off. This happened when ZHA was polling the light while the command was sent, and the light answered with its state from before the command. If the light doesn't report its state, the wrong state stayed until the next poll, which can take up to 75 minutes. ZHA also polls the lights of a group when the group'\n…",
+        "at": "2027-01-01T01:27:17Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "PR_kwDOLeEdzc8AAAABb-0PbQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOLeEdzc8AAAABb-0PbQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed ZHA fix discards stale light poll results during a command transition.",
+        "evidenceIds": [
+          "be7e4fb462dbe99045c25ff474c7461f06426f343cd7f498e3329e4c8498126e"
+        ]
+      },
+      "changed": {
+        "text": "A follow-up commit adds a regression test for stale color reads. The author also reports a conflict with the transition buffer changes in PR #991.",
+        "evidenceIds": [
+          "d1ac774775bfe4d4721b1e7126e89dd76e35a6895868bdf0b66dcd974ba4a3de",
+          "116be07e70d262e42f66d735fbfd33d93127110a563f573e10cf3afe52a9d9c4"
+        ]
+      },
+      "why": {
+        "text": "The added test covers color alongside on/off and brightness. The author says the second of the two PRs to merge will need an update.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABb-0PbQ:f035c24fc4d30be529e6e99718bb9795e885463bdf5e54a275e40affee893644",
+          "d1ac774775bfe4d4721b1e7126e89dd76e35a6895868bdf0b66dcd974ba4a3de",
+          "116be07e70d262e42f66d735fbfd33d93127110a563f573e10cf3afe52a9d9c4"
+        ]
+      }
+    },
+    "evidence": {
+      "be7e4fb462dbe99045c25ff474c7461f06426f343cd7f498e3329e4c8498126e": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/commit/6bb351d173f68fe9b60fb99d7a2483c3967b67eb",
+        "text": "Ignore poll results from before a light command\n\nA poll that was still running when a command was sent could answer with the\nstate from before it. `async_update` drops its result then, but the same answer\nalso arrives as an attribute event, which was buffered and applied at the end of\nthe transition. Ignore these events as well.",
+        "at": "2027-01-01T01:16:13Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "d1ac774775bfe4d4721b1e7126e89dd76e35a6895868bdf0b66dcd974ba4a3de": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/pull/1261#issuecomment-8270085283",
+        "text": "I looked at this again and found no problem in the fix. I pushed 84b58c750a0ea7a2109d7af68ed3a506654c6fe0, which only adds a test: `codecov/patch` was failing because nothing covered the line that ignores a polled color during a transition.\n\nzigpy/zha#991 changes the same transition buffers and conflicts with this PR, so whichever is merged second needs an update.\n\nThe PR description now mentions the new test and one more limit (quirks that change the value of a read).\n…",
+        "at": "2027-01-01T01:27:06Z",
+        "kind": "comment",
+        "excerpted": true
+      },
+      "116be07e70d262e42f66d735fbfd33d93127110a563f573e10cf3afe52a9d9c4": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/commit/84b58c750a0ea7a2109d7af68ed3a506654c6fe0",
+        "text": "Test that a color poll from before a command is ignored",
+        "at": "2027-01-01T01:24:37Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABb-0PbQ:f035c24fc4d30be529e6e99718bb9795e885463bdf5e54a275e40affee893644": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0PbQ",
+        "url": "https://github.com/zigpy/zha/pull/1261",
+        "text": "Ignore poll results from before a light command\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA dimmable light could go back to its old state in Home Assistant shortly after a command, for example show as on again after it was switched off. This happened when ZHA was polling the light while the command was sent, and the light answered with its state from before the command. If the light doesn't report its state, the wrong state stayed until the next poll, which can take up to 75 minutes. ZHA also polls the lights of a group when the group'\n…",
+        "at": "2027-01-01T01:27:17Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "I_kwDOLeEdzc8AAAABul39EA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABul39EA",
+        "PR_kwDOLeEdzc8AAAABb-0A9A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says that a light removed from a fading ZHA group can stop reflecting its own state in Home Assistant.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remember which lights the group marked as transitioning and clear the flag for those lights, including ones removed during the fade.",
+        "evidenceIds": [
+          "1c390cb3144bfd33568d3ddd9be6d9c2fe28e5bb87e1808938a65a98544f566c",
+          "3f7f01194ada0b1afecfecb4d55411696c9d6b01536207b196603c276884b4b0",
+          "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36"
+        ]
+      },
+      "why": {
+        "text": "Clearing the flag would let later reports or polls update the light again without another command to the light.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79",
+          "item:PR_kwDOLeEdzc8AAAABb-0A9A:8f30d982e122c73309257f7575fc7fc99ae765e49f016ddea2e96b4487e29199",
+          "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79": {
+        "itemId": "I_kwDOLeEdzc8AAAABul39EA",
+        "url": "https://github.com/zigpy/zha/issues/1258",
+        "text": "A light removed from a ZHA group while the group is fading no longer follows its own state\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen a light is removed from a ZHA light group while the group is still fading, the light stops following its own state: ZHA ignores its reports and no longer polls it. Switching it with a remote or through a Zigbee binding is then not shown in Home Assistant. Deleting the group while it is fading does this to all lights that are fading with it.\n\nIt usually lasts until the light is switched in Home Assist\n…",
+        "at": "2027-01-01T01:15:57Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "1c390cb3144bfd33568d3ddd9be6d9c2fe28e5bb87e1808938a65a98544f566c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/pull/1259",
+        "text": "Release lights removed from a group during its transition",
+        "at": "2027-01-01T01:15:55Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "3f7f01194ada0b1afecfecb4d55411696c9d6b01536207b196603c276884b4b0": {
+        "itemId": "I_kwDOLeEdzc8AAAABul39EA",
+        "url": "https://github.com/zigpy/zha/issues/1258",
+        "text": "A light removed from a ZHA group while the group is fading no longer follows its own state",
+        "at": "2027-01-01T01:15:45Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/commit/c9eda5e3dbcd7d72abf956b1dd3825ff0aec6950",
+        "text": "Release lights removed from a group during its transition\n\nA light group marks its members as transitioning and unmarked only the lights\nthat were still members when the transition ended. A light removed in between\nignored its reports and polls from then on. The group now remembers which\nlights it marked and releases those.",
+        "at": "2027-01-01T01:15:52Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABb-0A9A:8f30d982e122c73309257f7575fc7fc99ae765e49f016ddea2e96b4487e29199": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/pull/1259",
+        "text": "Release lights removed from a group during its transition\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen a light is removed from a light group while the group is still fading, ZHA ignores the light's reports and no longer polls it. Deleting the group while it is fading does this to all lights that are fading with it. It usually lasts until the light is switched in Home Assistant, on its own or through another ZHA group, or until ZHA restarts.\n\nThe group marks its members as transitioning when it sends a command, but unmarked only the l\n…",
+        "at": "2027-01-01T01:18:44Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "PR_kwDOLeEdzc8AAAABb-0A9A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABul39EA",
+        "PR_kwDOLeEdzc8AAAABb-0A9A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A new report says that a light removed from a fading ZHA group can stop reflecting its own state in Home Assistant.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remember which lights the group marked as transitioning and clear the flag for those lights, including ones removed during the fade.",
+        "evidenceIds": [
+          "1c390cb3144bfd33568d3ddd9be6d9c2fe28e5bb87e1808938a65a98544f566c",
+          "3f7f01194ada0b1afecfecb4d55411696c9d6b01536207b196603c276884b4b0",
+          "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36"
+        ]
+      },
+      "why": {
+        "text": "Clearing the flag would let later reports or polls update the light again without another command to the light.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79",
+          "item:PR_kwDOLeEdzc8AAAABb-0A9A:8f30d982e122c73309257f7575fc7fc99ae765e49f016ddea2e96b4487e29199",
+          "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABul39EA:0794575d2ae69d1d87deeecaffb7eb2f91e0a7ead842e813067f586249576e79": {
+        "itemId": "I_kwDOLeEdzc8AAAABul39EA",
+        "url": "https://github.com/zigpy/zha/issues/1258",
+        "text": "A light removed from a ZHA group while the group is fading no longer follows its own state\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen a light is removed from a ZHA light group while the group is still fading, the light stops following its own state: ZHA ignores its reports and no longer polls it. Switching it with a remote or through a Zigbee binding is then not shown in Home Assistant. Deleting the group while it is fading does this to all lights that are fading with it.\n\nIt usually lasts until the light is switched in Home Assist\n…",
+        "at": "2027-01-01T01:15:57Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "1c390cb3144bfd33568d3ddd9be6d9c2fe28e5bb87e1808938a65a98544f566c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/pull/1259",
+        "text": "Release lights removed from a group during its transition",
+        "at": "2027-01-01T01:15:55Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "3f7f01194ada0b1afecfecb4d55411696c9d6b01536207b196603c276884b4b0": {
+        "itemId": "I_kwDOLeEdzc8AAAABul39EA",
+        "url": "https://github.com/zigpy/zha/issues/1258",
+        "text": "A light removed from a ZHA group while the group is fading no longer follows its own state",
+        "at": "2027-01-01T01:15:45Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "a65f27ea738c4d8d4381b2bfa092062a937d6a845869afcb7dd126c4bd2dca36": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/commit/c9eda5e3dbcd7d72abf956b1dd3825ff0aec6950",
+        "text": "Release lights removed from a group during its transition\n\nA light group marks its members as transitioning and unmarked only the lights\nthat were still members when the transition ended. A light removed in between\nignored its reports and polls from then on. The group now remembers which\nlights it marked and releases those.",
+        "at": "2027-01-01T01:15:52Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABb-0A9A:8f30d982e122c73309257f7575fc7fc99ae765e49f016ddea2e96b4487e29199": {
+        "itemId": "PR_kwDOLeEdzc8AAAABb-0A9A",
+        "url": "https://github.com/zigpy/zha/pull/1259",
+        "text": "Release lights removed from a group during its transition\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen a light is removed from a light group while the group is still fading, ZHA ignores the light's reports and no longer polls it. Deleting the group while it is fading does this to all lights that are fading with it. It usually lasts until the light is switched in Home Assistant, on its own or through another ZHA group, or until ZHA restarts.\n\nThe group marks its members as transitioning when it sends a command, but unmarked only the l\n…",
+        "at": "2027-01-01T01:18:44Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "PR_kwDOCWxUHM8AAAABcA-73A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABcA-73A",
+        "I_kwDOCWxUHM8AAAABuohH0A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that motion-sensor quirks using MotionWithReset can omit the ZCL Default Response when a sensor requests it.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would call zigpy’s base handler so it can send the response. The existing quirk would still clear motion after its timer expires.",
+        "evidenceIds": [
+          "68129bf4f4b9a14cf625888063a41f8143f11d7657a15f8733bc30696c4054eb",
+          "bc7fdf3e8df71e1a35962397eca983fe4ddfc34e290b2e2a3e817d3aa22c2374",
+          "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140",
+          "item:PR_kwDOCWxUHM8AAAABcA-73A:e3c0da9fa5ff67006369b148dc4c6a417db976aa7e0e8a09d06f75bb8dc5837b"
+        ]
+      },
+      "why": {
+        "text": "This would restore the expected Zigbee acknowledgment. The report says the effect on the affected hardware depends on firmware.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20",
+          "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20": {
+        "itemId": "I_kwDOCWxUHM8AAAABuohH0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6187",
+        "text": "…\nThe motion state in Home Assistant is correct. What a sensor does without the response depends on its firmware. Tuya's `TS004x` remotes, for example, sent every frame again after a second and took about three seconds per click, until their quirk sent the response (zigpy/zha-device-handlers#736).\n…\nNone of the logs found so far show one of the sensors above asking for the response. Another Tuya motion sensor does, the `TS0202` (`_TZ3040_bb6xaihh`) in zigpy/zha-device-handlers#2357. It used `MotionWithReset` too, until zigpy/zha-device-handlers#5422.\n…",
+        "at": "2027-01-01T05:27:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "68129bf4f4b9a14cf625888063a41f8143f11d7657a15f8733bc30696c4054eb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6188",
+        "text": "Send the Default Response to motion sensors reset by a quirk",
+        "at": "2027-01-01T05:27:33Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "bc7fdf3e8df71e1a35962397eca983fe4ddfc34e290b2e2a3e817d3aa22c2374": {
+        "itemId": "I_kwDOCWxUHM8AAAABuohH0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6187",
+        "text": "Motion sensors reset by a quirk never get the Default Response to their motion reports",
+        "at": "2027-01-01T05:27:23Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/e4bd8768b0541d5824d32b4918b9e42fcadc0200",
+        "text": "Send the Default Response to motion sensors that are reset by the quirk\n\n`MotionWithReset` handled the status change notification without calling the\nbase handler, which is where zigpy sends the ZCL Default Response. A sensor\nthat requests one never got it.",
+        "at": "2027-01-01T05:27:30Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcA-73A:e3c0da9fa5ff67006369b148dc4c6a417db976aa7e0e8a09d06f75bb8dc5837b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6188",
+        "text": "Send the Default Response to motion sensors reset by a quirk\n### Summary\n\nSeverity: low (the audit's estimate)\n\nMotion sensors whose quirk clears the motion after a while (`MotionWithReset`) never got the ZCL Default Response to a motion report, even when they asked for it. The quirk cluster handled the command without calling the base handler, which is where zigpy sends the response.\n\nWith this change, they get it like a sensor without a quirk. This affects the quirks for the Hive `MOT003`, the Konke, ORVIBO and ZHONGXING motion sensors, the P\n…",
+        "at": "2027-01-01T05:33:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "I_kwDOCWxUHM8AAAABuohH0A": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABcA-73A",
+        "I_kwDOCWxUHM8AAAABuohH0A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that motion-sensor quirks using MotionWithReset can omit the ZCL Default Response when a sensor requests it.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would call zigpy’s base handler so it can send the response. The existing quirk would still clear motion after its timer expires.",
+        "evidenceIds": [
+          "68129bf4f4b9a14cf625888063a41f8143f11d7657a15f8733bc30696c4054eb",
+          "bc7fdf3e8df71e1a35962397eca983fe4ddfc34e290b2e2a3e817d3aa22c2374",
+          "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140",
+          "item:PR_kwDOCWxUHM8AAAABcA-73A:e3c0da9fa5ff67006369b148dc4c6a417db976aa7e0e8a09d06f75bb8dc5837b"
+        ]
+      },
+      "why": {
+        "text": "This would restore the expected Zigbee acknowledgment. The report says the effect on the affected hardware depends on firmware.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20",
+          "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABuohH0A:632726fa29709f21b4812a9684926c50e37d3572fde9b058e7118ef9fbbdab20": {
+        "itemId": "I_kwDOCWxUHM8AAAABuohH0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6187",
+        "text": "…\nThe motion state in Home Assistant is correct. What a sensor does without the response depends on its firmware. Tuya's `TS004x` remotes, for example, sent every frame again after a second and took about three seconds per click, until their quirk sent the response (zigpy/zha-device-handlers#736).\n…\nNone of the logs found so far show one of the sensors above asking for the response. Another Tuya motion sensor does, the `TS0202` (`_TZ3040_bb6xaihh`) in zigpy/zha-device-handlers#2357. It used `MotionWithReset` too, until zigpy/zha-device-handlers#5422.\n…",
+        "at": "2027-01-01T05:27:34Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "68129bf4f4b9a14cf625888063a41f8143f11d7657a15f8733bc30696c4054eb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6188",
+        "text": "Send the Default Response to motion sensors reset by a quirk",
+        "at": "2027-01-01T05:27:33Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "bc7fdf3e8df71e1a35962397eca983fe4ddfc34e290b2e2a3e817d3aa22c2374": {
+        "itemId": "I_kwDOCWxUHM8AAAABuohH0A",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6187",
+        "text": "Motion sensors reset by a quirk never get the Default Response to their motion reports",
+        "at": "2027-01-01T05:27:23Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "2cb77a72359889659374286929f1c05b9202e8f652a20ce448c615c7ee0a8140": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/e4bd8768b0541d5824d32b4918b9e42fcadc0200",
+        "text": "Send the Default Response to motion sensors that are reset by the quirk\n\n`MotionWithReset` handled the status change notification without calling the\nbase handler, which is where zigpy sends the ZCL Default Response. A sensor\nthat requests one never got it.",
+        "at": "2027-01-01T05:27:30Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcA-73A:e3c0da9fa5ff67006369b148dc4c6a417db976aa7e0e8a09d06f75bb8dc5837b": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcA-73A",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6188",
+        "text": "Send the Default Response to motion sensors reset by a quirk\n### Summary\n\nSeverity: low (the audit's estimate)\n\nMotion sensors whose quirk clears the motion after a while (`MotionWithReset`) never got the ZCL Default Response to a motion report, even when they asked for it. The quirk cluster handled the command without calling the base handler, which is where zigpy sends the response.\n\nWith this change, they get it like a sensor without a quirk. This affects the quirks for the Hive `MOT003`, the Konke, ORVIBO and ZHONGXING motion sensors, the P\n…",
+        "at": "2027-01-01T05:33:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
+  },
+  "PR_kwDOCWxUHM8AAAABcBZlSw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABcBZlSw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The author reports that Tuya TS0505B bulbs identifying as _TZ3210_cjnogdm9 reject standard startup settings and can flash or turn back off after a fade.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f",
+          "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994"
+        ]
+      },
+      "changed": {
+        "text": "The proposed quirk adds controls for power-on behavior, brightness and color, and makes level and color transitions immediate.",
+        "evidenceIds": [
+          "4cb8bf7d6843f7e3ecfe785aede5365c588461b6a67d869688784195e8d4e0cb",
+          "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994"
+        ]
+      },
+      "why": {
+        "text": "The author reports that five bulbs from one batch retained their custom defaults after a power cycle and applied level and color-temperature changes immediately.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
+        "text": "…\n- Tested on five bulbs from a single batch - aliexpress item 1005004775089858\n…\n- Verified that custom power-on defaults survive a mains power cycle on all five bulbs.\n…\n- Verified live that `transition: 3` brightness and colour-temperature changes are applied immediately (forced `transition_time = 0`).\n…",
+        "at": "2027-01-01T06:31:55Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/8d7e2b65c5538fb1c820bdb10ff3ec31f88ad6f2",
+        "text": "Add Tuya TS0505B power-on defaults and instant transitions\n\nAdd a v2 quirk for _TZ3210_cjnogdm9 TS0505B bulbs exposing the Tuya tuyaOnStartUp power-on behaviour and default colour/brightness through a local configuration cluster. Also force transition_time to 0 on Level Control and Color Control commands to work around the firmware transition-timer bug (flashing, state misreporting, and bulbs turning back off after a transition).",
+        "at": "2027-01-01T06:06:05Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "4cb8bf7d6843f7e3ecfe785aede5365c588461b6a67d869688784195e8d4e0cb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
+        "text": "Add Tuya TS0505B power-on defaults and instant transitions",
+        "at": "2027-01-01T06:16:59Z",
+        "kind": "new",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-01T06:44:28.634Z",
+    "throughSequence": 17020
   }
 }
