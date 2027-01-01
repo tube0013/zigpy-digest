@@ -1,0 +1,929 @@
+{
+  "id": "2027-01-01T22-01-39-697Z",
+  "generatedAt": "2027-01-01T22:01:39.669Z",
+  "bundleHash": "7367b7e5c61f6db203aed0636d98721f7bca3caeb5884114715592346fe7c48f",
+  "throughSequence": 17245,
+  "overview": "New proposals would retry a coordinator interview when the saved endpoint is missing and make ZHA's IAS Zone enrollment replies match the sensor's request.",
+  "summaries": [
+    {
+      "itemIds": [
+        "PR_kwDOByrqxs8AAAABcHF7HQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A coordinator saved without endpoint 1 can leave ZHA stuck in a startup crash loop, as reported on a ConBee II setup.",
+        "evidenceIds": [
+          "item:PR_kwDOByrqxs8AAAABcHF7HQ:180837987a1a0c85ed3b13c6c5853bf16438b58f0842118a7d1a70e8ee208722"
+        ]
+      },
+      "changed": {
+        "text": "The PR proposes interviewing the coordinator again before saving its model information and adds a test that reopens the database.",
+        "evidenceIds": [
+          "45c053bdcd65298f4ecf8e3dbe592774029f3456fbf4392bbaef169f24fc0682",
+          "e30b851ad56766468e621a8df6ee8a02830760cddca93b5de2d389a966f3cc67",
+          "item:PR_kwDOByrqxs8AAAABcHF7HQ:180837987a1a0c85ed3b13c6c5853bf16438b58f0842118a7d1a70e8ee208722"
+        ]
+      },
+      "why": {
+        "text": "The reviewer reports that the change repaired incomplete databases in simulated ConBee II tests. A failed interview can still delay startup until the next retry.",
+        "evidenceIds": [
+          "21e3f4939be11d5ba938263e0202ed9337009f4b787ef423eb46725090484484"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABuwipOQ",
+        "PR_kwDOLeEdzc8AAAABcHko9A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit reports that replies to IAS Zone enrollment requests use a new transaction sequence number. A hardware failure caused by the mismatch remains unconfirmed.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABuwipOQ:f0dd178d4d2cef8e7c027a60e8495fcca07582c55a3e084558cebcf8b60a67ae"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes reusing the sensor's request number and asking for a delivery acknowledgment without waiting for a ZCL default response.",
+        "evidenceIds": [
+          "e1a6e32d3bdd9d8cd3e92115add9ab5ef02fc4eac33caf142eacae79554104b5",
+          "14e4d01510eb6db5d9a1751a6ed53ae8672d5934a263868a362eab847de52374",
+          "b39cb9cb780b4af363b94eb55c4db5775a37347f8e9085d6ae9b2d9f304edc37"
+        ]
+      },
+      "why": {
+        "text": "Returning the request number would let sensors match ZHA's reply to their enrollment request.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABuwipOQ:f0dd178d4d2cef8e7c027a60e8495fcca07582c55a3e084558cebcf8b60a67ae",
+          "item:PR_kwDOLeEdzc8AAAABcHko9A:486b6c3d96ae5772baa4e757e04bfd27c7e9b5d722ec021679c27a59dfab4951"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOByrqxs8AAAABuDPWew"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The reported ConBee II startup loop occurred after the coordinator was saved without endpoint 1.",
+        "evidenceIds": [
+          "item:I_kwDOByrqxs8AAAABuDPWew:dd7c6dea4f380f7fb2b4ca211e59448c0b94c8696ba00c33d52e676c1d8bcfd6"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reproduced the missing endpoint with overlapping interviews in simulation and reported that the open zigpy PR #2104 repaired affected databases on a later start.",
+        "evidenceIds": [
+          "dc07207e7cdcaf74b70ee6d50bfec20ae45db89d80edb65112bbb4757ebdb5f1",
+          "739574a720b286df36c92c2aac634dd8057c4819e0a16f248e24483e2ecbdb1d"
+        ]
+      },
+      "why": {
+        "text": "The simulation identifies another way the database can reach the reported state. The cause in the reporter's setup remains uncertain.",
+        "evidenceIds": [
+          "dc07207e7cdcaf74b70ee6d50bfec20ae45db89d80edb65112bbb4757ebdb5f1"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABtrbpow"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "A ZHA audit describes a reconfigure dialog that can miss completion events when a re-interview selects a different quirk.",
+        "evidenceIds": [
+          "3665b2e6cc1d744a62c6935180b8367b6694ad13a6216ca0782efbcbaeb337f8"
+        ]
+      },
+      "changed": {
+        "text": "The updated report says a configuration error can also leave Home Assistant subscribed to the old device object.",
+        "evidenceIds": [
+          "3665b2e6cc1d744a62c6935180b8367b6694ad13a6216ca0782efbcbaeb337f8"
+        ]
+      },
+      "why": {
+        "text": "The report says events such as remote button presses can then be lost until the integration reloads, the device is paired again, or a later re-interview succeeds.",
+        "evidenceIds": [
+          "3665b2e6cc1d744a62c6935180b8367b6694ad13a6216ca0782efbcbaeb337f8"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABqLhmwA"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The reporter observed that unchanged SONOFF temperature readings sometimes left sensor freshness timestamps unchanged in Home Assistant.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABqLhmwA:d1a473dbb4f519545a40ef753a426cc0b608289f6b2e24a6594870a735e75c27"
+        ]
+      },
+      "changed": {
+        "text": "They report that a passive listener updated the freshness helper for their SNZB-02DR2 sensors even when the entity timestamp stayed unchanged.",
+        "evidenceIds": [
+          "417e016f2c8175db0d46456752eb70c099c758e4eb4b6c1339fd07c573f4aef7"
+        ]
+      },
+      "why": {
+        "text": "In that setup the listener replaced hourly active reads and the available logs showed no thermostat safety warnings since the switch.",
+        "evidenceIds": [
+          "417e016f2c8175db0d46456752eb70c099c758e4eb4b6c1339fd07c573f4aef7"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM5JvkSr"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The thread tracks color problems with the Lidl LIVARNO LUX LED bar and testing of a community quirk.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM5JvkSr:2e4fbbce470816c69a4c629c83c92f9272d7a844847d19b98faba04bcc9c7d03",
+          "df62f556944806aa0b5bbe8161532ab42f30392c268a7235532ea6594f881b4b"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports occasional blue output when Home Assistant shows white on all four of their bars. They also report that changing white color temperature had no effect.",
+        "evidenceIds": [
+          "df62f556944806aa0b5bbe8161532ab42f30392c268a7235532ea6594f881b4b"
+        ]
+      },
+      "why": {
+        "text": "The report gives two observable behaviors to check against future quirk changes.",
+        "evidenceIds": [
+          "df62f556944806aa0b5bbe8161532ab42f30392c268a7235532ea6594f881b4b"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM674XPr"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "Testers are investigating a weekday shift after direct time sync on the Tuya TS0601 wall thermostat.",
+        "evidenceIds": [
+          "688ff5cc4310b3e75d10be971608f1c3e9487fc6754c59fc69432ea1ff22b441",
+          "85c9e9c9dafb6a877dd2a91e57736a9ed872ef770d3995fa9e4245eca9710cac"
+        ]
+      },
+      "changed": {
+        "text": "One tester supplied reproduction steps. The PR author reports that the same local times left their unit on Thursday and invited the tester to implement and try an opt-in workaround.",
+        "evidenceIds": [
+          "688ff5cc4310b3e75d10be971608f1c3e9487fc6754c59fc69432ea1ff22b441",
+          "85c9e9c9dafb6a877dd2a91e57736a9ed872ef770d3995fa9e4245eca9710cac"
+        ]
+      },
+      "why": {
+        "text": "The reported firmware versions match, so a default adjustment could change the clock on units that do not show the problem.",
+        "evidenceIds": [
+          "688ff5cc4310b3e75d10be971608f1c3e9487fc6754c59fc69432ea1ff22b441",
+          "85c9e9c9dafb6a877dd2a91e57736a9ed872ef770d3995fa9e4245eca9710cac"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABHlu4fw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The thread explores direct group binding for IKEA remotes, including the TRÅDFRI E1743.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABHlu4fw:4a174a77ad957c321c83b22ea8109c8b628becc3a6879d2d9a0394ca80d6e08a",
+          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2"
+        ]
+      },
+      "changed": {
+        "text": "A tester reports that the E1743 on firmware 24.4.6 controlled the group once the Basic cluster group binding was the only entry. The issue author asked if ZHA can poll the battery on sleeping devices.",
+        "evidenceIds": [
+          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2",
+          "48a7156698c06186076ae38b179db252ac8e7dd2f77f08cca2ed31ee54c0b60b"
+        ]
+      },
+      "why": {
+        "text": "Removing the Power Configuration binding also stopped unsolicited battery percentage reports in the reported setup.",
+        "evidenceIds": [
+          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABL_bMNw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The Icon2 quirk uses model identifiers that can also be reported by room thermostats attached to an original Danfoss Icon.",
+        "evidenceIds": [
+          "fd90b5c48845c36e8a1c6a215a0cf7874ad962d56dcab0098011f0c6ecbf9f15"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reproduced the controller picking up a room thermostat's model after restart. A reviewer confirmed the cache behavior in a database test and proposed preferring the controller endpoint when its model is known.",
+        "evidenceIds": [
+          "fd90b5c48845c36e8a1c6a215a0cf7874ad962d56dcab0098011f0c6ecbf9f15",
+          "87f7566fd9b836dd2a4f67bb045c2fc40625846fbc807a054261548278ef6e22"
+        ]
+      },
+      "why": {
+        "text": "The reviewer says the fallback still matters when pairing reads a room model before it reaches the controller endpoint.",
+        "evidenceIds": [
+          "87f7566fd9b836dd2a4f67bb045c2fc40625846fbc807a054261548278ef6e22"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABb4fTtw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The proposed Danfoss Icon quirk exposes room and floor-heating controls.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABb4fTtw:0d4e1eab62583488423b95c12745d4fbb7518837f9fd82ec03cc911ed33506cd"
+        ]
+      },
+      "changed": {
+        "text": "New commits limit floor temperature settings to rooms with a valid floor reading and show floor temperature on the climate entity in floor-only mode.",
+        "evidenceIds": [
+          "7fa9434f8b1949423ed9a6c28c98889999e34b9089577b5ee6147611b3387a9d",
+          "99dd89883b658c6990c7d2487c7cdf0c1d402ed8a04e56e494969d98e4cbfc03"
+        ]
+      },
+      "why": {
+        "text": "The climate display would then track the temperature the controller is regulating, while the separate room sensor still shows air temperature.",
+        "evidenceIds": [
+          "99dd89883b658c6990c7d2487c7cdf0c1d402ed8a04e56e494969d98e4cbfc03"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABcBZlSw"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The TS0505B proposal adds power-on defaults and suppresses light transitions for the targeted Tuya variant.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcBZlSw:3bb8f1bf848516112d30f96df23ad611392bc3bf76d1e0be44557a6950cccd52"
+        ]
+      },
+      "changed": {
+        "text": "The reporter of a cited Zigbee2MQTT issue says their Skydance WZ5 faded smoothly again after reverting a converter change without changing the firmware.",
+        "evidenceIds": [
+          "4bae487e0522a70f64bf5dc1cc62b66908c3c6d908990d8f28fdcbcee7bc559e"
+        ]
+      },
+      "why": {
+        "text": "That report narrows the evidence for attributing the WZ5 symptoms and the targeted bulb's behavior to the same firmware issue.",
+        "evidenceIds": [
+          "4bae487e0522a70f64bf5dc1cc62b66908c3c6d908990d8f28fdcbcee7bc559e",
+          "item:PR_kwDOCWxUHM8AAAABcBZlSw:3bb8f1bf848516112d30f96df23ad611392bc3bf76d1e0be44557a6950cccd52"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJPkA",
+        "PR_kwDODojvD88AAAABcEzzdg"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The linked report and PR address backups that can fail or omit entries when the Z-Stack link key table contains stale slots.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJPkA:55e13aac0f9baf07f49670a0e51d38d9b2b5eed1903d2a462d40b89ee8d36df3",
+          "d23314d66c5fd9c0d6ba18a579535c3aec4ef32a4d4ae93048cadf888a1a6a7b"
+        ]
+      },
+      "changed": {
+        "text": "New commits preserve the first valid slot for a duplicate address, ignore trailing bytes that do not make up a full slot, and log skipped entries. The PR was marked ready for review.",
+        "evidenceIds": [
+          "bd8177cec6e766a47ce2a458a3950d6f03b7daa340d6333fd04bdfab83bc4cbb",
+          "c56a2e487b9de2c6f1a81af8dc19829407dd636a9e4c5f04ff857dd199463266",
+          "2d7bedf7399e2aeba196a7df96f620fcfed3614f80ba95011cab759cbab17f82"
+        ]
+      },
+      "why": {
+        "text": "The change follows Z-Stack's first-slot lookup when two entries share an address and allows backups to proceed with incomplete trailing data.",
+        "evidenceIds": [
+          "825a437a8bf3f7a6f5471f0ab68dc02c8273d5f4b681d9f664c88dce6770b42a",
+          "bd8177cec6e766a47ce2a458a3950d6f03b7daa340d6333fd04bdfab83bc4cbb",
+          "c56a2e487b9de2c6f1a81af8dc19829407dd636a9e4c5f04ff857dd199463266"
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "item:PR_kwDOByrqxs8AAAABcHF7HQ:180837987a1a0c85ed3b13c6c5853bf16438b58f0842118a7d1a70e8ee208722": {
+      "itemId": "PR_kwDOByrqxs8AAAABcHF7HQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2104",
+      "text": "Interview coordinator again when endpoint 1 is missing\nFixes #2103\r\n\r\nA coordinator restored from `zigbee.db` without endpoint 1 raised `KeyError: 1` in `_persist_coordinator_model_strings_in_db()` during startup, putting ZHA into a crash loop that could only be fixed by manually deleting the coordinator row from the database.\r\n\r\nInstead of recreating an empty endpoint (which is never saved, since `profile_id`/`device_type` are missing, and can persist a broken coordinator after a temporary interview failure), `initialize()` now interviews the coordinator again when endpoint 1 is missing, before persisting the model strings. This repairs\n…",
+      "at": "2027-01-01T16:31:06Z",
+      "kind": "snapshot",
+      "author": "bapa92",
+      "excerpted": true
+    },
+    "45c053bdcd65298f4ecf8e3dbe592774029f3456fbf4392bbaef169f24fc0682": {
+      "itemId": "PR_kwDOByrqxs8AAAABcHF7HQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2104",
+      "text": "Interview coordinator again when endpoint 1 is missing",
+      "at": "2027-01-01T15:43:26Z",
+      "kind": "new",
+      "author": "bapa92",
+      "excerpted": false
+    },
+    "e30b851ad56766468e621a8df6ee8a02830760cddca93b5de2d389a966f3cc67": {
+      "itemId": "PR_kwDOByrqxs8AAAABcHF7HQ",
+      "url": "https://github.com/zigpy/zigpy/commit/80be0594e790853d7269bf4051fa23d7ef550e99",
+      "text": "Interview coordinator again when endpoint 1 is missing",
+      "at": "2027-01-01T16:23:39Z",
+      "kind": "commit",
+      "author": "bapa92",
+      "excerpted": false
+    },
+    "21e3f4939be11d5ba938263e0202ed9337009f4b787ef423eb46725090484484": {
+      "itemId": "PR_kwDOByrqxs8AAAABcHF7HQ",
+      "url": "https://github.com/zigpy/zigpy/pull/2104#pullrequestreview-6584638608",
+      "text": "Looks good, thanks for the quick update! When the coordinator's endpoints are missing from the database, the next start now interviews it again and saves them with all clusters. The new test covers the restart too.\n\nCI hasn't run on this commit yet, the workflow is waiting for a maintainer's approval.\n\nIf the request for the endpoint list fails during the new interview, that start still ends with `KeyError: 1`. Nothing broken is saved and the next start tries again, as your description says, so this needs no change here.\n\n<details><summary>Verified (5 checks)</summary>\n\n- The full test suite (1930 tests) and pre-commit on the changed files\n…",
+      "at": "2027-01-01T16:30:49Z",
+      "kind": "review",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABuwipOQ:f0dd178d4d2cef8e7c027a60e8495fcca07582c55a3e084558cebcf8b60a67ae": {
+      "itemId": "I_kwDOLeEdzc8AAAABuwipOQ",
+      "url": "https://github.com/zigpy/zha/issues/1268",
+      "text": "The reply to an IAS Zone enroll request doesn't carry the request's transaction sequence number\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen an IAS Zone sensor (motion, contact, leak, smoke, …) sends a Zone Enroll Request, ZHA's Zone Enroll Response carries a newly allocated ZCL transaction sequence number (TSN) instead of the request's. A sensor that matches the response to its request by TSN would ignore it and could stay unenrolled, so it might not report its alarms.\n\nZHA also sends a pro-active Zone Enroll Response when it configures the device, and that one can enroll the sensor as well. The reply to the request matters when\n…",
+      "at": "2027-01-01T16:22:37Z",
+      "kind": "snapshot",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "e1a6e32d3bdd9d8cd3e92115add9ab5ef02fc4eac33caf142eacae79554104b5": {
+      "itemId": "PR_kwDOLeEdzc8AAAABcHko9A",
+      "url": "https://github.com/zigpy/zha/pull/1269",
+      "text": "Answer IAS Zone enroll requests with the request's TSN",
+      "at": "2027-01-01T16:22:35Z",
+      "kind": "new",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "14e4d01510eb6db5d9a1751a6ed53ae8672d5934a263868a362eab847de52374": {
+      "itemId": "I_kwDOLeEdzc8AAAABuwipOQ",
+      "url": "https://github.com/zigpy/zha/issues/1268",
+      "text": "The reply to an IAS Zone enroll request doesn't carry the request's transaction sequence number",
+      "at": "2027-01-01T16:22:25Z",
+      "kind": "new",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "b39cb9cb780b4af363b94eb55c4db5775a37347f8e9085d6ae9b2d9f304edc37": {
+      "itemId": "PR_kwDOLeEdzc8AAAABcHko9A",
+      "url": "https://github.com/zigpy/zha/commit/16df3e72a2836cc2e3b2471f6e1f197c9a30c907",
+      "text": "Answer IAS Zone enroll requests with the request's TSN\n\nThe Zone Enroll Response to a device's Zone Enroll Request was sent as a new\ntransaction. ZCL R8 2.4.1.3 requires a response to copy the transaction\nsequence number of the request, and 2.4.1.1.4 requires it to disable the\ndefault response.\n\nzigpy then also doesn't wait for a default response, it requests an APS\nacknowledgement instead. The pro-active enroll response isn't an answer to a\nrequest and is unchanged.",
+      "at": "2027-01-01T16:22:31Z",
+      "kind": "commit",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "item:PR_kwDOLeEdzc8AAAABcHko9A:486b6c3d96ae5772baa4e757e04bfd27c7e9b5d722ec021679c27a59dfab4951": {
+      "itemId": "PR_kwDOLeEdzc8AAAABcHko9A",
+      "url": "https://github.com/zigpy/zha/pull/1269",
+      "text": "Answer IAS Zone enroll requests with the request's TSN\n### Summary\n\nSeverity: low (the audit's estimate)\n\nWhen an IAS Zone sensor sends a Zone Enroll Request, ZHA's Zone Enroll Response went out with a newly allocated ZCL transaction sequence number (TSN). ZCL R8 §2.4.1.3 requires a response to copy the TSN of the request, and §2.4.1.1.4 requires it to disable the default response. A sensor that matches the response to its request by TSN would ignore ZHA's reply and could stay unenrolled. No such device has been confirmed on hardware.\n\nThis sends the reply with the TSN of the request and with the default response disabled, like\n…",
+      "at": "2027-01-01T16:25:03Z",
+      "kind": "snapshot",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "item:I_kwDOByrqxs8AAAABuDPWew:dd7c6dea4f380f7fb2b4ca211e59448c0b94c8696ba00c33d52e676c1d8bcfd6": {
+      "itemId": "I_kwDOByrqxs8AAAABuDPWew",
+      "url": "https://github.com/zigpy/zigpy/issues/2103",
+      "text": "KeyError: 1 in _persist_coordinator_model_strings_in_db when coordinator endpoint 1 is missing from zigbee.db\n\n**Describe the bug**\n\nAfter pairing a new router device (Gledopto GL-MC-001P) and enabling its diagnostic LQI/RSSI entities in ZHA, the ZHA integration entered a permanent setup crash loop (ConfigEntryNotReady: 1) with KeyError: 1 inside zigpy.application._persist_coordinator_model_strings_in_db().\nInspecting /config/zigbee.db (devices_v17 / endpoints_v17) showed that the coordinator's IEEE entry existed in devices_v17, but its Endpoint 1 row was missing from endpoints_v17. Because _persist_coordinator_model_strings_in_db assumes\n…",
+      "at": "2027-01-01T17:46:21Z",
+      "kind": "snapshot",
+      "author": "grilun",
+      "excerpted": true
+    },
+    "dc07207e7cdcaf74b70ee6d50bfec20ae45db89d80edb65112bbb4757ebdb5f1": {
+      "itemId": "I_kwDOByrqxs8AAAABuDPWew",
+      "url": "https://github.com/zigpy/zigpy/issues/2103#issuecomment-8282890019",
+      "text": "Thanks, that fits. Most likely the endpoint was never saved when ZHA first started after the migration, and the Gledopto had nothing to do with it. Importing the backup file is not the cause, though: in my test it only wrote the network settings, and `devices_v17` stayed empty. ZHA adds the coordinator to the database on its first start after the import, and that is where it goes wrong.\n\nI have now reproduced this without any failed request. On that first start, the coordinator is asked for its endpoints twice at the same time: once by [zigpy-deconz](https://github.com/zigpy/zigpy-deconz/blob/69518a80dcab80995a312ee058cd06222866095d/zigpy_dec\n…",
+      "at": "2027-01-01T14:13:00Z",
+      "kind": "comment",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "739574a720b286df36c92c2aac634dd8057c4819e0a16f248e24483e2ecbdb1d": {
+      "itemId": "I_kwDOByrqxs8AAAABuDPWew",
+      "url": "https://github.com/zigpy/zigpy/issues/2103#issuecomment-8287111404",
+      "text": "There is now an open PR that fixes this crash loop: zigpy/zigpy#2104 by bapa92. If the saved coordinator has no endpoint 1, zigpy asks the coordinator for its endpoints again during the start and saves them. A database like yours is then repaired on the next start, without deleting anything by hand.\n\nI tested it with a simulated ConBee II, and it looks complete for this crash. The endpoint can still get lost on the very first start, but the next start now repairs that instead of failing. I wrote earlier that the fix belongs in zigpy-deconz. This PR shows that it can be fixed in zigpy too, and that also helps databases that are already\n…",
+      "at": "2027-01-01T17:46:20Z",
+      "kind": "comment",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "3665b2e6cc1d744a62c6935180b8367b6694ad13a6216ca0782efbcbaeb337f8": {
+      "itemId": "I_kwDOLeEdzc8AAAABtrbpow",
+      "url": "https://github.com/zigpy/zha/issues/1222",
+      "text": "### Problem\n\nSeverity: low (the audit's estimate)\n\n\"Reconfigure\" on a ZHA device interviews the device again. If another quirk matches after that, the dialog in Home Assistant stays at its \"in progress\" spinner until it is closed, although the device was reconfigured. It also never shows any binding or reporting results.\n\nThe LLM tool for reconfiguring a Zigbee device, added to Home Assistant in home-assistant/core#200586 (merged, not released yet), misses the same events: it returns `completed: false` after 60 seconds, without any binding or reporting results.\n\nAnother quirk can match when, for example:\n\n- the firmware was updated outside of\n…",
+      "at": "2027-01-01T19:58:44Z",
+      "kind": "body_changed",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "item:I_kwDOLeEdzc8AAAABqLhmwA:d1a473dbb4f519545a40ef753a426cc0b608289f6b2e24a6594870a735e75c27": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "text": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts\n### Environment\n\n- Home Assistant Core: 2026.12.2\n- Hardware: Raspberry Pi 4, aarch64\n- Integration: ZHA\n- Device: SONOFF SNZB-02DR2\n- Device firmware: 0x00001005\n- zigpy: 2.5.2\n- zigpy-rf: 1.3.0\n- ZHA Toolkit: 2.1.1\n- Versatile Thermostat: 12.1.1\n\n### Problem\n\nRepeated Zigbee temperature reports containing an unchanged temperature value appear not to update the Home Assistant sensor's `last_reported` or `last_updated` timestamps.\n\nThis causes false safety timeouts in thermostat integrations that monitor temperature sensor\n…",
+      "at": "2027-01-01T16:41:09Z",
+      "kind": "snapshot",
+      "author": "slavol100",
+      "excerpted": true
+    },
+    "417e016f2c8175db0d46456752eb70c099c758e4eb4b6c1339fd07c573f4aef7": {
+      "itemId": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "url": "https://github.com/zigpy/zha/issues/1156#issuecomment-8285813931",
+      "text": "@evgeniy767676 Thank you very much for sharing your implementation!\n\nI am happy to confirm that your passive temperature listener also works with the newer SONOFF SNZB-02DR2 sensors and Versatile Thermostat.\n\nMy environment:\n- Home Assistant 2026.12.3\n- ZHA Toolkit 2.1.5\n- zigpy 2.5.2\n- Versatile Thermostat 12.1.1\n- SONOFF SNZB-02DR2, firmware 0x00001005\n\nI have successfully tested the following:\n\n- Reception of repeated temperature reports even when the HA entity timestamp remains unchanged.\n- Automatic listener attachment and periodic attachment checks.\n- Updating an input_datetime helper from incoming temperature reports.\n- Integration\n…",
+      "at": "2027-01-01T16:41:09Z",
+      "kind": "comment",
+      "author": "slavol100",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM5JvkSr:2e4fbbce470816c69a4c629c83c92f9272d7a844847d19b98faba04bcc9c7d03": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "text": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)\n**Is your feature request related to a problem? Please describe.**\r\n\r\nChanging the brightness or color temperature on the LED bar, leads to the color net being set correctly. (can be fixed temporarily by cutting power to the device for a moment)\r\n\r\nIt seems like the white LEDs never turn off after they have been turned on once (they turn off when the device is switched off in HA, but always turn on again when the device is switched on. This way the colors seem washed out when setting a color)\r\n\r\n**Describe the solution you'd like**\r\na quirk for the device, so the colors behave as they\n…",
+      "at": "2027-01-01T20:30:32Z",
+      "kind": "snapshot",
+      "author": "X52p",
+      "excerpted": true
+    },
+    "df62f556944806aa0b5bbe8161532ab42f30392c268a7235532ea6594f881b4b": {
+      "itemId": "I_kwDOCWxUHM5JvkSr",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567#issuecomment-8290265037",
+      "text": "After some time of testing, I noticed two minor problems with the quirk.\n1. In one of maybe 20 times switching on the LED Bar, it is blue instead of white. At Homeassistant is shown white as color of the LED Bar, but in reality its blue. This behaviour I noticed at all of my 4 LED Bar. So the problem is not connected to the LED Bar, but to Homeassistant or the quirk...\n2. Changing the light temperature at white light has no effect. I think using the LIDL gateway they use a bit of red to get a \"warmer\" white light. ",
+      "at": "2027-01-01T20:30:32Z",
+      "kind": "comment",
+      "author": "luddwig27",
+      "excerpted": false
+    },
+    "688ff5cc4310b3e75d10be971608f1c3e9487fc6754c59fc69432ea1ff22b441": {
+      "itemId": "PR_kwDOCWxUHM674XPr",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-8287291358",
+      "text": "Hi @cordenr, thanks for looking into this!\r\n\r\nThere may be an important difference between our testing procedures. I reproduced the issue by explicitly sending a Tuya time synchronization command from Home Assistant, rather than setting the clock manually and waiting for the time to advance.Since I found no way to trigger an automatic time synchronization, I patch-added a command to trigger a manual synchronization when the received time array is empty:\r\n```\r\naction: zha.issue_zigbee_cluster_command\r\ndata:\r\n  ieee: \"YOUR_DEVICE_IEEE\"\r\n  endpoint_id: 1\r\n  cluster_id: 61184\r\n  cluster_type: in\r\n  command: 36\r\n  command_type: server\n…",
+      "at": "2027-01-01T17:55:46Z",
+      "kind": "comment",
+      "author": "ctrlaltca",
+      "excerpted": true
+    },
+    "85c9e9c9dafb6a877dd2a91e57736a9ed872ef770d3995fa9e4245eca9710cac": {
+      "itemId": "PR_kwDOCWxUHM674XPr",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4626#issuecomment-8291126755",
+      "text": "Hi @ctrlaltca,\n\nI tested direct `set_time` syncs at 16:00 and 17:00 on my thermostat (including setting it to 6/1 and Manual). It displayed Thursday at both times, so it does not reproduce the weekday issue.\n\nThe diagnostics show the same model and app/OTA firmware version with some difference but nothing that will provide a reliable way to distinguish affected from unaffected units. Applying the 8-hour adjustment to every `_TZE204_zxkwaztm` could fix affected units but cause incorrect time or weekday behaviour on unaffected ones.  One way forward would be to add a \"switch\" that could be enabled when needed.\n\nA user-selectable switch in the\n…",
+      "at": "2027-01-01T21:16:25Z",
+      "kind": "comment",
+      "author": "cordenr",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM8AAAABHlu4fw:4a174a77ad957c321c83b22ea8109c8b628becc3a6879d2d9a0394ca80d6e08a": {
+      "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5144",
+      "text": "Future Group binding of basic cluster to IKEA first and second gen controllers.\nZ2M have well documented functionality and Styrbar is having one new hardware E2313 with firmware v2.4.17 (not Silabs module so complete different and running different firmware) and they can binding the device to groups with it.\nI was positing more in there issue and the the Arthur was getting one E2001/E2002 (original Silabs module) with factory and updated v2.4.16 firmware and can getting it bond to groups. The factory was old enough before IKEA was taking away the normal way doing group binding.\n\nThe trick is binding basic cluster to the group (preferred IKEA\n…",
+      "at": "2027-01-01T16:41:03Z",
+      "kind": "snapshot",
+      "author": "MattWestb",
+      "excerpted": true
+    },
+    "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2": {
+      "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8282007174",
+      "text": "> Anyone got this working on the IKEA TRADFRI on/off switch, Firmware: 0x24040006. \n\n## Confirmed working on IKEA TRÅDFRI On/Off Switch (E1743, firmware `0x24040006`)\n\nAnswering my own question above — **this DOES work on the E1743 (`TRADFRI on/off switch`, firmware `0x24040006` / `24.4.6`)**, with one critical extra requirement compared to STYRBAR: **you must unbind *every* coordinator binding — including `0x0001` (PowerConfiguration) and `0x0102` (WindowCovering) — so that `0x0000 → group` is the sole entry in the binding table.**\n\n**Tested environment:** Home Assistant `2026.12.4`, ZHA `2.5.2`, `zigpy 2.5.2`, `bellows 1.3.0`, ZHA Toolkit\n…",
+      "at": "2027-01-01T16:34:26Z",
+      "kind": "comment",
+      "author": "HarvsG",
+      "excerpted": true
+    },
+    "48a7156698c06186076ae38b179db252ac8e7dd2f77f08cca2ed31ee54c0b60b": {
+      "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8285811932",
+      "text": "Silabs is using the same table for uni/device and broadcast/groups and reporting configuration and if the application is not selecting them properly and ignoring its own valid records is being broken like we see here.\nThe interesting i can see in your log is that the group binding of `0x0000` is made to `dst_ep=255` bit i think the ep its reserved for groups bindings.\nI shall doing little more testing then most of my E1743  is out of production but like have some back if can getting group binding working OK and also the gen 2 Open/Close remote for my blinds then Ikea was not releasing the gen 3 version of it (it was FCC papers).\n\nPing our\n…",
+      "at": "2027-01-01T16:41:03Z",
+      "kind": "comment",
+      "author": "MattWestb",
+      "excerpted": true
+    },
+    "fd90b5c48845c36e8a1c6a215a0cf7874ad962d56dcab0098011f0c6ecbf9f15": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8287589245",
+      "text": "A note on 0x8020 in @ps-nl 's setup, as it may affect both this PR and #6179:\n\nAccording to Danfoss' Zigbee spec (AM535029985638en), 0x8020/0x8021 aren't controller models. They are the `ModelIdentifier` of the 24V room thermostats (RT24V Display / with floor sensor), which both the Icon and the Icon2 report on the room endpoints 1–15. The controllers themselves are 0x0200 (Icon) and 0x0210 (Icon2), on endpoint 232.\n\nzigpy takes the device's model from the first endpoint that answers the Basic model read, and keeps any model it finds in the Basic attribute cache. So if a room endpoint answers, or its Basic model gets cached later, the whole\n…",
+      "at": "2027-01-01T18:11:11Z",
+      "kind": "comment",
+      "author": "anagram-NOj",
+      "excerpted": true
+    },
+    "87f7566fd9b836dd2a4f67bb045c2fc40625846fbc807a054261548278ef6e22": {
+      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8287704689",
+      "text": "anagram-NOj, I can confirm this with a small test against a zigpy database. Filtering on endpoint 232 is a good idea, but it can't fully replace the room models listed here. It is optional for this PR, and my approval stands.\n\n**Why the model changes:** on startup, zigpy sets the device's model [from every cached Basic model](https://github.com/zigpy/zigpy/blob/917e33fa24094981629e6619fb8e1819e7441e70/zigpy/device.py#L965-L976), whichever endpoint it belongs to. The last one added to the cache wins. So reading a room's model once is enough to rename the controller after the next restart, and reading endpoint 232 again doesn't undo it. That is\n…",
+      "at": "2027-01-01T18:17:07Z",
+      "kind": "comment",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABb4fTtw:0d4e1eab62583488423b95c12745d4fbb7518837f9fd82ec03cc911ed33506cd": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6179",
+      "text": "Add Danfoss Icon main controller quirk (0x0200)\n## Proposed change\n\nAdds a v2 quirk for the Danfoss Icon Zigbee module (model `0x0200`), which controls up to 15 floor-heating rooms, one Zigbee endpoint per room.\n\nPer room (each room is its own child device):\n- Battery of the room thermostat (ZHA hides it by default, since the module itself is mains powered)\n- Room temperature\n- Heating output (on/off), with reporting configured\n- Room status (no error, missing thermostat, floor sensor faults, low battery)\n- Floor sensor mode\n- Floor min/max temperature (writable)\n\nFor the main controller (endpoint 232): system status, water status,\n…",
+      "at": "2027-01-01T14:27:34Z",
+      "kind": "snapshot",
+      "author": "anagram-NOj",
+      "excerpted": true
+    },
+    "7fa9434f8b1949423ed9a6c28c98889999e34b9089577b5ee6147611b3387a9d": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/333d10328e68b96cb012676d4e7b746756ca97c3",
+      "text": "Danfoss Icon: floor min/max only for rooms with a floor sensor\n\nEvery room reports a floor min/max, but they only matter with a floor\nsensor. The room's TemperatureMeasurement cluster is the floor sensor and\nreports 0x8000 without one, so the numbers are only created when it has\na valid reading. They are shown as input boxes instead of sliders.\n\nCo-authored-by: Claude",
+      "at": "2027-01-01T12:58:45Z",
+      "kind": "commit",
+      "author": "anagram-NOj",
+      "excerpted": false
+    },
+    "99dd89883b658c6990c7d2487c7cdf0c1d402ed8a04e56e494969d98e4cbfc03": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/1d2d3a24b514f1458de702249cf786827c4450a1",
+      "text": "Danfoss Icon: show the floor temperature in floor only mode\n\nIn floor only mode the controller regulates the floor temperature, but\nthe climate entity showed the room air, so a room at its floor setpoint\nlooked too cold. The climate entity now shows the floor sensor's\ntemperature in that mode. The room temperature sensor still shows the\nroom air.\n\nCo-authored-by: Claude",
+      "at": "2027-01-01T13:11:41Z",
+      "kind": "commit",
+      "author": "anagram-NOj",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABcBZlSw:3bb8f1bf848516112d30f96df23ad611392bc3bf76d1e0be44557a6950cccd52": {
+      "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
+      "text": "Add Tuya TS0505B power-on defaults and instant transitions\n## Proposed change\r\n\r\nAdd a v2 quirk for Tuya `TS0505B` bulbs with manufacturer `_TZ3210_cjnogdm9`.\r\n\r\nThese bulbs reject the ZCL StartUp attributes and instead implement power-on behaviour via the Tuya manufacturer-specific `tuyaOnStartUp` command (`0xF9` on the Color Control cluster `0x0300`). The quirk adds a local configuration cluster with Home Assistant config entities for:\r\n\r\n- Power-on behavior: Initial / Previous / Customized\r\n- Power-on color mode: Color Temperature / Color\r\n- Power-on brightness (%)\r\n- Power-on color temperature (K)\r\n- Power-on hue (°)\r\n- Power-on\n…",
+      "at": "2027-01-01T16:55:22Z",
+      "kind": "snapshot",
+      "author": "gunkaaa",
+      "excerpted": true
+    },
+    "4bae487e0522a70f64bf5dc1cc62b66908c3c6d908990d8f28fdcbcee7bc559e": {
+      "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6189#issuecomment-8286087132",
+      "text": "Just a clarification regarding the reference to Koenkk/zigbee2mqtt#34080, which I reported.\n\nIn my case, the Skydance WZ5 (_TZB210_3zfp8mki, TS0505B) supports smooth transitions correctly when using moveToLevelWithOnOff. The regression was introduced by a change in the Zigbee2MQTT device converter, and reverting to the previous converter restored both fade-in and fade-out functionality without any firmware changes.\n\nTherefore, I would be careful about treating #34080 as evidence of the same firmware transition-timer bug. The different TS0505B variants appear to exhibit significantly different behaviour.",
+      "at": "2027-01-01T16:55:21Z",
+      "kind": "comment",
+      "author": "feixm1",
+      "excerpted": false
+    },
+    "item:I_kwDODojvD88AAAAButJPkA:55e13aac0f9baf07f49670a0e51d38d9b2b5eed1903d2a462d40b89ee8d36df3": {
+      "itemId": "I_kwDODojvD88AAAAButJPkA",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+      "text": "Network backups fail or miss a link key when the APS link key table has stale slots\n### Problem\n\nSeverity: medium\n\nNetwork backups fail with an `AssertionError` when a slot of Z-Stack's APS link key table points to an address without the `Security` user. A Home Assistant user reported this with zigpy-znp 1.2.0 in home-assistant/core#200956. ZHA also creates a coordinator backup before every backup that includes Home Assistant itself, so by our reading of Core and Supervisor, those fail as well.\n\nThere are related problems with the same table. After a device whose link key is in Z-Stack's APS link key table has left the network, later network\n…",
+      "at": "2027-01-01T16:01:57Z",
+      "kind": "snapshot",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "d23314d66c5fd9c0d6ba18a579535c3aec4ef32a4d4ae93048cadf888a1a6a7b": {
+      "itemId": "I_kwDODojvD88AAAAButJPkA",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+      "text": "### Problem\n\nSeverity: medium\n\nNetwork backups fail with an `AssertionError` when a slot of Z-Stack's APS link key table points to an address without the `Security` user. A Home Assistant user reported this with zigpy-znp 1.2.0 in home-assistant/core#200956. ZHA also creates a coordinator backup before every backup that includes Home Assistant itself, so by our reading of Core and Supervisor, those fail as well.\n\nThere are related problems with the same table. After a device whose link key is in Z-Stack's APS link key table has left the network, later network backups can miss the link key of another device, or creating them can fail. After\n…",
+      "at": "2027-01-01T16:01:57Z",
+      "kind": "body_changed",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    },
+    "bd8177cec6e766a47ce2a458a3950d6f03b7daa340d6333fd04bdfab83bc4cbb": {
+      "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/0ac296d32e862d9375e292207e9fde6129c4ac92",
+      "text": "Ignore trailing bytes of the link key table and log skipped slots\n\nReading all slots raised when the table had trailing bytes that don't fill a\nslot, which worked before. A skipped slot whose address has no link key is now\nlogged, to help find out how it got into that state.\n\nThe released address is also tested with the `Binding` user set.",
+      "at": "2027-01-01T15:52:51Z",
+      "kind": "commit",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "c56a2e487b9de2c6f1a81af8dc19829407dd636a9e4c5f04ff857dd199463266": {
+      "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/7f4fc4b98c195e075c6e1c00c19ef5fbc5d3fef2",
+      "text": "Use the first slot of an address in the link key table\n\nNow that all slots are read, a stale one at the end of the table could replace\nthe key of an earlier slot for the same address. Z-Stack takes the first one.",
+      "at": "2027-01-01T15:59:20Z",
+      "kind": "commit",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "2d7bedf7399e2aeba196a7df96f620fcfed3614f80ba95011cab759cbab17f82": {
+      "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/337#event-41471928262",
+      "text": "{\"event\":\"ready_for_review\",\"commit_id\":null}",
+      "at": "2027-01-01T16:01:56Z",
+      "kind": "ready_for_review",
+      "author": "zigpy-review-bot",
+      "excerpted": false
+    },
+    "825a437a8bf3f7a6f5471f0ab68dc02c8273d5f4b681d9f664c88dce6770b42a": {
+      "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+      "text": "### Summary\n\nSeverity: medium\n\nNetwork backups fail with an `AssertionError` when a slot of Z-Stack's APS link key table points to an address without the `Security` user. A Home Assistant user reported this in home-assistant/core#200956. ZHA also creates a coordinator backup before every backup that includes Home Assistant itself, so by our reading of Core and Supervisor, those fail as well.\n\nThe same function could also miss keys. The table has a header that counts the used slots, and backups only read that many slots from the start. When the coordinator itself receives the leave message of a device, Z-Stack marks its slot as unused in\n…",
+      "at": "2027-01-01T16:03:21Z",
+      "kind": "body_changed",
+      "author": "zigpy-review-bot",
+      "excerpted": true
+    }
+  },
+  "items": {
+    "PR_kwDOByrqxs8AAAABcHF7HQ": {
+      "id": "PR_kwDOByrqxs8AAAABcHF7HQ",
+      "repo": "zigpy/zigpy",
+      "number": 2104,
+      "type": "pr",
+      "title": "Interview coordinator again when endpoint 1 is missing",
+      "url": "https://github.com/zigpy/zigpy/pull/2104",
+      "status": "open",
+      "createdAt": "2027-01-01T15:43:26Z",
+      "updatedAt": "2027-01-01T16:31:06Z",
+      "labels": [
+        "bot-watch: review",
+        "bugfix"
+      ],
+      "author": "bapa92",
+      "bot": false,
+      "links": [],
+      "head": "80be0594e790853d7269bf4051fa23d7ef550e99",
+      "draft": false
+    },
+    "I_kwDOLeEdzc8AAAABuwipOQ": {
+      "id": "I_kwDOLeEdzc8AAAABuwipOQ",
+      "repo": "zigpy/zha",
+      "number": 1268,
+      "type": "issue",
+      "title": "The reply to an IAS Zone enroll request doesn't carry the request's transaction sequence number",
+      "url": "https://github.com/zigpy/zha/issues/1268",
+      "status": "open",
+      "createdAt": "2027-01-01T16:22:25Z",
+      "updatedAt": "2027-01-01T16:22:37Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1038"
+      ]
+    },
+    "PR_kwDOLeEdzc8AAAABcHko9A": {
+      "id": "PR_kwDOLeEdzc8AAAABcHko9A",
+      "repo": "zigpy/zha",
+      "number": 1269,
+      "type": "pr",
+      "title": "Answer IAS Zone enroll requests with the request's TSN",
+      "url": "https://github.com/zigpy/zha/pull/1269",
+      "status": "open",
+      "createdAt": "2027-01-01T16:22:35Z",
+      "updatedAt": "2027-01-01T16:25:03Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha/issues/1041",
+        "https://github.com/zigpy/zha/issues/1268"
+      ],
+      "head": "16df3e72a2836cc2e3b2471f6e1f197c9a30c907",
+      "draft": true
+    },
+    "I_kwDOByrqxs8AAAABuDPWew": {
+      "id": "I_kwDOByrqxs8AAAABuDPWew",
+      "repo": "zigpy/zigpy",
+      "number": 2103,
+      "type": "issue",
+      "title": "KeyError: 1 in _persist_coordinator_model_strings_in_db when coordinator endpoint 1 is missing from zigbee.db",
+      "url": "https://github.com/zigpy/zigpy/issues/2103",
+      "status": "open",
+      "createdAt": "2026-12-30T12:40:05Z",
+      "updatedAt": "2027-01-01T17:46:21Z",
+      "labels": [],
+      "author": "grilun",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOLeEdzc8AAAABtrbpow": {
+      "id": "I_kwDOLeEdzc8AAAABtrbpow",
+      "repo": "zigpy/zha",
+      "number": 1222,
+      "type": "issue",
+      "title": "The ZHA reconfigure dialog never finishes when another quirk matches after the re-interview",
+      "url": "https://github.com/zigpy/zha/issues/1222",
+      "status": "open",
+      "createdAt": "2026-12-29T14:02:46Z",
+      "updatedAt": "2027-01-01T19:58:44Z",
+      "labels": [
+        "HA core",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/200586",
+        "https://github.com/home-assistant/core/issues/200943"
+      ]
+    },
+    "I_kwDOLeEdzc8AAAABqLhmwA": {
+      "id": "I_kwDOLeEdzc8AAAABqLhmwA",
+      "repo": "zigpy/zha",
+      "number": 1156,
+      "type": "issue",
+      "title": "Identical Zigbee temperature reports do not update last_reported, causing false thermostat safety timeouts",
+      "url": "https://github.com/zigpy/zha/issues/1156",
+      "status": "open",
+      "createdAt": "2026-12-19T18:16:26Z",
+      "updatedAt": "2027-01-01T16:41:09Z",
+      "labels": [
+        "entities",
+        "regression"
+      ],
+      "author": "slavol100",
+      "bot": false,
+      "links": []
+    },
+    "I_kwDOCWxUHM5JvkSr": {
+      "id": "I_kwDOCWxUHM5JvkSr",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 1567,
+      "type": "issue",
+      "title": "[Device Support Request] LIVARNO LUX LED Bar (Lidl)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/1567",
+      "status": "open",
+      "createdAt": "2022-05-16T13:59:48Z",
+      "updatedAt": "2027-01-01T20:30:32Z",
+      "labels": [
+        "Tuya",
+        "device support request"
+      ],
+      "author": "X52p",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM674XPr": {
+      "id": "PR_kwDOCWxUHM674XPr",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 4626,
+      "type": "pr",
+      "title": "Add Tuya Wall Thermostat TS0601 _TZE204_zxkwaztm",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/4626",
+      "status": "open",
+      "createdAt": "2026-01-07T10:43:39Z",
+      "updatedAt": "2027-01-01T21:16:25Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "cordenr",
+      "bot": false,
+      "links": [],
+      "head": "9f891a14fb12337e4f0bdf373bfc6fd379256a67",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABHlu4fw": {
+      "id": "I_kwDOCWxUHM8AAAABHlu4fw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5144,
+      "type": "issue",
+      "title": "Future Group binding of basic cluster to IKEA first and second gen controllers.",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/5144",
+      "status": "open",
+      "createdAt": "2026-07-03T14:35:49Z",
+      "updatedAt": "2027-01-01T16:41:03Z",
+      "labels": [
+        "enhancement"
+      ],
+      "author": "MattWestb",
+      "bot": false,
+      "links": []
+    },
+    "PR_kwDOCWxUHM8AAAABL_bMNw": {
+      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 5646,
+      "type": "pr",
+      "title": "Add Danfoss Icon2 main controller quirk",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
+      "status": "open",
+      "createdAt": "2026-10-31T17:01:07Z",
+      "updatedAt": "2027-01-01T18:17:07Z",
+      "labels": [
+        "bot-watch: review",
+        "bot: 2.0 migration done",
+        "bot: ready",
+        "new quirk"
+      ],
+      "author": "jeppenejsum",
+      "bot": false,
+      "links": [],
+      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABb4fTtw": {
+      "id": "PR_kwDOCWxUHM8AAAABb4fTtw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6179,
+      "type": "pr",
+      "title": "Add Danfoss Icon main controller quirk (0x0200)",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6179",
+      "status": "open",
+      "createdAt": "2026-12-31T16:09:52Z",
+      "updatedAt": "2027-01-01T14:27:34Z",
+      "labels": [
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "bot: needs maintainer",
+        "new quirk"
+      ],
+      "author": "anagram-NOj",
+      "bot": false,
+      "links": [],
+      "head": "1d2d3a24b514f1458de702249cf786827c4450a1",
+      "draft": false
+    },
+    "PR_kwDOCWxUHM8AAAABcBZlSw": {
+      "id": "PR_kwDOCWxUHM8AAAABcBZlSw",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6189,
+      "type": "pr",
+      "title": "Add Tuya TS0505B power-on defaults and instant transitions",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
+      "status": "open",
+      "createdAt": "2027-01-01T06:16:59Z",
+      "updatedAt": "2027-01-01T16:55:22Z",
+      "labels": [
+        "Tuya",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "new quirk"
+      ],
+      "author": "gunkaaa",
+      "bot": false,
+      "links": [
+        "https://github.com/Koenkk/zigbee2mqtt/issues/27498",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/34137",
+        "https://github.com/Koenkk/zigbee2mqtt/issues/34080"
+      ],
+      "head": "dcc689e58b7b4103752c8bda5dd9fa837e6cc39a",
+      "draft": false
+    },
+    "I_kwDODojvD88AAAAButJPkA": {
+      "id": "I_kwDODojvD88AAAAButJPkA",
+      "repo": "zigpy/zigpy-znp",
+      "number": 336,
+      "type": "issue",
+      "title": "Network backups fail or miss a link key when the APS link key table has stale slots",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+      "status": "open",
+      "createdAt": "2027-01-01T12:16:16Z",
+      "updatedAt": "2027-01-01T16:01:57Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/200956"
+      ]
+    },
+    "PR_kwDODojvD88AAAABcEzzdg": {
+      "id": "PR_kwDODojvD88AAAABcEzzdg",
+      "repo": "zigpy/zigpy-znp",
+      "number": 337,
+      "type": "pr",
+      "title": "Skip invalid APS link key table slots in network backups and read all of them",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+      "status": "open",
+      "createdAt": "2027-01-01T12:16:25Z",
+      "updatedAt": "2027-01-01T16:03:21Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/200956",
+        "https://github.com/zigpy/zigpy-znp/issues/306",
+        "https://github.com/zigpy/zigpy-znp/issues/336"
+      ],
+      "head": "fbdf449c1750e332db678dedd7ecc798e5a105bf",
+      "draft": false
+    }
+  }
+}
