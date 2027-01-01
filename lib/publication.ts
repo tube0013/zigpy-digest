@@ -49,7 +49,14 @@ export function bundle(s: State) {
   const evidence = Object.fromEntries([
     ...events.map((e) => [
       e.id,
-      { itemId: e.itemId, url: e.url, text: e.text, at: e.at, kind: e.kind },
+      {
+        itemId: e.itemId,
+        url: e.url,
+        text: e.text,
+        at: e.at,
+        kind: e.kind,
+        author: e.author,
+      },
     ]),
     ...items.map((i) => [
       `item:${i.id}:${hash(i)}`,
@@ -59,6 +66,7 @@ export function bundle(s: State) {
         text: [i.title, i.body, ...i.labels].join("\n"),
         at: i.updatedAt,
         kind: "snapshot",
+        author: i.author,
       },
     ]),
   ]);

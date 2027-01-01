@@ -14,6 +14,8 @@ routine bot/dependency churn from the briefing, while leaving it in the list.
 Briefs run at 5 a.m. and 5 p.m. Eastern. The site and feed label each brief
 with its Eastern publication date and AM or PM period. Factual refreshes retain
 the previous brief’s original date and label.
+Show GitHub usernames for issue/PR authors and cited commenters. Use collected
+author metadata; never attribute a comment to the issue opener by assumption.
 Do not fill space in quiet editions. A short overview and zero summaries is valid.
 
 Write `.local/plan.json` with this structure:

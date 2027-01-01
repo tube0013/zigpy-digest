@@ -1,11 +1,18 @@
 ---
 import {
+  githubProfile,
+  sourceAuthor,
+  sourceLabel,
+} from "../../lib/attribution";
+import {
   discoveryEntries,
   discoveryLabels,
   type DiscoveryKind,
 } from "../../lib/discovery";
 const { activity } = Astro.props;
 const entries = discoveryEntries(activity);
+const events = Object.fromEntries(activity.events.map((e: any) => [e.id, e]));
+const items = Object.fromEntries(activity.items.map((i: any) => [i.id, i]));
 const kinds: DiscoveryKind[] = [
   "pr-new",
   "pr-merged",
@@ -41,6 +48,13 @@ const kinds: DiscoveryKind[] = [
                     <a href={item.url}>
                       #{item.number} {item.title}
                     </a>{" "}
+                    {item.author && (
+                      <>
+                        {" "}
+                        · Author{" "}
+                        <a href={githubProfile(item.author)}>@{item.author}</a>
+                      </>
+                    )}
                     · <time datetime={event.at}>{event.at}</time>{" "}
                     <button data-follow={item.id} aria-pressed="false">
                       Follow
@@ -68,6 +82,12 @@ const kinds: DiscoveryKind[] = [
                 <h3>
                   <a href={item.url}>{item.title}</a>
                 </h3>
+                {item.author && (
+                  <p class="muted">
+                    Author{" "}
+                    <a href={githubProfile(item.author)}>@{item.author}</a>
+                  </p>
+                )}
                 {summary && (
                   <p>
                     {summary.summary.context.text}{" "}
@@ -77,7 +97,10 @@ const kinds: DiscoveryKind[] = [
                           href={summary.evidence[id].url}
                           aria-label={`Context source ${n + 1}`}
                         >
-                          [{n + 1}]
+                          {sourceLabel(
+                            n + 1,
+                            sourceAuthor(id, summary.evidence, events, items),
+                          )}
                         </a>
                       ),
                     )}

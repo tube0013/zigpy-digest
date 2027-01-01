@@ -1,6 +1,12 @@
 ---
 import { readFileSync, readdirSync } from "node:fs";
 import { briefingLabel } from "../../../lib/briefing";
+import {
+  githubProfile,
+  sourceAuthor,
+  sourceLabel,
+} from "../../../lib/attribution";
+import activity from "../../../data/activity.json";
 import "../../styles/site.css";
 export function getStaticPaths() {
   return readdirSync("data/editions")
@@ -13,6 +19,9 @@ export function getStaticPaths() {
     }));
 }
 const { edition: e } = Astro.props;
+const events = Object.fromEntries(
+  activity.events.map((event) => [event.id, event]),
+);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -76,6 +85,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                       {i.repo} #{i.number}
                     </a>{" "}
                     · {i.type} · {i.status} · Updated {i.updatedAt}
+                    {i.author && (
+                      <>
+                        {" "}
+                        · Author{" "}
+                        <a href={githubProfile(i.author)}>@{i.author}</a>
+                      </>
+                    )}
                   </p>
                 )
               );
@@ -92,7 +108,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 </strong>{" "}
                 {s[k].text}{" "}
                 {s[k].evidenceIds.map((id: string, n: number) => (
-                  <a href={e.evidence[id].url}>[{n + 1}] </a>
+                  <a href={e.evidence[id].url}>
+                    {sourceLabel(
+                      n + 1,
+                      sourceAuthor(id, e.evidence, events, e.items || {}),
+                    )}{" "}
+                  </a>
                 ))}
               </p>
             ))}

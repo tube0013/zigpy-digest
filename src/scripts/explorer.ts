@@ -1,4 +1,9 @@
 import {
+  githubProfile,
+  sourceAuthor,
+  sourceLabel,
+} from "../../lib/attribution";
+import {
   discoveryEntries,
   inputRequestLabels,
   unreadSummaries,
@@ -9,6 +14,23 @@ import {
 const { activity } = JSON.parse(
   document.getElementById("digest-data")!.textContent!,
 );
+const sourceEvents = Object.fromEntries(
+  activity.events.map((e: any) => [e.id, e]),
+);
+const sourceItems = Object.fromEntries(
+  activity.items.map((i: any) => [i.id, i]),
+);
+function citation(id: string, evidence: any, number: number) {
+  return link(
+    sourceLabel(number, sourceAuthor(id, evidence, sourceEvents, sourceItems)),
+    evidence[id].url,
+  );
+}
+function authorLine(author: string) {
+  const p = el("p", "Author ", "muted");
+  p.append(link(`@${author}`, githubProfile(author)));
+  return p;
+}
 const key = "zigpy-digest-preferences-v1";
 type Prefs = {
   version: 1;
@@ -160,12 +182,13 @@ function renderDiscover() {
       const h = el("h3");
       h.append(link(item.title, item.url));
       body.append(h);
+      if (item.author) body.append(authorLine(item.author));
       const prior = activity.summaries?.[item.id];
       if (prior) {
         const p = el("p", prior.summary.context.text + " ");
         for (const [n, id] of prior.summary.context.evidenceIds.entries())
           p.append(
-            link(`[${n + 1}]`, prior.evidence[id].url),
+            citation(id, prior.evidence, n + 1),
             document.createTextNode(" "),
           );
         body.append(p);
@@ -252,7 +275,13 @@ function render() {
     const max = itemReadSequence(events, activity.summaries?.[i.id]);
     if (
       search &&
-      ![i.title, i.repo, String(i.number), ...events.map((e: any) => e.text)]
+      ![
+        i.title,
+        i.repo,
+        i.author,
+        String(i.number),
+        ...events.flatMap((e: any) => [e.text, e.author]),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(search)
@@ -327,6 +356,7 @@ function render() {
     const h = el("h3");
     h.append(link(i.title, i.url));
     card.append(h);
+    if (i.author) card.append(authorLine(i.author));
     const sub = el(
       "p",
       `Updated ${new Date(i.updatedAt).toLocaleString()} · ${max > (prefs.read[i.id] || 0) ? "Unread activity" : "Read / baseline"}`,
@@ -402,7 +432,7 @@ function render() {
           const p = el("p", claim.text + " ");
           for (const [num, id] of claim.evidenceIds.entries())
             p.append(
-              link(`[${num + 1}]`, update.evidence[id].url),
+              citation(id, update.evidence, num + 1),
               document.createTextNode(" "),
             );
           block.append(p);
@@ -446,13 +476,15 @@ function render() {
         const li = el("li");
         li.append(
           link(e.kind.replaceAll("_", " "), e.url),
-          el(
-            "span",
-            ` · ${new Date(e.at).toLocaleString()} · ${e.author}${e.bot ? " · bot" : ""}`,
-            "muted",
-          ),
-          el("p", e.text || "State change recorded by GitHub."),
+          el("span", ` · ${new Date(e.at).toLocaleString()}`, "muted"),
         );
+        if (e.author)
+          li.append(
+            document.createTextNode(" · by "),
+            link(`@${e.author}`, githubProfile(e.author)),
+          );
+        if (e.bot) li.append(document.createTextNode(" · bot"));
+        li.append(el("p", e.text || "State change recorded by GitHub."));
         list.append(li);
       }
       details.append(list);

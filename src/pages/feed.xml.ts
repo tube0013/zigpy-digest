@@ -1,4 +1,6 @@
 import { isDiscoverSummary } from "../../lib/discovery";
+import { sourceAuthor } from "../../lib/attribution";
+import activity from "../../data/activity.json";
 import { briefingLabel } from "../../lib/briefing";
 import { readFileSync, readdirSync } from "node:fs";
 const escape = (s: string) =>
@@ -14,6 +16,7 @@ const escape = (s: string) =>
       })[c]!,
   );
 export function GET() {
+  const events = Object.fromEntries(activity.events.map((e) => [e.id, e]));
   const editions = readdirSync("data/editions")
     .filter((f) => f.endsWith(".json"))
     .sort()
@@ -31,7 +34,37 @@ export function GET() {
   const entries = editions
     .map(
       (e) =>
-        `<entry><id>${origin}/archive/${e.id}/</id><title>Zigpy Digest · ${escape(briefingLabel(e.generatedAt))}</title><updated>${e.generatedAt}</updated><link href="${origin}/archive/${e.id}/"/><summary>${escape(e.summaries.map((s: any) => s.context.text).join(" "))}</summary><content type="text">${escape(e.summaries.map((s: any) => [s.context.text, s.changed.text, s.why.text, ...[...s.context.evidenceIds, ...s.changed.evidenceIds, ...s.why.evidenceIds].map((id) => e.evidence[id].url)].join("\n")).join("\n\n"))}</content></entry>`,
+        `<entry><id>${origin}/archive/${e.id}/</id><title>Zigpy Digest · ${escape(briefingLabel(e.generatedAt))}</title><updated>${e.generatedAt}</updated><link href="${origin}/archive/${e.id}/"/><summary>${escape(e.summaries.map((s: any) => s.context.text).join(" "))}</summary><content type="text">${escape(
+          e.summaries
+            .map((s: any) =>
+              [
+                ...s.itemIds
+                  .map((id: string) =>
+                    e.items?.[id]?.author
+                      ? `Author: @${e.items[id].author}`
+                      : "",
+                  )
+                  .filter(Boolean),
+                s.context.text,
+                s.changed.text,
+                s.why.text,
+                ...[
+                  ...s.context.evidenceIds,
+                  ...s.changed.evidenceIds,
+                  ...s.why.evidenceIds,
+                ].map((id) => {
+                  const author = sourceAuthor(
+                    id,
+                    e.evidence,
+                    events,
+                    e.items || {},
+                  );
+                  return `${author ? `@${author} · ` : ""}${e.evidence[id].url}`;
+                }),
+              ].join("\n"),
+            )
+            .join("\n\n"),
+        )}</content></entry>`,
     )
     .join("");
   return new Response(
