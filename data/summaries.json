@@ -46331,47 +46331,56 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABb6cLxg"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "ZHA already controls power, brightness and color on the Aqara Floor Lamp T1.",
+        "text": "The Aqara Floor Lamp T1 quirk proposes named presets and music-sync controls.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba"
+          "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359"
         ]
       },
       "changed": {
-        "text": "A new quirk proposes 48 named factory presets in the existing light entity, plus controls for music sync mode and microphone sensitivity.",
+        "text": "The pull request moved out of draft and added test coverage for scene refresh, static color restoration and failure cases.",
         "evidenceIds": [
-          "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf"
+          "5045413d2f24e6f6b2769264b3ae59576af171308c5965a1b4516885f8d80b8c",
+          "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3"
         ]
       },
       "why": {
-        "text": "Owners could select the lamp’s built-in effects and adjust sound response from ZHA.",
+        "text": "Those cases cover how the proposed controls switch between presets and ordinary light settings.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba",
-          "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf"
+          "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3",
+          "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba": {
+      "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359": {
         "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6182",
-        "text": "Add support for Aqara floor lamp T1\nAdd a quirk for the [Aqara Floor Lamp T1](https://eu.aqara.com/products/floor-lamp-t1) (LB-L18D / LB-L18E, Zigbee model `lumi.models.4447_6207`). ZHA already controls the lamp’s power, brightness, and color, but does not expose its factory presets or music-sync settings.\nThe quirk exposes all 48 factory presets by name in the existing light’s Effect menu, [based on this form post](https://forum.aqara.com/t/h1-permanent-outdoor-lights-presets-exposed-to-apple-home-assist\n…",
-        "at": "2026-12-31T18:37:39Z",
+        "text": "Add support for Aqara floor lamp T1\n## Proposed change\nAdd a quirk for the [Aqara Floor Lamp T1](https://eu.aqara.com/products/floor-lamp-t1) (LB-L18D / LB-L18E, Zigbee model `lumi.models.4447_6207`). ZHA already controls the lamp’s power, brightness, and color, but does not expose its factory presets or music-sync settings.\n…",
+        "at": "2026-12-31T21:22:33Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf": {
+      "5045413d2f24e6f6b2769264b3ae59576af171308c5965a1b4516885f8d80b8c": {
         "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6182",
-        "text": "Add support for Aqara floor lamp T1",
-        "at": "2026-12-31T18:34:01Z",
-        "kind": "new",
+        "text": "false",
+        "at": "2026-12-31T21:22:33Z",
+        "kind": "ready",
+        "excerpted": false
+      },
+      "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/0b7b3fbe53bef78fc2e6b39b870aeeaf2dec28be",
+        "text": "Cover Floor Lamp T1 scene refresh, static color restore and failures",
+        "at": "2026-12-31T18:43:50Z",
+        "kind": "commit",
         "excerpted": false
       }
     },
-    "generatedAt": "2026-12-31T18:43:46.748Z",
-    "throughSequence": 16826
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
   },
   "I_kwDOCWxUHM8AAAABuf7InA": {
     "summary": {
@@ -46773,5 +46782,447 @@
     },
     "generatedAt": "2026-12-31T18:43:46.748Z",
     "throughSequence": 16826
+  },
+  "I_kwDOCWxUHM8AAAABui9TSA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9TSA",
+        "PR_kwDOCWxUHM8AAAABb8Y_RA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that the Aqara Radiator Thermostat E1 and TVOC Air Quality Monitor inherit ZHA’s default listing of one CR2032.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would list two AA batteries for the thermostat and two CR2450 batteries for the monitor.",
+        "evidenceIds": [
+          "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07",
+          "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af",
+          "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41"
+        ]
+      },
+      "why": {
+        "text": "The change would correct the replacement battery information shown in ZHA. The pull request leaves battery percentage unchanged.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+        "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)\n### Problem\n\nSeverity: low (the audit's estimate)\n\nZHA shows one CR2032 as the battery of two Aqara devices that use something else:\n\n- Radiator Thermostat E1 (`lumi.airrtc.agl001`, SRTS-A01): takes two AA batteries.\n- TVOC Air Quality Monitor (`lumi.airmonitor.acn01`, AAQS-S01): takes two CR2450.\n\nAnyone buying replacements by what Home Assistant shows gets the wrong batteries.\n\n### Evidence\n…",
+        "at": "2026-12-31T22:44:19Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+        "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)",
+        "at": "2026-12-31T21:18:49Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor",
+        "at": "2026-12-31T21:19:00Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/8ccc2ce6d87aa19d9dc264d58dae834e9f5e42ea",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n\nBoth showed the defaults for Xiaomi quirks, a CR2032 and quantity 1. Aqara's\nspecifications list two AA cells for the thermostat (SRTS-A01) and two\nCR2450 for the TVOC monitor (AAQS-S01).",
+        "at": "2026-12-31T21:18:56Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n### Summary\n\nSeverity: low (the audit's estimate)\n…",
+        "at": "2026-12-31T21:25:14Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
+  },
+  "PR_kwDOCWxUHM8AAAABb8Y_RA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9TSA",
+        "PR_kwDOCWxUHM8AAAABb8Y_RA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that the Aqara Radiator Thermostat E1 and TVOC Air Quality Monitor inherit ZHA’s default listing of one CR2032.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would list two AA batteries for the thermostat and two CR2450 batteries for the monitor.",
+        "evidenceIds": [
+          "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07",
+          "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af",
+          "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41"
+        ]
+      },
+      "why": {
+        "text": "The change would correct the replacement battery information shown in ZHA. The pull request leaves battery percentage unchanged.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+        "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)\n### Problem\n\nSeverity: low (the audit's estimate)\n\nZHA shows one CR2032 as the battery of two Aqara devices that use something else:\n\n- Radiator Thermostat E1 (`lumi.airrtc.agl001`, SRTS-A01): takes two AA batteries.\n- TVOC Air Quality Monitor (`lumi.airmonitor.acn01`, AAQS-S01): takes two CR2450.\n\nAnyone buying replacements by what Home Assistant shows gets the wrong batteries.\n\n### Evidence\n…",
+        "at": "2026-12-31T22:44:19Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+        "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)",
+        "at": "2026-12-31T21:18:49Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor",
+        "at": "2026-12-31T21:19:00Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/8ccc2ce6d87aa19d9dc264d58dae834e9f5e42ea",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n\nBoth showed the defaults for Xiaomi quirks, a CR2032 and quantity 1. Aqara's\nspecifications list two AA cells for the thermostat (SRTS-A01) and two\nCR2450 for the TVOC monitor (AAQS-S01).",
+        "at": "2026-12-31T21:18:56Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+        "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n### Summary\n\nSeverity: low (the audit's estimate)\n…",
+        "at": "2026-12-31T21:25:14Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
+  },
+  "I_kwDOCWxUHM8AAAABui9mSA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9mSA",
+        "PR_kwDOCWxUHM8AAAABb8ZPiQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that older Xiaomi and Aqara metering devices can show an extra Total power sensor when zigpy restores a stale value from its database.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1"
+        ]
+      },
+      "changed": {
+        "text": "The linked fix would mark the old total-active-power attribute unsupported so ZHA skips creating the sensor.",
+        "evidenceIds": [
+          "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695",
+          "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8",
+          "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be"
+        ]
+      },
+      "why": {
+        "text": "The stale reading can return on restart. In the proposed fix, existing entities would remain without a value until removed.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1",
+          "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+        "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value\n### Problem\n\nSeverity: low (the audit's estimate)\n\nSome Xiaomi and Aqara plugs, relays and wall switches with power metering have an extra \"Total power\" sensor in ZHA that shows a wrong value and never changes.\n…",
+        "at": "2026-12-31T22:44:07Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+        "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value",
+        "at": "2026-12-31T21:19:12Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches",
+        "at": "2026-12-31T21:19:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/1d749af2d4660186e4250cbf34f142f596bc2451",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n\nOlder versions of the quirk stored the energy consumption as the total\nactive power. The cluster tried to clear it in its constructor, but zigpy\nrestores the value from its database after applying the quirk, so ZHA\nkept showing it as a power sensor that never changes.\n\nReport the attribute as unsupported instead, so ZHA doesn't create the\nsensor.",
+        "at": "2026-12-31T21:19:19Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n### Summary\n\nSeverity: low (the audit's estimate)\n\nXiaomi and Aqara plugs, relays and wall switches with power metering that were used with a zha-quirks version older than zigpy/zha-device-handlers#4095 can have an extra \"Total power\" sensor with a wrong value that never changes.\n…",
+        "at": "2026-12-31T21:28:03Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
+  },
+  "PR_kwDOCWxUHM8AAAABb8ZPiQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9mSA",
+        "PR_kwDOCWxUHM8AAAABb8ZPiQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that older Xiaomi and Aqara metering devices can show an extra Total power sensor when zigpy restores a stale value from its database.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1"
+        ]
+      },
+      "changed": {
+        "text": "The linked fix would mark the old total-active-power attribute unsupported so ZHA skips creating the sensor.",
+        "evidenceIds": [
+          "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695",
+          "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8",
+          "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be"
+        ]
+      },
+      "why": {
+        "text": "The stale reading can return on restart. In the proposed fix, existing entities would remain without a value until removed.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1",
+          "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+        "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value\n### Problem\n\nSeverity: low (the audit's estimate)\n\nSome Xiaomi and Aqara plugs, relays and wall switches with power metering have an extra \"Total power\" sensor in ZHA that shows a wrong value and never changes.\n…",
+        "at": "2026-12-31T22:44:07Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695": {
+        "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+        "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value",
+        "at": "2026-12-31T21:19:12Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches",
+        "at": "2026-12-31T21:19:22Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/1d749af2d4660186e4250cbf34f142f596bc2451",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n\nOlder versions of the quirk stored the energy consumption as the total\nactive power. The cluster tried to clear it in its constructor, but zigpy\nrestores the value from its database after applying the quirk, so ZHA\nkept showing it as a power sensor that never changes.\n\nReport the attribute as unsupported instead, so ZHA doesn't create the\nsensor.",
+        "at": "2026-12-31T21:19:19Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+        "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n### Summary\n\nSeverity: low (the audit's estimate)\n\nXiaomi and Aqara plugs, relays and wall switches with power metering that were used with a zha-quirks version older than zigpy/zha-device-handlers#4095 can have an extra \"Total power\" sensor with a wrong value that never changes.\n…",
+        "at": "2026-12-31T21:28:03Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
+  },
+  "I_kwDODojvD88AAAABukkOHg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABukkOHg",
+        "PR_kwDODojvD88AAAABb9udEQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that commands can fail with an internal AttributeError after a Z-Stack coordinator disconnects.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would check the connection before and after waiting for the request lock, and raise DeliveryError when the coordinator is disconnected.",
+        "evidenceIds": [
+          "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060",
+          "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      },
+      "why": {
+        "text": "Home Assistant can handle DeliveryError as a delivery failure. The author reports that some Windows requests may still time out while the port closes.",
+        "evidenceIds": [
+          "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324": {
+        "itemId": "I_kwDODojvD88AAAABukkOHg",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost\n### Problem\n\nSeverity: low (the audit's estimate)\n…",
+        "at": "2026-12-31T23:29:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/331",
+        "text": "Raise `DeliveryError` for requests sent after the connection is lost",
+        "at": "2026-12-31T23:29:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78": {
+        "itemId": "I_kwDODojvD88AAAABukkOHg",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost",
+        "at": "2026-12-31T23:28:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/885bf1ed3cd1747100ae4990e2705439be81e1fe",
+        "text": "Raise `DeliveryError` for requests sent after the connection is lost\n\n`ZNP.request` only checked for `_uart is None`, and only before waiting for the\nrequest lock. After the port is lost, `_uart` is still set but its transport is\nnot, so requests failed with an `AttributeError` until the application\ndisconnected. Requests that waited for the lock during `disconnect` and ZDO\npackets sent after it failed the same way, as did restoring a child's\nassociation, which hid the original error.\n…",
+        "at": "2026-12-31T23:29:03Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/331#issuecomment-8268246822",
+        "text": "…",
+        "at": "2026-12-31T23:42:54Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
+  },
+  "PR_kwDODojvD88AAAABb9udEQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABukkOHg",
+        "PR_kwDODojvD88AAAABb9udEQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that commands can fail with an internal AttributeError after a Z-Stack coordinator disconnects.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would check the connection before and after waiting for the request lock, and raise DeliveryError when the coordinator is disconnected.",
+        "evidenceIds": [
+          "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060",
+          "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      },
+      "why": {
+        "text": "Home Assistant can handle DeliveryError as a delivery failure. The author reports that some Windows requests may still time out while the port closes.",
+        "evidenceIds": [
+          "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324": {
+        "itemId": "I_kwDODojvD88AAAABukkOHg",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost\n### Problem\n\nSeverity: low (the audit's estimate)\n…",
+        "at": "2026-12-31T23:29:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/331",
+        "text": "Raise `DeliveryError` for requests sent after the connection is lost",
+        "at": "2026-12-31T23:29:06Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78": {
+        "itemId": "I_kwDODojvD88AAAABukkOHg",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+        "text": "Requests fail with an AttributeError after the connection to the coordinator is lost",
+        "at": "2026-12-31T23:28:56Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/885bf1ed3cd1747100ae4990e2705439be81e1fe",
+        "text": "Raise `DeliveryError` for requests sent after the connection is lost\n\n`ZNP.request` only checked for `_uart is None`, and only before waiting for the\nrequest lock. After the port is lost, `_uart` is still set but its transport is\nnot, so requests failed with an `AttributeError` until the application\ndisconnected. Requests that waited for the lock during `disconnect` and ZDO\npackets sent after it failed the same way, as did restoring a child's\nassociation, which hid the original error.\n…",
+        "at": "2026-12-31T23:29:03Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101": {
+        "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/331#issuecomment-8268246822",
+        "text": "…",
+        "at": "2026-12-31T23:42:54Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T00:49:14.819Z",
+    "throughSequence": 16930
   }
 }

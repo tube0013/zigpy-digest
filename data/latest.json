@@ -1,771 +1,412 @@
 {
-  "id": "2026-12-31T18-43-46-776Z",
-  "generatedAt": "2026-12-31T18:43:46.748Z",
-  "bundleHash": "54f0b0cb9a2edd3d8ef0254e67e479fd3d1981deff331f03fa8995d1db2e1e1e",
-  "throughSequence": 16826,
-  "overview": "New quirk proposals cover the original Danfoss Icon controller and Aqara Floor Lamp T1. Linked reports and fixes address zero readings on Aqara US wall switches, incorrect battery information on Aqara motion sensors, and rejected temperature reporting settings on a Heiman CO alarm.",
+  "id": "2027-01-01T00-49-14-842Z",
+  "generatedAt": "2027-01-01T00:49:14.819Z",
+  "bundleHash": "bd7452ca1e82b3b72e43ec70e753a45f143df7e30fe342133b41e8261efee134",
+  "throughSequence": 16930,
+  "overview": "New proposals would correct Aqara battery listings, suppress a stale Total power sensor on Xiaomi and Aqara devices, and give Home Assistant a clearer error when a Z-Stack coordinator disconnects.",
   "summaries": [
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9TSA",
+        "PR_kwDOCWxUHM8AAAABb8Y_RA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that the Aqara Radiator Thermostat E1 and TVOC Air Quality Monitor inherit ZHA’s default listing of one CR2032.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would list two AA batteries for the thermostat and two CR2450 batteries for the monitor.",
+        "evidenceIds": [
+          "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07",
+          "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af",
+          "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41"
+        ]
+      },
+      "why": {
+        "text": "The change would correct the replacement battery information shown in ZHA. The pull request leaves battery percentage unchanged.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABui9mSA",
+        "PR_kwDOCWxUHM8AAAABb8ZPiQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that older Xiaomi and Aqara metering devices can show an extra Total power sensor when zigpy restores a stale value from its database.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1"
+        ]
+      },
+      "changed": {
+        "text": "The linked fix would mark the old total-active-power attribute unsupported so ZHA skips creating the sensor.",
+        "evidenceIds": [
+          "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695",
+          "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8",
+          "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be"
+        ]
+      },
+      "why": {
+        "text": "The stale reading can return on restart. In the proposed fix, existing entities would remain without a value until removed.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1",
+          "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd"
+        ]
+      }
+    },
+    {
+      "itemIds": [
+        "I_kwDODojvD88AAAABukkOHg",
+        "PR_kwDODojvD88AAAABb9udEQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit found that commands can fail with an internal AttributeError after a Z-Stack coordinator disconnects.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324"
+        ]
+      },
+      "changed": {
+        "text": "A linked pull request would check the connection before and after waiting for the request lock, and raise DeliveryError when the coordinator is disconnected.",
+        "evidenceIds": [
+          "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060",
+          "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      },
+      "why": {
+        "text": "Home Assistant can handle DeliveryError as a delivery failure. The author reports that some Windows requests may still time out while the port closes.",
+        "evidenceIds": [
+          "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101",
+          "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a"
+        ]
+      }
+    },
     {
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABb6cLxg"
       ],
-      "audience": "discover",
-      "context": {
-        "text": "ZHA already controls power, brightness and color on the Aqara Floor Lamp T1.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba"
-        ]
-      },
-      "changed": {
-        "text": "A new quirk proposes 48 named factory presets in the existing light entity, plus controls for music sync mode and microphone sensitivity.",
-        "evidenceIds": [
-          "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf"
-        ]
-      },
-      "why": {
-        "text": "Owners could select the lamp’s built-in effects and adjust sound response from ZHA.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba",
-          "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABuf7InA",
-        "PR_kwDOCWxUHM8AAAABb524Kg"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says ZHA shows the wrong replacement battery size for the Aqara T1 and E1 motion sensors.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABuf7InA:f24e0b8401feb987cc9316f6815e8c9987346b98bd7baadeafe20825f95befc3",
-          "item:PR_kwDOCWxUHM8AAAABb524Kg:a02ca41b9b1ef03ac85b9e486c54d91c78200fff84d5c1c2bdee788f6c2cb28b"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR uses CR2450 instead of CR1632 in both quirks and updates their battery-size tests, citing Aqara documentation.",
-        "evidenceIds": [
-          "526bc30d60865ceb1e1446bdcf8294fd55793a53c8adcb7c365b94fb970879b2",
-          "8a0ebe756c3b2177e67e30442a30a5d9c7df2b86668ef1040231f7001f875b15"
-        ]
-      },
-      "why": {
-        "text": "The change would correct the replacement battery information shown to owners.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABuf7InA:f24e0b8401feb987cc9316f6815e8c9987346b98bd7baadeafe20825f95befc3",
-          "item:PR_kwDOCWxUHM8AAAABb524Kg:a02ca41b9b1ef03ac85b9e486c54d91c78200fff84d5c1c2bdee788f6c2cb28b",
-          "526bc30d60865ceb1e1446bdcf8294fd55793a53c8adcb7c365b94fb970879b2",
-          "8a0ebe756c3b2177e67e30442a30a5d9c7df2b86668ef1040231f7001f875b15"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABb4fTtw"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "The original Danfoss Icon Zigbee module (0x0200) exposes up to 15 floor-heating rooms as separate endpoints.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb4fTtw:1465e400941d5efa712e95c33a385d92bda41feaa5413a56799d53b19d30cd6a"
-        ]
-      },
-      "changed": {
-        "text": "A new quirk would add room and controller controls, derive heating and cooling state from the output status, and show unknown when a room reports the invalid temperature sentinel.",
-        "evidenceIds": [
-          "3d730cedf847449ecce23a1140c0f0153064ea7da395f037a6fd5fe261462d4c",
-          "55ff55f4dbee0e0e62c0eee0b4a54edff11c7fa20642f5aa338eb90836fb8880",
-          "6138f5648741fcea347a40c90e540f661ba64f7844ea77b8e42aae482c503979",
-          "a0717bd7e666094912dd37a51d7da24334a436e1c306cd3c2d14631fe916bab4"
-        ]
-      },
-      "why": {
-        "text": "The author reports writing and reading back two floor minimum settings on a 13-room controller.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb4fTtw:1465e400941d5efa712e95c33a385d92bda41feaa5413a56799d53b19d30cd6a",
-          "3d730cedf847449ecce23a1140c0f0153064ea7da395f037a6fd5fe261462d4c",
-          "55ff55f4dbee0e0e62c0eee0b4a54edff11c7fa20642f5aa338eb90836fb8880",
-          "6138f5648741fcea347a40c90e540f661ba64f7844ea77b8e42aae482c503979",
-          "a0717bd7e666094912dd37a51d7da24334a436e1c306cd3c2d14631fe916bab4"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABub40ag",
-        "PR_kwDOCWxUHM8AAAABb2ficA"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "A report says the Aqara WS-USC03 and WS-USC04 US wall switches with neutral can show zero energy and voltage in ZHA.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABub40ag:466d768c2e0055813deee900d2859cc7690b3c960a3ae0633933fa20a26106c9",
-          "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR adds both models to the heartbeat parser. The author reports that replayed data updated energy, voltage and power for all five matching quirks.",
-        "evidenceIds": [
-          "d43689bdc86cce9df3c817783137e3458066cd2400248826929bc8f7060073ee",
-          "a62a0cd0ec87d30c46b65afcc689d3a77b3775a88ad58cbe3df6fee2a663b808"
-        ]
-      },
-      "why": {
-        "text": "Hardware testing would help confirm that both models send usable measurements.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABub40ag:466d768c2e0055813deee900d2859cc7690b3c960a3ae0633933fa20a26106c9",
-          "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4",
-          "d43689bdc86cce9df3c817783137e3458066cd2400248826929bc8f7060073ee",
-          "a62a0cd0ec87d30c46b65afcc689d3a77b3775a88ad58cbe3df6fee2a663b808"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOCWxUHM8AAAABtog84w",
-        "PR_kwDOCWxUHM8AAAABb1t3wg"
-      ],
-      "audience": "discover",
-      "context": {
-        "text": "The Heiman HS1CA-E-PLUS CO alarm rejected ZHA’s default temperature reporting settings in the reporter’s tests.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtog84w:68fe7ef20f7d5967f963204b9b643053fea44b7ac2889ef506a7cd4608b3dabd",
-          "item:PR_kwDOCWxUHM8AAAABb1t3wg:20ae0a61de5f83f9fbbbcb7bfea9d4db49120a24e5be479f3059b29b83e9ea69"
-        ]
-      },
-      "changed": {
-        "text": "The linked PR uses the settings the device accepted and returned on readback, with a 10-second minimum, a 3,600-second maximum and a 1 °C change threshold.",
-        "evidenceIds": [
-          "ca9284e05fd58b0e3e5e7f5f4e7f729bfdeb2f7298c148182eec5745b8584e79",
-          "a2b08a093f60762d189808b24f2b370ae445140e8170e51486c72eeef117aed7"
-        ]
-      },
-      "why": {
-        "text": "The quirk would reconfigure temperature reporting using settings supported by the tested unit.",
-        "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABtog84w:68fe7ef20f7d5967f963204b9b643053fea44b7ac2889ef506a7cd4608b3dabd",
-          "item:PR_kwDOCWxUHM8AAAABb1t3wg:20ae0a61de5f83f9fbbbcb7bfea9d4db49120a24e5be479f3059b29b83e9ea69",
-          "ca9284e05fd58b0e3e5e7f5f4e7f729bfdeb2f7298c148182eec5745b8584e79",
-          "a2b08a093f60762d189808b24f2b370ae445140e8170e51486c72eeef117aed7"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOByrqxs8AAAABf2W-Cg"
-      ],
       "audience": "following",
       "context": {
-        "text": "A report tracks devices that become unreachable when their short address changes without an announcement.",
+        "text": "The Aqara Floor Lamp T1 quirk proposes named presets and music-sync controls.",
         "evidenceIds": [
-          "item:I_kwDOByrqxs8AAAABf2W-Cg:72574390d25a2574bd3f0a52ee69f9fdd9cacd8c4c862c46e7c39f2a38afe694"
+          "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359"
         ]
       },
       "changed": {
-        "text": "A contributor reported three cases where a Shelly device sent link status messages from its new address before a local automation restarted it. A scheduled map scan had yet to run.",
+        "text": "The pull request moved out of draft and added test coverage for scene refresh, static color restoration and failure cases.",
         "evidenceIds": [
-          "1cd9cda84f25b4a19073c0687c895a40d2a9ce1b5d274656cf7f15b40bc51179",
-          "fc7c38d745adb6684e05c33a12d21c0c3a1ea01ca813bcd3e1ddb709bfca915f"
+          "5045413d2f24e6f6b2769264b3ae59576af171308c5965a1b4516885f8d80b8c",
+          "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3"
         ]
       },
       "why": {
-        "text": "The thread discusses an active address lookup to recover faster, with a rate limit because each lookup needs a network-wide broadcast.",
+        "text": "Those cases cover how the proposed controls switch between presets and ordinary light settings.",
         "evidenceIds": [
-          "item:I_kwDOByrqxs8AAAABf2W-Cg:72574390d25a2574bd3f0a52ee69f9fdd9cacd8c4c862c46e7c39f2a38afe694",
-          "1cd9cda84f25b4a19073c0687c895a40d2a9ce1b5d274656cf7f15b40bc51179",
-          "fc7c38d745adb6684e05c33a12d21c0c3a1ea01ca813bcd3e1ddb709bfca915f"
+          "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3",
+          "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359"
         ]
-      }
-    },
-    {
-      "itemIds": [
-        "I_kwDOLeEdzc8AAAABuaslZg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "A report describes devices grouped under Unknown parent on the ZHA map for weeks.",
-        "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABuaslZg:64a7bcd35ddc41a753382b62f9312ff5ddae6a64fefea715335e4cd73b396df3"
-        ]
-      },
-      "changed": {
-        "text": "A reply explains that the group reflects missing parent information from topology scans and distinguishes it from the separate offline indicator.",
-        "evidenceIds": [
-          "4595965910c56acad2cbbd0d63720ee5f8707164ffd42c6f6294bad18505fdbc"
-        ]
-      },
-      "why": {
-        "text": "A sensor can keep reporting even when ZHA cannot draw the connection to its parent.",
-        "evidenceIds": [
-          "item:I_kwDOLeEdzc8AAAABuaslZg:64a7bcd35ddc41a753382b62f9312ff5ddae6a64fefea715335e4cd73b396df3",
-          "4595965910c56acad2cbbd0d63720ee5f8707164ffd42c6f6294bad18505fdbc"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM7QCGCg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The SONOFF quirk proposal turns detached relay toggle messages into Button events.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM7QCGCg:848ef4f70cf7aadeb66f1a187906535089fe49362db47057bed0e27f80d55037"
-        ]
-      },
-      "changed": {
-        "text": "Hardware testing confirmed one event per press on the tested switches, with each MINI-ZB2GS channel on its own child device. The author also tested the MINI-ZBD and reported the same behavior as the ZBMINIR2.",
-        "evidenceIds": [
-          "61d0b22a4ddc87de2eeff3ce7ba73343e07bbcfaaef24bfa9130057bc4616dad",
-          "6abb9d84cdf3ac49c6868bcd851715293ea93e84827a6a91a818b55fbdb52c9c",
-          "8180407d365749c44147875a9c0c9272f764c2d5faac5d0d46e99f361f868d3b",
-          "02eb3562ecb4386854ae875fb2ed3759cf2aa8d1984971e5a444a9f5a26fc79f",
-          "83d09af45502e4ce9bc19bf42b267de2d04d8d015f0a849fe666e7dd32b291ec"
-        ]
-      },
-      "why": {
-        "text": "The PR author deferred redesigning the separate per-channel detach controls to a later PR.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM7QCGCg:848ef4f70cf7aadeb66f1a187906535089fe49362db47057bed0e27f80d55037",
-          "61d0b22a4ddc87de2eeff3ce7ba73343e07bbcfaaef24bfa9130057bc4616dad",
-          "6abb9d84cdf3ac49c6868bcd851715293ea93e84827a6a91a818b55fbdb52c9c",
-          "8180407d365749c44147875a9c0c9272f764c2d5faac5d0d46e99f361f868d3b",
-          "02eb3562ecb4386854ae875fb2ed3759cf2aa8d1984971e5a444a9f5a26fc79f",
-          "83d09af45502e4ce9bc19bf42b267de2d04d8d015f0a849fe666e7dd32b291ec"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABL_bMNw"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The Danfoss Icon2 quirk would expose per-room activity and diagnostics.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL_bMNw:a290ac9f88a1a0e0744dd1994ff8da8b9c786ff4b18d6db8ae45d8058184bfaa"
-        ]
-      },
-      "changed": {
-        "text": "After comparing the original Icon proposal, a reviewer replayed diagnostics with the invalid room temperature value and got −327.68 °C. Their approval stands, with a suggestion to filter the value.",
-        "evidenceIds": [
-          "085045ce5224f8499574e16e6408c0326efcbc30e1622d6e19a1c17051ebe1ed",
-          "ee13a7765f49ee602f7d5ae0896269b17f87b2f85a74dbdb27ddd7c663a1cae1"
-        ]
-      },
-      "why": {
-        "text": "Filtering the sentinel would show an unknown temperature until a valid report arrives. The reviewer says this value has yet to be reported from an Icon2.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABL_bMNw:a290ac9f88a1a0e0744dd1994ff8da8b9c786ff4b18d6db8ae45d8058184bfaa",
-          "085045ce5224f8499574e16e6408c0326efcbc30e1622d6e19a1c17051ebe1ed",
-          "ee13a7765f49ee602f7d5ae0896269b17f87b2f85a74dbdb27ddd7c663a1cae1"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABUztimg"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The FP300 proposal exposes the temperature and humidity sampling mode and custom sampling period.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztimg:87902df820f891ada7af799578d30bad9c3c9ad150efe8a310df7ea9ec5594d8"
-        ]
-      },
-      "changed": {
-        "text": "An FP300 accepted changes between Custom at 60 seconds and Low at 600 seconds, and reported both writes back.",
-        "evidenceIds": [
-          "afb3c9536aa82ed1fed2f703a9f3067b4120996fe33a3751fbc28c082634de13"
-        ]
-      },
-      "why": {
-        "text": "The test confirms that the hardware accepted both settings. A controlled comparison of the two modes is still open.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztimg:87902df820f891ada7af799578d30bad9c3c9ad150efe8a310df7ea9ec5594d8",
-          "afb3c9536aa82ed1fed2f703a9f3067b4120996fe33a3751fbc28c082634de13"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABUztlUA"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The FP300 illuminance sampling PR adds preset modes and a custom period.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztlUA:c4149c19e3ca8d4a375f9e94be37f247c062ef5a90682eac34d686f00a28f93f"
-        ]
-      },
-      "changed": {
-        "text": "The author published measured response times for a large light change: 1–11 seconds on High and 3 and 7 seconds on Low. Two Custom trials with a 10-second period took 6 and 1 seconds.",
-        "evidenceIds": [
-          "4e5d0bfd6d3032aede8bd83be444369c53de77737de461d157bcfd69feb70343"
-        ]
-      },
-      "why": {
-        "text": "The small hardware test showed similar response times across the modes for a large change.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztlUA:c4149c19e3ca8d4a375f9e94be37f247c062ef5a90682eac34d686f00a28f93f",
-          "4e5d0bfd6d3032aede8bd83be444369c53de77737de461d157bcfd69feb70343"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABUztouw"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The FP300 proposal adds temperature reporting controls for Custom sampling mode.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztouw:e528c5cba5342a86efaa564326f29e9e501e480e3359d7564d92b6c07dad26df"
-        ]
-      },
-      "changed": {
-        "text": "The full hardware trace showed the selected temperature intervals alongside a separate 900-second ZHA reporting stream. Over 22 hours, the author saw no gap longer than 900 seconds.",
-        "evidenceIds": [
-          "45ee227e79a6f4ba01f0c2bfc5e22efc579ff084484bb56edf21ed74a163aba3"
-        ]
-      },
-      "why": {
-        "text": "With the observed ZHA configuration, choosing an interval above 900 seconds would leave the faster ZHA stream in place.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztouw:e528c5cba5342a86efaa564326f29e9e501e480e3359d7564d92b6c07dad26df",
-          "45ee227e79a6f4ba01f0c2bfc5e22efc579ff084484bb56edf21ed74a163aba3"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABUztrWQ"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The FP300 proposal adds humidity reporting controls for Custom sampling mode.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztrWQ:284116a1277503057672b9e3c229837f6d68e0e98c327efbcfa771302a1f48f3"
-        ]
-      },
-      "changed": {
-        "text": "The tester saw a separate humidity report every 900 seconds alongside the configured interval and no gap longer than 900 seconds over 22 hours.",
-        "evidenceIds": [
-          "93a11ca1f1b7d6e3467b384e56d059bc926d2200924d25a6c2da2ef5fdf3f23d"
-        ]
-      },
-      "why": {
-        "text": "At the tested ZHA settings, a device interval above 900 seconds would leave the faster ZHA reports in place.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztrWQ:284116a1277503057672b9e3c229837f6d68e0e98c327efbcfa771302a1f48f3",
-          "93a11ca1f1b7d6e3467b384e56d059bc926d2200924d25a6c2da2ef5fdf3f23d"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABUztt4w"
-      ],
-      "audience": "following",
-      "context": {
-        "text": "The FP300 proposal adds illuminance reporting options when light sampling is set to Custom.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztt4w:a6004fb3eb5482dd97bcc0e09ae9d84e810f1f25b3605a0d5ecd3e3cf11b0833"
-        ]
-      },
-      "changed": {
-        "text": "The tester reports a separate 900-second ZHA stream alongside the shorter device intervals. Large light changes still arrived within a few seconds.",
-        "evidenceIds": [
-          "d783f6f0476cbd6a660b7ed02f3505f46455d9b4585b0199abd5426757909014"
-        ]
-      },
-      "why": {
-        "text": "The proposed settings can give more frequent readings in a steady room while the existing ZHA reporting continues.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABUztt4w:a6004fb3eb5482dd97bcc0e09ae9d84e810f1f25b3605a0d5ecd3e3cf11b0833",
-          "d783f6f0476cbd6a660b7ed02f3505f46455d9b4585b0199abd5426757909014"
-        ]
-      }
-    },
-    {
-      "itemIds": [
-        "PR_kwDOCWxUHM8AAAABb2ficA"
-      ],
-      "audience": "input",
-      "context": {
-        "text": "The Aqara neutral-switch quirk proposes reading energy, voltage and power from the device heartbeat.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4"
-        ]
-      },
-      "changed": {
-        "text": "The author reports successful simulated heartbeat tests at PR opening and calls for hardware confirmation.",
-        "evidenceIds": [
-          "a62a0cd0ec87d30c46b65afcc689d3a77b3775a88ad58cbe3df6fee2a663b808"
-        ]
-      },
-      "why": {
-        "text": "Testing both models would help establish which measurements arrive on real devices.",
-        "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4",
-          "a62a0cd0ec87d30c46b65afcc689d3a77b3775a88ad58cbe3df6fee2a663b808"
-        ]
-      },
-      "request": {
-        "text": "Test the proposed quirk on an Aqara WS-USC03 or WS-USC04 and check whether energy, voltage and power update.",
-        "quote": "This needs a test on a device, ideally one of each model.",
-        "evidenceId": "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4"
       }
     }
   ],
   "evidence": {
-    "item:PR_kwDOCWxUHM8AAAABb6cLxg:0f9e4bbbc7783a5cc4cd21954bf08ed10a822c03efd19d31c8580156146c65ba": {
+    "item:I_kwDOCWxUHM8AAAABui9TSA:efb223b8fb2c1f4065c4d7ba24769bccea23271cae9aa0088e0337c1b9014a4b": {
+      "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+      "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)\n### Problem\n\nSeverity: low (the audit's estimate)\n\nZHA shows one CR2032 as the battery of two Aqara devices that use something else:\n\n- Radiator Thermostat E1 (`lumi.airrtc.agl001`, SRTS-A01): takes two AA batteries.\n- TVOC Air Quality Monitor (`lumi.airmonitor.acn01`, AAQS-S01): takes two CR2450.\n\nAnyone buying replacements by what Home Assistant shows gets the wrong batteries.\n\n### Evidence\n…",
+      "at": "2026-12-31T22:44:19Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "a7678bef204f9149ad89715e0dbb9a453cb6ce53a82459cfd1f2117991cd9d07": {
+      "itemId": "I_kwDOCWxUHM8AAAABui9TSA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+      "text": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)",
+      "at": "2026-12-31T21:18:49Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "00155408966b4c34f6395a2330e1ebc3294eb6d9c63e1c642402fc1a308d75af": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+      "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor",
+      "at": "2026-12-31T21:19:00Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "7cd7b617b2a6a871e6dd38baef9b96b6ccc303955ef182250acc88c74ee04f41": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/8ccc2ce6d87aa19d9dc264d58dae834e9f5e42ea",
+      "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n\nBoth showed the defaults for Xiaomi quirks, a CR2032 and quantity 1. Aqara's\nspecifications list two AA cells for the thermostat (SRTS-A01) and two\nCR2450 for the TVOC monitor (AAQS-S01).",
+      "at": "2026-12-31T21:18:56Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABb8Y_RA:4f1b15960b7dc9f6bc73f03098878a62a814f968ac8a057756c0c3151837af51": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+      "text": "Fix battery size of Aqara E1 thermostat and TVOC monitor\n### Summary\n\nSeverity: low (the audit's estimate)\n…",
+      "at": "2026-12-31T21:25:14Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:I_kwDOCWxUHM8AAAABui9mSA:65fa10b28be52816a422f759501803ff9a7f46ad58209b439a375740059311a1": {
+      "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+      "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value\n### Problem\n\nSeverity: low (the audit's estimate)\n\nSome Xiaomi and Aqara plugs, relays and wall switches with power metering have an extra \"Total power\" sensor in ZHA that shows a wrong value and never changes.\n…",
+      "at": "2026-12-31T22:44:07Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "71654eca4097bb36d0b159f51b867cbfe6f1130028d8020111b3af01be83c695": {
+      "itemId": "I_kwDOCWxUHM8AAAABui9mSA",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+      "text": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value",
+      "at": "2026-12-31T21:19:12Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "b6558a0673d6d8b0c881a35b4f316ecdaa09576080ebe93c9fa29b04e8b6f1f8": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+      "text": "Fix stale total active power on Xiaomi plugs, relays and switches",
+      "at": "2026-12-31T21:19:22Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "5473e5e10de22cc672cc8eaebc761f2b9b8d6d6d1c0da4cb3ea85d5b8712a5be": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/1d749af2d4660186e4250cbf34f142f596bc2451",
+      "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n\nOlder versions of the quirk stored the energy consumption as the total\nactive power. The cluster tried to clear it in its constructor, but zigpy\nrestores the value from its database after applying the quirk, so ZHA\nkept showing it as a power sensor that never changes.\n\nReport the attribute as unsupported instead, so ZHA doesn't create the\nsensor.",
+      "at": "2026-12-31T21:19:19Z",
+      "kind": "commit",
+      "excerpted": false
+    },
+    "item:PR_kwDOCWxUHM8AAAABb8ZPiQ:83c518f404f076fd1a0b3685fd71c79d130de71f8bc5aa244714659b27f74bcd": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+      "text": "Fix stale total active power on Xiaomi plugs, relays and switches\n### Summary\n\nSeverity: low (the audit's estimate)\n\nXiaomi and Aqara plugs, relays and wall switches with power metering that were used with a zha-quirks version older than zigpy/zha-device-handlers#4095 can have an extra \"Total power\" sensor with a wrong value that never changes.\n…",
+      "at": "2026-12-31T21:28:03Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "item:I_kwDODojvD88AAAABukkOHg:c4b3cd9f9890d50d8c6cc732ba712b763f341d5f5f97391946a0eb56f3632324": {
+      "itemId": "I_kwDODojvD88AAAABukkOHg",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+      "text": "Requests fail with an AttributeError after the connection to the coordinator is lost\n### Problem\n\nSeverity: low (the audit's estimate)\n…",
+      "at": "2026-12-31T23:29:08Z",
+      "kind": "snapshot",
+      "excerpted": true
+    },
+    "f523212db7955793b90443c6c74c705bd6dc5ef51bb696263c061de96da24060": {
+      "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/331",
+      "text": "Raise `DeliveryError` for requests sent after the connection is lost",
+      "at": "2026-12-31T23:29:06Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "d0beac8b6497b6308f10e7b50c33ae7af5a9fb896d633cbcad5266baaf402d78": {
+      "itemId": "I_kwDODojvD88AAAABukkOHg",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+      "text": "Requests fail with an AttributeError after the connection to the coordinator is lost",
+      "at": "2026-12-31T23:28:56Z",
+      "kind": "new",
+      "excerpted": false
+    },
+    "8476e3deb924a5f3d9c5592d152fb46b45457ec50f6c6c4490594bd44e93bd4a": {
+      "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+      "url": "https://github.com/zigpy/zigpy-znp/commit/885bf1ed3cd1747100ae4990e2705439be81e1fe",
+      "text": "Raise `DeliveryError` for requests sent after the connection is lost\n\n`ZNP.request` only checked for `_uart is None`, and only before waiting for the\nrequest lock. After the port is lost, `_uart` is still set but its transport is\nnot, so requests failed with an `AttributeError` until the application\ndisconnected. Requests that waited for the lock during `disconnect` and ZDO\npackets sent after it failed the same way, as did restoring a child's\nassociation, which hid the original error.\n…",
+      "at": "2026-12-31T23:29:03Z",
+      "kind": "commit",
+      "excerpted": true
+    },
+    "9c8d152a7de612e63f3cd4622c91092a931cc98f8daeb4ee0febe4a83e3a1101": {
+      "itemId": "PR_kwDODojvD88AAAABb9udEQ",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/331#issuecomment-8268246822",
+      "text": "…",
+      "at": "2026-12-31T23:42:54Z",
+      "kind": "comment",
+      "excerpted": true
+    },
+    "item:PR_kwDOCWxUHM8AAAABb6cLxg:07cedc722baa55a321e317333ccaf64478a2488c6bb415c80258cb6865353359": {
       "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
       "url": "https://github.com/zigpy/zha-device-handlers/pull/6182",
-      "text": "Add support for Aqara floor lamp T1\nAdd a quirk for the [Aqara Floor Lamp T1](https://eu.aqara.com/products/floor-lamp-t1) (LB-L18D / LB-L18E, Zigbee model `lumi.models.4447_6207`). ZHA already controls the lamp’s power, brightness, and color, but does not expose its factory presets or music-sync settings.\nThe quirk exposes all 48 factory presets by name in the existing light’s Effect menu, [based on this form post](https://forum.aqara.com/t/h1-permanent-outdoor-lights-presets-exposed-to-apple-home-assist\n…",
-      "at": "2026-12-31T18:37:39Z",
+      "text": "Add support for Aqara floor lamp T1\n## Proposed change\nAdd a quirk for the [Aqara Floor Lamp T1](https://eu.aqara.com/products/floor-lamp-t1) (LB-L18D / LB-L18E, Zigbee model `lumi.models.4447_6207`). ZHA already controls the lamp’s power, brightness, and color, but does not expose its factory presets or music-sync settings.\n…",
+      "at": "2026-12-31T21:22:33Z",
       "kind": "snapshot",
       "excerpted": true
     },
-    "391837688839c1ba5cc4499145ab75b8b20fe58627120703c23c260baddbadbf": {
+    "5045413d2f24e6f6b2769264b3ae59576af171308c5965a1b4516885f8d80b8c": {
       "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
       "url": "https://github.com/zigpy/zha-device-handlers/pull/6182",
-      "text": "Add support for Aqara floor lamp T1",
-      "at": "2026-12-31T18:34:01Z",
-      "kind": "new",
+      "text": "false",
+      "at": "2026-12-31T21:22:33Z",
+      "kind": "ready",
       "excerpted": false
     },
-    "item:I_kwDOCWxUHM8AAAABuf7InA:f24e0b8401feb987cc9316f6815e8c9987346b98bd7baadeafe20825f95befc3": {
-      "itemId": "I_kwDOCWxUHM8AAAABuf7InA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6180",
-      "text": "Aqara T1 and E1 motion sensors show the wrong battery size (CR1632 instead of CR2450)\nSeverity: low (the audit's estimate)\nFor the Aqara motion sensor T1 (`lumi.motion.agl02`) and E1 (`lumi.motion.acn001`), ZHA shows CR1632 as the battery size. Both sensors take a CR2450, so anyone buying a replacement by what Home Assistant shows gets a cell that doesn't fit.\n- Aqara's manual for the E1, model RTCGQ15LM, lists \"Battery: CR2450\": [manual (PDF)](https://static-resource.aqara.com/temp/%E4%BA%BA%E4%BD%93%E4%\n…",
-      "at": "2026-12-31T17:48:21Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABb524Kg:a02ca41b9b1ef03ac85b9e486c54d91c78200fff84d5c1c2bdee788f6c2cb28b": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb524Kg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6181",
-      "text": "Fix battery size of Aqara T1 and E1 motion sensors\nSeverity: low (the audit's estimate)\nZHA shows CR1632 as the battery size of the Aqara motion sensors T1 (`lumi.motion.agl02`) and E1 (`lumi.motion.acn001`). Both take a CR2450, according to [Aqara's manual for the E1 …\n- `motion_agl02.py`, `motion_acn001.py`: battery size CR1632 → CR2450. The quantity stays 1.\n…",
-      "at": "2026-12-31T17:53:32Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "526bc30d60865ceb1e1446bdcf8294fd55793a53c8adcb7c365b94fb970879b2": {
-      "itemId": "I_kwDOCWxUHM8AAAABuf7InA",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6180",
-      "text": "Aqara T1 and E1 motion sensors show the wrong battery size (CR1632 instead of CR2450)",
-      "at": "2026-12-31T17:48:10Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "8a0ebe756c3b2177e67e30442a30a5d9c7df2b86668ef1040231f7001f875b15": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb524Kg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6181",
-      "text": "Fix battery size of Aqara T1 and E1 motion sensors",
-      "at": "2026-12-31T17:48:20Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABb4fTtw:1465e400941d5efa712e95c33a385d92bda41feaa5413a56799d53b19d30cd6a": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6179",
-      "text": "Add Danfoss Icon main controller quirk (0x0200)\nAdds a v2 quirk for the Danfoss Icon Zigbee module (model `0x0200`), which controls up to 15 floor-heating rooms, one Zigbee endpoint per room.\nPer room (each room is its own child device):\n- Battery of the room thermostat (ZHA hides it by default, since the module itself is mains powered)\n…",
-      "at": "2026-12-31T17:04:11Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "3d730cedf847449ecce23a1140c0f0153064ea7da395f037a6fd5fe261462d4c": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6179",
-      "text": "Add Danfoss Icon main controller quirk (0x0200)",
-      "at": "2026-12-31T16:09:52Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "55ff55f4dbee0e0e62c0eee0b4a54edff11c7fa20642f5aa338eb90836fb8880": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/b22ea569dc990a8576fdade2d0c50b26d4fd2758",
-      "text": "Add Danfoss Icon main controller quirk (0x0200)\nAdds per-room battery, heating output, room status, floor sensor mode and\nwritable floor temperature limits, plus controller diagnostics on endpoint\n232. running_state is derived from the output status so the climate\n…",
-      "at": "2026-12-31T13:44:25Z",
-      "kind": "commit",
-      "excerpted": true
-    },
-    "6138f5648741fcea347a40c90e540f661ba64f7844ea77b8e42aae482c503979": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/777a6df506323a4661fc149cfffb8573753fe7a9",
-      "text": "Danfoss Icon: drop invalid room temperature, add room temperature sensor\n\n- Drop local_temperature 0x8000 (-327.68 degrees), which the controller\n  reports for a room it has lost contact with, also when read from the cache\n- Add a room temperature sensor per room\n- Add water status 'no flow' and multimaster role 'secondary 3' from the\n  Danfoss Zigbee API spec\n- Allow floor max temperature down to 15 degrees\n- Keep tests to the quirk's own code\n\nCo-authored-by: Claude",
-      "at": "2026-12-31T13:44:26Z",
+    "dce7de59d77e3178cfa1c67d86242cea8ad5588b3f0d8a566221d80ca89ec8c3": {
+      "itemId": "PR_kwDOCWxUHM8AAAABb6cLxg",
+      "url": "https://github.com/zigpy/zha-device-handlers/commit/0b7b3fbe53bef78fc2e6b39b870aeeaf2dec28be",
+      "text": "Cover Floor Lamp T1 scene refresh, static color restore and failures",
+      "at": "2026-12-31T18:43:50Z",
       "kind": "commit",
       "excerpted": false
-    },
-    "a0717bd7e666094912dd37a51d7da24334a436e1c306cd3c2d14631fe916bab4": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "url": "https://github.com/zigpy/zha-device-handlers/commit/034108dab8c34851900b7fb0c4aa5fe418a7980f",
-      "text": "Danfoss Icon: show cooling in the HVAC action\n\nA room with an active output counts as cooling when its system mode is\ncool or, without a heat or cool system mode, when the controller reports\ncool water flow. The rooms' running_state follows changes to either.\n\nCo-authored-by: Claude",
-      "at": "2026-12-31T15:38:41Z",
-      "kind": "commit",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABub40ag:466d768c2e0055813deee900d2859cc7690b3c960a3ae0633933fa20a26106c9": {
-      "itemId": "I_kwDOCWxUHM8AAAABub40ag",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6177",
-      "text": "Aqara US wall switches with neutral (WS-USC03, WS-USC04): energy and voltage stay at 0\nSeverity: medium (the audit's estimate)\nOn the Aqara US wall switches with neutral, WS-USC03 (`lumi.switch.b1naus01`) and WS-USC04 (`lumi.switch.b2naus01`), the \"Summation delivered\" and voltage sensors stay at 0 when the quirk is applied. Power can stay at 0 too: its other source is the AnalogInput cluster on endpoint 21, and three of the …\n…",
-      "at": "2026-12-31T14:44:43Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABb2ficA:3acea74c93eaa16532e73360e040d0628972b15508c9233823655ce5ece414b4": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb2ficA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6178",
-      "text": "This needs a test on a device, ideally one of each model.",
-      "at": "2026-12-31T13:55:31Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "d43689bdc86cce9df3c817783137e3458066cd2400248826929bc8f7060073ee": {
-      "itemId": "I_kwDOCWxUHM8AAAABub40ag",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6177",
-      "text": "Aqara US wall switches with neutral (WS-USC03, WS-USC04): energy and voltage stay at 0",
-      "at": "2026-12-31T13:49:39Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "a62a0cd0ec87d30c46b65afcc689d3a77b3775a88ad58cbe3df6fee2a663b808": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb2ficA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6178",
-      "text": "Parse heartbeat energy and voltage for Aqara US wall switches with neutral",
-      "at": "2026-12-31T13:49:49Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "item:I_kwDOCWxUHM8AAAABtog84w:68fe7ef20f7d5967f963204b9b643053fea44b7ac2889ef506a7cd4608b3dabd": {
-      "itemId": "I_kwDOCWxUHM8AAAABtog84w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-      "text": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE\nThe HEIMAN HS1CA-E-PLUS carbon monoxide detector rejects the temperature reporting configuration during pairing and device reconfiguration in ZHA.\nCluster: TemperatureMeasurement (0x0402)\nAttribute: measured_value (0x0000)\n…",
-      "at": "2026-12-31T12:51:18Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABb1t3wg:20ae0a61de5f83f9fbbbcb7bfea9d4db49120a24e5be479f3059b29b83e9ea69": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb1t3wg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6176",
-      "text": "Fix the temperature reporting configuration of the Heiman HS1CA-E-PLUS\nFixes zigpy/zha-device-handlers#6115\nThe Heiman HS1CA-E-PLUS CO alarm rejects the temperature reporting configuration that ZHA sends (30 s / 900 s / 0.5 °C) with `INVALID_VALUE`, and the \"Reconfigure\" dialog shows an error for it. This PR makes ZHA ask for values that the device accepts.\nThese are the results on the reporter's device (firmware 0x00000027). The first one is from ZHA's own request, the others were tried with ZHA Toolkit:\n…",
-      "at": "2026-12-31T12:58:44Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "ca9284e05fd58b0e3e5e7f5f4e7f729bfdeb2f7298c148182eec5745b8584e79": {
-      "itemId": "PR_kwDOCWxUHM8AAAABb1t3wg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6176",
-      "text": "Fix the temperature reporting configuration of the Heiman HS1CA-E-PLUS",
-      "at": "2026-12-31T12:51:00Z",
-      "kind": "new",
-      "excerpted": false
-    },
-    "a2b08a093f60762d189808b24f2b370ae445140e8170e51486c72eeef117aed7": {
-      "itemId": "I_kwDOCWxUHM8AAAABtog84w",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115#issuecomment-8254472522",
-      "text": "Thanks, your results answer the question. The device accepts a change of 1 °C, but not 0.5 °C, and it also doesn't accept the 30 and 900 second intervals together for the temperature. ZHA's default has both problems.\nhttps://github.com/zigpy/zha-device-handlers/pull/6176 makes ZHA ask for the combination that your device accepted: 10 s / 3600 s / 1 °C. Once a Home Assistant update includes it, \"Reconfigure\" should no longer show an error for the temperature. Until then, you can ignore the error.\n…",
-      "at": "2026-12-31T12:51:18Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:I_kwDOByrqxs8AAAABf2W-Cg:72574390d25a2574bd3f0a52ee69f9fdd9cacd8c4c862c46e7c39f2a38afe694": {
-      "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-      "url": "https://github.com/zigpy/zigpy/issues/1978",
-      "text": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair\nAfter the NCP reported an NWK (short address) conflict, a router device was silently re-addressed (0xB666 -> 0x5976). The coordinator knows the new mapping from the moment it assigns it — on every frame it emits `incomingSenderEui64Handler` with the device's EUI64 (the frames carry the …\n…",
-      "at": "2026-12-31T14:55:05Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "1cd9cda84f25b4a19073c0687c895a40d2a9ce1b5d274656cf7f15b40bc51179": {
-      "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-      "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8254897588",
-      "text": "Yes, a search like that would work with zigpy's code: it already handles the answer. What is missing is the request. Nothing in zigpy or ZHA sends a `NWK_addr_req` today, so whether and when to send one is a call for the maintainers.\n- **Of the fixes discussed here, only a search helps in the 4 lost cases.** The others use the sender's IEEE address from a received message, so they need at least one message from the new address. A ZNP stick doesn't report that IEEE address anyway.\n…",
-      "at": "2026-12-31T13:10:43Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "fc7c38d745adb6684e05c33a12d21c0c3a1ea01ca813bcd3e1ddb709bfca915f": {
-      "itemId": "I_kwDOByrqxs8AAAABf2W-Cg",
-      "url": "https://github.com/zigpy/zigpy/issues/1978#issuecomment-8255737094",
-      "text": "I can't say for the scan: in all 3 cases an automation of mine restarted the Shelly after 15 to 20 minutes, so it never got that far. But yes, until then it sent a link status from the new address about every 30 s, and nothing else of its own except relayed broadcasts. So I'd expect other routers to …\nA search would then mainly make it faster, minutes instead of up to 4 hours. I run it as a local automation now, only for these two devices: it asks after 4 minutes of silence, at most every 3 minutes, and s\n…",
-      "at": "2026-12-31T13:48:50Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:I_kwDOLeEdzc8AAAABuaslZg:64a7bcd35ddc41a753382b62f9312ff5ddae6a64fefea715335e4cd73b396df3": {
-      "itemId": "I_kwDOLeEdzc8AAAABuaslZg",
-      "url": "https://github.com/zigpy/zha/issues/1257",
-      "text": "Functional devices stuck with \"unknown parent\" for weeks\nThese have been stuck this way for several weeks, despite all the connected devices working fine.  How are they even connecting with an \"unknown parent\"?\nExpected result:  Devices show connected to whatever they are actually talking to to get on onto the mesh\nsupport\n…",
-      "at": "2026-12-31T13:10:54Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "4595965910c56acad2cbbd0d63720ee5f8707164ffd42c6f6294bad18505fdbc": {
-      "itemId": "I_kwDOLeEdzc8AAAABuaslZg",
-      "url": "https://github.com/zigpy/zha/issues/1257#issuecomment-8254901391",
-      "text": "\"Unknown parent\" isn't a device on your network. The map draws that group for every device whose parent it can't determine. The devices do have a parent and talk through it, the map just doesn't know which one.\nZHA can't ask a sleeping battery-powered device who its parent is. It asks the coordinator and the routers which devices they know about, every 4 hours. If no online router lists your leak sensor, the sensor ends up in this group. Some routers leave such devices out all the time, or drop them from\n…",
-      "at": "2026-12-31T13:10:54Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM7QCGCg:848ef4f70cf7aadeb66f1a187906535089fe49362db47057bed0e27f80d55037": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
-      "text": "Add button event entities to Sonoff ZBMINIR2 and MINI-ZB2GS, disable \"Opening\" sensor by default\nThe Sonoff ZBMINIR2 and MINI-ZB2GS (and soon also -L, see #4902) get by default the \"Opening\" sensor for their/both channel(s). The problem with that sensor in combination with those devices is the following:\nThe device only sends a \"toggle\" event on the OnOff cluster, the real state of the external switch is unknown in detached relay mode. Zigpy code only toggles the internal \"opening\" attribute on each toggl\n…",
-      "at": "2026-12-31T16:41:35Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "61d0b22a4ddc87de2eeff3ce7ba73343e07bbcfaaef24bfa9130057bc4616dad": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8257886448",
-      "text": "FYI, for the MINI-ZB2GS, each button entity is part of the child device. @zigpy-review-bot ",
-      "at": "2026-12-31T15:18:42Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "6abb9d84cdf3ac49c6868bcd851715293ea93e84827a6a91a818b55fbdb52c9c": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8257997256",
-      "text": "Thanks for testing it on both devices. One event per press, with each MINI-ZB2GS button on its own child device, is how it should work. That was the last open point from my side, so I have nothing left to change here. Merging is up to a maintainer.\nYou don't need to re-pair a device to check the \"Opening\" sensor. In the ZHA diagnostics I regenerated with this PR for the ZBMINIR2, MINI-ZBD and MINI-ZB2GS-L, it is disabled by default for new devices. The MINI-ZB2GS quirk is a copy of the MINI-ZB2GS-L one, s\n…",
-      "at": "2026-12-31T15:23:25Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "8180407d365749c44147875a9c0c9272f764c2d5faac5d0d46e99f361f868d3b": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8258475847",
-      "text": "I also tested with MINI-ZBD. In detached mode it behaves identical to ZBMINIR2.",
-      "at": "2026-12-31T15:40:23Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "02eb3562ecb4386854ae875fb2ed3759cf2aa8d1984971e5a444a9f5a26fc79f": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#issuecomment-8259880477",
-      "text": "Thanks, it is IMHO too complicated. Not sure if the change is worth to get rid of the select box. I will ask Claude to help me with that in a separate PR after this one is merged.",
-      "at": "2026-12-31T16:41:35Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "83d09af45502e4ce9bc19bf42b267de2d04d8d015f0a849fe666e7dd32b291ec": {
-      "itemId": "PR_kwDOCWxUHM7QCGCg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903#pullrequestreview-6575626385",
-      "text": "Hi @zigpy-review-bot and @TheJulianJES,\nI tested the updated quirk with my devices. Both ZBMINIR2 and MINI-ZB2GS show the additional \"Button\" entity (\"Taste\" in German), which recognizes the toggle events sent by the device as \"single button\" presses. I only see a single event per press (as before).\nI was not able to check if the default \"Opening\" sensor is now disabled by default, as I did not delete and re-add the device to my  network. I disabled the entity already before testing.\n…",
-      "at": "2026-12-31T15:17:14Z",
-      "kind": "review",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABL_bMNw:a290ac9f88a1a0e0744dd1994ff8da8b9c786ff4b18d6db8ae45d8058184bfaa": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-      "text": "Add Danfoss Icon2 main controller quirk\nAdds a v2 quirk for the Danfoss Icon2 floor heating main controller (`0x0210` Basic, `0x0211` Advanced).\nThe controller exposes one endpoint per configured room (1–15) with a Thermostat cluster, and endpoint 232 for the controller itself. Without a quirk, `pi_heating_demand` and `running_state` are not available on the zone endpoints, so the climate entities never show an HVAC action. Danfoss reports zone …\n…",
-      "at": "2026-12-31T17:22:44Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "085045ce5224f8499574e16e6408c0326efcbc30e1622d6e19a1c17051ebe1ed": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8260699146",
-      "text": "For reference: I've opened #6179, a quirk for the original Danfoss Icon Zigbee module (model `0x0200`). Danfoss documents both controllers in the same Zigbee API spec (AM535029985638en), and the room and controller attributes have the same IDs, so the two quirks overlap a lot.\nA few things that may be useful to align:\n- **Model overlap:** this PR also matches `0x8020`/`0x8021` (24V room thermostats). The original Icon uses those thermostats too, so an Icon module paired under one of those models would get\n…",
-      "at": "2026-12-31T17:17:19Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "ee13a7765f49ee602f7d5ae0896269b17f87b2f85a74dbdb27ddd7c663a1cae1": {
-      "itemId": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646#issuecomment-8260818347",
-      "text": "I checked these points against this PR's head and [Danfoss' document](https://assets.danfoss.com/documents/526388/AM535029985638en-000102.pdf). None of them blocks the merge, and my approval stands. The first one is worth adding, here or in a follow-up.\n- **Invalid room temperature:** this applies here too. The document gives `0x8000` as the default of `LocalTemperature` for both generations, and ZHA's climate entity doesn't filter it. When I replay this PR's diagnostics with that value, the zone shows −3\n…",
-      "at": "2026-12-31T17:22:43Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABUztimg:87902df820f891ada7af799578d30bad9c3c9ad150efe8a310df7ea9ec5594d8": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztimg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5918",
-      "text": "Add FP300 temperature and humidity sampling\nExpose FP300 temperature and humidity sampling on the Aqara manufacturer cluster:\n- `temp_humidity_sampling` (`0x0170`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `temp_humidity_sampling_period` (`0x0162`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\n…",
-      "at": "2026-12-31T12:50:39Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "afb3c9536aa82ed1fed2f703a9f3067b4120996fe33a3751fbc28c082634de13": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztimg",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5918#issuecomment-8254458454",
-      "text": "Follow-up from the reporting test.\n\n- I set the mode to \"Custom\" and the period to 60 s for a day, then back to \"Low\" and 600 s. Each write was accepted and reported back by the sensor (0x0170 = 4 and 1, 0x0162 = 60000 and 600000).\n- With the mode on Custom, the interval settings from #5920 and #5921 took effect; the numbers are on those PRs.\n- I did not compare Low and Custom with everything else unchanged.\n",
-      "at": "2026-12-31T12:50:39Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABUztlUA:c4149c19e3ca8d4a375f9e94be37f247c062ef5a90682eac34d686f00a28f93f": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztlUA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5919",
-      "text": "Add FP300 light sampling\nExpose FP300 illuminance sampling on the Aqara manufacturer cluster:\n- `light_sampling` (`0x0192`), uint8: off 0, low 1, medium 2, high 3, custom 4\n- `light_sampling_period` (`0x0193`), uint32 milliseconds, shown in seconds (0.5–3600, step 0.5, multiplier 0.001), disabled until enabled because it applies in custom mode\n…",
-      "at": "2026-12-31T12:50:41Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "4e5d0bfd6d3032aede8bd83be444369c53de77737de461d157bcfd69feb70343": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztlUA",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5919#issuecomment-8254458928",
-      "text": "Follow-up on whether the mode changes how often illuminance updates.\n\n- Low against High, switching the room light on and off: the report came 1–11 s later on High (six switches) and 3 s and 7 s later on Low (two switches). No visible difference for a large change.\n- On Custom with a period of 10 s it came 6 s and 1 s later.\n- Each mode write was accepted and reported back (0x0192 = 1, 4, 3).\n- With the mode on Custom, the interval from #5922 took effect; the numbers are there.\n",
-      "at": "2026-12-31T12:50:41Z",
-      "kind": "comment",
-      "excerpted": false
-    },
-    "item:PR_kwDOCWxUHM8AAAABUztouw:e528c5cba5342a86efaa564326f29e9e501e480e3359d7564d92b6c07dad26df": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztouw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5920",
-      "text": "Add FP300 temperature reporting\nExpose FP300 temperature reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `temp_reporting_mode` (`0x0165`), uint8: threshold 1, interval 2, threshold and interval 3\n- `temp_reporting_interval` (`0x0163`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
-      "at": "2026-12-31T12:50:42Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "45ee227e79a6f4ba01f0c2bfc5e22efc579ff084484bb56edf21ed74a163aba3": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztouw",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5920#issuecomment-8254459340",
-      "text": "Follow-up on whether these change how often temperature arrives in ZHA. Sampling mode from #5918 on Custom, reporting mode left on \"Threshold and interval\".\n- Interval 600 s: reports 586 s apart.\n- Interval 1800 s, overnight in an unchanged room: reports 1758 s apart.\n- ZHA's own reporting keeps running next to that: a second series of reports exactly 900 s apart the whole time. Over 22 hours no gap between two temperature reports was longer than 900 s.\n…",
-      "at": "2026-12-31T12:50:42Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABUztrWQ:284116a1277503057672b9e3c229837f6d68e0e98c327efbcfa771302a1f48f3": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztrWQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5921",
-      "text": "Add FP300 humidity reporting\nExpose FP300 humidity reporting on the Aqara manufacturer cluster. These apply when sampling is custom. The select for that is added in #5918, so that one should be merged first:\n- `humidity_reporting_mode` (`0x016C`), uint8: threshold 1, interval 2, threshold and interval 3\n- `humidity_reporting_interval` (`0x016A`), uint32 milliseconds, shown in seconds (600–3600, step 600, multiplier 0.001)\n…",
-      "at": "2026-12-31T12:50:43Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "93a11ca1f1b7d6e3467b384e56d059bc926d2200924d25a6c2da2ef5fdf3f23d": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztrWQ",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5921#issuecomment-8254459807",
-      "text": "Follow-up on whether these change how often humidity arrives in ZHA. Sampling mode from #5918 on Custom, reporting mode left on \"Threshold and interval\".\n- Interval 600 s: reports 586 s apart.\n- Interval 1800 s, overnight in an unchanged room: reports 1758 s apart.\n- ZHA's own reporting keeps running next to that, with a report every 900 s. Over 22 hours no gap between two humidity reports was longer than 900 s.\n…",
-      "at": "2026-12-31T12:50:43Z",
-      "kind": "comment",
-      "excerpted": true
-    },
-    "item:PR_kwDOCWxUHM8AAAABUztt4w:a6004fb3eb5482dd97bcc0e09ae9d84e810f1f25b3605a0d5ecd3e3cf11b0833": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztt4w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5922",
-      "text": "Add FP300 light reporting\nExpose FP300 illuminance reporting on the Aqara manufacturer cluster. These apply when light sampling is custom. The select for that is added in #5919, so that one should be merged first:\n- `light_reporting_mode` (`0x0196`), uint8: threshold 1, interval 2, threshold and interval 3\n- `light_reporting_interval` (`0x0194`), uint32 milliseconds, shown in seconds (20–3600, step 20, multiplier 0.001)\n…",
-      "at": "2026-12-31T12:50:44Z",
-      "kind": "snapshot",
-      "excerpted": true
-    },
-    "d783f6f0476cbd6a660b7ed02f3505f46455d9b4585b0199abd5426757909014": {
-      "itemId": "PR_kwDOCWxUHM8AAAABUztt4w",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5922#issuecomment-8254460233",
-      "text": "Follow-up on whether these change when illuminance arrives in ZHA. Light sampling mode from #5919 on Custom (period 10 s), reporting mode left on \"Threshold and interval\".\n- Interval 60 s, dark unchanged room: a report every 58.5 s. Before, at 3600 s, reports only came on changes.\n- Interval 600 s, overnight: a report every 585 s.\n- ZHA's own reporting keeps running next to that, with a report every 900 s.\n…",
-      "at": "2026-12-31T12:50:44Z",
-      "kind": "comment",
-      "excerpted": true
     }
   },
   "items": {
+    "I_kwDOCWxUHM8AAAABui9TSA": {
+      "id": "I_kwDOCWxUHM8AAAABui9TSA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6183,
+      "type": "issue",
+      "title": "Aqara E1 thermostat and TVOC monitor show the wrong battery (one CR2032)",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6183",
+      "status": "open",
+      "createdAt": "2026-12-31T21:18:49Z",
+      "updatedAt": "2026-12-31T22:44:19Z",
+      "labels": [
+        "Aqara",
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/5683"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABb8Y_RA": {
+      "id": "PR_kwDOCWxUHM8AAAABb8Y_RA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6184,
+      "type": "pr",
+      "title": "Fix battery size of Aqara E1 thermostat and TVOC monitor",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6184",
+      "status": "open",
+      "createdAt": "2026-12-31T21:19:00Z",
+      "updatedAt": "2026-12-31T21:25:14Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: small PR",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/6183"
+      ],
+      "head": "8ccc2ce6d87aa19d9dc264d58dae834e9f5e42ea",
+      "draft": false
+    },
+    "I_kwDOCWxUHM8AAAABui9mSA": {
+      "id": "I_kwDOCWxUHM8AAAABui9mSA",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6185,
+      "type": "issue",
+      "title": "Xiaomi and Aqara power metering devices can show an old, wrong \"Total power\" value",
+      "url": "https://github.com/zigpy/zha-device-handlers/issues/6185",
+      "status": "open",
+      "createdAt": "2026-12-31T21:19:12Z",
+      "updatedAt": "2026-12-31T22:44:07Z",
+      "labels": [
+        "Aqara",
+        "bot: PR open",
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4095",
+        "https://github.com/zigpy/zha-device-handlers/issues/4863"
+      ]
+    },
+    "PR_kwDOCWxUHM8AAAABb8ZPiQ": {
+      "id": "PR_kwDOCWxUHM8AAAABb8ZPiQ",
+      "repo": "zigpy/zha-device-handlers",
+      "number": 6186,
+      "type": "pr",
+      "title": "Fix stale total active power on Xiaomi plugs, relays and switches",
+      "url": "https://github.com/zigpy/zha-device-handlers/pull/6186",
+      "status": "open",
+      "createdAt": "2026-12-31T21:19:22Z",
+      "updatedAt": "2026-12-31T21:28:03Z",
+      "labels": [
+        "Aqara",
+        "bot-watch: fix",
+        "bot: 2.0 migration done",
+        "bot: code audit",
+        "bot: ready",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zha-device-handlers/issues/4095",
+        "https://github.com/zigpy/zha-device-handlers/issues/4863",
+        "https://github.com/zigpy/zha-device-handlers/issues/6185"
+      ],
+      "head": "1d749af2d4660186e4250cbf34f142f596bc2451",
+      "draft": false
+    },
+    "I_kwDODojvD88AAAABukkOHg": {
+      "id": "I_kwDODojvD88AAAABukkOHg",
+      "repo": "zigpy/zigpy-znp",
+      "number": 330,
+      "type": "issue",
+      "title": "Requests fail with an AttributeError after the connection to the coordinator is lost",
+      "url": "https://github.com/zigpy/zigpy-znp/issues/330",
+      "status": "open",
+      "createdAt": "2026-12-31T23:28:56Z",
+      "updatedAt": "2026-12-31T23:29:08Z",
+      "labels": [
+        "bot: code audit"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/home-assistant/core/issues/139154",
+        "https://github.com/home-assistant/core/issues/179352",
+        "https://github.com/zigpy/zigpy-znp/issues/203"
+      ]
+    },
+    "PR_kwDODojvD88AAAABb9udEQ": {
+      "id": "PR_kwDODojvD88AAAABb9udEQ",
+      "repo": "zigpy/zigpy-znp",
+      "number": 331,
+      "type": "pr",
+      "title": "Raise `DeliveryError` for requests sent after the connection is lost",
+      "url": "https://github.com/zigpy/zigpy-znp/pull/331",
+      "status": "open",
+      "createdAt": "2026-12-31T23:29:06Z",
+      "updatedAt": "2026-12-31T23:44:37Z",
+      "labels": [
+        "bot-watch: fix",
+        "bot: code audit",
+        "bot: unrequested PR",
+        "bugfix"
+      ],
+      "author": "zigpy-review-bot",
+      "bot": false,
+      "links": [
+        "https://github.com/zigpy/zigpy-znp/issues/330"
+      ],
+      "head": "8de38df56ed104763d529416dbd77d406c427f8a",
+      "draft": false
+    },
     "PR_kwDOCWxUHM8AAAABb6cLxg": {
       "id": "PR_kwDOCWxUHM8AAAABb6cLxg",
       "repo": "zigpy/zha-device-handlers",
@@ -775,396 +416,19 @@
       "url": "https://github.com/zigpy/zha-device-handlers/pull/6182",
       "status": "open",
       "createdAt": "2026-12-31T18:34:01Z",
-      "updatedAt": "2026-12-31T18:37:39Z",
-      "labels": [],
+      "updatedAt": "2026-12-31T21:22:33Z",
+      "labels": [
+        "Aqara",
+        "bot: 2.0 migration done",
+        "bot: needs changes",
+        "new quirk"
+      ],
       "author": "calvinwoehrle",
       "bot": false,
       "links": [
         "https://github.com/Koenkk/zigbee-herdsman-converters/pull/14015"
       ],
-      "head": "3e9815836fc629c5993100202a1959681e2edc76",
-      "draft": true
-    },
-    "I_kwDOCWxUHM8AAAABuf7InA": {
-      "id": "I_kwDOCWxUHM8AAAABuf7InA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6180,
-      "type": "issue",
-      "title": "Aqara T1 and E1 motion sensors show the wrong battery size (CR1632 instead of CR2450)",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6180",
-      "status": "open",
-      "createdAt": "2026-12-31T17:48:10Z",
-      "updatedAt": "2026-12-31T17:48:21Z",
-      "labels": [
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/5683"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABb524Kg": {
-      "id": "PR_kwDOCWxUHM8AAAABb524Kg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6181,
-      "type": "pr",
-      "title": "Fix battery size of Aqara T1 and E1 motion sensors",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6181",
-      "status": "open",
-      "createdAt": "2026-12-31T17:48:20Z",
-      "updatedAt": "2026-12-31T17:53:32Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/5683",
-        "https://github.com/zigpy/zha-device-handlers/issues/6180"
-      ],
-      "head": "2b233badcf748f27b75095728f8dcd643d02c83a",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABb4fTtw": {
-      "id": "PR_kwDOCWxUHM8AAAABb4fTtw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6179,
-      "type": "pr",
-      "title": "Add Danfoss Icon main controller quirk (0x0200)",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6179",
-      "status": "open",
-      "createdAt": "2026-12-31T16:09:52Z",
-      "updatedAt": "2026-12-31T17:04:11Z",
-      "labels": [
-        "bot: 2.0 migration done",
-        "bot: needs changes",
-        "bot: needs maintainer",
-        "new quirk"
-      ],
-      "author": "anagram-NOj",
-      "bot": false,
-      "links": [],
-      "head": "681bc8d5688d7d70eea9611414bab74539f14dad",
-      "draft": false
-    },
-    "I_kwDOCWxUHM8AAAABub40ag": {
-      "id": "I_kwDOCWxUHM8AAAABub40ag",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6177,
-      "type": "issue",
-      "title": "Aqara US wall switches with neutral (WS-USC03, WS-USC04): energy and voltage stay at 0",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6177",
-      "status": "open",
-      "createdAt": "2026-12-31T13:49:39Z",
-      "updatedAt": "2026-12-31T14:44:43Z",
-      "labels": [
-        "Aqara",
-        "bot: PR open",
-        "bot: code audit"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/2520",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/20498",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/20053",
-        "https://github.com/zigpy/zha-device-handlers/issues/2907",
-        "https://github.com/zigpy/zha-device-handlers/issues/5686",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/18380",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/20286",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/30793"
-      ]
-    },
-    "PR_kwDOCWxUHM8AAAABb2ficA": {
-      "id": "PR_kwDOCWxUHM8AAAABb2ficA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6178,
-      "type": "pr",
-      "title": "Parse heartbeat energy and voltage for Aqara US wall switches with neutral",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6178",
-      "status": "open",
-      "createdAt": "2026-12-31T13:49:49Z",
-      "updatedAt": "2026-12-31T13:55:31Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: code audit",
-        "bot: ready",
-        "bot: small PR",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/5686",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/20498",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/20286",
-        "https://github.com/Koenkk/zigbee2mqtt/issues/30793",
-        "https://github.com/zigpy/zha-device-handlers/issues/6177"
-      ],
-      "head": "af34b0ceff480e790940f437c469fb94b1756cdb",
-      "draft": true
-    },
-    "I_kwDOCWxUHM8AAAABtog84w": {
-      "id": "I_kwDOCWxUHM8AAAABtog84w",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6115,
-      "type": "issue",
-      "title": "[BUG] HEIMAN HS1CA-E-PLUS – Temperature reporting configuration rejected with INVALID_VALUE",
-      "url": "https://github.com/zigpy/zha-device-handlers/issues/6115",
-      "status": "open",
-      "createdAt": "2026-12-29T11:30:53Z",
-      "updatedAt": "2026-12-31T12:51:18Z",
-      "labels": [
-        "bot: PR open",
-        "possible bug"
-      ],
-      "author": "zdenex",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOCWxUHM8AAAABb1t3wg": {
-      "id": "PR_kwDOCWxUHM8AAAABb1t3wg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 6176,
-      "type": "pr",
-      "title": "Fix the temperature reporting configuration of the Heiman HS1CA-E-PLUS",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/6176",
-      "status": "open",
-      "createdAt": "2026-12-31T12:51:00Z",
-      "updatedAt": "2026-12-31T12:58:44Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "bot: unrequested PR",
-        "bugfix"
-      ],
-      "author": "zigpy-review-bot",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/6115",
-        "https://github.com/zigpy/zha-device-handlers/issues/6065"
-      ],
-      "head": "a3ecf00abbd2ffe6312a46c7cd5370cc66c74e74",
-      "draft": false
-    },
-    "I_kwDOByrqxs8AAAABf2W-Cg": {
-      "id": "I_kwDOByrqxs8AAAABf2W-Cg",
-      "repo": "zigpy/zigpy",
-      "number": 1978,
-      "type": "issue",
-      "title": "Known device silently re-addressed after NWK conflict is never adopted: frames from new NWK dropped as \"Unknown device\", stale NWK persisted in zigbee.db until manual re-pair",
-      "url": "https://github.com/zigpy/zigpy/issues/1978",
-      "status": "open",
-      "createdAt": "2026-11-16T22:36:50Z",
-      "updatedAt": "2026-12-31T14:55:05Z",
-      "labels": [],
-      "author": "Kreinoee",
-      "bot": false,
-      "links": [
-        "https://github.com/home-assistant/core/issues/115202",
-        "https://github.com/home-assistant/core/issues/85881",
-        "https://github.com/home-assistant/core/issues/133627",
-        "https://github.com/zigpy/bellows/issues/465",
-        "https://github.com/zigpy/zigpy/issues/1943",
-        "https://github.com/zigpy/zha/issues/981",
-        "https://github.com/zigpy/zha/issues/1004"
-      ]
-    },
-    "I_kwDOLeEdzc8AAAABuaslZg": {
-      "id": "I_kwDOLeEdzc8AAAABuaslZg",
-      "repo": "zigpy/zha",
-      "number": 1257,
-      "type": "issue",
-      "title": "Functional devices stuck with \"unknown parent\" for weeks",
-      "url": "https://github.com/zigpy/zha/issues/1257",
-      "status": "open",
-      "createdAt": "2026-12-31T12:34:11Z",
-      "updatedAt": "2026-12-31T13:10:54Z",
-      "labels": [
-        "support"
-      ],
-      "author": "scarolan",
-      "bot": false,
-      "links": []
-    },
-    "PR_kwDOCWxUHM7QCGCg": {
-      "id": "PR_kwDOCWxUHM7QCGCg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 4903,
-      "type": "pr",
-      "title": "Add button event entities to Sonoff ZBMINIR2 and MINI-ZB2GS, disable \"Opening\" sensor by default",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
-      "status": "open",
-      "createdAt": "2026-04-05T10:06:56Z",
-      "updatedAt": "2026-12-31T16:41:35Z",
-      "labels": [
-        "bot-watch: fix",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "breaking change",
-        "enhancement",
-        "needs reviewer answer"
-      ],
-      "author": "uschindler",
-      "bot": false,
-      "links": [
-        "https://github.com/zigpy/zha-device-handlers/issues/4364"
-      ],
-      "head": "2d659553cec0c36bb786f42695775f99d6138524",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABL_bMNw": {
-      "id": "PR_kwDOCWxUHM8AAAABL_bMNw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5646,
-      "type": "pr",
-      "title": "Add Danfoss Icon2 main controller quirk",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5646",
-      "status": "open",
-      "createdAt": "2026-10-31T17:01:07Z",
-      "updatedAt": "2026-12-31T17:22:44Z",
-      "labels": [
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: ready",
-        "new quirk"
-      ],
-      "author": "jeppenejsum",
-      "bot": false,
-      "links": [],
-      "head": "ae3d5683eddb237f88b78cb5415e7a0df87f99be",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABUztimg": {
-      "id": "PR_kwDOCWxUHM8AAAABUztimg",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5918,
-      "type": "pr",
-      "title": "Add FP300 temperature and humidity sampling",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5918",
-      "status": "open",
-      "createdAt": "2026-12-07T12:26:29Z",
-      "updatedAt": "2026-12-31T12:50:39Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "enhancement"
-      ],
-      "author": "patricksmms",
-      "bot": false,
-      "links": [],
-      "head": "62d62668527d438f3a1d60a6ae7a93faf89a6eea",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABUztlUA": {
-      "id": "PR_kwDOCWxUHM8AAAABUztlUA",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5919,
-      "type": "pr",
-      "title": "Add FP300 light sampling",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5919",
-      "status": "open",
-      "createdAt": "2026-12-07T12:26:32Z",
-      "updatedAt": "2026-12-31T12:50:41Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "enhancement"
-      ],
-      "author": "patricksmms",
-      "bot": false,
-      "links": [],
-      "head": "114a58de4cbb614ae4d90356d879ff90f70f8256",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABUztouw": {
-      "id": "PR_kwDOCWxUHM8AAAABUztouw",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5920,
-      "type": "pr",
-      "title": "Add FP300 temperature reporting",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5920",
-      "status": "open",
-      "createdAt": "2026-12-07T12:26:35Z",
-      "updatedAt": "2026-12-31T12:50:42Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "enhancement"
-      ],
-      "author": "patricksmms",
-      "bot": false,
-      "links": [],
-      "head": "784073fca17435f37de307c34e8ed2f9c2d83d85",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABUztrWQ": {
-      "id": "PR_kwDOCWxUHM8AAAABUztrWQ",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5921,
-      "type": "pr",
-      "title": "Add FP300 humidity reporting",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5921",
-      "status": "open",
-      "createdAt": "2026-12-07T12:26:38Z",
-      "updatedAt": "2026-12-31T12:50:43Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "enhancement"
-      ],
-      "author": "patricksmms",
-      "bot": false,
-      "links": [],
-      "head": "9b5649d5c84bb59c4bf5630fa7c0dd4aaa8c912c",
-      "draft": false
-    },
-    "PR_kwDOCWxUHM8AAAABUztt4w": {
-      "id": "PR_kwDOCWxUHM8AAAABUztt4w",
-      "repo": "zigpy/zha-device-handlers",
-      "number": 5922,
-      "type": "pr",
-      "title": "Add FP300 light reporting",
-      "url": "https://github.com/zigpy/zha-device-handlers/pull/5922",
-      "status": "open",
-      "createdAt": "2026-12-07T12:26:40Z",
-      "updatedAt": "2026-12-31T12:50:44Z",
-      "labels": [
-        "Aqara",
-        "bot-watch: review",
-        "bot: 2.0 migration done",
-        "bot: needs maintainer",
-        "bot: ready",
-        "enhancement"
-      ],
-      "author": "patricksmms",
-      "bot": false,
-      "links": [],
-      "head": "d59e3c135489667718b60f14c108187ea5d44d82",
+      "head": "85f61d29f0c08968fb834424ddd117160036e7a5",
       "draft": false
     }
   }
