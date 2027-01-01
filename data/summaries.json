@@ -47788,55 +47788,953 @@
       "itemIds": [
         "PR_kwDOCWxUHM8AAAABcBZlSw"
       ],
-      "audience": "discover",
+      "audience": "following",
       "context": {
-        "text": "The author reports that Tuya TS0505B bulbs identifying as _TZ3210_cjnogdm9 reject standard startup settings and can flash or turn back off after a fade.",
+        "text": "The TS0505B quirk proposes startup controls and immediate level and color changes for bulbs whose firmware can mishandle fades.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f",
-          "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994"
+          "item:PR_kwDOCWxUHM8AAAABcBZlSw:f78c0e7116d01cf9472bd7704324b7f72016cc8b0cbafc075ece2cab75e9e668"
         ]
       },
       "changed": {
-        "text": "The proposed quirk adds controls for power-on behavior, brightness and color, and makes level and color transitions immediate.",
+        "text": "The revised description says the proposed light entity also suppresses transition support and adds a unit test for that behavior.",
         "evidenceIds": [
-          "4cb8bf7d6843f7e3ecfe785aede5365c588461b6a67d869688784195e8d4e0cb",
-          "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994"
+          "5e5ceda72dca4f45f0e581a6ba0d7d2db18d676513e3f7e9e2823dba9fbaf94b",
+          "c64344868c2e6e8f62c889c3db16686a1cdf8bb5c717d0a387d7760866cd4fc7"
         ]
       },
       "why": {
-        "text": "The author reports that five bulbs from one batch retained their custom defaults after a power cycle and applied level and color-temperature changes immediately.",
+        "text": "Home Assistant would see the device as a light whose changes are immediate, matching the quirk's zero-duration commands.",
         "evidenceIds": [
-          "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f"
+          "5e5ceda72dca4f45f0e581a6ba0d7d2db18d676513e3f7e9e2823dba9fbaf94b"
         ]
       }
     },
     "evidence": {
-      "item:PR_kwDOCWxUHM8AAAABcBZlSw:945779a4b713d135ab054e59728ad8d1ba47ba61ba690594b272373a80dc2d1f": {
+      "item:PR_kwDOCWxUHM8AAAABcBZlSw:f78c0e7116d01cf9472bd7704324b7f72016cc8b0cbafc075ece2cab75e9e668": {
         "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
         "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
-        "text": "…\n- Tested on five bulbs from a single batch - aliexpress item 1005004775089858\n…\n- Verified that custom power-on defaults survive a mains power cycle on all five bulbs.\n…\n- Verified live that `transition: 3` brightness and colour-temperature changes are applied immediately (forced `transition_time = 0`).\n…",
-        "at": "2027-01-01T06:31:55Z",
+        "text": "Add Tuya TS0505B power-on defaults and instant transitions\n## Proposed change\r\n\r\nAdd a v2 quirk for Tuya `TS0505B` bulbs with manufacturer `_TZ3210_cjnogdm9`.\r\n\r\nThese bulbs reject the ZCL StartUp attributes and instead implement power-on behaviour via the Tuya manufacturer-specific `tuyaOnStartUp` command (`0xF9` on the Color Control cluster `0x0300`). The quirk adds a local configuration cluster with Home Assistant config entities for:\r\n\r\n- Power-on behavior: Initial / Previous / Customized\r\n- Power-on color mode: Color Temperature / Color\r\n-\n…",
+        "at": "2027-01-01T08:23:16Z",
         "kind": "snapshot",
         "excerpted": true
       },
-      "ea9d25327bb7e896a1cfbf95f50c5e3372ab8ea9106586f184c1e6757f167994": {
+      "5e5ceda72dca4f45f0e581a6ba0d7d2db18d676513e3f7e9e2823dba9fbaf94b": {
         "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
-        "url": "https://github.com/zigpy/zha-device-handlers/commit/8d7e2b65c5538fb1c820bdb10ff3ec31f88ad6f2",
-        "text": "Add Tuya TS0505B power-on defaults and instant transitions\n\nAdd a v2 quirk for _TZ3210_cjnogdm9 TS0505B bulbs exposing the Tuya tuyaOnStartUp power-on behaviour and default colour/brightness through a local configuration cluster. Also force transition_time to 0 on Level Control and Color Control commands to work around the firmware transition-timer bug (flashing, state misreporting, and bulbs turning back off after a transition).",
-        "at": "2027-01-01T06:06:05Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
+        "text": "…\nThe quirk also replaces the Level Control and Color Control clusters to force `transition_time = 0` on level/colour commands, and replaces the light entity with a subclass that does not advertise `LightEntityFeature.TRANSITION` to Home Assistant. These bulbs have a firmware transition-timer bug where turning off with a transition, or turning on during a transition, can leave them flashing, misreporting state, or turning back off when the old timer expires:\n…\n- Unit tests cover the two payload layouts, the Initial/Previous zeroed payloads, transition clamping on both clusters, attribute key handling, missing-cluster handling, command failure logging, and the light entity clearing the transition feature flag (100% coverage of the new module).\n…",
+        "at": "2027-01-01T08:23:16Z",
+        "kind": "body_changed",
+        "excerpted": true
+      },
+      "c64344868c2e6e8f62c889c3db16686a1cdf8bb5c717d0a387d7760866cd4fc7": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/dcc689e58b7b4103752c8bda5dd9fa837e6cc39a",
+        "text": "TuyaTS0505BLight light entity that doesn't advertise transition support",
+        "at": "2027-01-01T08:15:28Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDOLeEdzc8AAAABurAHHQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABurAHHQ",
+        "PR_kwDOLeEdzc8AAAABcDB_1g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA report says Analog Input sensors that report energy in kWh can receive the measurement state class, which prevents Home Assistant from recording sums for the Energy dashboard.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABurAHHQ:e9cebdbd44f65e20979d0b14e107dfee06780716c6fa44121455ad5410c0a131"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes total_increasing for these energy sensors and adds tests for energy, power and quirk overrides.",
+        "evidenceIds": [
+          "e4c884ffbb29c3c1ba7ebdf528d40063cb3edf9491fea4d101b292992c637659",
+          "25a8cffdb3beaec4180ecb4efb4e43610bf8424a87b6e3334db0269d470c5ded",
+          "0aa0482069fed11c8f1b92fd3f1bcb664356a0d380a17c6a3467ddded9cc4375",
+          "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8"
+        ]
+      },
+      "why": {
+        "text": "The proposed default fits cumulative meters that reset to zero. The PR flags that a net meter whose reading can fall would still need a quirk to use total.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABurAHHQ:e9cebdbd44f65e20979d0b14e107dfee06780716c6fa44121455ad5410c0a131": {
+        "itemId": "I_kwDOLeEdzc8AAAABurAHHQ",
+        "url": "https://github.com/zigpy/zha/issues/1264",
+        "text": "Analog input energy sensors use the measurement state class, which Home Assistant doesn't allow for energy\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAn Analog Input sensor whose application type says it measures energy in kWh gets the `energy` device class together with the `measurement` state class. Home Assistant doesn't allow that combination. It logs a warning for the entity (\"is using state class 'measurement' which is impossible considering device class ('energy')\") and records mean, minimum and maximum statistics instead of a su\n…",
+        "at": "2027-01-01T09:16:13Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "e4c884ffbb29c3c1ba7ebdf528d40063cb3edf9491fea4d101b292992c637659": {
+        "itemId": "I_kwDOLeEdzc8AAAABurAHHQ",
+        "url": "https://github.com/zigpy/zha/issues/1264",
+        "text": "Analog input energy sensors use the measurement state class, which Home Assistant doesn't allow for energy",
+        "at": "2027-01-01T09:16:01Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "25a8cffdb3beaec4180ecb4efb4e43610bf8424a87b6e3334db0269d470c5ded": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/pull/1265",
+        "text": "Report energy analog inputs as a total",
+        "at": "2027-01-01T09:16:11Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0aa0482069fed11c8f1b92fd3f1bcb664356a0d380a17c6a3467ddded9cc4375": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/commit/382becb7d3f646fae8c911bb0c8aeb5b9700bcab",
+        "text": "Report energy analog inputs as a total\n\n`AnalogInputSensor` always uses the `measurement` state class. Home Assistant\ndoes not allow it for the `energy` device class that the application type\n0x0B (energy in kWh) gives the sensor: it logs a warning and keeps no sum\nstatistics, so the sensor can't be used in the energy dashboard.\n\nUse `total_increasing` for these, like the metering summation sensors, unless\na quirk sets another state class.",
+        "at": "2027-01-01T09:16:07Z",
         "kind": "commit",
         "excerpted": false
       },
-      "4cb8bf7d6843f7e3ecfe785aede5365c588461b6a67d869688784195e8d4e0cb": {
-        "itemId": "PR_kwDOCWxUHM8AAAABcBZlSw",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/6189",
-        "text": "Add Tuya TS0505B power-on defaults and instant transitions",
-        "at": "2027-01-01T06:16:59Z",
+      "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/pull/1265",
+        "text": "…\nThese sensors now use `total_increasing`, as the metering summation sensors do for energy. Sensors with any other application type keep their state class, and a quirk can still set another one.\n…\nOpen question for the maintainers: the application type only says that the value is energy, not whether it can go down. `total_increasing` handles a counter that restarts at 0, but on a net meter Home Assistant would take a large drop for a reset. Such a device needs `total`, which a quirk can set.\n…\n- New tests cover an energy and a power application type on the Espressif analog device dump, and quirks that set their own state class.\n…",
+        "at": "2027-01-01T09:19:28Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDOLeEdzc8AAAABcDB_1g": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABurAHHQ",
+        "PR_kwDOLeEdzc8AAAABcDB_1g"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA report says Analog Input sensors that report energy in kWh can receive the measurement state class, which prevents Home Assistant from recording sums for the Energy dashboard.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABurAHHQ:e9cebdbd44f65e20979d0b14e107dfee06780716c6fa44121455ad5410c0a131"
+        ]
+      },
+      "changed": {
+        "text": "A linked PR proposes total_increasing for these energy sensors and adds tests for energy, power and quirk overrides.",
+        "evidenceIds": [
+          "e4c884ffbb29c3c1ba7ebdf528d40063cb3edf9491fea4d101b292992c637659",
+          "25a8cffdb3beaec4180ecb4efb4e43610bf8424a87b6e3334db0269d470c5ded",
+          "0aa0482069fed11c8f1b92fd3f1bcb664356a0d380a17c6a3467ddded9cc4375",
+          "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8"
+        ]
+      },
+      "why": {
+        "text": "The proposed default fits cumulative meters that reset to zero. The PR flags that a net meter whose reading can fall would still need a quirk to use total.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABurAHHQ:e9cebdbd44f65e20979d0b14e107dfee06780716c6fa44121455ad5410c0a131": {
+        "itemId": "I_kwDOLeEdzc8AAAABurAHHQ",
+        "url": "https://github.com/zigpy/zha/issues/1264",
+        "text": "Analog input energy sensors use the measurement state class, which Home Assistant doesn't allow for energy\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAn Analog Input sensor whose application type says it measures energy in kWh gets the `energy` device class together with the `measurement` state class. Home Assistant doesn't allow that combination. It logs a warning for the entity (\"is using state class 'measurement' which is impossible considering device class ('energy')\") and records mean, minimum and maximum statistics instead of a su\n…",
+        "at": "2027-01-01T09:16:13Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "e4c884ffbb29c3c1ba7ebdf528d40063cb3edf9491fea4d101b292992c637659": {
+        "itemId": "I_kwDOLeEdzc8AAAABurAHHQ",
+        "url": "https://github.com/zigpy/zha/issues/1264",
+        "text": "Analog input energy sensors use the measurement state class, which Home Assistant doesn't allow for energy",
+        "at": "2027-01-01T09:16:01Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "25a8cffdb3beaec4180ecb4efb4e43610bf8424a87b6e3334db0269d470c5ded": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/pull/1265",
+        "text": "Report energy analog inputs as a total",
+        "at": "2027-01-01T09:16:11Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0aa0482069fed11c8f1b92fd3f1bcb664356a0d380a17c6a3467ddded9cc4375": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/commit/382becb7d3f646fae8c911bb0c8aeb5b9700bcab",
+        "text": "Report energy analog inputs as a total\n\n`AnalogInputSensor` always uses the `measurement` state class. Home Assistant\ndoes not allow it for the `energy` device class that the application type\n0x0B (energy in kWh) gives the sensor: it logs a warning and keeps no sum\nstatistics, so the sensor can't be used in the energy dashboard.\n\nUse `total_increasing` for these, like the metering summation sensors, unless\na quirk sets another state class.",
+        "at": "2027-01-01T09:16:07Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABcDB_1g:70ddc5f2ac7aa46ca272255f78f088008eefc77cd7d9d7c97acbdb300acf55b8": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcDB_1g",
+        "url": "https://github.com/zigpy/zha/pull/1265",
+        "text": "…\nThese sensors now use `total_increasing`, as the metering summation sensors do for energy. Sensors with any other application type keep their state class, and a quirk can still set another one.\n…\nOpen question for the maintainers: the application type only says that the value is energy, not whether it can go down. `total_increasing` handles a counter that restarts at 0, but on a net meter Home Assistant would take a large drop for a reset. Such a device needs `total`, which a quirk can set.\n…\n- New tests cover an energy and a power application type on the Espressif analog device dump, and quirks that set their own state class.\n…",
+        "at": "2027-01-01T09:19:28Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDOLeEdzc8AAAABurVaKA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABurVaKA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "Home Assistant currently creates a temporary ZHA controller to build an automation trigger cache from restored devices, according to the issue.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABurVaKA:a1740fe6351f72be851e4b1ef1f8f9c1a232a71d23530e7be93a4f3157ca5c8a"
+        ]
+      },
+      "changed": {
+        "text": "The issue proposes an optional gateway callback that exposes quirk-resolved devices after database restore and before the radio starts.",
+        "evidenceIds": [
+          "3c1cd19d7da6ad099c35a907899b77f417b4965a4c9580e4792e998e73255560",
+          "item:I_kwDOLeEdzc8AAAABurVaKA:a1740fe6351f72be851e4b1ef1f8f9c1a232a71d23530e7be93a4f3157ca5c8a"
+        ]
+      },
+      "why": {
+        "text": "Home Assistant could use one database load and populate the trigger cache before a slow or cancelled radio startup.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABurVaKA:a1740fe6351f72be851e4b1ef1f8f9c1a232a71d23530e7be93a4f3157ca5c8a"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABurVaKA:a1740fe6351f72be851e4b1ef1f8f9c1a232a71d23530e7be93a4f3157ca5c8a": {
+        "itemId": "I_kwDOLeEdzc8AAAABurVaKA",
+        "url": "https://github.com/zigpy/zha/issues/1266",
+        "text": "…\nCould `Gateway.async_initialize()` accept an optional, keyword-only `on_devices_restored` callback? This would let Home Assistant keep device triggers available during a slow or cancelled startup while addressing items 34–35 in zigpy/backlog#91.\n…\n[Home Assistant currently creates a temporary controller](https://github.com/home-assistant/core/blob/50946ac350d046ffcef34f1e4f3e694687811040/homeassistant/components/zha/__init__.py#L221-L252) just to cache automation triggers. Its [shutdown path](https://github.com/home-assistant/core/blob/50946ac350d046ffcef34f1e4f3e694687811040/homeassistant/components/zha/radio_manager.py#L225-L237) also waits a second even though it never opened the radio. The [single-load prototype](https://github.com/zigpy/home-assistant-core/blob/4459eb3a9b8ef23f8011a90cbd13256fe94d90af/homeassistant/components/zha/__init__.py#L293-L304) defers that work until setup fails or the entry unloads. On a cold start, cancelling the connection attempt skips the fallback entirely.\n…",
+        "at": "2027-01-01T11:19:40Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "3c1cd19d7da6ad099c35a907899b77f417b4965a4c9580e4792e998e73255560": {
+        "itemId": "I_kwDOLeEdzc8AAAABurVaKA",
+        "url": "https://github.com/zigpy/zha/issues/1266",
+        "text": "Expose restored devices before radio startup so Home Assistant can load the Zigbee database once",
+        "at": "2027-01-01T09:45:52Z",
         "kind": "new",
         "excerpted": false
       }
     },
-    "generatedAt": "2027-01-01T06:44:28.634Z",
-    "throughSequence": 17020
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDOLeEdzc8AAAABurYhLA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABurYhLA"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA report describes a timing gap where a watchdog failure during radio startup can stop the watchdog before the gateway registers for disconnect events.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABurYhLA:6dfef85add16157dc6d94e43a6f2f4be11da3a36977ba7c9770ad6805a414639"
+        ]
+      },
+      "changed": {
+        "text": "A commenter reproduced successful setup with a stopped watchdog in simulated startup tests. They also observed Bellows reporting a disconnect on a failed first connection attempt before recovering on retry.",
+        "evidenceIds": [
+          "2a41ea3d14188221930ff2449624b4918a1353c5e2612e1885077ef21256995e",
+          "0b0ad7538819c83b90bb896721a0f13476d934d5428cc77633c393b84293a0c6"
+        ]
+      },
+      "why": {
+        "text": "A startup fix would need to distinguish a stopped watchdog from a recoverable adapter connection failure.",
+        "evidenceIds": [
+          "0b0ad7538819c83b90bb896721a0f13476d934d5428cc77633c393b84293a0c6"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABurYhLA:6dfef85add16157dc6d94e43a6f2f4be11da3a36977ba7c9770ad6805a414639": {
+        "itemId": "I_kwDOLeEdzc8AAAABurYhLA",
+        "url": "https://github.com/zigpy/zha/issues/1267",
+        "text": "Gateway initialization can succeed after a watchdog disconnect goes unobserved\n[zigpy starts the watchdog](https://github.com/zigpy/zigpy/blob/917e33fa24094981629e6619fb8e1819e7441e70/zigpy/application.py#L235-L248) before network initialization completes. If a periodic feed raises, [the loop calls `connection_lost()` and stops](https://github.com/zigpy/zigpy/blob/917e33fa24094981629e6619fb8e1819e7441e70/zigpy/application.py#L1181-L1205). [Only current listeners receive the event](https://github.com/zigpy/zigpy/blob/917e33fa24094981629e6619fb8e\n…",
+        "at": "2027-01-01T10:52:09Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2a41ea3d14188221930ff2449624b4918a1353c5e2612e1885077ef21256995e": {
+        "itemId": "I_kwDOLeEdzc8AAAABurYhLA",
+        "url": "https://github.com/zigpy/zha/issues/1267",
+        "text": "Gateway initialization can succeed after a watchdog disconnect goes unobserved",
+        "at": "2027-01-01T09:50:13Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "0b0ad7538819c83b90bb896721a0f13476d934d5428cc77633c393b84293a0c6": {
+        "itemId": "I_kwDOLeEdzc8AAAABurYhLA",
+        "url": "https://github.com/zigpy/zha/issues/1267#issuecomment-8279318995",
+        "text": "…\nConfirmed on `dev` (f5aa95e44, with zigpy 2.5.3): when the watchdog loop fails while `startup()` is still running and the remaining commands succeed, the setup succeeds, no event reaches the gateway, and the loop has stopped. Three things I found that the issue doesn't have yet:\n…\n- **The listener from the suggested fix would also catch failures that the startup recovers from today.** bellows reports an unexpected reset or an error frame to the application through `connection_lost` ([uart.py](https://github.com/zigpy/bellows/blob/6920bf4c80a170a1eb42b7cdebed00931c6374bb/bellows/uart.py#L48-L65)), also while it is still connecting, and then [tries the reset up to three times](https://github.com/zigpy/bellows/blob/6920bf4c80a170a1eb42b7cdebed00931c6374bb/bellows/ezsp/__init__.py#L149-L170). With the bellows classes and a simulated adapter, the second attempt connected normally, but `connection_lost` had been called once. A listener attached before `startup()` that fails the setup on any recorded event would turn that working start into a failed one.\n…",
+        "at": "2027-01-01T10:52:09Z",
+        "kind": "comment",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDOCWxUHM8AAAABVSN0MQ": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCWxUHM8AAAABVSN0MQ"
+      ],
+      "audience": "following",
+      "context": {
+        "text": "The HOBEIAN ZG-204ZM quirk proposal maps radar controls for the _TZE200_tyffvoij variant while retaining native presence, light and battery reporting.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABVSN0MQ:178b3333a2e958b8c0e5db7ed14e7915e8dd3898b9edb2c8541efb72bce1fd67"
+        ]
+      },
+      "changed": {
+        "text": "The PR description now specifies the shared Tuya motion detection enum after its radar-only value was corrected in PR #6090.",
+        "evidenceIds": [
+          "daa162f414cbbf3f6d2ce98f21a58bb4c4336a6a7cd13b9a9adb43ac74cfc140",
+          "95f96d4c16722e7e14c218244925a20e055453ed7e243268a1dfd8c84d9c23cd"
+        ]
+      },
+      "why": {
+        "text": "The corrected radar-only value lets the proposed quirk reuse the shared mapping.",
+        "evidenceIds": [
+          "daa162f414cbbf3f6d2ce98f21a58bb4c4336a6a7cd13b9a9adb43ac74cfc140"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCWxUHM8AAAABVSN0MQ:178b3333a2e958b8c0e5db7ed14e7915e8dd3898b9edb2c8541efb72bce1fd67": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVSN0MQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5946",
+        "text": "Add ZG-204ZM quirk for _TZE200_tyffvoij\nAdds support for the `_TZE200_tyffvoij` / `TS0601` variant of the HOBEIAN ZG-204ZM PIR + 24 GHz radar presence sensor. Presence, illuminance, and battery remain on their native clusters; the quirk maps the radar state and configuration datapoints. ~~A dedicated `TuyaMotionDetectionModeZG204ZM` is added because this device uses `Only_radar = 0x02` and ignores `0x03`, unlike the shared `TuyaMotionDetectionMode` enum.~~ Motion detection mode uses the shared TuyaMotionDetectionMode enum, whose Only_radar = 0x\n…",
+        "at": "2027-01-01T11:17:55Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "daa162f414cbbf3f6d2ce98f21a58bb4c4336a6a7cd13b9a9adb43ac74cfc140": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVSN0MQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5946",
+        "text": "Adds support for the `_TZE200_tyffvoij` / `TS0601` variant of the HOBEIAN ZG-204ZM PIR + 24 GHz radar presence sensor. Presence, illuminance, and battery remain on their native clusters; the quirk maps the radar state and configuration datapoints. ~~A dedicated `TuyaMotionDetectionModeZG204ZM` is added because this device uses `Only_radar = 0x02` and ignores `0x03`, unlike the shared `TuyaMotionDetectionMode` enum.~~ Motion detection mode uses the shared TuyaMotionDetectionMode enum, whose Only_radar = 0x02 value was corrected upstream in #6090\n…",
+        "at": "2027-01-01T11:17:55Z",
+        "kind": "body_changed",
+        "excerpted": true
+      },
+      "95f96d4c16722e7e14c218244925a20e055453ed7e243268a1dfd8c84d9c23cd": {
+        "itemId": "PR_kwDOCWxUHM8AAAABVSN0MQ",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/e8b5e0eb522eb9d9eb1ebc7c41209722a2b3eb9b",
+        "text": "Use shared motion mode enum for ZG-204ZM",
+        "at": "2027-01-01T11:13:37Z",
+        "kind": "commit",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDODojvD88AAAAButJA8Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJA8Q",
+        "PR_kwDODojvD88AAAABcEznSg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Z-Stack report says some older devices cannot rejoin a restored network because the backup records a per-device link key they never verified.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJA8Q:004c6c8544a04bcc207b140260cc8f92247820ac46888675f1fa4915bd4e1c7f",
+          "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes including only verified per-device link keys in new backups.",
+        "evidenceIds": [
+          "417ae5ab071e4c0c69c9f35a110162f296430af4dfe3645305fe44047ad026af",
+          "a569aced0678f988d1784742780a67d7b612f870a41ad2423eb106e0812b8e66",
+          "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3"
+        ]
+      },
+      "why": {
+        "text": "The change targets restores from newly created backups. The PR cautions that older backups can still contain incorrect key records.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABcEznSg:fd333bc5f418d34698ad64324f5f419919b44c529acfa4cd221961eda58437b4"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJA8Q:004c6c8544a04bcc207b140260cc8f92247820ac46888675f1fa4915bd4e1c7f": {
+        "itemId": "I_kwDODojvD88AAAAButJA8Q",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/334",
+        "text": "…\nAfter a network backup from a Z-Stack 3 coordinator is restored to one with Z-Stack 3.x.0 (CC2652, CC1352 and similar), devices that never got their own trust center link key can no longer rejoin the network through the trust center. That is mostly older devices from before Zigbee 3.0. A device that has to rejoin this way, for example because it missed a change of the network key, stays offline until it is paired again.\n…\nThat is mostly older devices from before Zigbee 3.0.\n…",
+        "at": "2027-01-01T12:16:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/9e50b620a2e2772a414eebdd648278bbd6335825",
+        "text": "Only back up link keys that devices have verified\n\nWhen a device joins, Z-Stack adds a TCLK table entry with the `DEFAULT_KEY`\nattribute and a random seed shift. It encrypts the network key for a device with\nthe key derived from the seed only if its entry is marked `VERIFIED_KEY`, and\nwith the well-known (or install code) key otherwise.\n\nBackups contained the derived key for every entry, and a restore writes each of\nthem as `VERIFIED_KEY`. With Z-Stack 3.x.0, devices that never got a unique key\ncould then no longer rejoin through the trust cent\n…",
+        "at": "2027-01-01T12:16:04Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "417ae5ab071e4c0c69c9f35a110162f296430af4dfe3645305fe44047ad026af": {
+        "itemId": "I_kwDODojvD88AAAAButJA8Q",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/334",
+        "text": "Devices without their own link key cannot rejoin after a Z-Stack network backup is restored",
+        "at": "2027-01-01T12:15:58Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "a569aced0678f988d1784742780a67d7b612f870a41ad2423eb106e0812b8e66": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/335",
+        "text": "Only back up link keys that devices have verified",
+        "at": "2027-01-01T12:16:07Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEznSg:fd333bc5f418d34698ad64324f5f419919b44c529acfa4cd221961eda58437b4": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/335",
+        "text": "…\nBackups made before this change still contain the wrong keys.\n…",
+        "at": "2027-01-01T12:23:42Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDODojvD88AAAABcEznSg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJA8Q",
+        "PR_kwDODojvD88AAAABcEznSg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A Z-Stack report says some older devices cannot rejoin a restored network because the backup records a per-device link key they never verified.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJA8Q:004c6c8544a04bcc207b140260cc8f92247820ac46888675f1fa4915bd4e1c7f",
+          "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes including only verified per-device link keys in new backups.",
+        "evidenceIds": [
+          "417ae5ab071e4c0c69c9f35a110162f296430af4dfe3645305fe44047ad026af",
+          "a569aced0678f988d1784742780a67d7b612f870a41ad2423eb106e0812b8e66",
+          "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3"
+        ]
+      },
+      "why": {
+        "text": "The change targets restores from newly created backups. The PR cautions that older backups can still contain incorrect key records.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABcEznSg:fd333bc5f418d34698ad64324f5f419919b44c529acfa4cd221961eda58437b4"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJA8Q:004c6c8544a04bcc207b140260cc8f92247820ac46888675f1fa4915bd4e1c7f": {
+        "itemId": "I_kwDODojvD88AAAAButJA8Q",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/334",
+        "text": "…\nAfter a network backup from a Z-Stack 3 coordinator is restored to one with Z-Stack 3.x.0 (CC2652, CC1352 and similar), devices that never got their own trust center link key can no longer rejoin the network through the trust center. That is mostly older devices from before Zigbee 3.0. A device that has to rejoin this way, for example because it missed a change of the network key, stays offline until it is paired again.\n…\nThat is mostly older devices from before Zigbee 3.0.\n…",
+        "at": "2027-01-01T12:16:08Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "2042ccd731ef615639c8d70c402ecef9537e9b8f004ca527f050741fecc09dc3": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/9e50b620a2e2772a414eebdd648278bbd6335825",
+        "text": "Only back up link keys that devices have verified\n\nWhen a device joins, Z-Stack adds a TCLK table entry with the `DEFAULT_KEY`\nattribute and a random seed shift. It encrypts the network key for a device with\nthe key derived from the seed only if its entry is marked `VERIFIED_KEY`, and\nwith the well-known (or install code) key otherwise.\n\nBackups contained the derived key for every entry, and a restore writes each of\nthem as `VERIFIED_KEY`. With Z-Stack 3.x.0, devices that never got a unique key\ncould then no longer rejoin through the trust cent\n…",
+        "at": "2027-01-01T12:16:04Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "417ae5ab071e4c0c69c9f35a110162f296430af4dfe3645305fe44047ad026af": {
+        "itemId": "I_kwDODojvD88AAAAButJA8Q",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/334",
+        "text": "Devices without their own link key cannot rejoin after a Z-Stack network backup is restored",
+        "at": "2027-01-01T12:15:58Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "a569aced0678f988d1784742780a67d7b612f870a41ad2423eb106e0812b8e66": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/335",
+        "text": "Only back up link keys that devices have verified",
+        "at": "2027-01-01T12:16:07Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEznSg:fd333bc5f418d34698ad64324f5f419919b44c529acfa4cd221961eda58437b4": {
+        "itemId": "PR_kwDODojvD88AAAABcEznSg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/335",
+        "text": "…\nBackups made before this change still contain the wrong keys.\n…",
+        "at": "2027-01-01T12:23:42Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDODojvD88AAAAButJPkA": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJPkA",
+        "PR_kwDODojvD88AAAABcEzzdg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says backups of migrated Z-Stack networks can miss valid link keys or fail after a device leaves and its table slot is freed.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJPkA:14325701a4fea5c0bfd2ba06dfcb9e65f60cb2248cd5752def83c324d890fdd3",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes scanning the entire APS link key table and skipping invalid entries.",
+        "evidenceIds": [
+          "e8a536de08cd69efc26ab330d4a3daa5f34bb666ba6d36b9d0f1d7c48d602782",
+          "5a5224d08786824f239462dbb09e57a4e7a3ffcb6bc6fdf748e9a2cbfeec1e66",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      },
+      "why": {
+        "text": "This would preserve valid keys after a gap in the table and let a backup continue when it encounters stale entries.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABcEzzdg:364e2ec3b6c7040675c95f046c3722a94a3f22b7e86b1bf2324f83694c6ed7f6",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJPkA:14325701a4fea5c0bfd2ba06dfcb9e65f60cb2248cd5752def83c324d890fdd3": {
+        "itemId": "I_kwDODojvD88AAAAButJPkA",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+        "text": "Network backups can miss a link key or fail after a device has left a restored Z-Stack network\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter a device whose link key is in Z-Stack's APS link key table has left the network, later network backups can miss the link key of another device, or creating them can fail. After restoring a backup with a missing key, that device no longer shares a link key with the coordinator.\n\nzigpy-znp stores a link key in this table when a backup is restored and the key can't be derived from the coordinator's\n…",
+        "at": "2027-01-01T12:16:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/c1805cc4acf7fc6e811ac2cb6fa6424ca1fe845c",
+        "text": "Read all slots of the APS link key table\n\nThe header of the table counts the used slots, but Z-Stack frees a slot in place.\nReading only the first slots then missed the keys behind the freed one, and they\nwere left out of backups.\n\nZ-Stack 3.x.0 can also write uninitialized memory to the table when it frees a\nslot, and it can release the address of a device without freeing its slot. Both\nfailed the whole backup with an exception. Slots that don't refer to a key and\nto an address with the `Security` user are now skipped.",
+        "at": "2027-01-01T12:16:22Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "e8a536de08cd69efc26ab330d4a3daa5f34bb666ba6d36b9d0f1d7c48d602782": {
+        "itemId": "I_kwDODojvD88AAAAButJPkA",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+        "text": "Network backups can miss a link key or fail after a device has left a restored Z-Stack network",
+        "at": "2027-01-01T12:16:16Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "5a5224d08786824f239462dbb09e57a4e7a3ffcb6bc6fdf748e9a2cbfeec1e66": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+        "text": "Read all slots of the APS link key table in network backups",
+        "at": "2027-01-01T12:16:25Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEzzdg:364e2ec3b6c7040675c95f046c3722a94a3f22b7e86b1bf2324f83694c6ed7f6": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+        "text": "Read all slots of the APS link key table in network backups\n### Summary\n\nSeverity: low (the audit's estimate)\n\nZ-Stack's APS link key table has a header that counts the used slots. When the coordinator itself receives the leave message of a device, Z-Stack marks the slot of the device as unused in place, so the used slots aren't always the first ones. Backups only read as many slots from the start as the header counts, and missed the keys behind an unused slot. According to TI's sources, Z-Stack 3.x.0 can also leave uninitialized memory in the\n…",
+        "at": "2027-01-01T12:18:36Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDODojvD88AAAABcEzzdg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJPkA",
+        "PR_kwDODojvD88AAAABcEzzdg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says backups of migrated Z-Stack networks can miss valid link keys or fail after a device leaves and its table slot is freed.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJPkA:14325701a4fea5c0bfd2ba06dfcb9e65f60cb2248cd5752def83c324d890fdd3",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes scanning the entire APS link key table and skipping invalid entries.",
+        "evidenceIds": [
+          "e8a536de08cd69efc26ab330d4a3daa5f34bb666ba6d36b9d0f1d7c48d602782",
+          "5a5224d08786824f239462dbb09e57a4e7a3ffcb6bc6fdf748e9a2cbfeec1e66",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      },
+      "why": {
+        "text": "This would preserve valid keys after a gap in the table and let a backup continue when it encounters stale entries.",
+        "evidenceIds": [
+          "item:PR_kwDODojvD88AAAABcEzzdg:364e2ec3b6c7040675c95f046c3722a94a3f22b7e86b1bf2324f83694c6ed7f6",
+          "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJPkA:14325701a4fea5c0bfd2ba06dfcb9e65f60cb2248cd5752def83c324d890fdd3": {
+        "itemId": "I_kwDODojvD88AAAAButJPkA",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+        "text": "Network backups can miss a link key or fail after a device has left a restored Z-Stack network\n### Problem\n\nSeverity: low (the audit's estimate)\n\nAfter a device whose link key is in Z-Stack's APS link key table has left the network, later network backups can miss the link key of another device, or creating them can fail. After restoring a backup with a missing key, that device no longer shares a link key with the coordinator.\n\nzigpy-znp stores a link key in this table when a backup is restored and the key can't be derived from the coordinator's\n…",
+        "at": "2027-01-01T12:16:27Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "8db3a6de1fca39974c583752ad836d5fd6cdd70ecdf81a0c9935dd11b1b46a2e": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/c1805cc4acf7fc6e811ac2cb6fa6424ca1fe845c",
+        "text": "Read all slots of the APS link key table\n\nThe header of the table counts the used slots, but Z-Stack frees a slot in place.\nReading only the first slots then missed the keys behind the freed one, and they\nwere left out of backups.\n\nZ-Stack 3.x.0 can also write uninitialized memory to the table when it frees a\nslot, and it can release the address of a device without freeing its slot. Both\nfailed the whole backup with an exception. Slots that don't refer to a key and\nto an address with the `Security` user are now skipped.",
+        "at": "2027-01-01T12:16:22Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "e8a536de08cd69efc26ab330d4a3daa5f34bb666ba6d36b9d0f1d7c48d602782": {
+        "itemId": "I_kwDODojvD88AAAAButJPkA",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/336",
+        "text": "Network backups can miss a link key or fail after a device has left a restored Z-Stack network",
+        "at": "2027-01-01T12:16:16Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "5a5224d08786824f239462dbb09e57a4e7a3ffcb6bc6fdf748e9a2cbfeec1e66": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+        "text": "Read all slots of the APS link key table in network backups",
+        "at": "2027-01-01T12:16:25Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEzzdg:364e2ec3b6c7040675c95f046c3722a94a3f22b7e86b1bf2324f83694c6ed7f6": {
+        "itemId": "PR_kwDODojvD88AAAABcEzzdg",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/337",
+        "text": "Read all slots of the APS link key table in network backups\n### Summary\n\nSeverity: low (the audit's estimate)\n\nZ-Stack's APS link key table has a header that counts the used slots. When the coordinator itself receives the leave message of a device, Z-Stack marks the slot of the device as unused in place, so the used slots aren't always the first ones. Backups only read as many slots from the start as the header counts, and missed the keys behind an unused slot. According to TI's sources, Z-Stack 3.x.0 can also leave uninitialized memory in the\n…",
+        "at": "2027-01-01T12:18:36Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDODojvD88AAAAButJetw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJetw",
+        "PR_kwDODojvD88AAAABcEz_8A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A restore can leave unused slots in the Z-Stack APS link key table looking like occupied entries, according to a new report.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec",
+          "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR marks unused slots with the firmware's designated empty-slot values and reports read-back tests using CC2652 and CC2531 fixtures.",
+        "evidenceIds": [
+          "f74ec26331e9e9acb97f8d362b8debff5053cceaf9f8f1834d91649b65e3d327",
+          "075d5f93959dc63bb417ef3833812508831c7c7e83435565b628a3856f4fe8f5",
+          "item:PR_kwDODojvD88AAAABcEz_8A:9e229942fd9699afd0a17cfb9a27964336a71517fbc7e76b679d7c6782729807"
+        ]
+      },
+      "why": {
+        "text": "Explicit empty entries would preserve capacity for future devices and avoid loading spurious key records on boot.",
+        "evidenceIds": [
+          "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc",
+          "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec": {
+        "itemId": "I_kwDODojvD88AAAAButJetw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/338",
+        "text": "…\nRestoring a backup can leave Z-Stack with link key entries that don't belong to any device.\n…\nThe table looks full, so Z-Stack can't add a link key for a device at another index to it.\n…",
+        "at": "2027-01-01T12:16:46Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/a10ee9854f7b2ca71eb12e34c07cc139a25a82a2",
+        "text": "Mark unused slots of a restored APS link key table\n\nOnce the table has at least one entry, Z-Stack loads all of its slots and treats\nevery slot without an invalid address manager index as used. The unused slots\nwere filled with zeros and became entries for address manager index 0 with the\nkey ID 0, which is not a link key on Z-Stack 3.0.",
+        "at": "2027-01-01T12:16:41Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "f74ec26331e9e9acb97f8d362b8debff5053cceaf9f8f1834d91649b65e3d327": {
+        "itemId": "I_kwDODojvD88AAAAButJetw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/338",
+        "text": "Restoring a backup leaves invalid link key entries in Z-Stack's APS link key table",
+        "at": "2027-01-01T12:16:34Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "075d5f93959dc63bb417ef3833812508831c7c7e83435565b628a3856f4fe8f5": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/339",
+        "text": "Mark unused slots of a restored APS link key table",
+        "at": "2027-01-01T12:16:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEz_8A:9e229942fd9699afd0a17cfb9a27964336a71517fbc7e76b679d7c6782729807": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/339",
+        "text": "…\n- `write_devices` fills the unused slots with the address manager index 0xFFFE, which Z-Stack uses to mark them, the key ID 0xFFFF and \"not authenticated\".\n…\n- New test: 0 to 3 link keys are written with the NVRAM of a CC2652 and a CC2531, which have 3 slots, and the slots are read back. At 2657eed6d9efeec5552852b11063f681c24d8239 it fails whenever there are unused slots, with the fix it passes.\n…",
+        "at": "2027-01-01T12:19:10Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDODojvD88AAAABcEz_8A": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAAButJetw",
+        "PR_kwDODojvD88AAAABcEz_8A"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A restore can leave unused slots in the Z-Stack APS link key table looking like occupied entries, according to a new report.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec",
+          "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR marks unused slots with the firmware's designated empty-slot values and reports read-back tests using CC2652 and CC2531 fixtures.",
+        "evidenceIds": [
+          "f74ec26331e9e9acb97f8d362b8debff5053cceaf9f8f1834d91649b65e3d327",
+          "075d5f93959dc63bb417ef3833812508831c7c7e83435565b628a3856f4fe8f5",
+          "item:PR_kwDODojvD88AAAABcEz_8A:9e229942fd9699afd0a17cfb9a27964336a71517fbc7e76b679d7c6782729807"
+        ]
+      },
+      "why": {
+        "text": "Explicit empty entries would preserve capacity for future devices and avoid loading spurious key records on boot.",
+        "evidenceIds": [
+          "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc",
+          "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAAButJetw:42efc954eff6c2792736b9349700b1d6609b4f789dd8ba36fe781381cb6126ec": {
+        "itemId": "I_kwDODojvD88AAAAButJetw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/338",
+        "text": "…\nRestoring a backup can leave Z-Stack with link key entries that don't belong to any device.\n…\nThe table looks full, so Z-Stack can't add a link key for a device at another index to it.\n…",
+        "at": "2027-01-01T12:16:46Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "523a758988c2ebb937631d82b767c1450b4a61028beb9f19172b8868c2cff0fc": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/a10ee9854f7b2ca71eb12e34c07cc139a25a82a2",
+        "text": "Mark unused slots of a restored APS link key table\n\nOnce the table has at least one entry, Z-Stack loads all of its slots and treats\nevery slot without an invalid address manager index as used. The unused slots\nwere filled with zeros and became entries for address manager index 0 with the\nkey ID 0, which is not a link key on Z-Stack 3.0.",
+        "at": "2027-01-01T12:16:41Z",
+        "kind": "commit",
+        "excerpted": false
+      },
+      "f74ec26331e9e9acb97f8d362b8debff5053cceaf9f8f1834d91649b65e3d327": {
+        "itemId": "I_kwDODojvD88AAAAButJetw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/338",
+        "text": "Restoring a backup leaves invalid link key entries in Z-Stack's APS link key table",
+        "at": "2027-01-01T12:16:34Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "075d5f93959dc63bb417ef3833812508831c7c7e83435565b628a3856f4fe8f5": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/339",
+        "text": "Mark unused slots of a restored APS link key table",
+        "at": "2027-01-01T12:16:44Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcEz_8A:9e229942fd9699afd0a17cfb9a27964336a71517fbc7e76b679d7c6782729807": {
+        "itemId": "PR_kwDODojvD88AAAABcEz_8A",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/339",
+        "text": "…\n- `write_devices` fills the unused slots with the address manager index 0xFFFE, which Z-Stack uses to mark them, the key ID 0xFFFF and \"not authenticated\".\n…\n- New test: 0 to 3 link keys are written with the NVRAM of a CC2652 and a CC2531, which have 3 slots, and the slots are read back. At 2657eed6d9efeec5552852b11063f681c24d8239 it fails whenever there are unused slots, with the fix it passes.\n…",
+        "at": "2027-01-01T12:19:10Z",
+        "kind": "snapshot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "I_kwDODojvD88AAAABup05Iw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABup05Iw",
+        "PR_kwDODojvD88AAAABcCDqtw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says Z-Stack can keep an earlier install-code-only pairing policy active after the administrator requests a regular pairing window.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABup05Iw:d24a432983167557ec65a39da210e72f1b5012633759e157956f365a60dc80f4"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR makes regular pairing apply the selected policy and wait for confirmation from the coordinator.",
+        "evidenceIds": [
+          "81a17a04934b696a7aab3e9117b5ef736b7b70b572a497f8e82fe82757ee3ce6",
+          "72c8e8bbd41b05ba715a96b2bafb91a0c302b5ab2ecd5fd40a0186d8421090ef",
+          "8ad26e3db88936f6527c015de6e6c1e6ec20518dac9b120b2cb14ace1aedf7d0"
+        ]
+      },
+      "why": {
+        "text": "The latest review notes that the pairing policy is coordinator-wide and reports no physical hardware testing.",
+        "evidenceIds": [
+          "26d50c79a9977f13c4bf40372904a097b68969612642b2fcb7274f7f0c5f9dfe"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABup05Iw:d24a432983167557ec65a39da210e72f1b5012633759e157956f365a60dc80f4": {
+        "itemId": "I_kwDODojvD88AAAABup05Iw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/332",
+        "text": "…\nAfter joins were permitted for a device with an install code, devices without one cannot join until that join window ends, even when joins are permitted normally in the meantime.\n…",
+        "at": "2027-01-01T07:30:32Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "81a17a04934b696a7aab3e9117b5ef736b7b70b572a497f8e82fe82757ee3ce6": {
+        "itemId": "I_kwDODojvD88AAAABup05Iw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/332",
+        "text": "Devices without an install code cannot join until the join window of an install code ends",
+        "at": "2027-01-01T07:30:20Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "72c8e8bbd41b05ba715a96b2bafb91a0c302b5ab2ecd5fd40a0186d8421090ef": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/333",
+        "text": "Let devices without an install code join after a regular permit",
+        "at": "2027-01-01T07:30:30Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8ad26e3db88936f6527c015de6e6c1e6ec20518dac9b120b2cb14ace1aedf7d0": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/54d9649d9b7f0412f513e00141ccb7aef16b34c4",
+        "text": "…\nThe policy is now assumed to be on until Z-Stack confirms that it is off, and\nthe requests are sent one after the other.\n…",
+        "at": "2027-01-01T07:52:42Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "26d50c79a9977f13c4bf40372904a097b68969612642b2fcb7274f7f0c5f9dfe": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/333#pullrequestreview-6581999338",
+        "text": "…\nNothing was tried on real hardware.\n…\nthe policy applies to the whole network.\n…",
+        "at": "2027-01-01T07:53:57Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
+  },
+  "PR_kwDODojvD88AAAABcCDqtw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABup05Iw",
+        "PR_kwDODojvD88AAAABcCDqtw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A report says Z-Stack can keep an earlier install-code-only pairing policy active after the administrator requests a regular pairing window.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABup05Iw:d24a432983167557ec65a39da210e72f1b5012633759e157956f365a60dc80f4"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR makes regular pairing apply the selected policy and wait for confirmation from the coordinator.",
+        "evidenceIds": [
+          "81a17a04934b696a7aab3e9117b5ef736b7b70b572a497f8e82fe82757ee3ce6",
+          "72c8e8bbd41b05ba715a96b2bafb91a0c302b5ab2ecd5fd40a0186d8421090ef",
+          "8ad26e3db88936f6527c015de6e6c1e6ec20518dac9b120b2cb14ace1aedf7d0"
+        ]
+      },
+      "why": {
+        "text": "The latest review notes that the pairing policy is coordinator-wide and reports no physical hardware testing.",
+        "evidenceIds": [
+          "26d50c79a9977f13c4bf40372904a097b68969612642b2fcb7274f7f0c5f9dfe"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABup05Iw:d24a432983167557ec65a39da210e72f1b5012633759e157956f365a60dc80f4": {
+        "itemId": "I_kwDODojvD88AAAABup05Iw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/332",
+        "text": "…\nAfter joins were permitted for a device with an install code, devices without one cannot join until that join window ends, even when joins are permitted normally in the meantime.\n…",
+        "at": "2027-01-01T07:30:32Z",
+        "kind": "snapshot",
+        "excerpted": true
+      },
+      "81a17a04934b696a7aab3e9117b5ef736b7b70b572a497f8e82fe82757ee3ce6": {
+        "itemId": "I_kwDODojvD88AAAABup05Iw",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/332",
+        "text": "Devices without an install code cannot join until the join window of an install code ends",
+        "at": "2027-01-01T07:30:20Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "72c8e8bbd41b05ba715a96b2bafb91a0c302b5ab2ecd5fd40a0186d8421090ef": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/333",
+        "text": "Let devices without an install code join after a regular permit",
+        "at": "2027-01-01T07:30:30Z",
+        "kind": "new",
+        "excerpted": false
+      },
+      "8ad26e3db88936f6527c015de6e6c1e6ec20518dac9b120b2cb14ace1aedf7d0": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/54d9649d9b7f0412f513e00141ccb7aef16b34c4",
+        "text": "…\nThe policy is now assumed to be on until Z-Stack confirms that it is off, and\nthe requests are sent one after the other.\n…",
+        "at": "2027-01-01T07:52:42Z",
+        "kind": "commit",
+        "excerpted": true
+      },
+      "26d50c79a9977f13c4bf40372904a097b68969612642b2fcb7274f7f0c5f9dfe": {
+        "itemId": "PR_kwDODojvD88AAAABcCDqtw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/333#pullrequestreview-6581999338",
+        "text": "…\nNothing was tried on real hardware.\n…\nthe policy applies to the whole network.\n…",
+        "at": "2027-01-01T07:53:57Z",
+        "kind": "review",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-01T12:46:36.049Z",
+    "throughSequence": 17132
   }
 }
