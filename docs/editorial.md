@@ -11,6 +11,9 @@ briefing/archives for affected items. Events with `sequence > publication.sequen
 are pending; source timestamps may be older after catch-up. Explain new evidence,
 not the whole issue again. Reuse prior language when facts are unchanged. Omit
 routine bot/dependency churn from the briefing, while leaving it in the list.
+Briefs run at 5 a.m. and 5 p.m. Eastern. The site and feed label each brief
+with its Eastern publication date and AM or PM period. Factual refreshes retain
+the previous brief’s original date and label.
 Do not fill space in quiet editions. A short overview and zero summaries is valid.
 
 Write `.local/plan.json` with this structure:
@@ -97,11 +100,11 @@ Keep each field to one or two short sentences. The overview must describe only
 Discover developments; if there are only Following updates, say that briefly
 without turning those updates into general news. A Following-only edition remains
 in the archive, but is excluded from the public discovery feed. The homepage
-surfaces new-work milestones across the last 24 hours, so a quiet six-hour edition
+surfaces new-work milestones across the last 24 hours, so a quiet twice-daily edition
 does not erase earlier discovery items. The complete retained activity is one tab
 away. Archived editions retain their original claims and timestamps.
 
 Cover each non-routine new-PR, merge, and release candidate with concise context;
 existing-work updates belong in Following even if they are technically interesting.
 Following shows all unread item summaries within the live retention window, not
-only the latest six-hour update. Older summaries remain in the archive.
+only the latest twice-daily update. Older summaries remain in the archive.

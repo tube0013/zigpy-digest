@@ -86,7 +86,7 @@ endpoint has a documented 250-commit limit; large PRs require manual inspection.
 Discussion answer edits are detected on discussion scan; inactive replies can lag
 until weekly reconciliation. Full historical backfill and path-only HA discovery
 are outside this initial implementation. The initial full discussion scan may
-exceed normal six-hour-run duration; steady runs only scan recent threads plus
+exceed normal twice-daily run duration; steady runs only scan recent threads plus
 weekly reconciliation. Raw history is pruned through the configured retention policy only after deployment
 acknowledgment. Identity/dedup metadata and editions remain; monitor their smaller
 long-term growth. Do not discard unpublished observations. See retention.md.

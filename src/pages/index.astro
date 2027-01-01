@@ -1,5 +1,6 @@
 ---
 import Discover from "../components/Discover.astro";
+import { briefingLabel } from "../../lib/briefing";
 import rawActivity from "../../data/activity.json";
 import type { publicData } from "../../lib/publication";
 const activity = rawActivity as unknown as ReturnType<typeof publicData>;
@@ -179,6 +180,14 @@ const lastSuccess = missing.length
             <div>
               <p class="eyebrow">THE LAST 24 HOURS</p>
               <h2>Discover</h2>
+              {latest && (
+                <p class="muted">
+                  Latest brief:{" "}
+                  <time datetime={latest.generatedAt}>
+                    {briefingLabel(latest.generatedAt)}
+                  </time>
+                </p>
+              )}
             </div>
             <a href={`${base}/archive/`}>Briefing archive</a>
           </div>

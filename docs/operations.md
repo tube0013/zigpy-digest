@@ -96,8 +96,8 @@ pretend that reconstructs missed notifications.
 ## Configured recurring operation
 
 The active local task is named **Publish Zigpy Digest** in Scheduled on this Mini.
-It runs every six hours, nominally at 01:41, 07:41, 13:41 and 19:41 Eastern, with
-small app scheduling jitter. Its private identity is in `.local/host.json`; do not
+It runs twice daily at 5 a.m. and 5 p.m. in America/New_York (Eastern time),
+following daylight saving time, with small app scheduling jitter. Its private identity is in `.local/host.json`; do not
 create a duplicate. Use the supported scheduling tool to inspect or update it.
 The first actual scheduled publication completed successfully; see validation.md.
 Its receipt is `.local/state/scheduled-run.json`. This is evidence of local

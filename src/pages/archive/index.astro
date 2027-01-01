@@ -1,5 +1,6 @@
 ---
 import { readFileSync, readdirSync } from "node:fs";
+import { briefingLabel } from "../../../lib/briefing";
 import "../../styles/site.css";
 const editions = readdirSync("data/editions")
   .filter((f) => f.endsWith(".json"))
@@ -42,7 +43,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <ul class="archive-list">
         {editions.map((e) => (
           <li>
-            <a href={`${base}/archive/${e.id}/`}>{e.generatedAt}</a>
+            <a href={`${base}/archive/${e.id}/`}>
+              {briefingLabel(e.generatedAt)}
+            </a>
             <p>{e.overview}</p>
             <span class="muted">{e.summaries.length} developments</span>
           </li>
