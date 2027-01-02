@@ -21388,57 +21388,47 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The thread explores direct group binding for IKEA remotes, including the TRÅDFRI E1743.",
+        "text": "This issue tracks direct Zigbee group binding on IKEA remotes, including the E1743 and STYRBAR.",
         "evidenceIds": [
-          "item:I_kwDOCWxUHM8AAAABHlu4fw:4a174a77ad957c321c83b22ea8109c8b628becc3a6879d2d9a0394ca80d6e08a",
-          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2"
+          "item:I_kwDOCWxUHM8AAAABHlu4fw:fdc91e39fdb2a075a6d81e6000d04e105b80be23aa36ff20dbbc89e3342de7c8",
+          "56fa24debf738b939c43db27cd527d1b2baf88d0ad5807287143e4d88b9f3047"
         ]
       },
       "changed": {
-        "text": "A tester reports that the E1743 on firmware 24.4.6 controlled the group once the Basic cluster group binding was the only entry. The issue author asked if ZHA can poll the battery on sleeping devices.",
+        "text": "A commenter described how their ZHA Bindings Manager can remove coordinator bindings and bind the Basic cluster to the group, with a readback after each step.",
         "evidenceIds": [
-          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2",
-          "48a7156698c06186076ae38b179db252ac8e7dd2f77f08cca2ed31ee54c0b60b"
+          "56fa24debf738b939c43db27cd527d1b2baf88d0ad5807287143e4d88b9f3047"
         ]
       },
       "why": {
-        "text": "Removing the Power Configuration binding also stopped unsolicited battery percentage reports in the reported setup.",
+        "text": "The comment documents a way to perform the binding and verify the table from a Home Assistant interface.",
         "evidenceIds": [
-          "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2"
+          "56fa24debf738b939c43db27cd527d1b2baf88d0ad5807287143e4d88b9f3047"
         ]
       }
     },
     "evidence": {
-      "item:I_kwDOCWxUHM8AAAABHlu4fw:4a174a77ad957c321c83b22ea8109c8b628becc3a6879d2d9a0394ca80d6e08a": {
+      "item:I_kwDOCWxUHM8AAAABHlu4fw:fdc91e39fdb2a075a6d81e6000d04e105b80be23aa36ff20dbbc89e3342de7c8": {
         "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
         "url": "https://github.com/zigpy/zha-device-handlers/issues/5144",
         "text": "Future Group binding of basic cluster to IKEA first and second gen controllers.\nZ2M have well documented functionality and Styrbar is having one new hardware E2313 with firmware v2.4.17 (not Silabs module so complete different and running different firmware) and they can binding the device to groups with it.\nI was positing more in there issue and the the Arthur was getting one E2001/E2002 (original Silabs module) with factory and updated v2.4.16 firmware and can getting it bond to groups. The factory was old enough before IKEA was taking away the normal way doing group binding.\n\nThe trick is binding basic cluster to the group (preferred IKEA\n…",
-        "at": "2027-01-01T16:41:03Z",
+        "at": "2027-01-02T00:10:56Z",
         "kind": "snapshot",
         "author": "MattWestb",
         "excerpted": true
       },
-      "cbf92185ad2d9ac160691b88dd180aaa0b36dc0e48ec125a2eb00f1f18b0e3b2": {
+      "56fa24debf738b939c43db27cd527d1b2baf88d0ad5807287143e4d88b9f3047": {
         "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8282007174",
-        "text": "> Anyone got this working on the IKEA TRADFRI on/off switch, Firmware: 0x24040006. \n\n## Confirmed working on IKEA TRÅDFRI On/Off Switch (E1743, firmware `0x24040006`)\n\nAnswering my own question above — **this DOES work on the E1743 (`TRADFRI on/off switch`, firmware `0x24040006` / `24.4.6`)**, with one critical extra requirement compared to STYRBAR: **you must unbind *every* coordinator binding — including `0x0001` (PowerConfiguration) and `0x0102` (WindowCovering) — so that `0x0000 → group` is the sole entry in the binding table.**\n\n**Tested environment:** Home Assistant `2026.12.4`, ZHA `2.5.2`, `zigpy 2.5.2`, `bellows 1.3.0`, ZHA Toolkit\n…",
-        "at": "2027-01-01T16:34:26Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8294280392",
+        "text": "Thanks @HarvsG and @senthor for confirming this on the E1743 and the STYRBAR.\n\nFor anyone who'd rather not use service calls through ZHA-toolkit, the ZHA Bindings Manager (a Home Assistant integration and card, in HACS) can do both steps from its Advanced tab. Remove the coordinator bindings (target type Coordinator, Unbind), then bind endpoint 1's Basic cluster to the group (target type Group, Custom cluster ID `0x0000`, Bind). It reads the binding table back after each step, so you can check the result. Step by step, with which bindings to remove for each remote: https://lab.solgaard.uk/zha-bindings-manager/how-to/ikea-remote-group/\n\nResult\n…",
+        "at": "2027-01-02T00:10:56Z",
         "kind": "comment",
-        "author": "HarvsG",
-        "excerpted": true
-      },
-      "48a7156698c06186076ae38b179db252ac8e7dd2f77f08cca2ed31ee54c0b60b": {
-        "itemId": "I_kwDOCWxUHM8AAAABHlu4fw",
-        "url": "https://github.com/zigpy/zha-device-handlers/issues/5144#issuecomment-8285811932",
-        "text": "Silabs is using the same table for uni/device and broadcast/groups and reporting configuration and if the application is not selecting them properly and ignoring its own valid records is being broken like we see here.\nThe interesting i can see in your log is that the group binding of `0x0000` is made to `dst_ep=255` bit i think the ep its reserved for groups bindings.\nI shall doing little more testing then most of my E1743  is out of production but like have some back if can getting group binding working OK and also the gen 2 Open/Close remote for my blinds then Ikea was not releasing the gen 3 version of it (it was FCC papers).\n\nPing our\n…",
-        "at": "2027-01-01T16:41:03Z",
-        "kind": "comment",
-        "author": "MattWestb",
+        "author": "hsolgaard",
         "excerpted": true
       }
     },
-    "generatedAt": "2027-01-01T22:01:39.669Z",
-    "throughSequence": 17245
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
   },
   "PR_kwDOBLhC9c8AAAABZ0Zmlg": {
     "summary": {
@@ -42092,36 +42082,57 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 night LED proposal adds a switch intended to suppress the light at night.",
+        "text": "This Aqara FP300 PR proposes a switch to disable the LED at night.",
         "evidenceIds": [
-          "7be127682accfdb7bd30e3cf2498cb2b3715880436536ec1328827fb373a7842"
+          "item:PR_kwDOCWxUHM8AAAABUzuDOA:2cedbc32db4bd1473559ead3e600a43c14b9bd2c2c60a4505d1d4e9357fc451c"
         ]
       },
       "changed": {
-        "text": "A tester successfully changed and directly reread both switch states on hardware.",
+        "text": "The author reported that the sensor accepted the setting, while Identify still blinked with the switch in either state, including at night. The reviewer suggested testing motion with the switch on.",
         "evidenceIds": [
-          "7be127682accfdb7bd30e3cf2498cb2b3715880436536ec1328827fb373a7842"
+          "17060166ad3fc628d3caca8ed386dabf6776269f9eb8fd8512c7a90687c61eeb",
+          "615abea5c109cb419eb3f1abc368a69e9cd7bfbbbcdd287db0c57992fc562bfa"
         ]
       },
       "why": {
-        "text": "Whether the LED goes dark in the intended state still awaits a nighttime observation.",
+        "text": "The test has yet to establish a visible effect for the switch on this firmware. The reviewer recommended holding the PR pending that evidence.",
         "evidenceIds": [
-          "7be127682accfdb7bd30e3cf2498cb2b3715880436536ec1328827fb373a7842"
+          "17060166ad3fc628d3caca8ed386dabf6776269f9eb8fd8512c7a90687c61eeb",
+          "615abea5c109cb419eb3f1abc368a69e9cd7bfbbbcdd287db0c57992fc562bfa"
         ]
       }
     },
     "evidence": {
-      "7be127682accfdb7bd30e3cf2498cb2b3715880436536ec1328827fb373a7842": {
+      "item:PR_kwDOCWxUHM8AAAABUzuDOA:2cedbc32db4bd1473559ead3e600a43c14b9bd2c2c60a4505d1d4e9357fc451c": {
         "itemId": "PR_kwDOCWxUHM8AAAABUzuDOA",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5930#issuecomment-8223435340",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n\n- After Reconfigure the switch shows off.\n- Turned on: `SUCCESS`, the sensor reported 0x0203 = true, uncached read true. Turned off again: reported false, uncached read false.\n- Not checked yet: the LED at night, which is the direction check you asked for. I'll report it.\n",
-        "at": "2026-12-30T14:07:21Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5930",
+        "text": "Add FP300 night LED switch\n## Proposed change\n\nExpose the FP300 night-time LED switch on the Aqara manufacturer cluster:\n\n- `led_disabled_night` (`0x0203`), boolean, a switch named \"Disable LED at night\", disabled until enabled\n\nZigbee2MQTT writes this as type `0x10`. The schedule start and end time stay out of this change: they are one packed uint32 (`0x023E`), and #5259 exposed them through a local cluster whose writes were redirected onto the manufacturer cluster. That pattern was declined for this quirk.\n\nAttribute names and ids match the closed full quirk in #5259. The entity unique_id is `<ieee>-1-led_disabled_night`. The quirk in #5259\n…",
+        "at": "2027-01-01T23:20:22Z",
+        "kind": "snapshot",
+        "author": "patricksmms",
+        "excerpted": true
+      },
+      "17060166ad3fc628d3caca8ed386dabf6776269f9eb8fd8512c7a90687c61eeb": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUzuDOA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5930#issuecomment-8293323924",
+        "text": "I ran the night check and could not find anything the switch changes.\n\nWhat lights the LED on this sensor (firmware `0x0000412a`), and what the switch did to it:\n\n| Trigger | Time | Switch | LED |\n|---|---|---|---|\n| Identify | 15:10 | off | blinks |\n| Identify | 15:11 | on | blinks |\n| Identify | 23:25 | off | blinks |\n| Identify | 23:26 | on | blinks |\n| Button press | 23:28 | on | blinks |\n| PIR motion on walking in (mode \"Both\") | 00:07 | off | dark |\n| Presence (mode \"Only mmWave\") | day | off | dark |\n\n- Each switch write was accepted and reported back (0x0203 true / false) before the next trigger.\n- The night window is on the sensor:\n…",
+        "at": "2027-01-01T23:14:44Z",
         "kind": "comment",
-        "excerpted": false
+        "author": "patricksmms",
+        "excerpted": true
+      },
+      "615abea5c109cb419eb3f1abc368a69e9cd7bfbbbcdd287db0c57992fc562bfa": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUzuDOA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5930#issuecomment-8293426160",
+        "text": "Thanks for the careful test. I agree with holding this PR until someone can show what the setting changes. My \"ready\" was about the code, which is still fine, but a switch without a visible effect shouldn't be merged.\n\nOne combination is missing from your table: **motion with the switch on**. Both rows for motion and presence were done with the switch off, so they don't rule out that the attribute works the other way around on the FP300. Zigbee2MQTT treats the same attribute (0x0203) as \"1 = LED on\" on [some other Aqara devices](https://github.com/Koenkk/zigbee-herdsman-converters/blob/58e82bc0042773482b783ad828ace6fdbd2f714e/src/lib/lumi.ts#\n…",
+        "at": "2027-01-01T23:20:18Z",
+        "kind": "comment",
+        "author": "zigpy-review-bot",
+        "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
   },
   "PR_kwDOCWxUHM8AAAABUzuAsA": {
     "summary": {
@@ -42130,36 +42141,56 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 AI proposal adds interference identification and adaptive-sensitivity switches.",
+        "text": "This Aqara FP300 PR exposes switches for interference identification and adaptive sensitivity.",
         "evidenceIds": [
-          "74445b05b753a5c395593f6f619ad13955dcb172e014e8f0790e78748ca6877b"
+          "item:PR_kwDOCWxUHM8AAAABUzuAsA:76999b496b069af3b9d30cdd29810834c203916ed33e498fbcf6392211c35c45"
         ]
       },
       "changed": {
-        "text": "On-device writes, reports and uncached reads confirmed that both switches changed in both directions.",
+        "text": "The author reported that turning both switches on cleared an occupied sensor in under a second, with presence returning 71 seconds later in the timed run.",
         "evidenceIds": [
-          "74445b05b753a5c395593f6f619ad13955dcb172e014e8f0790e78748ca6877b"
+          "b60dff1725fbbe097eb0ba49fedde4286728dd218fe7f268988cdd370ecb1847"
         ]
       },
       "why": {
-        "text": "A tester plans to repeat a coincident occupancy clear to see whether the switch writes caused it.",
+        "text": "The temporary clear can affect occupancy automations. The effects of each switch individually and of turning them off remain unknown.",
         "evidenceIds": [
-          "74445b05b753a5c395593f6f619ad13955dcb172e014e8f0790e78748ca6877b"
+          "b60dff1725fbbe097eb0ba49fedde4286728dd218fe7f268988cdd370ecb1847",
+          "e12cc0cc1cb64e7c6118ddcfe36e1148eea7f2c1afba9db4b59004c6bf2639c5"
         ]
       }
     },
     "evidence": {
-      "74445b05b753a5c395593f6f619ad13955dcb172e014e8f0790e78748ca6877b": {
+      "item:PR_kwDOCWxUHM8AAAABUzuAsA:76999b496b069af3b9d30cdd29810834c203916ed33e498fbcf6392211c35c45": {
         "itemId": "PR_kwDOCWxUHM8AAAABUzuAsA",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5929#issuecomment-8223433773",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- Direct reads, as asked. Both switches showed off after the Reconfigure. After turning each on: `SUCCESS`, the sensor reported 1, and an uncached read returned 1. After turning them off again: the sensor reported 0 and an uncached read returned 0. (0x015E interference identification, 0x015D adaptive sensitivity.)",
-        "at": "2026-12-30T14:07:17Z",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5929",
+        "text": "Add FP300 AI detection options\n## Proposed change\n\nExpose the two FP300 AI options from #5589 on the Aqara manufacturer cluster:\n\n- `ai_interference_source_selfidentification` (`0x015E`), uint8 switch\n- `ai_sensitivity_adaptive` (`0x015D`), uint8 switch\n\nBoth are the #5259 names. Zigbee2MQTT writes uint8 0 and 1 with manufacturer code `0x115F`.\n\nAttribute names and ids match the closed full quirk in #5259. The entity unique_ids are `<ieee>-1-ai_interference_source_selfidentification` and `<ieee>-1-ai_sensitivity_adaptive`. The quirk in #5259 uses the same attribute names on endpoint 1, so a custom-quirk install of #5259 keeps these entities.\n…",
+        "at": "2027-01-01T23:18:33Z",
+        "kind": "snapshot",
+        "author": "patricksmms",
+        "excerpted": true
+      },
+      "b60dff1725fbbe097eb0ba49fedde4286728dd218fe7f268988cdd370ecb1847": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUzuAsA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5929#issuecomment-8293323489",
+        "text": "Follow-up on whether these reset presence. They do, at least when turned on.\n\n- With a person in the room and presence on, I turned on both options one second apart. The sensor reported presence = 0 (0x0142) 0.8 s after the second write was accepted. Presence came back 71 s later.\n- The same happened on the first day of testing: presence cleared in the same second as the AI writes.\n- I did not separate the two switches, and I have no clean observation for turning them off.\n- With both options on, presence dropped once more for 7 s with the person still in the room and no write at that moment. Seen once, so I can't say it's related.\n\nWorth a\n…",
+        "at": "2027-01-01T23:14:43Z",
         "kind": "comment",
+        "author": "patricksmms",
+        "excerpted": true
+      },
+      "e12cc0cc1cb64e7c6118ddcfe36e1148eea7f2c1afba9db4b59004c6bf2639c5": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUzuAsA",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5929#issuecomment-8293394393",
+        "text": "Thanks for repeating the test. Yes, please add it to the description. For example:\n\n> With someone in the room, turning both options on made the sensor report no presence (0x0142 = 0) within a second, and presence came back after 71 s. Automations that use Occupancy can trigger when these options are changed. Not tested: which of the two switches causes it, and whether turning them off does the same.\n\nI would leave out the 7 s drop, since you saw it once and with no write at that moment.\n\nNothing needs to change in the code for this. Occupancy shows the 0x0142 value the sensor sends, and the two switches only write 0x015E and 0x015D, so the\n…",
+        "at": "2027-01-01T23:18:33Z",
+        "kind": "comment",
+        "author": "zigpy-review-bot",
         "excerpted": true
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
   },
   "PR_kwDOCWxUHM8AAAABUzt92Q": {
     "summary": {
@@ -42206,36 +42237,46 @@
       ],
       "audience": "following",
       "context": {
-        "text": "The FP300 distance proposal adds a tracking button and sensor.",
+        "text": "This Aqara FP300 PR proposes a target-distance sensor and a button to start reporting.",
         "evidenceIds": [
-          "993912be91b2e7398c8c6edd30127fbb1c67008c2904d1e18c1901eae72920b7"
+          "item:PR_kwDOCWxUHM8AAAABUzt4ug:c48364f28caf501d1a333d2b8de0ad39613182bd74199973033b5ef813d3347a"
         ]
       },
       "changed": {
-        "text": "A tester reported several changing distance readings when someone was present and no reading in the first 90 seconds with an empty room.",
+        "text": "A day after reconfiguration, the author pressed the button and received distance readings within seven seconds.",
         "evidenceIds": [
-          "993912be91b2e7398c8c6edd30127fbb1c67008c2904d1e18c1901eae72920b7"
+          "ab19bdbdf3a46fd970ae2d1f712bf305065cf5282c1c36d63da5a6b593802f2e"
         ]
       },
       "why": {
-        "text": "The last distance stayed visible afterward. The test leaves the reporting duration and next-day behavior open.",
+        "text": "Reports lasted about 30 seconds across two trials. A simultaneous switch test reset presence in the timed run, leaving normal reporting duration uncertain.",
         "evidenceIds": [
-          "993912be91b2e7398c8c6edd30127fbb1c67008c2904d1e18c1901eae72920b7"
+          "ab19bdbdf3a46fd970ae2d1f712bf305065cf5282c1c36d63da5a6b593802f2e"
         ]
       }
     },
     "evidence": {
-      "993912be91b2e7398c8c6edd30127fbb1c67008c2904d1e18c1901eae72920b7": {
+      "item:PR_kwDOCWxUHM8AAAABUzt4ug:c48364f28caf501d1a333d2b8de0ad39613182bd74199973033b5ef813d3347a": {
         "itemId": "PR_kwDOCWxUHM8AAAABUzt4ug",
-        "url": "https://github.com/zigpy/zha-device-handlers/pull/5926#issuecomment-8223430453",
-        "text": "Tested on an FP300 today. Firmware `0x0000412a`, Home Assistant 2026.12.2, ZBT-2 (EZSP), custom quirk = current `dev` plus #5918–#5930 at their current heads. The sensor was not re-paired; I used Reconfigure. Writes and reads were checked on the wire with `zigpy.zcl` debug logging and uncached reads, not from entity state.\n- Right after Reconfigure the sensor shows 0.0 m without any tracking, as you expected.\n- Pressed with nobody in the room: no error, and no distance report in the next 90 s.\n…\n- Not measured yet: how long it keeps reporting while someone stays in the room, and whether it still works a day after the Reconfigure.",
-        "at": "2026-12-30T14:07:10Z",
-        "kind": "comment",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5926",
+        "text": "Add FP300 target distance\n## Proposed change\n\nExpose FP300 target distance on the Aqara manufacturer cluster:\n\n- `target_distance` (`0x015F`), reported uint32 centimeters, shown in meters (divisor 100, two decimal places)\n- `track_target_distance` (`0x0198`), a button that writes uint8 1 to start tracking\n\n`sensor()` takes an integer multiplier, so the 0.01 scale from #5259 is expressed as `divisor=100`. A raw value of 250 is 2.50 m, which is the Zigbee2MQTT scale.\n\nAttribute names and ids match the closed full quirk in #5259. The entity unique_ids are `<ieee>-1-target_distance` and `<ieee>-1-track_target_distance`. The quirk in #5259 uses\n…",
+        "at": "2027-01-01T23:14:42Z",
+        "kind": "snapshot",
+        "author": "patricksmms",
         "excerpted": true
+      },
+      "ab19bdbdf3a46fd970ae2d1f712bf305065cf5282c1c36d63da5a6b593802f2e": {
+        "itemId": "PR_kwDOCWxUHM8AAAABUzt4ug",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/5926#issuecomment-8293323067",
+        "text": "Two follow-ups.\n\n- A day after the Reconfigure, pressing the button still works: distances arrived 7 s after the press (1.5, 1.37, 1.25, 3.62, 0.87, 0.75 m while walking around).\n- How long it runs: reports came for 32 s after the press. This run is not clean, because I turned on the AI options from #5929 at that moment and presence was reset. Tracking did not resume when presence came back. The run before also gave reports for about 30 s. I'll repeat it once without touching anything else.\n",
+        "at": "2027-01-01T23:14:42Z",
+        "kind": "comment",
+        "author": "patricksmms",
+        "excerpted": false
       }
     },
-    "generatedAt": "2026-12-30T18:47:29.747Z",
-    "throughSequence": 15871
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
   },
   "PR_kwDOCWxUHM8AAAABUzt7RQ": {
     "summary": {
@@ -48967,5 +49008,905 @@
     },
     "generatedAt": "2027-01-01T22:01:39.669Z",
     "throughSequence": 17245
+  },
+  "I_kwDOLeEdzc8AAAABu8TWQw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABu8TWQw",
+        "PR_kwDOLeEdzc8AAAABcRLneg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit reports that a light or switch group can keep its old state after a member is reconfigured.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes recomputing a group's state after a member is re-interviewed. It also covers groups that lose a member because its endpoint disappears.",
+        "evidenceIds": [
+          "546f4bb40eab92e2ef20215b5d21a417265b84f99e71503d7e0b5d4eda3300bb",
+          "cb0d204993c4ce457cda5c66bff6f7e93aeee688459c875fbb1b5275615f950c",
+          "107fc197e46f574eb331bbc68cd1ee1700959152fbabe0c15e395fb382c7d7da",
+          "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440"
+        ]
+      },
+      "why": {
+        "text": "A group could otherwise keep showing on after losing its only active member, or keep an outdated state until another member reports a change.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a",
+          "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a": {
+        "itemId": "I_kwDOLeEdzc8AAAABu8TWQw",
+        "url": "https://github.com/zigpy/zha/issues/1272",
+        "text": "A ZHA group keeps its old state after one of its members is reconfigured\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen a member of a ZHA group is reconfigured, or re-interviewed after a firmware update, the group entity can keep the state from before, while the member itself shows its new state. For example, a light is on, but ZHA shows it as off because it missed the light's report. Reconfiguring the light makes ZHA read it again, so the light shows on, but its group still shows off. The reverse happens too: the group stays on with all its members off.\n\nThe group corrects itself the next time the state of one of its members\n…",
+        "at": "2027-01-02T08:49:19Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "546f4bb40eab92e2ef20215b5d21a417265b84f99e71503d7e0b5d4eda3300bb": {
+        "itemId": "I_kwDOLeEdzc8AAAABu8TWQw",
+        "url": "https://github.com/zigpy/zha/issues/1272",
+        "text": "A ZHA group keeps its old state after one of its members is reconfigured",
+        "at": "2027-01-02T08:02:39Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "cb0d204993c4ce457cda5c66bff6f7e93aeee688459c875fbb1b5275615f950c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/pull/1273",
+        "text": "Update a group's state after a member is re-interviewed",
+        "at": "2027-01-02T08:02:49Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "107fc197e46f574eb331bbc68cd1ee1700959152fbabe0c15e395fb382c7d7da": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/commit/978e722c905edce9a617d3e127a5e5d6b2112bbe",
+        "text": "Update a group's state after a member is re-interviewed\n\nA re-interview replaces the entities of a device. The groups of the device\nsubscribed to the new entities afterwards, but did not recompute their own\nstate. So a group kept the state from before the re-interview until one of its\nmembers changed again.",
+        "at": "2027-01-02T08:02:46Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/commit/1de84adcdc5780c1d0249f1535ec329fcde53cd5",
+        "text": "Update a group that lost a member in a re-interview\n\nzigpy only restores the group memberships of endpoints that still exist after\na re-interview, and doesn't announce the ones it drops. The group wasn't\nrecomputed then, as the device was no longer one of its members, so it could\nstay on after its only member that was on was gone. Compare the members with the\ncached ones from before, so that such a group is recomputed as well.",
+        "at": "2027-01-02T08:17:20Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDOLeEdzc8AAAABcRLneg": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABu8TWQw",
+        "PR_kwDOLeEdzc8AAAABcRLneg"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit reports that a light or switch group can keep its old state after a member is reconfigured.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR proposes recomputing a group's state after a member is re-interviewed. It also covers groups that lose a member because its endpoint disappears.",
+        "evidenceIds": [
+          "546f4bb40eab92e2ef20215b5d21a417265b84f99e71503d7e0b5d4eda3300bb",
+          "cb0d204993c4ce457cda5c66bff6f7e93aeee688459c875fbb1b5275615f950c",
+          "107fc197e46f574eb331bbc68cd1ee1700959152fbabe0c15e395fb382c7d7da",
+          "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440"
+        ]
+      },
+      "why": {
+        "text": "A group could otherwise keep showing on after losing its only active member, or keep an outdated state until another member reports a change.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a",
+          "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABu8TWQw:b877ea5652dd5bf654cc548ca8089dfb0304db8a3a4bfba7b291a7a246427f1a": {
+        "itemId": "I_kwDOLeEdzc8AAAABu8TWQw",
+        "url": "https://github.com/zigpy/zha/issues/1272",
+        "text": "A ZHA group keeps its old state after one of its members is reconfigured\n### Problem\n\nSeverity: low (the audit's estimate)\n\nWhen a member of a ZHA group is reconfigured, or re-interviewed after a firmware update, the group entity can keep the state from before, while the member itself shows its new state. For example, a light is on, but ZHA shows it as off because it missed the light's report. Reconfiguring the light makes ZHA read it again, so the light shows on, but its group still shows off. The reverse happens too: the group stays on with all its members off.\n\nThe group corrects itself the next time the state of one of its members\n…",
+        "at": "2027-01-02T08:49:19Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "546f4bb40eab92e2ef20215b5d21a417265b84f99e71503d7e0b5d4eda3300bb": {
+        "itemId": "I_kwDOLeEdzc8AAAABu8TWQw",
+        "url": "https://github.com/zigpy/zha/issues/1272",
+        "text": "A ZHA group keeps its old state after one of its members is reconfigured",
+        "at": "2027-01-02T08:02:39Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "cb0d204993c4ce457cda5c66bff6f7e93aeee688459c875fbb1b5275615f950c": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/pull/1273",
+        "text": "Update a group's state after a member is re-interviewed",
+        "at": "2027-01-02T08:02:49Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "107fc197e46f574eb331bbc68cd1ee1700959152fbabe0c15e395fb382c7d7da": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/commit/978e722c905edce9a617d3e127a5e5d6b2112bbe",
+        "text": "Update a group's state after a member is re-interviewed\n\nA re-interview replaces the entities of a device. The groups of the device\nsubscribed to the new entities afterwards, but did not recompute their own\nstate. So a group kept the state from before the re-interview until one of its\nmembers changed again.",
+        "at": "2027-01-02T08:02:46Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "9bd3f0bb325261965a2c0daaa80c6d95637b5db90288287e30a45a50b6713440": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcRLneg",
+        "url": "https://github.com/zigpy/zha/commit/1de84adcdc5780c1d0249f1535ec329fcde53cd5",
+        "text": "Update a group that lost a member in a re-interview\n\nzigpy only restores the group memberships of endpoints that still exist after\na re-interview, and doesn't announce the ones it drops. The group wasn't\nrecomputed then, as the device was no longer one of its members, so it could\nstay on after its only member that was on was gone. Compare the members with the\ncached ones from before, so that such a group is recomputed as well.",
+        "at": "2027-01-02T08:17:20Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "I_kwDOLeEdzc8AAAABu4ZbGw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "PR_kwDOLeEdzc8AAAABcOAxbQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit reports that a device discovered during startup can be registered before its interview finishes, leaving it with an unknown model and no entities.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu4ZbGw:88badc5ee98390dd81ec65bc009d42f1f1816a968f4037bb0534f452b10e822d"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would defer loading those devices until zigpy finishes the interview, so ZHA can register them through its normal initialization path.",
+        "evidenceIds": [
+          "8295e52b04f97fd171dd320ddc17778c392c615d339f997cb2fc52747f94fffc",
+          "f77cb949a080d0ba39418b638f6fecba2927969507b5830baca5eccfc35e9a45",
+          "54464f0c3bc3c57e2803298501a5d1d4915fda4e4273426719625c7cfb2723f9"
+        ]
+      },
+      "why": {
+        "text": "The proposal targets interviews that are still running when ZHA loads devices. The PR describes a separate timing case where an earlier completion can still leave reporting unconfigured.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABcOAxbQ:5ac032c9bffc9f7ba7bb1589e023e13e8cb3e29ed57d9935d4c1a829878009d5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABu4ZbGw:88badc5ee98390dd81ec65bc009d42f1f1816a968f4037bb0534f452b10e822d": {
+        "itemId": "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "url": "https://github.com/zigpy/zha/issues/1270",
+        "text": "A device that joins while ZHA is starting can stay without entities and with an unknown model\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA Zigbee device that joins while ZHA is starting can end up in Home Assistant as manufacturer `unk_manufacturer` and model `unk_model`, without the entities for its functions. It stays like that after its interview has finished, until it is reconfigured or ZHA is reloaded. After a reload the name and the entities are right, but the device is still not bound and its reporting is not configured.\n\nIt takes a device that is on the network but that ZHA doesn't know, and that is heard in the short time\n…",
+        "at": "2027-01-02T02:05:46Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "8295e52b04f97fd171dd320ddc17778c392c615d339f997cb2fc52747f94fffc": {
+        "itemId": "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "url": "https://github.com/zigpy/zha/issues/1270",
+        "text": "A device that joins while ZHA is starting can stay without entities and with an unknown model",
+        "at": "2027-01-02T02:05:35Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "f77cb949a080d0ba39418b638f6fecba2927969507b5830baca5eccfc35e9a45": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/pull/1271",
+        "text": "Don't load devices at startup that are still being interviewed",
+        "at": "2027-01-02T02:05:45Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "54464f0c3bc3c57e2803298501a5d1d4915fda4e4273426719625c7cfb2723f9": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/commit/8d84346fbde59b6a7cef6d42d8e293bd6c7032c4",
+        "text": "Don't load devices at startup that are still being interviewed\n\nA device that joins while the radio starts is already in zigpy's device list\nwhen `load_devices` runs, without endpoints, model or quirk. It was created\nand initialized like that, and its finished interview was then handled as a\nrejoin, which doesn't rebuild it. Skip it, `device_initialized` adds it.",
+        "at": "2027-01-02T02:05:42Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABcOAxbQ:5ac032c9bffc9f7ba7bb1589e023e13e8cb3e29ed57d9935d4c1a829878009d5": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/pull/1271",
+        "text": "Don't load devices at startup that are still being interviewed\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA device that joined while ZHA was starting could end up as `unk_manufacturer` / `unk_model`, without the entities for its functions, until it was reconfigured or ZHA was reloaded.\n\nzigpy adds a joining device to its device list before it interviews it. `load_devices` created and initialized the ZHA device from that entry, without endpoints, model or quirk. When the interview had finished, the event was handled as a rejoin of a known device, which doesn't rebuild it.\n\n### Changes\n\n- `load_devices` skips devices without an\n…",
+        "at": "2027-01-02T02:58:56Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDOLeEdzc8AAAABcOAxbQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "PR_kwDOLeEdzc8AAAABcOAxbQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A ZHA audit reports that a device discovered during startup can be registered before its interview finishes, leaving it with an unknown model and no entities.",
+        "evidenceIds": [
+          "item:I_kwDOLeEdzc8AAAABu4ZbGw:88badc5ee98390dd81ec65bc009d42f1f1816a968f4037bb0534f452b10e822d"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would defer loading those devices until zigpy finishes the interview, so ZHA can register them through its normal initialization path.",
+        "evidenceIds": [
+          "8295e52b04f97fd171dd320ddc17778c392c615d339f997cb2fc52747f94fffc",
+          "f77cb949a080d0ba39418b638f6fecba2927969507b5830baca5eccfc35e9a45",
+          "54464f0c3bc3c57e2803298501a5d1d4915fda4e4273426719625c7cfb2723f9"
+        ]
+      },
+      "why": {
+        "text": "The proposal targets interviews that are still running when ZHA loads devices. The PR describes a separate timing case where an earlier completion can still leave reporting unconfigured.",
+        "evidenceIds": [
+          "item:PR_kwDOLeEdzc8AAAABcOAxbQ:5ac032c9bffc9f7ba7bb1589e023e13e8cb3e29ed57d9935d4c1a829878009d5"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOLeEdzc8AAAABu4ZbGw:88badc5ee98390dd81ec65bc009d42f1f1816a968f4037bb0534f452b10e822d": {
+        "itemId": "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "url": "https://github.com/zigpy/zha/issues/1270",
+        "text": "A device that joins while ZHA is starting can stay without entities and with an unknown model\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA Zigbee device that joins while ZHA is starting can end up in Home Assistant as manufacturer `unk_manufacturer` and model `unk_model`, without the entities for its functions. It stays like that after its interview has finished, until it is reconfigured or ZHA is reloaded. After a reload the name and the entities are right, but the device is still not bound and its reporting is not configured.\n\nIt takes a device that is on the network but that ZHA doesn't know, and that is heard in the short time\n…",
+        "at": "2027-01-02T02:05:46Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "8295e52b04f97fd171dd320ddc17778c392c615d339f997cb2fc52747f94fffc": {
+        "itemId": "I_kwDOLeEdzc8AAAABu4ZbGw",
+        "url": "https://github.com/zigpy/zha/issues/1270",
+        "text": "A device that joins while ZHA is starting can stay without entities and with an unknown model",
+        "at": "2027-01-02T02:05:35Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "f77cb949a080d0ba39418b638f6fecba2927969507b5830baca5eccfc35e9a45": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/pull/1271",
+        "text": "Don't load devices at startup that are still being interviewed",
+        "at": "2027-01-02T02:05:45Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "54464f0c3bc3c57e2803298501a5d1d4915fda4e4273426719625c7cfb2723f9": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/commit/8d84346fbde59b6a7cef6d42d8e293bd6c7032c4",
+        "text": "Don't load devices at startup that are still being interviewed\n\nA device that joins while the radio starts is already in zigpy's device list\nwhen `load_devices` runs, without endpoints, model or quirk. It was created\nand initialized like that, and its finished interview was then handled as a\nrejoin, which doesn't rebuild it. Skip it, `device_initialized` adds it.",
+        "at": "2027-01-02T02:05:42Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOLeEdzc8AAAABcOAxbQ:5ac032c9bffc9f7ba7bb1589e023e13e8cb3e29ed57d9935d4c1a829878009d5": {
+        "itemId": "PR_kwDOLeEdzc8AAAABcOAxbQ",
+        "url": "https://github.com/zigpy/zha/pull/1271",
+        "text": "Don't load devices at startup that are still being interviewed\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA device that joined while ZHA was starting could end up as `unk_manufacturer` / `unk_model`, without the entities for its functions, until it was reconfigured or ZHA was reloaded.\n\nzigpy adds a joining device to its device list before it interviews it. `load_devices` created and initialized the ZHA device from that entry, without endpoints, model or quirk. When the interview had finished, the event was handled as a rejoin of a known device, which doesn't rebuild it.\n\n### Changes\n\n- `load_devices` skips devices without an\n…",
+        "at": "2027-01-02T02:58:56Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "I_kwDOCWxUHM8AAAABu5vf_w": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABu5vf_w",
+        "PR_kwDOCWxUHM8AAAABcPGs-Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit reports that the frient EMIZB-151 P1 quirk hides a separate gas meter on endpoint 64 as a duplicate of the electricity meter.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABu5vf_w:a97a685bad4030a4ac4ff0208f87d8fd6dcb1586eaccf2ea20df9a88e31ad20f"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remove that suppression. Its author reports that a stored device snapshot produced a separate gas reading in cubic meters after the change.",
+        "evidenceIds": [
+          "72ef1164265db320ed937b85e9218bda7c8033f607e21c2ade0a2cce80fe69e5",
+          "1d1e361ef68b2aff3347b3c83f90529bddc11c3b8839be05ea1cfd3fb7ab21a3",
+          "3eecfd0723cfc2f7952043cb6cae4cd7871c35d56bda6325930173166f2f9377",
+          "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+        ]
+      },
+      "why": {
+        "text": "A live test is still needed to establish that gas readings update independently. The proposed sensor also uses the volume device class, which the PR says keeps it out of Home Assistant's gas dashboard selector.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+        ]
+      },
+      "request": {
+        "text": "Test an EMIZB-151 with a gas meter and check that the gas sensor updates while the electricity sensor keeps its own reading.",
+        "quote": "Needs a test on a device with a gas meter.",
+        "evidenceId": "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABu5vf_w:a97a685bad4030a4ac4ff0208f87d8fd6dcb1586eaccf2ea20df9a88e31ad20f": {
+        "itemId": "I_kwDOCWxUHM8AAAABu5vf_w",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6192",
+        "text": "The gas meter of the frient EMIZB-151 (P1 meter interface) is hidden as a duplicate endpoint\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe frient Electricity Meter Interface 2, P1 (EMIZB-151) also passes on other meters connected to the smart meter, such as a gas meter. It puts them on endpoints 64 to 67. The quirk removes every entity on these endpoints, so a user with a gas meter gets no sensor for it. ZHA created that sensor before the quirk was added in zigpy/zha-device-handlers#4056.\n\nThe quirk calls these endpoints duplicates of endpoint 2 (the electricity meter) whose reports come from endpoint 2. The available device data\n…",
+        "at": "2027-01-02T04:43:11Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "72ef1164265db320ed937b85e9218bda7c8033f607e21c2ade0a2cce80fe69e5": {
+        "itemId": "I_kwDOCWxUHM8AAAABu5vf_w",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6192",
+        "text": "The gas meter of the frient EMIZB-151 (P1 meter interface) is hidden as a duplicate endpoint",
+        "at": "2027-01-02T04:04:41Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "1d1e361ef68b2aff3347b3c83f90529bddc11c3b8839be05ea1cfd3fb7ab21a3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6193",
+        "text": "Show the gas meter of the frient EMIZB-151",
+        "at": "2027-01-02T04:04:50Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "3eecfd0723cfc2f7952043cb6cae4cd7871c35d56bda6325930173166f2f9377": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/1566fce0e5b238dc55a2645505e1909663ce076c",
+        "text": "Show the gas meter of the frient EMIZB-151\n\nThe quirk removed all entities on endpoints 64 to 67 as duplicates of\nendpoint 2. They are separate meters connected to the electricity meter:\non a known device, endpoint 64 is a gas meter reporting in m³. ZHA\nalready skips the unused endpoints because of their invalid unit.",
+        "at": "2027-01-02T04:04:47Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6193",
+        "text": " for that (since zigpy/zha#432). Only if the unit was never read, e.g. because reading it failed while pairing, ZHA would create sensors without a value, as for any other device.\n\n### Open items\n\n- **Needs a test on a device with a gas meter.** The removed comment said that reports for these endpoints come from endpoint 2. If that were the case, the new gas sensor wouldn't update, and gas readings would end up in the electricity sensor, as they already would today. The test should show that the gas sensor updates and the electricity sensor keeps its own value. A Zigbee2MQTT log from the same firmware as ZHA's snapshot shows a report arriving\n…",
+        "at": "2027-01-02T04:11:50Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDOCWxUHM8AAAABcPGs-Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABu5vf_w",
+        "PR_kwDOCWxUHM8AAAABcPGs-Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit reports that the frient EMIZB-151 P1 quirk hides a separate gas meter on endpoint 64 as a duplicate of the electricity meter.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABu5vf_w:a97a685bad4030a4ac4ff0208f87d8fd6dcb1586eaccf2ea20df9a88e31ad20f"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would remove that suppression. Its author reports that a stored device snapshot produced a separate gas reading in cubic meters after the change.",
+        "evidenceIds": [
+          "72ef1164265db320ed937b85e9218bda7c8033f607e21c2ade0a2cce80fe69e5",
+          "1d1e361ef68b2aff3347b3c83f90529bddc11c3b8839be05ea1cfd3fb7ab21a3",
+          "3eecfd0723cfc2f7952043cb6cae4cd7871c35d56bda6325930173166f2f9377",
+          "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+        ]
+      },
+      "why": {
+        "text": "A live test is still needed to establish that gas readings update independently. The proposed sensor also uses the volume device class, which the PR says keeps it out of Home Assistant's gas dashboard selector.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+        ]
+      },
+      "request": {
+        "text": "Test an EMIZB-151 with a gas meter and check that the gas sensor updates while the electricity sensor keeps its own reading.",
+        "quote": "Needs a test on a device with a gas meter.",
+        "evidenceId": "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2"
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABu5vf_w:a97a685bad4030a4ac4ff0208f87d8fd6dcb1586eaccf2ea20df9a88e31ad20f": {
+        "itemId": "I_kwDOCWxUHM8AAAABu5vf_w",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6192",
+        "text": "The gas meter of the frient EMIZB-151 (P1 meter interface) is hidden as a duplicate endpoint\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nThe frient Electricity Meter Interface 2, P1 (EMIZB-151) also passes on other meters connected to the smart meter, such as a gas meter. It puts them on endpoints 64 to 67. The quirk removes every entity on these endpoints, so a user with a gas meter gets no sensor for it. ZHA created that sensor before the quirk was added in zigpy/zha-device-handlers#4056.\n\nThe quirk calls these endpoints duplicates of endpoint 2 (the electricity meter) whose reports come from endpoint 2. The available device data\n…",
+        "at": "2027-01-02T04:43:11Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "72ef1164265db320ed937b85e9218bda7c8033f607e21c2ade0a2cce80fe69e5": {
+        "itemId": "I_kwDOCWxUHM8AAAABu5vf_w",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6192",
+        "text": "The gas meter of the frient EMIZB-151 (P1 meter interface) is hidden as a duplicate endpoint",
+        "at": "2027-01-02T04:04:41Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "1d1e361ef68b2aff3347b3c83f90529bddc11c3b8839be05ea1cfd3fb7ab21a3": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6193",
+        "text": "Show the gas meter of the frient EMIZB-151",
+        "at": "2027-01-02T04:04:50Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "3eecfd0723cfc2f7952043cb6cae4cd7871c35d56bda6325930173166f2f9377": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/1566fce0e5b238dc55a2645505e1909663ce076c",
+        "text": "Show the gas meter of the frient EMIZB-151\n\nThe quirk removed all entities on endpoints 64 to 67 as duplicates of\nendpoint 2. They are separate meters connected to the electricity meter:\non a known device, endpoint 64 is a gas meter reporting in m³. ZHA\nalready skips the unused endpoints because of their invalid unit.",
+        "at": "2027-01-02T04:04:47Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcPGs-Q:3faba62e2eaf52eb9dda6ffeca66ddce7e7687aab947b1e58ccf7b1d388091b2": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcPGs-Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6193",
+        "text": " for that (since zigpy/zha#432). Only if the unit was never read, e.g. because reading it failed while pairing, ZHA would create sensors without a value, as for any other device.\n\n### Open items\n\n- **Needs a test on a device with a gas meter.** The removed comment said that reports for these endpoints come from endpoint 2. If that were the case, the new gas sensor wouldn't update, and gas readings would end up in the electricity sensor, as they already would today. The test should show that the gas sensor updates and the electricity sensor keeps its own value. A Zigbee2MQTT log from the same firmware as ZHA's snapshot shows a report arriving\n…",
+        "at": "2027-01-02T04:11:50Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "I_kwDOCWxUHM8AAAABu1nnUw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABu1nnUw",
+        "PR_kwDOCWxUHM8AAAABcLu23Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit reports that deleting a custom quirk cloned from a built-in template can leave it active after a ZHA reload.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABu1nnUw:b7fc857d6a3c6c362142d063ea6ec153cffec591e29665aaac97ff24a8085ae7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would record the file, line and module of the clone call so the registry can identify the quirk's custom source.",
+        "evidenceIds": [
+          "3bceda748beaaccc0eb375bb62e443a39428a8d5bb60b3d1b3ee227a9bc559d9",
+          "2cb2877bed729dccaa991d3d584901fb8aad84425ca17bd0fb47b80271a53ac9",
+          "b9bcb26b6c5fe9932af0038feda0f33c858f28d428e1adfcd3cfcc527f2779ed",
+          "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d"
+        ]
+      },
+      "why": {
+        "text": "The PR adds a regression test for removing a cloned quirk on reload, which would let users remove it without restarting Home Assistant.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABu1nnUw:b7fc857d6a3c6c362142d063ea6ec153cffec591e29665aaac97ff24a8085ae7": {
+        "itemId": "I_kwDOCWxUHM8AAAABu1nnUw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6190",
+        "text": "A custom quirk cloned from a built-in template stays active after it is removed and ZHA is reloaded\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA custom quirk that is cloned from a template of this repo (`from zhaquirks.tuya.tuya_valve import gx02_base_quirk`, then `gx02_base_quirk.clone()`) stays active after its file is deleted from the custom quirks folder and ZHA is reloaded. Devices keep matching the deleted quirk until Home Assistant restarts. The same happens with a model that is taken out of such a file.\n\nCustom quirks are written this way in practice, for example the one posted in zigpy/zha-device-handlers#5912.\n\nThe quirk\n…",
+        "at": "2027-01-01T23:45:13Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "3bceda748beaaccc0eb375bb62e443a39428a8d5bb60b3d1b3ee227a9bc559d9": {
+        "itemId": "I_kwDOCWxUHM8AAAABu1nnUw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6190",
+        "text": "A custom quirk cloned from a built-in template stays active after it is removed and ZHA is reloaded",
+        "at": "2027-01-01T22:23:15Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "2cb2877bed729dccaa991d3d584901fb8aad84425ca17bd0fb47b80271a53ac9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6191",
+        "text": "Record the cloning file as the source of a cloned quirk",
+        "at": "2027-01-01T22:23:25Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "b9bcb26b6c5fe9932af0038feda0f33c858f28d428e1adfcd3cfcc527f2779ed": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/6dd66b5aab626dca269a14fb4e6704db14024da6",
+        "text": "Record the cloning file as the source of a cloned quirk\n\n`QuirkBuilder.clone()` copied the source file, line and module of its template.\nA custom quirk cloned from a built-in template was attributed to the built-in\nfile, so a reload of ZHA did not remove it with the other custom quirks.",
+        "at": "2027-01-01T22:23:21Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6191",
+        "text": "Record the cloning file as the source of a cloned quirk\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA custom quirk cloned from a template of this repo stays active after its file is deleted and ZHA is reloaded, until Home Assistant restarts. `QuirkBuilder.clone()` copies the source file, line and module of the template, so the clone counts as defined in the built-in file. ZHA removes the old custom quirks on a reload by their source file and doesn't find it.\n\nWith this change a clone records where `clone()` is called.\n\nRelated: zigpy/zha-device-handlers#5607, which corrects the module of quirks made directly with `TuyaQuirkBuilder`.\n…",
+        "at": "2027-01-02T01:46:20Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDOCWxUHM8AAAABcLu23Q": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCWxUHM8AAAABu1nnUw",
+        "PR_kwDOCWxUHM8AAAABcLu23Q"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "An audit reports that deleting a custom quirk cloned from a built-in template can leave it active after a ZHA reload.",
+        "evidenceIds": [
+          "item:I_kwDOCWxUHM8AAAABu1nnUw:b7fc857d6a3c6c362142d063ea6ec153cffec591e29665aaac97ff24a8085ae7"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would record the file, line and module of the clone call so the registry can identify the quirk's custom source.",
+        "evidenceIds": [
+          "3bceda748beaaccc0eb375bb62e443a39428a8d5bb60b3d1b3ee227a9bc559d9",
+          "2cb2877bed729dccaa991d3d584901fb8aad84425ca17bd0fb47b80271a53ac9",
+          "b9bcb26b6c5fe9932af0038feda0f33c858f28d428e1adfcd3cfcc527f2779ed",
+          "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d"
+        ]
+      },
+      "why": {
+        "text": "The PR adds a regression test for removing a cloned quirk on reload, which would let users remove it without restarting Home Assistant.",
+        "evidenceIds": [
+          "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCWxUHM8AAAABu1nnUw:b7fc857d6a3c6c362142d063ea6ec153cffec591e29665aaac97ff24a8085ae7": {
+        "itemId": "I_kwDOCWxUHM8AAAABu1nnUw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6190",
+        "text": "A custom quirk cloned from a built-in template stays active after it is removed and ZHA is reloaded\n### Problem\n\nSeverity: low (the audit's estimate)\n\nA custom quirk that is cloned from a template of this repo (`from zhaquirks.tuya.tuya_valve import gx02_base_quirk`, then `gx02_base_quirk.clone()`) stays active after its file is deleted from the custom quirks folder and ZHA is reloaded. Devices keep matching the deleted quirk until Home Assistant restarts. The same happens with a model that is taken out of such a file.\n\nCustom quirks are written this way in practice, for example the one posted in zigpy/zha-device-handlers#5912.\n\nThe quirk\n…",
+        "at": "2027-01-01T23:45:13Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "3bceda748beaaccc0eb375bb62e443a39428a8d5bb60b3d1b3ee227a9bc559d9": {
+        "itemId": "I_kwDOCWxUHM8AAAABu1nnUw",
+        "url": "https://github.com/zigpy/zha-device-handlers/issues/6190",
+        "text": "A custom quirk cloned from a built-in template stays active after it is removed and ZHA is reloaded",
+        "at": "2027-01-01T22:23:15Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "2cb2877bed729dccaa991d3d584901fb8aad84425ca17bd0fb47b80271a53ac9": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6191",
+        "text": "Record the cloning file as the source of a cloned quirk",
+        "at": "2027-01-01T22:23:25Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "b9bcb26b6c5fe9932af0038feda0f33c858f28d428e1adfcd3cfcc527f2779ed": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/commit/6dd66b5aab626dca269a14fb4e6704db14024da6",
+        "text": "Record the cloning file as the source of a cloned quirk\n\n`QuirkBuilder.clone()` copied the source file, line and module of its template.\nA custom quirk cloned from a built-in template was attributed to the built-in\nfile, so a reload of ZHA did not remove it with the other custom quirks.",
+        "at": "2027-01-01T22:23:21Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDOCWxUHM8AAAABcLu23Q:a3c2c4be582c1fb0a0c649dd31a4b0ecd276769f72c2830ed8d51d733f288b2d": {
+        "itemId": "PR_kwDOCWxUHM8AAAABcLu23Q",
+        "url": "https://github.com/zigpy/zha-device-handlers/pull/6191",
+        "text": "Record the cloning file as the source of a cloned quirk\n### Summary\n\nSeverity: low (the audit's estimate)\n\nA custom quirk cloned from a template of this repo stays active after its file is deleted and ZHA is reloaded, until Home Assistant restarts. `QuirkBuilder.clone()` copies the source file, line and module of the template, so the clone counts as defined in the built-in file. ZHA removes the old custom quirks on a reload by their source file and doesn't find it.\n\nWith this change a clone records where `clone()` is called.\n\nRelated: zigpy/zha-device-handlers#5607, which corrects the module of quirks made directly with `TuyaQuirkBuilder`.\n…",
+        "at": "2027-01-02T01:46:20Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "I_kwDODojvD88AAAABu6smhQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABu6smhQ",
+        "PR_kwDODojvD88AAAABcP4XFw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp audit reports that a Z-Stack radio can reset while its serial or TCP connection stays open. The watchdog may still receive replies while the Zigbee network is down.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would treat an unexpected reset after network startup as a lost connection so Home Assistant can reload ZHA and restart the network.",
+        "evidenceIds": [
+          "b62a2abec33a74800afc9d08ce87af3ea6aea721076271bfcb1d91273893dcdf",
+          "52106698dc77822b9722508dafd5463a638f025703c2377fc02a6bf438996135",
+          "54899238393c4dc56a9fe4d632b8e7092447e524f5a8ec9b3fa4c06020e44b97",
+          "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66"
+        ]
+      },
+      "why": {
+        "text": "The proposal could recover networks that would otherwise need a manual reload. The PR reports automated tests across three Z-Stack generations and cites a zigbee-herdsman hardware test for the radio behavior.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572",
+          "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572": {
+        "itemId": "I_kwDODojvD88AAAABu6smhQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/340",
+        "text": "ZHA does not notice when a Z-Stack coordinator resets on its own, and its network stays down\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a Z-Stack coordinator resets on its own while the connection to it stays open, zigpy-znp does not notice. The Zigbee network is down from then on, but ZHA keeps running as if the coordinator was fine: every command to a device fails and no messages arrive, until the integration is reloaded or Home Assistant is restarted.\n\nThis mostly concerns network coordinators, where the TCP connection ends in another chip than the Zigbee radio, and USB sticks with a separate USB-to-serial chip. Zigbee2MQTT\n…",
+        "at": "2027-01-02T05:32:39Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "b62a2abec33a74800afc9d08ce87af3ea6aea721076271bfcb1d91273893dcdf": {
+        "itemId": "I_kwDODojvD88AAAABu6smhQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/340",
+        "text": "ZHA does not notice when a Z-Stack coordinator resets on its own, and its network stays down",
+        "at": "2027-01-02T05:32:27Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "52106698dc77822b9722508dafd5463a638f025703c2377fc02a6bf438996135": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/341",
+        "text": "Treat an unexpected coordinator reset as a lost connection",
+        "at": "2027-01-02T05:32:37Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "54899238393c4dc56a9fe4d632b8e7092447e524f5a8ec9b3fa4c06020e44b97": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/15cc83737dc42243062b1ed5319ef78621db0330",
+        "text": "Treat an unexpected coordinator reset as a lost connection\n\nZ-Stack does not start the network again after a reset and forgets the\nregistered endpoints. If the coordinator reset on its own while the\nconnection to it stayed open, nothing noticed: the `SYS.ResetInd` was not\nhandled and Z-Stack still responds to the watchdog pings.",
+        "at": "2027-01-02T05:32:34Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/341",
+        "text": "Treat an unexpected coordinator reset as a lost connection\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nIf a Z-Stack coordinator resets on its own while the connection to it stays open, its network is not started again and the endpoints registered by zigpy-znp are gone. Nothing noticed this: `SYS.ResetInd` was not handled, and Z-Stack still responds to the `SYS.Ping` of the watchdog. ZHA kept running without a working network until it was reloaded. This happens for example with the radio of a network coordinator, whose TCP connection is not affected by the reset.\n\nAn unexpected reset is now reported as a lost connection. Home\n…",
+        "at": "2027-01-02T05:34:26Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDODojvD88AAAABcP4XFw": {
+    "summary": {
+      "itemIds": [
+        "I_kwDODojvD88AAAABu6smhQ",
+        "PR_kwDODojvD88AAAABcP4XFw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-znp audit reports that a Z-Stack radio can reset while its serial or TCP connection stays open. The watchdog may still receive replies while the Zigbee network is down.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572"
+        ]
+      },
+      "changed": {
+        "text": "The linked PR would treat an unexpected reset after network startup as a lost connection so Home Assistant can reload ZHA and restart the network.",
+        "evidenceIds": [
+          "b62a2abec33a74800afc9d08ce87af3ea6aea721076271bfcb1d91273893dcdf",
+          "52106698dc77822b9722508dafd5463a638f025703c2377fc02a6bf438996135",
+          "54899238393c4dc56a9fe4d632b8e7092447e524f5a8ec9b3fa4c06020e44b97",
+          "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66"
+        ]
+      },
+      "why": {
+        "text": "The proposal could recover networks that would otherwise need a manual reload. The PR reports automated tests across three Z-Stack generations and cites a zigbee-herdsman hardware test for the radio behavior.",
+        "evidenceIds": [
+          "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572",
+          "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDODojvD88AAAABu6smhQ:fddb631937a34c00293db52512e6de65906175d5247cb715502065d0581a0572": {
+        "itemId": "I_kwDODojvD88AAAABu6smhQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/340",
+        "text": "ZHA does not notice when a Z-Stack coordinator resets on its own, and its network stays down\n### Problem\n\nSeverity: medium (the audit's estimate)\n\nWhen a Z-Stack coordinator resets on its own while the connection to it stays open, zigpy-znp does not notice. The Zigbee network is down from then on, but ZHA keeps running as if the coordinator was fine: every command to a device fails and no messages arrive, until the integration is reloaded or Home Assistant is restarted.\n\nThis mostly concerns network coordinators, where the TCP connection ends in another chip than the Zigbee radio, and USB sticks with a separate USB-to-serial chip. Zigbee2MQTT\n…",
+        "at": "2027-01-02T05:32:39Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "b62a2abec33a74800afc9d08ce87af3ea6aea721076271bfcb1d91273893dcdf": {
+        "itemId": "I_kwDODojvD88AAAABu6smhQ",
+        "url": "https://github.com/zigpy/zigpy-znp/issues/340",
+        "text": "ZHA does not notice when a Z-Stack coordinator resets on its own, and its network stays down",
+        "at": "2027-01-02T05:32:27Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "52106698dc77822b9722508dafd5463a638f025703c2377fc02a6bf438996135": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/341",
+        "text": "Treat an unexpected coordinator reset as a lost connection",
+        "at": "2027-01-02T05:32:37Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "54899238393c4dc56a9fe4d632b8e7092447e524f5a8ec9b3fa4c06020e44b97": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/commit/15cc83737dc42243062b1ed5319ef78621db0330",
+        "text": "Treat an unexpected coordinator reset as a lost connection\n\nZ-Stack does not start the network again after a reset and forgets the\nregistered endpoints. If the coordinator reset on its own while the\nconnection to it stayed open, nothing noticed: the `SYS.ResetInd` was not\nhandled and Z-Stack still responds to the watchdog pings.",
+        "at": "2027-01-02T05:32:34Z",
+        "kind": "commit",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      },
+      "item:PR_kwDODojvD88AAAABcP4XFw:2152810c3742eb886d241698501fa5b9d380f3330c10e9d9ec35a3bcab4bdb66": {
+        "itemId": "PR_kwDODojvD88AAAABcP4XFw",
+        "url": "https://github.com/zigpy/zigpy-znp/pull/341",
+        "text": "Treat an unexpected coordinator reset as a lost connection\n### Summary\n\nSeverity: medium (the audit's estimate)\n\nIf a Z-Stack coordinator resets on its own while the connection to it stays open, its network is not started again and the endpoints registered by zigpy-znp are gone. Nothing noticed this: `SYS.ResetInd` was not handled, and Z-Stack still responds to the `SYS.Ping` of the watchdog. ZHA kept running without a working network until it was reloaded. This happens for example with the radio of a network coordinator, whose TCP connection is not affected by the reset.\n\nAn unexpected reset is now reported as a lost connection. Home\n…",
+        "at": "2027-01-02T05:34:26Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "I_kwDOCZha388AAAABu9MdSQ": {
+    "summary": {
+      "itemIds": [
+        "I_kwDOCZha388AAAABu9MdSQ"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "A zigpy-deconz audit reports that the driver drops replies that arrive after a data poll times out, even though those replies can contain received frames or transmit confirmations.",
+        "evidenceIds": [
+          "item:I_kwDOCZha388AAAABu9MdSQ:bfd6f7f8faf169a62fe8307ab3b0e53887adee265ea778e3bbc1076b591dab9d"
+        ]
+      },
+      "changed": {
+        "text": "The new issue describes tests for both reply types and proposes handling successful responses even after the poll stops waiting.",
+        "evidenceIds": [
+          "f96f0198e4870b895918a7d8820a0a9fa9573d81bf3874e785c85058e39c8f85",
+          "item:I_kwDOCZha388AAAABu9MdSQ:bfd6f7f8faf169a62fe8307ab3b0e53887adee265ea778e3bbc1076b591dab9d"
+        ]
+      },
+      "why": {
+        "text": "The report says the loss could hide device events or make an already-sent request appear to fail. It leaves the frequency on real installations open.",
+        "evidenceIds": [
+          "item:I_kwDOCZha388AAAABu9MdSQ:bfd6f7f8faf169a62fe8307ab3b0e53887adee265ea778e3bbc1076b591dab9d"
+        ]
+      }
+    },
+    "evidence": {
+      "item:I_kwDOCZha388AAAABu9MdSQ:bfd6f7f8faf169a62fe8307ab3b0e53887adee265ea778e3bbc1076b591dab9d": {
+        "itemId": "I_kwDOCZha388AAAABu9MdSQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/issues/300",
+        "text": "Received frames and transmit confirms are lost when the response to a data poll comes late\n### Problem\n\nSeverity: medium (the audit's estimate)\n\n…\n\nThe adapter doesn't have to be slow for this. It is enough that Home Assistant's event loop is blocked for about two seconds while a poll is on its way: the response is waiting in the serial buffer by then, but the command still times out. A stalled serial connection has the same effect.\n\nThis is a regression from zigpy/zigpy-deconz#231 (first released in 0.22.0). Before it, `_handle_aps_data_indication` and `_handle_aps_data_confirm` processed every successful response, also one that nothing was\n…",
+        "at": "2027-01-02T09:22:59Z",
+        "kind": "snapshot",
+        "author": "zigpy-review-bot",
+        "excerpted": true
+      },
+      "f96f0198e4870b895918a7d8820a0a9fa9573d81bf3874e785c85058e39c8f85": {
+        "itemId": "I_kwDOCZha388AAAABu9MdSQ",
+        "url": "https://github.com/zigpy/zigpy-deconz/issues/300",
+        "text": "Received frames and transmit confirms are lost when the response to a data poll comes late",
+        "at": "2027-01-02T09:22:59Z",
+        "kind": "new",
+        "author": "zigpy-review-bot",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
+  },
+  "PR_kwDOCZha388AAAABcOlkbw": {
+    "summary": {
+      "itemIds": [
+        "PR_kwDOCZha388AAAABcOlkbw"
+      ],
+      "audience": "discover",
+      "context": {
+        "text": "The deCONZ adapter watchdog resets the adapter when the driver misses its refresh deadline.",
+        "evidenceIds": [
+          "item:PR_kwDOCZha388AAAABcOlkbw:412fc0c20a5b0a3f680a9c47aadab172672b198deffa65f1f9b77d0b791685b2"
+        ]
+      },
+      "changed": {
+        "text": "The new PR proposes a configurable watchdog timeout. It defaults to 60 seconds and refreshes the watchdog halfway through the configured interval.",
+        "evidenceIds": [
+          "883a6923972fb5d2d89f96c2e95ad37b1503a4e7e2b8bfb2ffc5b3a170493ed0",
+          "item:PR_kwDOCZha388AAAABcOlkbw:412fc0c20a5b0a3f680a9c47aadab172672b198deffa65f1f9b77d0b791685b2"
+        ]
+      },
+      "why": {
+        "text": "A longer timeout is aimed at ConBee II users whose USB passthrough stalls in a virtual machine.",
+        "evidenceIds": [
+          "item:PR_kwDOCZha388AAAABcOlkbw:412fc0c20a5b0a3f680a9c47aadab172672b198deffa65f1f9b77d0b791685b2"
+        ]
+      }
+    },
+    "evidence": {
+      "item:PR_kwDOCZha388AAAABcOlkbw:412fc0c20a5b0a3f680a9c47aadab172672b198deffa65f1f9b77d0b791685b2": {
+        "itemId": "PR_kwDOCZha388AAAABcOlkbw",
+        "url": "https://github.com/zigpy/zigpy-deconz/pull/299",
+        "text": "Expose the watchdog timeout as a configurable option\n## Summary\n\nThis exposes the deCONZ watchdog timeout as a new `watchdog_timeout` configuration option so that users — in particular ConBee II users running in VMs, where USB passthrough can stall — can raise the interval enough to avoid the USB interface resetting.\n\n- Add `CONF_WATCHDOG_TIMEOUT = \"watchdog_timeout\"` and `CONF_WATCHDOG_TIMEOUT_DEFAULT = 60` to `zigpy_deconz/config.py`, validated as an integer in the range `2` to `2**32 - 1` (the watchdog is fed at half the timeout, so values below 2 are not meaningful, and the upper bound is the largest value the firmware's 32-bit watchdog\n…",
+        "at": "2027-01-02T03:38:52Z",
+        "kind": "snapshot",
+        "author": "jd-mnn",
+        "excerpted": true
+      },
+      "883a6923972fb5d2d89f96c2e95ad37b1503a4e7e2b8bfb2ffc5b3a170493ed0": {
+        "itemId": "PR_kwDOCZha388AAAABcOlkbw",
+        "url": "https://github.com/zigpy/zigpy-deconz/pull/299",
+        "text": "Expose the watchdog timeout as a configurable option",
+        "at": "2027-01-02T03:06:36Z",
+        "kind": "new",
+        "author": "jd-mnn",
+        "excerpted": false
+      }
+    },
+    "generatedAt": "2027-01-02T10:07:02.599Z",
+    "throughSequence": 17383
   }
 }
